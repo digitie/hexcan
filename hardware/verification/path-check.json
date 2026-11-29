@@ -1,0 +1,260 @@
+{
+  "base_harness": [
+    {
+      "net": "A_HS1_H",
+      "endpoints": [
+        [
+          "J101",
+          "5"
+        ],
+        [
+          "J102",
+          "13"
+        ]
+      ],
+      "connected": true,
+      "length_mm": 25.045
+    },
+    {
+      "net": "A_HS1_L",
+      "endpoints": [
+        [
+          "J101",
+          "6"
+        ],
+        [
+          "J102",
+          "14"
+        ]
+      ],
+      "connected": true,
+      "length_mm": 27.376
+    },
+    {
+      "net": "A_HS2_H",
+      "endpoints": [
+        [
+          "J101",
+          "7"
+        ],
+        [
+          "J102",
+          "15"
+        ]
+      ],
+      "connected": false,
+      "length_mm": null
+    },
+    {
+      "net": "A_HS2_L",
+      "endpoints": [
+        [
+          "J101",
+          "8"
+        ],
+        [
+          "J102",
+          "16"
+        ]
+      ],
+      "connected": false,
+      "length_mm": null
+    },
+    {
+      "net": "A_FT_H",
+      "endpoints": [
+        [
+          "J101",
+          "9"
+        ],
+        [
+          "J102",
+          "17"
+        ]
+      ],
+      "connected": true,
+      "length_mm": 36.085
+    },
+    {
+      "net": "A_FT_L",
+      "endpoints": [
+        [
+          "J101",
+          "10"
+        ],
+        [
+          "J102",
+          "18"
+        ]
+      ],
+      "connected": false,
+      "length_mm": null
+    },
+    {
+      "net": "B_HS1_H",
+      "endpoints": [
+        [
+          "J101",
+          "11"
+        ],
+        [
+          "J103",
+          "13"
+        ]
+      ],
+      "connected": true,
+      "length_mm": 40.068
+    },
+    {
+      "net": "B_HS1_L",
+      "endpoints": [
+        [
+          "J101",
+          "12"
+        ],
+        [
+          "J103",
+          "14"
+        ]
+      ],
+      "connected": false,
+      "length_mm": null
+    },
+    {
+      "net": "B_HS2_H",
+      "endpoints": [
+        [
+          "J101",
+          "13"
+        ],
+        [
+          "J103",
+          "15"
+        ]
+      ],
+      "connected": false,
+      "length_mm": null
+    },
+    {
+      "net": "B_HS2_L",
+      "endpoints": [
+        [
+          "J101",
+          "14"
+        ],
+        [
+          "J103",
+          "16"
+        ]
+      ],
+      "connected": false,
+      "length_mm": null
+    },
+    {
+      "net": "B_FT_H",
+      "endpoints": [
+        [
+          "J101",
+          "15"
+        ],
+        [
+          "J103",
+          "17"
+        ]
+      ],
+      "connected": false,
+      "length_mm": null
+    },
+    {
+      "net": "B_FT_L",
+      "endpoints": [
+        [
+          "J101",
+          "16"
+        ],
+        [
+          "J103",
+          "18"
+        ]
+      ],
+      "connected": false,
+      "length_mm": null
+    }
+  ],
+  "addon_protection": [
+    {
+      "channel": "HS1",
+      "diode": "D201",
+      "face": "상면",
+      "connected": [
+        true,
+        true
+      ],
+      "length_mm": [
+        0.936,
+        1.113
+      ],
+      "ground_connected": true
+    },
+    {
+      "channel": "HS2",
+      "diode": "D202",
+      "face": "상면",
+      "connected": [
+        true,
+        true
+      ],
+      "length_mm": [
+        1.167,
+        1.354
+      ],
+      "ground_connected": true
+    },
+    {
+      "channel": "FT",
+      "diode": "D203",
+      "face": "상면",
+      "connected": [
+        true,
+        true
+      ],
+      "length_mm": [
+        1.474,
+        0.885
+      ],
+      "ground_connected": true
+    }
+  ],
+  "addon_phy": [
+    {
+      "net": "HS1_H",
+      "connected": true,
+      "length_mm": 8.274
+    },
+    {
+      "net": "HS1_L",
+      "connected": true,
+      "length_mm": 9.466
+    },
+    {
+      "net": "HS2_H",
+      "connected": true,
+      "length_mm": 17.728
+    },
+    {
+      "net": "HS2_L",
+      "connected": true,
+      "length_mm": 15.18
+    },
+    {
+      "net": "FT_H",
+      "connected": true,
+      "length_mm": 3.851
+    },
+    {
+      "net": "FT_L",
+      "connected": true,
+      "length_mm": 5.916
+    }
+  ]
+}

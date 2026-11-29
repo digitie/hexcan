@@ -1,0 +1,154 @@
+{
+  "Base": {
+    "BB_BOOT1": {
+      "tracks_mm": 1.21,
+      "vias": 0,
+      "open": 0,
+      "surface": [
+        "B.Cu"
+      ]
+    },
+    "BB_BOOT2": {
+      "tracks_mm": 1.21,
+      "vias": 0,
+      "open": 0,
+      "surface": [
+        "B.Cu"
+      ]
+    },
+    "BB_SW1": {
+      "tracks_mm": 7.969,
+      "vias": 0,
+      "open": 0,
+      "surface": [
+        "B.Cu"
+      ]
+    },
+    "BB_SW2": {
+      "tracks_mm": 8.692,
+      "vias": 0,
+      "open": 0,
+      "surface": [
+        "B.Cu"
+      ]
+    },
+    "BB_VCC": {
+      "tracks_mm": 3.237,
+      "vias": 0,
+      "open": 1,
+      "surface": [
+        "B.Cu"
+      ]
+    },
+    "VIN_PROT": {
+      "tracks_mm": 27.383,
+      "vias": 6,
+      "open": 4,
+      "surface": [
+        "B.Cu",
+        "F.Cu"
+      ]
+    },
+    "VIN_OR": {
+      "tracks_mm": 45.174,
+      "vias": 4,
+      "open": 5,
+      "surface": [
+        "B.Cu",
+        "F.Cu"
+      ]
+    },
+    "5V_CAN": {
+      "tracks_mm": 133.608,
+      "vias": 20,
+      "open": 3,
+      "surface": [
+        "B.Cu",
+        "F.Cu"
+      ]
+    },
+    "fitted_footprints": {
+      "F": 90,
+      "B": 52
+    }
+  },
+  "Addon": {
+    "HS1_H": {
+      "tracks_mm": 10.732,
+      "vias": 1,
+      "open": 1,
+      "surface": [
+        "B.Cu",
+        "F.Cu"
+      ]
+    },
+    "HS1_L": {
+      "tracks_mm": 10.669,
+      "vias": 1,
+      "open": 1,
+      "surface": [
+        "B.Cu",
+        "F.Cu"
+      ]
+    },
+    "HS2_H": {
+      "tracks_mm": 27.397,
+      "vias": 1,
+      "open": 2,
+      "surface": [
+        "B.Cu",
+        "F.Cu"
+      ]
+    },
+    "HS2_L": {
+      "tracks_mm": 21.974,
+      "vias": 5,
+      "open": 1,
+      "surface": [
+        "B.Cu",
+        "F.Cu"
+      ]
+    },
+    "FT_H": {
+      "tracks_mm": 5.672,
+      "vias": 1,
+      "open": 2,
+      "surface": [
+        "B.Cu",
+        "F.Cu"
+      ]
+    },
+    "FT_L": {
+      "tracks_mm": 14.428,
+      "vias": 2,
+      "open": 1,
+      "surface": [
+        "B.Cu",
+        "F.Cu"
+      ]
+    },
+    "3V3_SYS": {
+      "tracks_mm": 163.568,
+      "vias": 32,
+      "open": 0,
+      "surface": [
+        "B.Cu",
+        "F.Cu"
+      ]
+    },
+    "5V_CAN": {
+      "tracks_mm": 49.42,
+      "vias": 10,
+      "open": 3,
+      "surface": [
+        "B.Cu",
+        "F.Cu"
+      ]
+    },
+    "fitted_footprints": {
+      "F": 38,
+      "B": 70
+    }
+  },
+  "bootstrap_closed": true
+}

@@ -1,0 +1,218 @@
+{
+  "area_mm2": {
+    "Base": 1516.646,
+    "Addon": 598.66
+  },
+  "holes": {
+    "Base": [
+      [
+        16.75,
+        0.65
+      ],
+      [
+        16.75,
+        16.45
+      ],
+      [
+        40.45,
+        11.35
+      ],
+      [
+        40.45,
+        27.15
+      ]
+    ],
+    "Addon": [
+      [
+        1.75,
+        0.4
+      ],
+      [
+        25.45,
+        11.1
+      ]
+    ]
+  },
+  "mechanical_marks": {
+    "Base": {
+      "J104": [
+        6.9,
+        21.0
+      ],
+      "J105": [
+        3.4,
+        21.0
+      ],
+      "J106": [
+        -1.0,
+        8.65
+      ],
+      "SW101": [
+        7.35,
+        11.5
+      ]
+    },
+    "Addon": {
+      "J203": [
+        31.4,
+        5.75
+      ],
+      "SW201": [
+        -3.0,
+        1.7
+      ],
+      "SW202": [
+        6.39,
+        3.555
+      ],
+      "U201": [
+        13.625,
+        6.32
+      ],
+      "U202": [
+        21.66,
+        9.56
+      ],
+      "U215": [
+        15.56,
+        0.21
+      ],
+      "U203": [
+        24.84,
+        3.0
+      ],
+      "D201": [
+        30.9,
+        7.85
+      ],
+      "D202": [
+        30.9,
+        5.05
+      ],
+      "D203": [
+        30.0,
+        1.78
+      ]
+    }
+  },
+  "xy_obstructions": [],
+  "panel": {
+    "width": 41.3,
+    "height": 16.0,
+    "length": 50.0,
+    "front": {
+      "power_U": 15.4,
+      "SMA_U": 31.05,
+      "center_gap_mm": 15.65
+    },
+    "rear": {
+      "CAN_U": [
+        12.75,
+        28.55
+      ],
+      "center_gap_mm": 15.8
+    }
+  },
+  "candidates": [
+    [
+      1.75,
+      0.4
+    ],
+    [
+      25.45,
+      11.1
+    ]
+  ],
+  "esd_pad_straight_dist_mm": {
+    "D201": [
+      0.901,
+      0.673
+    ],
+    "D202": [
+      0.502,
+      0.61
+    ],
+    "D203": [
+      1.582,
+      0.058
+    ]
+  },
+  "rear_profile": [
+    {
+      "PCB_to_pocket_side_mm": 0.2,
+      "PCB_to_pocket_back_mm": 0.25,
+      "mating_recess_mm": 1.6
+    },
+    {
+      "PCB_to_pocket_side_mm": 0.2,
+      "PCB_to_pocket_back_mm": 0.25,
+      "mating_recess_mm": 1.6
+    }
+  ],
+  "copper_center": [
+    13.625,
+    6.32
+  ],
+  "bypass_mm": {
+    "C211": {
+      "phy": "U202",
+      "pin": 3,
+      "pad_distance": 1.39,
+      "same_face": true
+    },
+    "C208": {
+      "phy": "U202",
+      "pin": 5,
+      "pad_distance": 0.24,
+      "same_face": false
+    },
+    "C232": {
+      "phy": "U215",
+      "pin": 3,
+      "pad_distance": 0.1,
+      "same_face": false
+    },
+    "C228": {
+      "phy": "U215",
+      "pin": 5,
+      "pad_distance": 0.12,
+      "same_face": false
+    },
+    "C215": {
+      "phy": "U203",
+      "pin": 10,
+      "pad_distance": 0.1,
+      "same_face": false
+    },
+    "C214": {
+      "phy": "U203",
+      "pin": 7,
+      "pad_distance": 2.45,
+      "same_face": true
+    },
+    "C226": {
+      "phy": "U201",
+      "pin": 23,
+      "pad_distance": 2.12,
+      "same_face": true
+    },
+    "C220": {
+      "phy": "U201",
+      "pin": 35,
+      "pad_distance": 2.2,
+      "same_face": true
+    },
+    "C209": {
+      "phy": "U201",
+      "pin": 1,
+      "pad_distance": 5.61,
+      "same_face": true
+    },
+    "C210": {
+      "phy": "J201",
+      "pin": 1,
+      "pad_distance": 3.56,
+      "same_face": false
+    }
+  }
+}

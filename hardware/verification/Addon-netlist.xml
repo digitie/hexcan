@@ -1,0 +1,3420 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<export version="E">
+  <design>
+    <source>/workspace/scratch/b6f1143ef185/work/revz/release/Gateway_Addon/Gateway_Addon.kicad_sch</source>
+    <date>2026-11-28T17:55:09+0900</date>
+    <tool>Eeschema 9.0.2+dfsg-1</tool>
+    <sheet number="1" name="/" tstamps="/">
+      <title_block>
+        <title>Add-on / STM32, clock and slot interface</title>
+        <company>CAN / ESP-NOW Gateway</company>
+        <rev>Z</rev>
+        <date>2026-11-26</date>
+        <source>Gateway_Addon.kicad_sch</source>
+        <comment number="1" value="Engineering prototype"/>
+        <comment number="2" value=""/>
+        <comment number="3" value=""/>
+        <comment number="4" value=""/>
+        <comment number="5" value=""/>
+        <comment number="6" value=""/>
+        <comment number="7" value=""/>
+        <comment number="8" value=""/>
+        <comment number="9" value=""/>
+      </title_block>
+    </sheet>
+    <sheet number="2" name="/Add-on / dual HS and fault-tolerant PHY/" tstamps="/3fa2a80c-f937-5547-bfea-e0a1516fc402/">
+      <title_block>
+        <title>Add-on / dual HS and fault-tolerant PHY</title>
+        <company>CAN / ESP-NOW Gateway</company>
+        <rev>Z</rev>
+        <date>2026-11-26</date>
+        <source>Addon_CAN.kicad_sch</source>
+        <comment number="1" value="Engineering prototype"/>
+        <comment number="2" value=""/>
+        <comment number="3" value=""/>
+        <comment number="4" value=""/>
+        <comment number="5" value=""/>
+        <comment number="6" value=""/>
+        <comment number="7" value=""/>
+        <comment number="8" value=""/>
+        <comment number="9" value=""/>
+      </title_block>
+    </sheet>
+    <sheet number="3" name="/Add-on / FT independent sleep-mode control/" tstamps="/3fb6e545-23d2-51ee-8a50-aa31e2126daf/">
+      <title_block>
+        <title>Add-on / FT independent sleep-mode control</title>
+        <company>CAN / ESP-NOW Gateway</company>
+        <rev>Z</rev>
+        <date>2026-11-26</date>
+        <source>Addon_FT_Sleep.kicad_sch</source>
+        <comment number="1" value="Engineering prototype"/>
+        <comment number="2" value=""/>
+        <comment number="3" value=""/>
+        <comment number="4" value=""/>
+        <comment number="5" value=""/>
+        <comment number="6" value=""/>
+        <comment number="7" value=""/>
+        <comment number="8" value=""/>
+        <comment number="9" value=""/>
+      </title_block>
+    </sheet>
+    <sheet number="4" name="/Add-on / external CAN and legacy selection/" tstamps="/9b449550-256b-5960-b534-0cfe727ab9de/">
+      <title_block>
+        <title>Add-on / external CAN and legacy selection</title>
+        <company>CAN / ESP-NOW Gateway</company>
+        <rev>Z</rev>
+        <date>2026-11-26</date>
+        <source>Addon_CAN_Ingress.kicad_sch</source>
+        <comment number="1" value="Engineering prototype"/>
+        <comment number="2" value=""/>
+        <comment number="3" value=""/>
+        <comment number="4" value=""/>
+        <comment number="5" value=""/>
+        <comment number="6" value=""/>
+        <comment number="7" value=""/>
+        <comment number="8" value=""/>
+        <comment number="9" value=""/>
+      </title_block>
+    </sheet>
+    <sheet number="5" name="/HS2 / internal manual termination DIP/" tstamps="/ad73d494-42fe-593d-b4a7-0b5a36a878c6/">
+      <title_block>
+        <title>HS2 / internal manual termination DIP</title>
+        <company>CAN / ESP-NOW Gateway</company>
+        <rev>Z</rev>
+        <date>2026-11-26</date>
+        <source>Addon_HS2_Termination.kicad_sch</source>
+        <comment number="1" value="Engineering prototype"/>
+        <comment number="2" value=""/>
+        <comment number="3" value=""/>
+        <comment number="4" value=""/>
+        <comment number="5" value=""/>
+        <comment number="6" value=""/>
+        <comment number="7" value=""/>
+        <comment number="8" value=""/>
+        <comment number="9" value=""/>
+      </title_block>
+    </sheet>
+    <sheet number="6" name="/Add-on / TX gates and voltage supervisors/" tstamps="/a0ab5e26-30b4-53d8-800a-5d9cd3960861/">
+      <title_block>
+        <title>Add-on / TX gates and voltage supervisors</title>
+        <company>CAN / ESP-NOW Gateway</company>
+        <rev>Z</rev>
+        <date>2026-11-26</date>
+        <source>Addon_TX_Drivers.kicad_sch</source>
+        <comment number="1" value="Engineering prototype"/>
+        <comment number="2" value=""/>
+        <comment number="3" value=""/>
+        <comment number="4" value=""/>
+        <comment number="5" value=""/>
+        <comment number="6" value=""/>
+        <comment number="7" value=""/>
+        <comment number="8" value=""/>
+        <comment number="9" value=""/>
+      </title_block>
+    </sheet>
+    <sheet number="7" name="/Add-on / TX arm and hardware latch/" tstamps="/16fa60b5-8aa9-59ef-9160-f43045ea9b95/">
+      <title_block>
+        <title>Add-on / TX arm and hardware latch</title>
+        <company>CAN / ESP-NOW Gateway</company>
+        <rev>Z</rev>
+        <date>2026-11-26</date>
+        <source>Addon_TX_Arm.kicad_sch</source>
+        <comment number="1" value="Engineering prototype"/>
+        <comment number="2" value=""/>
+        <comment number="3" value=""/>
+        <comment number="4" value=""/>
+        <comment number="5" value=""/>
+        <comment number="6" value=""/>
+        <comment number="7" value=""/>
+        <comment number="8" value=""/>
+        <comment number="9" value=""/>
+      </title_block>
+    </sheet>
+  </design>
+  <components>
+    <comp ref="C201">
+      <value>100n</value>
+      <footprint>Capacitor_SMD:C_0201_0603Metric</footprint>
+      <fields>
+        <field name="LCSC">C7393837</field>
+        <field name="Footprint">Capacitor_SMD:C_0201_0603Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Device" part="C" description="Unpolarized capacitor"/>
+      <property name="LCSC" value="C7393837"/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="Gateway_Addon.kicad_sch"/>
+      <property name="ki_keywords" value="cap capacitor"/>
+      <property name="ki_fp_filters" value="C_*"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>25606c21-4bff-54f5-90c5-6adbe6120cf0</tstamps>
+    </comp>
+    <comp ref="C202">
+      <value>12p / C0G</value>
+      <footprint>Capacitor_SMD:C_0201_0603Metric</footprint>
+      <fields>
+        <field name="LCSC">C277478</field>
+        <field name="Footprint">Capacitor_SMD:C_0201_0603Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Device" part="C" description="Unpolarized capacitor"/>
+      <property name="LCSC" value="C277478"/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="Gateway_Addon.kicad_sch"/>
+      <property name="ki_keywords" value="cap capacitor"/>
+      <property name="ki_fp_filters" value="C_*"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>c6a788c0-48a2-5768-8004-80838a8f1b6e</tstamps>
+    </comp>
+    <comp ref="C203">
+      <value>12p / C0G</value>
+      <footprint>Capacitor_SMD:C_0201_0603Metric</footprint>
+      <fields>
+        <field name="LCSC">C277478</field>
+        <field name="Footprint">Capacitor_SMD:C_0201_0603Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Device" part="C" description="Unpolarized capacitor"/>
+      <property name="LCSC" value="C277478"/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="Gateway_Addon.kicad_sch"/>
+      <property name="ki_keywords" value="cap capacitor"/>
+      <property name="ki_fp_filters" value="C_*"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>97975d8f-ece5-544e-ace3-8e9b665bad57</tstamps>
+    </comp>
+    <comp ref="C204">
+      <value>100n</value>
+      <footprint>Capacitor_SMD:C_0201_0603Metric</footprint>
+      <fields>
+        <field name="LCSC">C7393837</field>
+        <field name="Footprint">Capacitor_SMD:C_0201_0603Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Device" part="C" description="Unpolarized capacitor"/>
+      <property name="LCSC" value="C7393837"/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="Gateway_Addon.kicad_sch"/>
+      <property name="ki_keywords" value="cap capacitor"/>
+      <property name="ki_fp_filters" value="C_*"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>f0c9864f-4ecf-554c-8516-6bb656aa79ec</tstamps>
+    </comp>
+    <comp ref="C205">
+      <value>1u</value>
+      <footprint>Capacitor_SMD:C_0402_1005Metric</footprint>
+      <fields>
+        <field name="LCSC">C47325373</field>
+        <field name="Footprint">Capacitor_SMD:C_0402_1005Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Device" part="C" description="Unpolarized capacitor"/>
+      <property name="LCSC" value="C47325373"/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="Gateway_Addon.kicad_sch"/>
+      <property name="ki_keywords" value="cap capacitor"/>
+      <property name="ki_fp_filters" value="C_*"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>6f631fd4-15be-5507-a44b-2e5288ffd0b3</tstamps>
+    </comp>
+    <comp ref="C206">
+      <value>100n</value>
+      <footprint>Capacitor_SMD:C_0201_0603Metric</footprint>
+      <fields>
+        <field name="LCSC">C7393837</field>
+        <field name="Footprint">Capacitor_SMD:C_0201_0603Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Device" part="C" description="Unpolarized capacitor"/>
+      <property name="LCSC" value="C7393837"/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="Gateway_Addon.kicad_sch"/>
+      <property name="ki_keywords" value="cap capacitor"/>
+      <property name="ki_fp_filters" value="C_*"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>60977ff5-5859-56fc-99b9-a1ff842c675e</tstamps>
+    </comp>
+    <comp ref="C207">
+      <value>100n</value>
+      <footprint>Capacitor_SMD:C_0201_0603Metric</footprint>
+      <fields>
+        <field name="LCSC">C7393837</field>
+        <field name="Footprint">Capacitor_SMD:C_0201_0603Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Device" part="C" description="Unpolarized capacitor"/>
+      <property name="LCSC" value="C7393837"/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="Gateway_Addon.kicad_sch"/>
+      <property name="ki_keywords" value="cap capacitor"/>
+      <property name="ki_fp_filters" value="C_*"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>f48a423c-8623-5427-aa87-0b7179722d7d</tstamps>
+    </comp>
+    <comp ref="C208">
+      <value>100n</value>
+      <footprint>Capacitor_SMD:C_0201_0603Metric</footprint>
+      <fields>
+        <field name="LCSC">C7393837</field>
+        <field name="Footprint">Capacitor_SMD:C_0201_0603Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Device" part="C" description="Unpolarized capacitor"/>
+      <property name="LCSC" value="C7393837"/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="Gateway_Addon.kicad_sch"/>
+      <property name="ki_keywords" value="cap capacitor"/>
+      <property name="ki_fp_filters" value="C_*"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>789ca444-bbd6-55d3-b120-036f6cc46626</tstamps>
+    </comp>
+    <comp ref="C209">
+      <value>4.7u / 16V X7R</value>
+      <footprint>Capacitor_SMD:C_0603_1608Metric</footprint>
+      <fields>
+        <field name="LCSC">C389010</field>
+        <field name="Footprint">Capacitor_SMD:C_0603_1608Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Device" part="C" description="Unpolarized capacitor"/>
+      <property name="LCSC" value="C389010"/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="Gateway_Addon.kicad_sch"/>
+      <property name="ki_keywords" value="cap capacitor"/>
+      <property name="ki_fp_filters" value="C_*"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>532758be-1687-5f6a-a66f-35e8c8bffece</tstamps>
+    </comp>
+    <comp ref="C210">
+      <value>4.7u / 16V X7R</value>
+      <footprint>Capacitor_SMD:C_0603_1608Metric</footprint>
+      <fields>
+        <field name="LCSC">C389010</field>
+        <field name="Footprint">Capacitor_SMD:C_0603_1608Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Device" part="C" description="Unpolarized capacitor"/>
+      <property name="LCSC" value="C389010"/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="Gateway_Addon.kicad_sch"/>
+      <property name="ki_keywords" value="cap capacitor"/>
+      <property name="ki_fp_filters" value="C_*"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>b27a456e-b80e-5a9d-b507-2ff182441f29</tstamps>
+    </comp>
+    <comp ref="C234">
+      <value>10pF C0G</value>
+      <footprint>Capacitor_SMD:C_0201_0603Metric</footprint>
+      <fields>
+        <field name="LCSC">C85870</field>
+        <field name="Footprint">Capacitor_SMD:C_0201_0603Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Device" part="C" description="Unpolarized capacitor"/>
+      <property name="LCSC" value="C85870"/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="Gateway_Addon.kicad_sch"/>
+      <property name="ki_keywords" value="cap capacitor"/>
+      <property name="ki_fp_filters" value="C_*"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>8a45ec5a-efcc-5bfb-afa2-c42b5f33ee82</tstamps>
+    </comp>
+    <comp ref="C235">
+      <value>10pF C0G</value>
+      <footprint>Capacitor_SMD:C_0201_0603Metric</footprint>
+      <fields>
+        <field name="LCSC">C85870</field>
+        <field name="Footprint">Capacitor_SMD:C_0201_0603Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Device" part="C" description="Unpolarized capacitor"/>
+      <property name="LCSC" value="C85870"/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="Gateway_Addon.kicad_sch"/>
+      <property name="ki_keywords" value="cap capacitor"/>
+      <property name="ki_fp_filters" value="C_*"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>2f74c5f7-b35f-574f-8fe2-19b668b43940</tstamps>
+    </comp>
+    <comp ref="J201">
+      <value>DF40C-20DP-0.4V(51)</value>
+      <footprint>Gateway:DF40C-20DP-0.4V</footprint>
+      <fields>
+        <field name="LCSC">C424637</field>
+        <field name="Footprint">Gateway:DF40C-20DP-0.4V</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Connector_Generic" part="Conn_02x10_Odd_Even" description="Generic connector, double row, 02x10, odd/even pin numbering scheme (row 1 odd numbers, row 2 even numbers), script generated (kicad-library-utils/schlib/autogen/connector/)"/>
+      <property name="LCSC" value="C424637"/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="Gateway_Addon.kicad_sch"/>
+      <property name="ki_keywords" value="connector"/>
+      <property name="ki_fp_filters" value="Connector*:*_2x??_*"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>b3aa5510-0844-596f-b438-64837841c61d</tstamps>
+    </comp>
+    <comp ref="J202">
+      <value>STM32 SWD / BOOT0 pads</value>
+      <footprint>Gateway:Service_1x06_P1.27</footprint>
+      <fields>
+        <field name="Footprint">Gateway:Service_1x06_P1.27</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Connector_Generic" part="Conn_01x06" description="Generic connector, single row, 01x06, script generated (kicad-library-utils/schlib/autogen/connector/)"/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="Gateway_Addon.kicad_sch"/>
+      <property name="ki_keywords" value="connector"/>
+      <property name="ki_fp_filters" value="Connector*:*_1x??_*"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>1d6a6325-6b20-5a79-a838-28ea13c0630f</tstamps>
+    </comp>
+    <comp ref="R201">
+      <value>10k</value>
+      <footprint>Resistor_SMD:R_0201_0603Metric</footprint>
+      <fields>
+        <field name="LCSC">C143978</field>
+        <field name="Footprint">Resistor_SMD:R_0201_0603Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Device" part="R" description="Resistor"/>
+      <property name="LCSC" value="C143978"/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="Gateway_Addon.kicad_sch"/>
+      <property name="ki_keywords" value="R res resistor"/>
+      <property name="ki_fp_filters" value="R_*"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>527e057e-f2c9-5838-9792-d3721516ded2</tstamps>
+    </comp>
+    <comp ref="R202">
+      <value>47k</value>
+      <footprint>Resistor_SMD:R_0201_0603Metric</footprint>
+      <fields>
+        <field name="LCSC">C138139</field>
+        <field name="Footprint">Resistor_SMD:R_0201_0603Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Device" part="R" description="Resistor"/>
+      <property name="LCSC" value="C138139"/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="Gateway_Addon.kicad_sch"/>
+      <property name="ki_keywords" value="R res resistor"/>
+      <property name="ki_fp_filters" value="R_*"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>9ac5ac2b-12c8-5968-918e-b8dcd71c747f</tstamps>
+    </comp>
+    <comp ref="R203">
+      <value>0R</value>
+      <footprint>Resistor_SMD:R_0201_0603Metric</footprint>
+      <fields>
+        <field name="LCSC">C106228</field>
+        <field name="Footprint">Resistor_SMD:R_0201_0603Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Device" part="R" description="Resistor"/>
+      <property name="LCSC" value="C106228"/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="Gateway_Addon.kicad_sch"/>
+      <property name="ki_keywords" value="R res resistor"/>
+      <property name="ki_fp_filters" value="R_*"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>39d4a254-e5bb-5720-884c-f1fecda1c2e9</tstamps>
+    </comp>
+    <comp ref="R225">
+      <value>10k</value>
+      <footprint>Resistor_SMD:R_0201_0603Metric</footprint>
+      <fields>
+        <field name="Assembly">Both slots / fit</field>
+        <field name="LCSC">C143978</field>
+        <field name="Footprint">Resistor_SMD:R_0201_0603Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Device" part="R" description="Resistor"/>
+      <property name="Assembly" value="Both slots / fit"/>
+      <property name="LCSC" value="C143978"/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="Gateway_Addon.kicad_sch"/>
+      <property name="ki_keywords" value="R res resistor"/>
+      <property name="ki_fp_filters" value="R_*"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>bc00cb4e-e473-5e1d-a8cc-c8cc1bb5980f</tstamps>
+    </comp>
+    <comp ref="R226">
+      <value>10k</value>
+      <footprint>Resistor_SMD:R_0201_0603Metric</footprint>
+      <fields>
+        <field name="Assembly">Both slots / fit</field>
+        <field name="LCSC">C143978</field>
+        <field name="Footprint">Resistor_SMD:R_0201_0603Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Device" part="R" description="Resistor"/>
+      <property name="Assembly" value="Both slots / fit"/>
+      <property name="LCSC" value="C143978"/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="Gateway_Addon.kicad_sch"/>
+      <property name="ki_keywords" value="R res resistor"/>
+      <property name="ki_fp_filters" value="R_*"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>18e0e073-d08e-5f5c-bfe0-5118f0632850</tstamps>
+    </comp>
+    <comp ref="R253">
+      <value>330R</value>
+      <footprint>Resistor_SMD:R_0201_0603Metric</footprint>
+      <fields>
+        <field name="LCSC">C142017</field>
+        <field name="Footprint">Resistor_SMD:R_0201_0603Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Device" part="R" description="Resistor"/>
+      <property name="LCSC" value="C142017"/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="Gateway_Addon.kicad_sch"/>
+      <property name="ki_keywords" value="R res resistor"/>
+      <property name="ki_fp_filters" value="R_*"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>903812c2-5c98-5216-8639-88e5d0cac8c7</tstamps>
+    </comp>
+    <comp ref="SW201">
+      <value>KXT 321 LHS</value>
+      <footprint>Button_Switch_SMD:SW_SPST_CK_KXT3</footprint>
+      <datasheet>https://www.ckswitches.com/media/1465/kxt3.pdf</datasheet>
+      <fields>
+        <field name="Assembly">Top access with enclosure open</field>
+        <field name="LCSC">C221821</field>
+        <field name="Footprint">Button_Switch_SMD:SW_SPST_CK_KXT3</field>
+        <field name="Datasheet">https://www.ckswitches.com/media/1465/kxt3.pdf</field>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Switch" part="SW_Push" description="Push button switch, generic, two pins"/>
+      <property name="Assembly" value="Top access with enclosure open"/>
+      <property name="LCSC" value="C221821"/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="Gateway_Addon.kicad_sch"/>
+      <property name="ki_keywords" value="switch normally-open pushbutton push-button"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>ba4d56e5-b635-5bcb-bd96-519f65bc6935</tstamps>
+    </comp>
+    <comp ref="U201">
+      <value>STM32G473CEU6</value>
+      <footprint>Package_DFN_QFN:QFN-48-1EP_7x7mm_P0.5mm_EP5.6x5.6mm</footprint>
+      <datasheet>https://www.st.com/resource/en/datasheet/stm32g473cb.pdf</datasheet>
+      <fields>
+        <field name="LCSC">C1342773</field>
+        <field name="Footprint">Package_DFN_QFN:QFN-48-1EP_7x7mm_P0.5mm_EP5.6x5.6mm</field>
+        <field name="Datasheet">https://www.st.com/resource/en/datasheet/stm32g473cb.pdf</field>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="MCU_ST_STM32G4" part="STM32G473CEUx" description="STMicroelectronics Arm Cortex-M4 MCU, 512KB flash, 128KB RAM, 170 MHz, 1.71-3.6V, 42 GPIO, UFQFPN48"/>
+      <property name="LCSC" value="C1342773"/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="Gateway_Addon.kicad_sch"/>
+      <property name="ki_keywords" value="Arm Cortex-M4 STM32G4 STM32G4x3"/>
+      <property name="ki_fp_filters" value="QFN*1EP*7x7mm*P0.5mm*"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>9d5eaed9-eac7-5a5e-b1de-4e74e4f1e46e</tstamps>
+    </comp>
+    <comp ref="Y201">
+      <value>16MHz / 8pF</value>
+      <footprint>Crystal:Crystal_SMD_2016-4Pin_2.0x1.6mm</footprint>
+      <fields>
+        <field name="LCSC">C2965577</field>
+        <field name="Footprint">Crystal:Crystal_SMD_2016-4Pin_2.0x1.6mm</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Device" part="Crystal_GND24" description="Four pin crystal, GND on pins 2 and 4"/>
+      <property name="LCSC" value="C2965577"/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="Gateway_Addon.kicad_sch"/>
+      <property name="ki_keywords" value="quartz ceramic resonator oscillator"/>
+      <property name="ki_fp_filters" value="Crystal*"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>8d43cfbe-403a-5ed6-80bf-f02c1eae0e94</tstamps>
+    </comp>
+    <comp ref="Y202">
+      <value>32.768kHz / 6pF</value>
+      <footprint>Crystal:Crystal_SMD_2012-2Pin_2.0x1.2mm</footprint>
+      <datasheet>https://ecsxtal.com/store/pdf/ECX-12RR.pdf</datasheet>
+      <fields>
+        <field name="LCSC">C2450098</field>
+        <field name="Footprint">Crystal:Crystal_SMD_2012-2Pin_2.0x1.2mm</field>
+        <field name="Datasheet">https://ecsxtal.com/store/pdf/ECX-12RR.pdf</field>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Device" part="Crystal" description="Two pin crystal"/>
+      <property name="LCSC" value="C2450098"/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="Gateway_Addon.kicad_sch"/>
+      <property name="ki_keywords" value="quartz ceramic resonator oscillator"/>
+      <property name="ki_fp_filters" value="Crystal*"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>3e7c808d-2357-5afe-826f-7270a3e0bebd</tstamps>
+    </comp>
+    <comp ref="C211">
+      <value>100n X7R</value>
+      <footprint>Capacitor_SMD:C_0201_0603Metric</footprint>
+      <fields>
+        <field name="Assembly">Both slots / fit</field>
+        <field name="LCSC">C161494</field>
+        <field name="Footprint">Capacitor_SMD:C_0201_0603Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Device" part="C" description="Unpolarized capacitor"/>
+      <property name="Assembly" value="Both slots / fit"/>
+      <property name="LCSC" value="C161494"/>
+      <property name="Sheetname" value="Add-on / dual HS and fault-tolerant PHY"/>
+      <property name="Sheetfile" value="Addon_CAN.kicad_sch"/>
+      <property name="ki_keywords" value="cap capacitor"/>
+      <property name="ki_fp_filters" value="C_*"/>
+      <sheetpath names="/Add-on / dual HS and fault-tolerant PHY/" tstamps="/3fa2a80c-f937-5547-bfea-e0a1516fc402/"/>
+      <tstamps>891a2b2c-5ea1-5ef7-b06e-0f3ad91bfab6</tstamps>
+    </comp>
+    <comp ref="C212">
+      <value>100n X7R</value>
+      <footprint>Capacitor_SMD:C_0201_0603Metric</footprint>
+      <fields>
+        <field name="Assembly">Both slots / fit</field>
+        <field name="LCSC">C161494</field>
+        <field name="Footprint">Capacitor_SMD:C_0201_0603Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Device" part="C" description="Unpolarized capacitor"/>
+      <property name="Assembly" value="Both slots / fit"/>
+      <property name="LCSC" value="C161494"/>
+      <property name="Sheetname" value="Add-on / dual HS and fault-tolerant PHY"/>
+      <property name="Sheetfile" value="Addon_CAN.kicad_sch"/>
+      <property name="ki_keywords" value="cap capacitor"/>
+      <property name="ki_fp_filters" value="C_*"/>
+      <sheetpath names="/Add-on / dual HS and fault-tolerant PHY/" tstamps="/3fa2a80c-f937-5547-bfea-e0a1516fc402/"/>
+      <tstamps>3b43ba07-5b27-572d-a6a1-26312f040d61</tstamps>
+    </comp>
+    <comp ref="C214">
+      <value>4.7n / 100V</value>
+      <footprint>Capacitor_SMD:C_0805_2012Metric</footprint>
+      <fields>
+        <field name="Assembly">Both slots / fit</field>
+        <field name="LCSC">C342588</field>
+        <field name="Footprint">Capacitor_SMD:C_0805_2012Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Device" part="C" description="Unpolarized capacitor"/>
+      <property name="Assembly" value="Both slots / fit"/>
+      <property name="LCSC" value="C342588"/>
+      <property name="Sheetname" value="Add-on / dual HS and fault-tolerant PHY"/>
+      <property name="Sheetfile" value="Addon_CAN.kicad_sch"/>
+      <property name="ki_keywords" value="cap capacitor"/>
+      <property name="ki_fp_filters" value="C_*"/>
+      <sheetpath names="/Add-on / dual HS and fault-tolerant PHY/" tstamps="/3fa2a80c-f937-5547-bfea-e0a1516fc402/"/>
+      <tstamps>88de3e27-cadd-5de6-9d8f-125cd6235d41</tstamps>
+    </comp>
+    <comp ref="C215">
+      <value>100n</value>
+      <footprint>Capacitor_SMD:C_0201_0603Metric</footprint>
+      <fields>
+        <field name="Assembly">Both slots / fit</field>
+        <field name="LCSC">C7393837</field>
+        <field name="Footprint">Capacitor_SMD:C_0201_0603Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Device" part="C" description="Unpolarized capacitor"/>
+      <property name="Assembly" value="Both slots / fit"/>
+      <property name="LCSC" value="C7393837"/>
+      <property name="Sheetname" value="Add-on / dual HS and fault-tolerant PHY"/>
+      <property name="Sheetfile" value="Addon_CAN.kicad_sch"/>
+      <property name="ki_keywords" value="cap capacitor"/>
+      <property name="ki_fp_filters" value="C_*"/>
+      <sheetpath names="/Add-on / dual HS and fault-tolerant PHY/" tstamps="/3fa2a80c-f937-5547-bfea-e0a1516fc402/"/>
+      <tstamps>602c5262-0793-532b-9c26-30613e309741</tstamps>
+    </comp>
+    <comp ref="C216">
+      <value>100n</value>
+      <footprint>Capacitor_SMD:C_0201_0603Metric</footprint>
+      <fields>
+        <field name="Assembly">Both slots / fit</field>
+        <field name="LCSC">C7393837</field>
+        <field name="Footprint">Capacitor_SMD:C_0201_0603Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Device" part="C" description="Unpolarized capacitor"/>
+      <property name="Assembly" value="Both slots / fit"/>
+      <property name="LCSC" value="C7393837"/>
+      <property name="Sheetname" value="Add-on / dual HS and fault-tolerant PHY"/>
+      <property name="Sheetfile" value="Addon_CAN.kicad_sch"/>
+      <property name="ki_keywords" value="cap capacitor"/>
+      <property name="ki_fp_filters" value="C_*"/>
+      <sheetpath names="/Add-on / dual HS and fault-tolerant PHY/" tstamps="/3fa2a80c-f937-5547-bfea-e0a1516fc402/"/>
+      <tstamps>9b3cb41b-ba6b-5724-b6e3-77016780132f</tstamps>
+    </comp>
+    <comp ref="C232">
+      <value>100n X7R</value>
+      <footprint>Capacitor_SMD:C_0201_0603Metric</footprint>
+      <fields>
+        <field name="Assembly">Both slots / fit</field>
+        <field name="LCSC">C161494</field>
+        <field name="Footprint">Capacitor_SMD:C_0201_0603Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Device" part="C" description="Unpolarized capacitor"/>
+      <property name="Assembly" value="Both slots / fit"/>
+      <property name="LCSC" value="C161494"/>
+      <property name="Sheetname" value="Add-on / dual HS and fault-tolerant PHY"/>
+      <property name="Sheetfile" value="Addon_CAN.kicad_sch"/>
+      <property name="ki_keywords" value="cap capacitor"/>
+      <property name="ki_fp_filters" value="C_*"/>
+      <sheetpath names="/Add-on / dual HS and fault-tolerant PHY/" tstamps="/3fa2a80c-f937-5547-bfea-e0a1516fc402/"/>
+      <tstamps>f07d0d27-ccf7-5195-9fac-837298b961d7</tstamps>
+    </comp>
+    <comp ref="C233">
+      <value>100n X7R</value>
+      <footprint>Capacitor_SMD:C_0201_0603Metric</footprint>
+      <fields>
+        <field name="Assembly">Both slots / fit</field>
+        <field name="LCSC">C161494</field>
+        <field name="Footprint">Capacitor_SMD:C_0201_0603Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Device" part="C" description="Unpolarized capacitor"/>
+      <property name="Assembly" value="Both slots / fit"/>
+      <property name="LCSC" value="C161494"/>
+      <property name="Sheetname" value="Add-on / dual HS and fault-tolerant PHY"/>
+      <property name="Sheetfile" value="Addon_CAN.kicad_sch"/>
+      <property name="ki_keywords" value="cap capacitor"/>
+      <property name="ki_fp_filters" value="C_*"/>
+      <sheetpath names="/Add-on / dual HS and fault-tolerant PHY/" tstamps="/3fa2a80c-f937-5547-bfea-e0a1516fc402/"/>
+      <tstamps>69baae05-742c-5ab8-8329-d0087b68f363</tstamps>
+    </comp>
+    <comp ref="Q201">
+      <value>MMBT3906TT1G</value>
+      <footprint>Package_TO_SOT_SMD:SOT-416</footprint>
+      <datasheet>https://www.onsemi.com/pdf/datasheet/mmbt3906tt1-d.pdf</datasheet>
+      <fields>
+        <field name="Assembly">Both slots / fit</field>
+        <field name="LCSC">C82042</field>
+        <field name="Footprint">Package_TO_SOT_SMD:SOT-416</field>
+        <field name="Datasheet">https://www.onsemi.com/pdf/datasheet/mmbt3906tt1-d.pdf</field>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Transistor_BJT" part="Q_PNP_BEC" description="PNP transistor, base/emitter/collector"/>
+      <property name="Assembly" value="Both slots / fit"/>
+      <property name="LCSC" value="C82042"/>
+      <property name="Sheetname" value="Add-on / dual HS and fault-tolerant PHY"/>
+      <property name="Sheetfile" value="Addon_CAN.kicad_sch"/>
+      <property name="ki_keywords" value="BJT"/>
+      <sheetpath names="/Add-on / dual HS and fault-tolerant PHY/" tstamps="/3fa2a80c-f937-5547-bfea-e0a1516fc402/"/>
+      <tstamps>dd9affc3-f8b6-5837-b9a1-d9a79da1711c</tstamps>
+    </comp>
+    <comp ref="Q202">
+      <value>MMBT3904TT1G</value>
+      <footprint>Package_TO_SOT_SMD:SOT-416</footprint>
+      <datasheet>https://www.onsemi.com/pdf/datasheet/mmbt3904tt1-d.pdf</datasheet>
+      <fields>
+        <field name="Assembly">Both slots / fit</field>
+        <field name="LCSC">C242260</field>
+        <field name="Footprint">Package_TO_SOT_SMD:SOT-416</field>
+        <field name="Datasheet">https://www.onsemi.com/pdf/datasheet/mmbt3904tt1-d.pdf</field>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Transistor_BJT" part="Q_NPN_BEC" description="NPN transistor, base/emitter/collector"/>
+      <property name="Assembly" value="Both slots / fit"/>
+      <property name="LCSC" value="C242260"/>
+      <property name="Sheetname" value="Add-on / dual HS and fault-tolerant PHY"/>
+      <property name="Sheetfile" value="Addon_CAN.kicad_sch"/>
+      <property name="ki_keywords" value="BJT"/>
+      <sheetpath names="/Add-on / dual HS and fault-tolerant PHY/" tstamps="/3fa2a80c-f937-5547-bfea-e0a1516fc402/"/>
+      <tstamps>aa4e2a3c-6771-5c2a-acd9-8ff5211e26ec</tstamps>
+    </comp>
+    <comp ref="R204">
+      <value>10k</value>
+      <footprint>Resistor_SMD:R_0201_0603Metric</footprint>
+      <fields>
+        <field name="Assembly">Both slots / fit</field>
+        <field name="LCSC">C143978</field>
+        <field name="Footprint">Resistor_SMD:R_0201_0603Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Device" part="R" description="Resistor"/>
+      <property name="Assembly" value="Both slots / fit"/>
+      <property name="LCSC" value="C143978"/>
+      <property name="Sheetname" value="Add-on / dual HS and fault-tolerant PHY"/>
+      <property name="Sheetfile" value="Addon_CAN.kicad_sch"/>
+      <property name="ki_keywords" value="R res resistor"/>
+      <property name="ki_fp_filters" value="R_*"/>
+      <sheetpath names="/Add-on / dual HS and fault-tolerant PHY/" tstamps="/3fa2a80c-f937-5547-bfea-e0a1516fc402/"/>
+      <tstamps>2c5ba261-d292-5906-a35e-8de323818711</tstamps>
+    </comp>
+    <comp ref="R205">
+      <value>10k</value>
+      <footprint>Resistor_SMD:R_0201_0603Metric</footprint>
+      <fields>
+        <field name="Assembly">Both slots / fit</field>
+        <field name="LCSC">C143978</field>
+        <field name="Footprint">Resistor_SMD:R_0201_0603Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Device" part="R" description="Resistor"/>
+      <property name="Assembly" value="Both slots / fit"/>
+      <property name="LCSC" value="C143978"/>
+      <property name="Sheetname" value="Add-on / dual HS and fault-tolerant PHY"/>
+      <property name="Sheetfile" value="Addon_CAN.kicad_sch"/>
+      <property name="ki_keywords" value="R res resistor"/>
+      <property name="ki_fp_filters" value="R_*"/>
+      <sheetpath names="/Add-on / dual HS and fault-tolerant PHY/" tstamps="/3fa2a80c-f937-5547-bfea-e0a1516fc402/"/>
+      <tstamps>b9b18783-0df9-5e84-9e94-3b33405268e1</tstamps>
+    </comp>
+    <comp ref="R206">
+      <value>10k</value>
+      <footprint>Resistor_SMD:R_0201_0603Metric</footprint>
+      <fields>
+        <field name="Assembly">Both slots / fit</field>
+        <field name="LCSC">C143978</field>
+        <field name="Footprint">Resistor_SMD:R_0201_0603Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Device" part="R" description="Resistor"/>
+      <property name="Assembly" value="Both slots / fit"/>
+      <property name="LCSC" value="C143978"/>
+      <property name="Sheetname" value="Add-on / dual HS and fault-tolerant PHY"/>
+      <property name="Sheetfile" value="Addon_CAN.kicad_sch"/>
+      <property name="ki_keywords" value="R res resistor"/>
+      <property name="ki_fp_filters" value="R_*"/>
+      <sheetpath names="/Add-on / dual HS and fault-tolerant PHY/" tstamps="/3fa2a80c-f937-5547-bfea-e0a1516fc402/"/>
+      <tstamps>71d513a0-1717-56cb-a7a0-9f51e1fd744e</tstamps>
+    </comp>
+    <comp ref="R207">
+      <value>10k</value>
+      <footprint>Resistor_SMD:R_0201_0603Metric</footprint>
+      <fields>
+        <field name="Assembly">Both slots / fit</field>
+        <field name="LCSC">C143978</field>
+        <field name="Footprint">Resistor_SMD:R_0201_0603Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Device" part="R" description="Resistor"/>
+      <property name="Assembly" value="Both slots / fit"/>
+      <property name="LCSC" value="C143978"/>
+      <property name="Sheetname" value="Add-on / dual HS and fault-tolerant PHY"/>
+      <property name="Sheetfile" value="Addon_CAN.kicad_sch"/>
+      <property name="ki_keywords" value="R res resistor"/>
+      <property name="ki_fp_filters" value="R_*"/>
+      <sheetpath names="/Add-on / dual HS and fault-tolerant PHY/" tstamps="/3fa2a80c-f937-5547-bfea-e0a1516fc402/"/>
+      <tstamps>00a6e874-7427-5d06-a69e-5bb9778b97b0</tstamps>
+    </comp>
+    <comp ref="R210">
+      <value>10k</value>
+      <footprint>Resistor_SMD:R_0201_0603Metric</footprint>
+      <fields>
+        <field name="Assembly">Both slots / fit</field>
+        <field name="LCSC">C143978</field>
+        <field name="Footprint">Resistor_SMD:R_0201_0603Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Device" part="R" description="Resistor"/>
+      <property name="Assembly" value="Both slots / fit"/>
+      <property name="LCSC" value="C143978"/>
+      <property name="Sheetname" value="Add-on / dual HS and fault-tolerant PHY"/>
+      <property name="Sheetfile" value="Addon_CAN.kicad_sch"/>
+      <property name="ki_keywords" value="R res resistor"/>
+      <property name="ki_fp_filters" value="R_*"/>
+      <sheetpath names="/Add-on / dual HS and fault-tolerant PHY/" tstamps="/3fa2a80c-f937-5547-bfea-e0a1516fc402/"/>
+      <tstamps>6c7c23df-0f7c-54b5-876f-1e65762356a2</tstamps>
+    </comp>
+    <comp ref="R211">
+      <value>4.7k / 1%</value>
+      <footprint>Resistor_SMD:R_0603_1608Metric</footprint>
+      <fields>
+        <field name="Assembly">Both slots / verify FT bus bias</field>
+        <field name="LCSC">C99782</field>
+        <field name="Footprint">Resistor_SMD:R_0603_1608Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Device" part="R" description="Resistor"/>
+      <property name="Assembly" value="Both slots / verify FT bus bias"/>
+      <property name="LCSC" value="C99782"/>
+      <property name="Sheetname" value="Add-on / dual HS and fault-tolerant PHY"/>
+      <property name="Sheetfile" value="Addon_CAN.kicad_sch"/>
+      <property name="ki_keywords" value="R res resistor"/>
+      <property name="ki_fp_filters" value="R_*"/>
+      <sheetpath names="/Add-on / dual HS and fault-tolerant PHY/" tstamps="/3fa2a80c-f937-5547-bfea-e0a1516fc402/"/>
+      <tstamps>91681c06-a72c-59bd-9c99-25ca04604edc</tstamps>
+    </comp>
+    <comp ref="R212">
+      <value>4.7k / 1%</value>
+      <footprint>Resistor_SMD:R_0603_1608Metric</footprint>
+      <fields>
+        <field name="Assembly">Both slots / verify FT bus bias</field>
+        <field name="LCSC">C99782</field>
+        <field name="Footprint">Resistor_SMD:R_0603_1608Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Device" part="R" description="Resistor"/>
+      <property name="Assembly" value="Both slots / verify FT bus bias"/>
+      <property name="LCSC" value="C99782"/>
+      <property name="Sheetname" value="Add-on / dual HS and fault-tolerant PHY"/>
+      <property name="Sheetfile" value="Addon_CAN.kicad_sch"/>
+      <property name="ki_keywords" value="R res resistor"/>
+      <property name="ki_fp_filters" value="R_*"/>
+      <sheetpath names="/Add-on / dual HS and fault-tolerant PHY/" tstamps="/3fa2a80c-f937-5547-bfea-e0a1516fc402/"/>
+      <tstamps>0c51c961-2859-5030-b31b-6f9fbf29709f</tstamps>
+    </comp>
+    <comp ref="R213">
+      <value>100R</value>
+      <footprint>Resistor_SMD:R_0603_1608Metric</footprint>
+      <fields>
+        <field name="Assembly">Both slots / fit</field>
+        <field name="LCSC">C125923</field>
+        <field name="Footprint">Resistor_SMD:R_0603_1608Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Device" part="R" description="Resistor"/>
+      <property name="Assembly" value="Both slots / fit"/>
+      <property name="LCSC" value="C125923"/>
+      <property name="Sheetname" value="Add-on / dual HS and fault-tolerant PHY"/>
+      <property name="Sheetfile" value="Addon_CAN.kicad_sch"/>
+      <property name="ki_keywords" value="R res resistor"/>
+      <property name="ki_fp_filters" value="R_*"/>
+      <sheetpath names="/Add-on / dual HS and fault-tolerant PHY/" tstamps="/3fa2a80c-f937-5547-bfea-e0a1516fc402/"/>
+      <tstamps>414c1a24-0fe6-5ff8-a11f-bd10446a3e30</tstamps>
+    </comp>
+    <comp ref="R214">
+      <value>47k</value>
+      <footprint>Resistor_SMD:R_0201_0603Metric</footprint>
+      <fields>
+        <field name="Assembly">Both slots / fit</field>
+        <field name="LCSC">C138139</field>
+        <field name="Footprint">Resistor_SMD:R_0201_0603Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Device" part="R" description="Resistor"/>
+      <property name="Assembly" value="Both slots / fit"/>
+      <property name="LCSC" value="C138139"/>
+      <property name="Sheetname" value="Add-on / dual HS and fault-tolerant PHY"/>
+      <property name="Sheetfile" value="Addon_CAN.kicad_sch"/>
+      <property name="ki_keywords" value="R res resistor"/>
+      <property name="ki_fp_filters" value="R_*"/>
+      <sheetpath names="/Add-on / dual HS and fault-tolerant PHY/" tstamps="/3fa2a80c-f937-5547-bfea-e0a1516fc402/"/>
+      <tstamps>12f07d6c-f439-5c44-9dbd-cfb33bc449cc</tstamps>
+    </comp>
+    <comp ref="R215">
+      <value>10k</value>
+      <footprint>Resistor_SMD:R_0603_1608Metric</footprint>
+      <fields>
+        <field name="Assembly">Both slots / fit</field>
+        <field name="LCSC">C98220</field>
+        <field name="Footprint">Resistor_SMD:R_0603_1608Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Device" part="R" description="Resistor"/>
+      <property name="Assembly" value="Both slots / fit"/>
+      <property name="LCSC" value="C98220"/>
+      <property name="Sheetname" value="Add-on / dual HS and fault-tolerant PHY"/>
+      <property name="Sheetfile" value="Addon_CAN.kicad_sch"/>
+      <property name="ki_keywords" value="R res resistor"/>
+      <property name="ki_fp_filters" value="R_*"/>
+      <sheetpath names="/Add-on / dual HS and fault-tolerant PHY/" tstamps="/3fa2a80c-f937-5547-bfea-e0a1516fc402/"/>
+      <tstamps>cde6c3a4-1619-5f67-8404-fc36c7ece981</tstamps>
+    </comp>
+    <comp ref="R216">
+      <value>10k</value>
+      <footprint>Resistor_SMD:R_0201_0603Metric</footprint>
+      <fields>
+        <field name="Assembly">Both slots / fit</field>
+        <field name="LCSC">C143978</field>
+        <field name="Footprint">Resistor_SMD:R_0201_0603Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Device" part="R" description="Resistor"/>
+      <property name="Assembly" value="Both slots / fit"/>
+      <property name="LCSC" value="C143978"/>
+      <property name="Sheetname" value="Add-on / dual HS and fault-tolerant PHY"/>
+      <property name="Sheetfile" value="Addon_CAN.kicad_sch"/>
+      <property name="ki_keywords" value="R res resistor"/>
+      <property name="ki_fp_filters" value="R_*"/>
+      <sheetpath names="/Add-on / dual HS and fault-tolerant PHY/" tstamps="/3fa2a80c-f937-5547-bfea-e0a1516fc402/"/>
+      <tstamps>8a89c937-6b8d-5673-bc45-09f0731c5141</tstamps>
+    </comp>
+    <comp ref="R217">
+      <value>100k</value>
+      <footprint>Resistor_SMD:R_0201_0603Metric</footprint>
+      <fields>
+        <field name="Assembly">Both slots / fit</field>
+        <field name="LCSC">C2479072</field>
+        <field name="Footprint">Resistor_SMD:R_0201_0603Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Device" part="R" description="Resistor"/>
+      <property name="Assembly" value="Both slots / fit"/>
+      <property name="LCSC" value="C2479072"/>
+      <property name="Sheetname" value="Add-on / dual HS and fault-tolerant PHY"/>
+      <property name="Sheetfile" value="Addon_CAN.kicad_sch"/>
+      <property name="ki_keywords" value="R res resistor"/>
+      <property name="ki_fp_filters" value="R_*"/>
+      <sheetpath names="/Add-on / dual HS and fault-tolerant PHY/" tstamps="/3fa2a80c-f937-5547-bfea-e0a1516fc402/"/>
+      <tstamps>7863acb6-cf17-5d3e-ac8e-bd7fe244a66c</tstamps>
+    </comp>
+    <comp ref="R218">
+      <value>10k</value>
+      <footprint>Resistor_SMD:R_0201_0603Metric</footprint>
+      <fields>
+        <field name="Assembly">Both slots / fit</field>
+        <field name="LCSC">C143978</field>
+        <field name="Footprint">Resistor_SMD:R_0201_0603Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Device" part="R" description="Resistor"/>
+      <property name="Assembly" value="Both slots / fit"/>
+      <property name="LCSC" value="C143978"/>
+      <property name="Sheetname" value="Add-on / dual HS and fault-tolerant PHY"/>
+      <property name="Sheetfile" value="Addon_CAN.kicad_sch"/>
+      <property name="ki_keywords" value="R res resistor"/>
+      <property name="ki_fp_filters" value="R_*"/>
+      <sheetpath names="/Add-on / dual HS and fault-tolerant PHY/" tstamps="/3fa2a80c-f937-5547-bfea-e0a1516fc402/"/>
+      <tstamps>63f31a07-ebef-5da5-824a-5f47b1d6aed5</tstamps>
+    </comp>
+    <comp ref="R219">
+      <value>4.7k</value>
+      <footprint>Resistor_SMD:R_0201_0603Metric</footprint>
+      <fields>
+        <field name="Assembly">Both slots / fit</field>
+        <field name="LCSC">C138135</field>
+        <field name="Footprint">Resistor_SMD:R_0201_0603Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Device" part="R" description="Resistor"/>
+      <property name="Assembly" value="Both slots / fit"/>
+      <property name="LCSC" value="C138135"/>
+      <property name="Sheetname" value="Add-on / dual HS and fault-tolerant PHY"/>
+      <property name="Sheetfile" value="Addon_CAN.kicad_sch"/>
+      <property name="ki_keywords" value="R res resistor"/>
+      <property name="ki_fp_filters" value="R_*"/>
+      <sheetpath names="/Add-on / dual HS and fault-tolerant PHY/" tstamps="/3fa2a80c-f937-5547-bfea-e0a1516fc402/"/>
+      <tstamps>37ad55aa-449d-598a-8439-771a7102291a</tstamps>
+    </comp>
+    <comp ref="R220">
+      <value>4.7k</value>
+      <footprint>Resistor_SMD:R_0201_0603Metric</footprint>
+      <fields>
+        <field name="Assembly">Both slots / fit</field>
+        <field name="LCSC">C138135</field>
+        <field name="Footprint">Resistor_SMD:R_0201_0603Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Device" part="R" description="Resistor"/>
+      <property name="Assembly" value="Both slots / fit"/>
+      <property name="LCSC" value="C138135"/>
+      <property name="Sheetname" value="Add-on / dual HS and fault-tolerant PHY"/>
+      <property name="Sheetfile" value="Addon_CAN.kicad_sch"/>
+      <property name="ki_keywords" value="R res resistor"/>
+      <property name="ki_fp_filters" value="R_*"/>
+      <sheetpath names="/Add-on / dual HS and fault-tolerant PHY/" tstamps="/3fa2a80c-f937-5547-bfea-e0a1516fc402/"/>
+      <tstamps>67aa9a57-77bf-5286-8219-683e650b59ac</tstamps>
+    </comp>
+    <comp ref="U202">
+      <value>TCAN1044AVDRBRQ1</value>
+      <footprint>Package_SON:VSON-8-1EP_3x3mm_P0.65mm_EP1.65x2.4mm</footprint>
+      <datasheet>https://www.ti.com/lit/ds/symlink/tcan1044a-q1.pdf</datasheet>
+      <fields>
+        <field name="Assembly">Both slots / fit</field>
+        <field name="LCSC">C3234119</field>
+        <field name="Footprint">Package_SON:VSON-8-1EP_3x3mm_P0.65mm_EP1.65x2.4mm</field>
+        <field name="Datasheet">https://www.ti.com/lit/ds/symlink/tcan1044a-q1.pdf</field>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Interface_CAN_LIN" part="TJA1042TK-3" description="High-Speed CAN Transceiver, separate VIO, standby mode, DFN-8-1EP"/>
+      <property name="Assembly" value="Both slots / fit"/>
+      <property name="LCSC" value="C3234119"/>
+      <property name="Sheetname" value="Add-on / dual HS and fault-tolerant PHY"/>
+      <property name="Sheetfile" value="Addon_CAN.kicad_sch"/>
+      <property name="ki_keywords" value="High-Speed CAN Transceiver HVSON-8"/>
+      <property name="ki_fp_filters" value="DFN*1EP*3x3mm*P0.65mm* HVSON*"/>
+      <sheetpath names="/Add-on / dual HS and fault-tolerant PHY/" tstamps="/3fa2a80c-f937-5547-bfea-e0a1516fc402/"/>
+      <tstamps>2d5ac234-8bac-5e6f-ba99-dbe5876fab04</tstamps>
+    </comp>
+    <comp ref="U203">
+      <value>TJA1055T/3/1J</value>
+      <footprint>Package_SO:SOIC-14_3.9x8.7mm_P1.27mm</footprint>
+      <datasheet>https://www.nxp.com/docs/en/data-sheet/TJA1055.pdf</datasheet>
+      <fields>
+        <field name="Assembly">Both slots / fit</field>
+        <field name="LCSC">C2998207</field>
+        <field name="Footprint">Package_SO:SOIC-14_3.9x8.7mm_P1.27mm</field>
+        <field name="Datasheet">https://www.nxp.com/docs/en/data-sheet/TJA1055.pdf</field>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Gateway" part="TJA1055T_3" description=""/>
+      <property name="Assembly" value="Both slots / fit"/>
+      <property name="LCSC" value="C2998207"/>
+      <property name="Sheetname" value="Add-on / dual HS and fault-tolerant PHY"/>
+      <property name="Sheetfile" value="Addon_CAN.kicad_sch"/>
+      <sheetpath names="/Add-on / dual HS and fault-tolerant PHY/" tstamps="/3fa2a80c-f937-5547-bfea-e0a1516fc402/"/>
+      <tstamps>c7095bbe-affd-586a-91a6-baef05a40940</tstamps>
+    </comp>
+    <comp ref="U204">
+      <value>SN74LVC2G17QDCKRQ1</value>
+      <footprint>Package_TO_SOT_SMD:SOT-363_SC-70-6</footprint>
+      <datasheet>http://www.ti.com/lit/sg/scyt129e/scyt129e.pdf</datasheet>
+      <fields>
+        <field name="Assembly">Both slots / fit</field>
+        <field name="LCSC">C2867022</field>
+        <field name="Footprint">Package_TO_SOT_SMD:SOT-363_SC-70-6</field>
+        <field name="Datasheet">http://www.ti.com/lit/sg/scyt129e/scyt129e.pdf</field>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="74xGxx" part="74LVC2G17" description="Dual Buffer, Schmitt Triggered, Low-Voltage CMOS"/>
+      <property name="Assembly" value="Both slots / fit"/>
+      <property name="LCSC" value="C2867022"/>
+      <property name="Sheetname" value="Add-on / dual HS and fault-tolerant PHY"/>
+      <property name="Sheetfile" value="Addon_CAN.kicad_sch"/>
+      <property name="ki_keywords" value="Dual Buffer Schmitt LVC CMOS"/>
+      <property name="ki_fp_filters" value="SG-* SOT*"/>
+      <sheetpath names="/Add-on / dual HS and fault-tolerant PHY/" tstamps="/3fa2a80c-f937-5547-bfea-e0a1516fc402/"/>
+      <tstamps>ea400335-0556-51a7-bc0d-b2ec26ccd9ec e62d76bf-f746-5cd4-a00f-1c088e613ef0 697e6b7a-d804-56f5-aec1-1ac55d4312b8</tstamps>
+    </comp>
+    <comp ref="U215">
+      <value>TCAN1044AVDRBRQ1</value>
+      <footprint>Gateway:VSON-8-1EP_3x3_U215_Pin1Silk</footprint>
+      <datasheet>https://www.ti.com/lit/ds/symlink/tcan1044a-q1.pdf</datasheet>
+      <fields>
+        <field name="Assembly">Both slots / fit</field>
+        <field name="LCSC">C3234119</field>
+        <field name="Footprint">Gateway:VSON-8-1EP_3x3_U215_Pin1Silk</field>
+        <field name="Datasheet">https://www.ti.com/lit/ds/symlink/tcan1044a-q1.pdf</field>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Interface_CAN_LIN" part="TJA1042TK-3" description="High-Speed CAN Transceiver, separate VIO, standby mode, DFN-8-1EP"/>
+      <property name="Assembly" value="Both slots / fit"/>
+      <property name="LCSC" value="C3234119"/>
+      <property name="Sheetname" value="Add-on / dual HS and fault-tolerant PHY"/>
+      <property name="Sheetfile" value="Addon_CAN.kicad_sch"/>
+      <property name="ki_keywords" value="High-Speed CAN Transceiver HVSON-8"/>
+      <property name="ki_fp_filters" value="DFN*1EP*3x3mm*P0.65mm* HVSON*"/>
+      <sheetpath names="/Add-on / dual HS and fault-tolerant PHY/" tstamps="/3fa2a80c-f937-5547-bfea-e0a1516fc402/"/>
+      <tstamps>fb89694c-7eab-5180-b38f-81dac24016e8</tstamps>
+    </comp>
+    <comp ref="Q203">
+      <value>MMBT3906TT1G</value>
+      <footprint>Package_TO_SOT_SMD:SOT-416</footprint>
+      <datasheet>https://www.onsemi.com/pdf/datasheet/mmbt3906tt1-d.pdf</datasheet>
+      <fields>
+        <field name="Assembly">Both slots / fit</field>
+        <field name="LCSC">C82042</field>
+        <field name="Footprint">Package_TO_SOT_SMD:SOT-416</field>
+        <field name="Datasheet">https://www.onsemi.com/pdf/datasheet/mmbt3906tt1-d.pdf</field>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Transistor_BJT" part="Q_PNP_BEC" description="PNP transistor, base/emitter/collector"/>
+      <property name="Assembly" value="Both slots / fit"/>
+      <property name="LCSC" value="C82042"/>
+      <property name="Sheetname" value="Add-on / FT independent sleep-mode control"/>
+      <property name="Sheetfile" value="Addon_FT_Sleep.kicad_sch"/>
+      <property name="ki_keywords" value="BJT"/>
+      <sheetpath names="/Add-on / FT independent sleep-mode control/" tstamps="/3fb6e545-23d2-51ee-8a50-aa31e2126daf/"/>
+      <tstamps>45fd6906-49cd-5816-ad31-eff385fdd1f2</tstamps>
+    </comp>
+    <comp ref="Q204">
+      <value>MMBT3904TT1G</value>
+      <footprint>Package_TO_SOT_SMD:SOT-416</footprint>
+      <datasheet>https://www.onsemi.com/pdf/datasheet/mmbt3904tt1-d.pdf</datasheet>
+      <fields>
+        <field name="Assembly">Both slots / fit</field>
+        <field name="LCSC">C242260</field>
+        <field name="Footprint">Package_TO_SOT_SMD:SOT-416</field>
+        <field name="Datasheet">https://www.onsemi.com/pdf/datasheet/mmbt3904tt1-d.pdf</field>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Transistor_BJT" part="Q_NPN_BEC" description="NPN transistor, base/emitter/collector"/>
+      <property name="Assembly" value="Both slots / fit"/>
+      <property name="LCSC" value="C242260"/>
+      <property name="Sheetname" value="Add-on / FT independent sleep-mode control"/>
+      <property name="Sheetfile" value="Addon_FT_Sleep.kicad_sch"/>
+      <property name="ki_keywords" value="BJT"/>
+      <sheetpath names="/Add-on / FT independent sleep-mode control/" tstamps="/3fb6e545-23d2-51ee-8a50-aa31e2126daf/"/>
+      <tstamps>50f9d7b9-6437-51ce-a0b4-33c791d783a5</tstamps>
+    </comp>
+    <comp ref="R221">
+      <value>47k</value>
+      <footprint>Resistor_SMD:R_0201_0603Metric</footprint>
+      <fields>
+        <field name="Assembly">Both slots / fit</field>
+        <field name="LCSC">C138139</field>
+        <field name="Footprint">Resistor_SMD:R_0201_0603Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Device" part="R" description="Resistor"/>
+      <property name="Assembly" value="Both slots / fit"/>
+      <property name="LCSC" value="C138139"/>
+      <property name="Sheetname" value="Add-on / FT independent sleep-mode control"/>
+      <property name="Sheetfile" value="Addon_FT_Sleep.kicad_sch"/>
+      <property name="ki_keywords" value="R res resistor"/>
+      <property name="ki_fp_filters" value="R_*"/>
+      <sheetpath names="/Add-on / FT independent sleep-mode control/" tstamps="/3fb6e545-23d2-51ee-8a50-aa31e2126daf/"/>
+      <tstamps>d523e007-1631-5c60-9022-e39f0a733a55</tstamps>
+    </comp>
+    <comp ref="R222">
+      <value>10k</value>
+      <footprint>Resistor_SMD:R_0603_1608Metric</footprint>
+      <fields>
+        <field name="Assembly">Both slots / fit</field>
+        <field name="LCSC">C98220</field>
+        <field name="Footprint">Resistor_SMD:R_0603_1608Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Device" part="R" description="Resistor"/>
+      <property name="Assembly" value="Both slots / fit"/>
+      <property name="LCSC" value="C98220"/>
+      <property name="Sheetname" value="Add-on / FT independent sleep-mode control"/>
+      <property name="Sheetfile" value="Addon_FT_Sleep.kicad_sch"/>
+      <property name="ki_keywords" value="R res resistor"/>
+      <property name="ki_fp_filters" value="R_*"/>
+      <sheetpath names="/Add-on / FT independent sleep-mode control/" tstamps="/3fb6e545-23d2-51ee-8a50-aa31e2126daf/"/>
+      <tstamps>3e44f525-ff38-5541-9964-dbe7cc4d2e90</tstamps>
+    </comp>
+    <comp ref="R223">
+      <value>10k</value>
+      <footprint>Resistor_SMD:R_0201_0603Metric</footprint>
+      <fields>
+        <field name="Assembly">Both slots / fit</field>
+        <field name="LCSC">C143978</field>
+        <field name="Footprint">Resistor_SMD:R_0201_0603Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Device" part="R" description="Resistor"/>
+      <property name="Assembly" value="Both slots / fit"/>
+      <property name="LCSC" value="C143978"/>
+      <property name="Sheetname" value="Add-on / FT independent sleep-mode control"/>
+      <property name="Sheetfile" value="Addon_FT_Sleep.kicad_sch"/>
+      <property name="ki_keywords" value="R res resistor"/>
+      <property name="ki_fp_filters" value="R_*"/>
+      <sheetpath names="/Add-on / FT independent sleep-mode control/" tstamps="/3fb6e545-23d2-51ee-8a50-aa31e2126daf/"/>
+      <tstamps>d9f7fe65-17be-5012-8c1e-6dce55b51dbb</tstamps>
+    </comp>
+    <comp ref="R224">
+      <value>100k</value>
+      <footprint>Resistor_SMD:R_0201_0603Metric</footprint>
+      <fields>
+        <field name="Assembly">Both slots / fit</field>
+        <field name="LCSC">C2479072</field>
+        <field name="Footprint">Resistor_SMD:R_0201_0603Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Device" part="R" description="Resistor"/>
+      <property name="Assembly" value="Both slots / fit"/>
+      <property name="LCSC" value="C2479072"/>
+      <property name="Sheetname" value="Add-on / FT independent sleep-mode control"/>
+      <property name="Sheetfile" value="Addon_FT_Sleep.kicad_sch"/>
+      <property name="ki_keywords" value="R res resistor"/>
+      <property name="ki_fp_filters" value="R_*"/>
+      <sheetpath names="/Add-on / FT independent sleep-mode control/" tstamps="/3fb6e545-23d2-51ee-8a50-aa31e2126daf/"/>
+      <tstamps>9744d285-cece-5154-af46-67555ec9e5fb</tstamps>
+    </comp>
+    <comp ref="R227">
+      <value>10k</value>
+      <footprint>Resistor_SMD:R_0201_0603Metric</footprint>
+      <fields>
+        <field name="Assembly">Both slots / fit</field>
+        <field name="LCSC">C143978</field>
+        <field name="Footprint">Resistor_SMD:R_0201_0603Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Device" part="R" description="Resistor"/>
+      <property name="Assembly" value="Both slots / fit"/>
+      <property name="LCSC" value="C143978"/>
+      <property name="Sheetname" value="Add-on / FT independent sleep-mode control"/>
+      <property name="Sheetfile" value="Addon_FT_Sleep.kicad_sch"/>
+      <property name="ki_keywords" value="R res resistor"/>
+      <property name="ki_fp_filters" value="R_*"/>
+      <sheetpath names="/Add-on / FT independent sleep-mode control/" tstamps="/3fb6e545-23d2-51ee-8a50-aa31e2126daf/"/>
+      <tstamps>bf4b40ed-02a2-5a07-876a-25301d79a393</tstamps>
+    </comp>
+    <comp ref="D201">
+      <value>ESD2CAN24DCKRQ1</value>
+      <footprint>Package_TO_SOT_SMD:SOT-323_SC-70</footprint>
+      <datasheet>https://www.ti.com/lit/ds/symlink/esd2can24-q1.pdf</datasheet>
+      <fields>
+        <field name="Assembly">Both slots / direct three-channel CAN</field>
+        <field name="LCSC">C7469913</field>
+        <field name="Footprint">Package_TO_SOT_SMD:SOT-323_SC-70</field>
+        <field name="Datasheet">https://www.ti.com/lit/ds/symlink/esd2can24-q1.pdf</field>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Power_Protection" part="NUP2105L" description="Dual Line CAN Bus Protector, 24Vrwm"/>
+      <property name="Assembly" value="Both slots / direct three-channel CAN"/>
+      <property name="LCSC" value="C7469913"/>
+      <property name="Sheetname" value="Add-on / external CAN and legacy selection"/>
+      <property name="Sheetfile" value="Addon_CAN_Ingress.kicad_sch"/>
+      <property name="ki_keywords" value="can esd protection suppression transient"/>
+      <property name="ki_fp_filters" value="SOT?23*"/>
+      <sheetpath names="/Add-on / external CAN and legacy selection/" tstamps="/9b449550-256b-5960-b534-0cfe727ab9de/"/>
+      <tstamps>93830181-38b7-59fa-a84d-0d00a2262265</tstamps>
+    </comp>
+    <comp ref="D202">
+      <value>ESD2CAN24DCKRQ1</value>
+      <footprint>Package_TO_SOT_SMD:SOT-323_SC-70</footprint>
+      <datasheet>https://www.ti.com/lit/ds/symlink/esd2can24-q1.pdf</datasheet>
+      <fields>
+        <field name="Assembly">Both slots / direct three-channel CAN</field>
+        <field name="LCSC">C7469913</field>
+        <field name="Footprint">Package_TO_SOT_SMD:SOT-323_SC-70</field>
+        <field name="Datasheet">https://www.ti.com/lit/ds/symlink/esd2can24-q1.pdf</field>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Power_Protection" part="NUP2105L" description="Dual Line CAN Bus Protector, 24Vrwm"/>
+      <property name="Assembly" value="Both slots / direct three-channel CAN"/>
+      <property name="LCSC" value="C7469913"/>
+      <property name="Sheetname" value="Add-on / external CAN and legacy selection"/>
+      <property name="Sheetfile" value="Addon_CAN_Ingress.kicad_sch"/>
+      <property name="ki_keywords" value="can esd protection suppression transient"/>
+      <property name="ki_fp_filters" value="SOT?23*"/>
+      <sheetpath names="/Add-on / external CAN and legacy selection/" tstamps="/9b449550-256b-5960-b534-0cfe727ab9de/"/>
+      <tstamps>862a1de0-960e-5045-a1c5-9c7d02fe4efe</tstamps>
+    </comp>
+    <comp ref="D203">
+      <value>ESD2CAN24DCKRQ1</value>
+      <footprint>Package_TO_SOT_SMD:SOT-323_SC-70</footprint>
+      <datasheet>https://www.ti.com/lit/ds/symlink/esd2can24-q1.pdf</datasheet>
+      <fields>
+        <field name="Assembly">Both slots / direct three-channel CAN</field>
+        <field name="LCSC">C7469913</field>
+        <field name="Footprint">Package_TO_SOT_SMD:SOT-323_SC-70</field>
+        <field name="Datasheet">https://www.ti.com/lit/ds/symlink/esd2can24-q1.pdf</field>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Power_Protection" part="NUP2105L" description="Dual Line CAN Bus Protector, 24Vrwm"/>
+      <property name="Assembly" value="Both slots / direct three-channel CAN"/>
+      <property name="LCSC" value="C7469913"/>
+      <property name="Sheetname" value="Add-on / external CAN and legacy selection"/>
+      <property name="Sheetfile" value="Addon_CAN_Ingress.kicad_sch"/>
+      <property name="ki_keywords" value="can esd protection suppression transient"/>
+      <property name="ki_fp_filters" value="SOT?23*"/>
+      <sheetpath names="/Add-on / external CAN and legacy selection/" tstamps="/9b449550-256b-5960-b534-0cfe727ab9de/"/>
+      <tstamps>80b81ffb-ee60-574b-b154-53e5f665ad6d</tstamps>
+    </comp>
+    <comp ref="J203">
+      <value>SM07B-SRSS-TB(LF)(SN)</value>
+      <footprint>Connector_JST:JST_SH_SM07B-SRSS-TB_1x07-1MP_P1.00mm_Horizontal</footprint>
+      <datasheet>https://www.jst.com/wp-content/uploads/2021/01/eSH.pdf</datasheet>
+      <fields>
+        <field name="LCSC">C160406</field>
+        <field name="Footprint">Connector_JST:JST_SH_SM07B-SRSS-TB_1x07-1MP_P1.00mm_Horizontal</field>
+        <field name="Datasheet">https://www.jst.com/wp-content/uploads/2021/01/eSH.pdf</field>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Connector_Generic" part="Conn_01x07" description="Generic connector, single row, 01x07, script generated (kicad-library-utils/schlib/autogen/connector/)"/>
+      <property name="LCSC" value="C160406"/>
+      <property name="Sheetname" value="Add-on / external CAN and legacy selection"/>
+      <property name="Sheetfile" value="Addon_CAN_Ingress.kicad_sch"/>
+      <property name="ki_keywords" value="connector"/>
+      <property name="ki_fp_filters" value="Connector*:*_1x??_*"/>
+      <sheetpath names="/Add-on / external CAN and legacy selection/" tstamps="/9b449550-256b-5960-b534-0cfe727ab9de/"/>
+      <tstamps>ae99dad5-5587-5c6f-8a39-1e654a4dd0b6</tstamps>
+    </comp>
+    <comp ref="R228">
+      <value>0R</value>
+      <footprint>Resistor_SMD:R_0402_1005Metric</footprint>
+      <fields>
+        <field name="Assembly">Legacy J101 only</field>
+        <field name="Footprint">Resistor_SMD:R_0402_1005Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Device" part="R" description="Resistor"/>
+      <property name="Assembly" value="Legacy J101 only"/>
+      <property name="Sheetname" value="Add-on / external CAN and legacy selection"/>
+      <property name="Sheetfile" value="Addon_CAN_Ingress.kicad_sch"/>
+      <property name="dnp"/>
+      <property name="ki_keywords" value="R res resistor"/>
+      <property name="ki_fp_filters" value="R_*"/>
+      <sheetpath names="/Add-on / external CAN and legacy selection/" tstamps="/9b449550-256b-5960-b534-0cfe727ab9de/"/>
+      <tstamps>95cc90b3-f920-5561-be49-bd3cd08f565d</tstamps>
+    </comp>
+    <comp ref="R229">
+      <value>0R</value>
+      <footprint>Resistor_SMD:R_0402_1005Metric</footprint>
+      <fields>
+        <field name="Assembly">Legacy J101 only</field>
+        <field name="Footprint">Resistor_SMD:R_0402_1005Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Device" part="R" description="Resistor"/>
+      <property name="Assembly" value="Legacy J101 only"/>
+      <property name="Sheetname" value="Add-on / external CAN and legacy selection"/>
+      <property name="Sheetfile" value="Addon_CAN_Ingress.kicad_sch"/>
+      <property name="dnp"/>
+      <property name="ki_keywords" value="R res resistor"/>
+      <property name="ki_fp_filters" value="R_*"/>
+      <sheetpath names="/Add-on / external CAN and legacy selection/" tstamps="/9b449550-256b-5960-b534-0cfe727ab9de/"/>
+      <tstamps>d815956b-1dfb-518f-a0d9-85713f202f9b</tstamps>
+    </comp>
+    <comp ref="R230">
+      <value>0R</value>
+      <footprint>Resistor_SMD:R_0402_1005Metric</footprint>
+      <fields>
+        <field name="Assembly">Legacy J101 only</field>
+        <field name="Footprint">Resistor_SMD:R_0402_1005Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Device" part="R" description="Resistor"/>
+      <property name="Assembly" value="Legacy J101 only"/>
+      <property name="Sheetname" value="Add-on / external CAN and legacy selection"/>
+      <property name="Sheetfile" value="Addon_CAN_Ingress.kicad_sch"/>
+      <property name="dnp"/>
+      <property name="ki_keywords" value="R res resistor"/>
+      <property name="ki_fp_filters" value="R_*"/>
+      <sheetpath names="/Add-on / external CAN and legacy selection/" tstamps="/9b449550-256b-5960-b534-0cfe727ab9de/"/>
+      <tstamps>d0e78c46-2f5d-54cd-9af5-eac00b745ed7</tstamps>
+    </comp>
+    <comp ref="R231">
+      <value>0R</value>
+      <footprint>Resistor_SMD:R_0402_1005Metric</footprint>
+      <fields>
+        <field name="Assembly">Legacy J101 only</field>
+        <field name="Footprint">Resistor_SMD:R_0402_1005Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Device" part="R" description="Resistor"/>
+      <property name="Assembly" value="Legacy J101 only"/>
+      <property name="Sheetname" value="Add-on / external CAN and legacy selection"/>
+      <property name="Sheetfile" value="Addon_CAN_Ingress.kicad_sch"/>
+      <property name="dnp"/>
+      <property name="ki_keywords" value="R res resistor"/>
+      <property name="ki_fp_filters" value="R_*"/>
+      <sheetpath names="/Add-on / external CAN and legacy selection/" tstamps="/9b449550-256b-5960-b534-0cfe727ab9de/"/>
+      <tstamps>e6fa5c4d-dca4-5bd8-87db-60bdfa400d09</tstamps>
+    </comp>
+    <comp ref="R232">
+      <value>0R</value>
+      <footprint>Resistor_SMD:R_0402_1005Metric</footprint>
+      <fields>
+        <field name="Assembly">Legacy J101 only</field>
+        <field name="Footprint">Resistor_SMD:R_0402_1005Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Device" part="R" description="Resistor"/>
+      <property name="Assembly" value="Legacy J101 only"/>
+      <property name="Sheetname" value="Add-on / external CAN and legacy selection"/>
+      <property name="Sheetfile" value="Addon_CAN_Ingress.kicad_sch"/>
+      <property name="dnp"/>
+      <property name="ki_keywords" value="R res resistor"/>
+      <property name="ki_fp_filters" value="R_*"/>
+      <sheetpath names="/Add-on / external CAN and legacy selection/" tstamps="/9b449550-256b-5960-b534-0cfe727ab9de/"/>
+      <tstamps>74950dfc-2fae-5191-adfe-6ea6df840768</tstamps>
+    </comp>
+    <comp ref="R233">
+      <value>0R</value>
+      <footprint>Resistor_SMD:R_0402_1005Metric</footprint>
+      <fields>
+        <field name="Assembly">Legacy J101 only</field>
+        <field name="Footprint">Resistor_SMD:R_0402_1005Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Device" part="R" description="Resistor"/>
+      <property name="Assembly" value="Legacy J101 only"/>
+      <property name="Sheetname" value="Add-on / external CAN and legacy selection"/>
+      <property name="Sheetfile" value="Addon_CAN_Ingress.kicad_sch"/>
+      <property name="dnp"/>
+      <property name="ki_keywords" value="R res resistor"/>
+      <property name="ki_fp_filters" value="R_*"/>
+      <sheetpath names="/Add-on / external CAN and legacy selection/" tstamps="/9b449550-256b-5960-b534-0cfe727ab9de/"/>
+      <tstamps>d825bca0-64de-5311-aa88-f5ecc1015d74</tstamps>
+    </comp>
+    <comp ref="R260">
+      <value>120R / 1% / 2W</value>
+      <footprint>Resistor_SMD:R_2512_6332Metric</footprint>
+      <datasheet>https://www.te.com/en/product-1-2176331-4.html</datasheet>
+      <fields>
+        <field name="Assembly">Both slots / fit</field>
+        <field name="LCSC">C2076052</field>
+        <field name="Footprint">Resistor_SMD:R_2512_6332Metric</field>
+        <field name="Datasheet">https://www.te.com/en/product-1-2176331-4.html</field>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Device" part="R" description="Resistor"/>
+      <property name="Assembly" value="Both slots / fit"/>
+      <property name="LCSC" value="C2076052"/>
+      <property name="Sheetname" value="HS2 / internal manual termination DIP"/>
+      <property name="Sheetfile" value="Addon_HS2_Termination.kicad_sch"/>
+      <property name="ki_keywords" value="R res resistor"/>
+      <property name="ki_fp_filters" value="R_*"/>
+      <sheetpath names="/HS2 / internal manual termination DIP/" tstamps="/ad73d494-42fe-593d-b4a7-0b5a36a878c6/"/>
+      <tstamps>e438cbb8-e726-5e43-8c7d-150ab7446ae3</tstamps>
+    </comp>
+    <comp ref="R261">
+      <value>120R / 1% / 2W</value>
+      <footprint>Resistor_SMD:R_2512_6332Metric</footprint>
+      <datasheet>https://www.te.com/en/product-1-2176331-4.html</datasheet>
+      <fields>
+        <field name="Assembly">Both slots / fit</field>
+        <field name="LCSC">C2076052</field>
+        <field name="Footprint">Resistor_SMD:R_2512_6332Metric</field>
+        <field name="Datasheet">https://www.te.com/en/product-1-2176331-4.html</field>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Device" part="R" description="Resistor"/>
+      <property name="Assembly" value="Both slots / fit"/>
+      <property name="LCSC" value="C2076052"/>
+      <property name="Sheetname" value="HS2 / internal manual termination DIP"/>
+      <property name="Sheetfile" value="Addon_HS2_Termination.kicad_sch"/>
+      <property name="ki_keywords" value="R res resistor"/>
+      <property name="ki_fp_filters" value="R_*"/>
+      <sheetpath names="/HS2 / internal manual termination DIP/" tstamps="/ad73d494-42fe-593d-b4a7-0b5a36a878c6/"/>
+      <tstamps>68f10bae-d657-5654-9872-10e903e219d5</tstamps>
+    </comp>
+    <comp ref="R262">
+      <value>120R / 1% / 2W</value>
+      <footprint>Resistor_SMD:R_2512_6332Metric</footprint>
+      <datasheet>https://www.te.com/en/product-1-2176331-4.html</datasheet>
+      <fields>
+        <field name="Assembly">Both slots / fit</field>
+        <field name="LCSC">C2076052</field>
+        <field name="Footprint">Resistor_SMD:R_2512_6332Metric</field>
+        <field name="Datasheet">https://www.te.com/en/product-1-2176331-4.html</field>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Device" part="R" description="Resistor"/>
+      <property name="Assembly" value="Both slots / fit"/>
+      <property name="LCSC" value="C2076052"/>
+      <property name="Sheetname" value="HS2 / internal manual termination DIP"/>
+      <property name="Sheetfile" value="Addon_HS2_Termination.kicad_sch"/>
+      <property name="ki_keywords" value="R res resistor"/>
+      <property name="ki_fp_filters" value="R_*"/>
+      <sheetpath names="/HS2 / internal manual termination DIP/" tstamps="/ad73d494-42fe-593d-b4a7-0b5a36a878c6/"/>
+      <tstamps>40ee382a-932c-5b7d-836b-be261ae9520f</tstamps>
+    </comp>
+    <comp ref="R263">
+      <value>120R / 1% / 2W</value>
+      <footprint>Resistor_SMD:R_2512_6332Metric</footprint>
+      <datasheet>https://www.te.com/en/product-1-2176331-4.html</datasheet>
+      <fields>
+        <field name="Assembly">Both slots / fit</field>
+        <field name="LCSC">C2076052</field>
+        <field name="Footprint">Resistor_SMD:R_2512_6332Metric</field>
+        <field name="Datasheet">https://www.te.com/en/product-1-2176331-4.html</field>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Device" part="R" description="Resistor"/>
+      <property name="Assembly" value="Both slots / fit"/>
+      <property name="LCSC" value="C2076052"/>
+      <property name="Sheetname" value="HS2 / internal manual termination DIP"/>
+      <property name="Sheetfile" value="Addon_HS2_Termination.kicad_sch"/>
+      <property name="ki_keywords" value="R res resistor"/>
+      <property name="ki_fp_filters" value="R_*"/>
+      <sheetpath names="/HS2 / internal manual termination DIP/" tstamps="/ad73d494-42fe-593d-b4a7-0b5a36a878c6/"/>
+      <tstamps>9465fcc7-072e-5536-9beb-acb255a16e8e</tstamps>
+    </comp>
+    <comp ref="R264">
+      <value>6.8R / 1% / 0.1W</value>
+      <footprint>Resistor_SMD:R_0603_1608Metric</footprint>
+      <datasheet>https://yageogroup.com/component-documentation/download/specsheet/RC0603FR-076R8L</datasheet>
+      <fields>
+        <field name="Assembly">Both slots / fit</field>
+        <field name="LCSC">C185313</field>
+        <field name="Footprint">Resistor_SMD:R_0603_1608Metric</field>
+        <field name="Datasheet">https://yageogroup.com/component-documentation/download/specsheet/RC0603FR-076R8L</field>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Device" part="R" description="Resistor"/>
+      <property name="Assembly" value="Both slots / fit"/>
+      <property name="LCSC" value="C185313"/>
+      <property name="Sheetname" value="HS2 / internal manual termination DIP"/>
+      <property name="Sheetfile" value="Addon_HS2_Termination.kicad_sch"/>
+      <property name="ki_keywords" value="R res resistor"/>
+      <property name="ki_fp_filters" value="R_*"/>
+      <sheetpath names="/HS2 / internal manual termination DIP/" tstamps="/ad73d494-42fe-593d-b4a7-0b5a36a878c6/"/>
+      <tstamps>89aac601-2e17-5b33-99be-c0f13592105a</tstamps>
+    </comp>
+    <comp ref="R265">
+      <value>6.8R / 1% / 0.1W</value>
+      <footprint>Resistor_SMD:R_0603_1608Metric</footprint>
+      <datasheet>https://yageogroup.com/component-documentation/download/specsheet/RC0603FR-076R8L</datasheet>
+      <fields>
+        <field name="Assembly">Both slots / fit</field>
+        <field name="LCSC">C185313</field>
+        <field name="Footprint">Resistor_SMD:R_0603_1608Metric</field>
+        <field name="Datasheet">https://yageogroup.com/component-documentation/download/specsheet/RC0603FR-076R8L</field>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Device" part="R" description="Resistor"/>
+      <property name="Assembly" value="Both slots / fit"/>
+      <property name="LCSC" value="C185313"/>
+      <property name="Sheetname" value="HS2 / internal manual termination DIP"/>
+      <property name="Sheetfile" value="Addon_HS2_Termination.kicad_sch"/>
+      <property name="ki_keywords" value="R res resistor"/>
+      <property name="ki_fp_filters" value="R_*"/>
+      <sheetpath names="/HS2 / internal manual termination DIP/" tstamps="/ad73d494-42fe-593d-b4a7-0b5a36a878c6/"/>
+      <tstamps>239a0f26-9ac6-564b-ae4c-9884c415d29a</tstamps>
+    </comp>
+    <comp ref="SW202">
+      <value>CAS-220TB1</value>
+      <footprint>Gateway:Nidec_CAS-220TB1</footprint>
+      <datasheet>https://www.nidec-components.com/e/catalog/switch/cas.pdf</datasheet>
+      <fields>
+        <field name="Assembly">Both slots / fit</field>
+        <field name="LCSC">C2921541</field>
+        <field name="Footprint">Gateway:Nidec_CAS-220TB1</field>
+        <field name="Datasheet">https://www.nidec-components.com/e/catalog/switch/cas.pdf</field>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Switch" part="SW_DPDT_x2" description="Switch, dual pole double throw, separate symbols"/>
+      <property name="Assembly" value="Both slots / fit"/>
+      <property name="LCSC" value="C2921541"/>
+      <property name="Sheetname" value="HS2 / internal manual termination DIP"/>
+      <property name="Sheetfile" value="Addon_HS2_Termination.kicad_sch"/>
+      <property name="ki_keywords" value="switch dual-pole double-throw DPDT spdt ON-ON"/>
+      <property name="ki_fp_filters" value="SW*DPDT*"/>
+      <sheetpath names="/HS2 / internal manual termination DIP/" tstamps="/ad73d494-42fe-593d-b4a7-0b5a36a878c6/"/>
+      <tstamps>441e59e7-3ed4-507c-9785-448a127bb85d 0787f85a-8dcf-57a4-8815-938755bd8a54</tstamps>
+    </comp>
+    <comp ref="C220">
+      <value>100n X7R</value>
+      <footprint>Capacitor_SMD:C_0201_0603Metric</footprint>
+      <fields>
+        <field name="LCSC">C7393837</field>
+        <field name="Footprint">Capacitor_SMD:C_0201_0603Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Device" part="C" description="Unpolarized capacitor"/>
+      <property name="LCSC" value="C7393837"/>
+      <property name="Sheetname" value="Add-on / TX gates and voltage supervisors"/>
+      <property name="Sheetfile" value="Addon_TX_Drivers.kicad_sch"/>
+      <property name="ki_keywords" value="cap capacitor"/>
+      <property name="ki_fp_filters" value="C_*"/>
+      <sheetpath names="/Add-on / TX gates and voltage supervisors/" tstamps="/a0ab5e26-30b4-53d8-800a-5d9cd3960861/"/>
+      <tstamps>5572a5aa-4bd3-53c6-9636-ac255808d11d</tstamps>
+    </comp>
+    <comp ref="C221">
+      <value>100n X7R</value>
+      <footprint>Capacitor_SMD:C_0201_0603Metric</footprint>
+      <fields>
+        <field name="LCSC">C7393837</field>
+        <field name="Footprint">Capacitor_SMD:C_0201_0603Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Device" part="C" description="Unpolarized capacitor"/>
+      <property name="LCSC" value="C7393837"/>
+      <property name="Sheetname" value="Add-on / TX gates and voltage supervisors"/>
+      <property name="Sheetfile" value="Addon_TX_Drivers.kicad_sch"/>
+      <property name="ki_keywords" value="cap capacitor"/>
+      <property name="ki_fp_filters" value="C_*"/>
+      <sheetpath names="/Add-on / TX gates and voltage supervisors/" tstamps="/a0ab5e26-30b4-53d8-800a-5d9cd3960861/"/>
+      <tstamps>c58bb0dd-0337-5319-9c62-b8f58bc1981d</tstamps>
+    </comp>
+    <comp ref="C222">
+      <value>100n X7R</value>
+      <footprint>Capacitor_SMD:C_0201_0603Metric</footprint>
+      <fields>
+        <field name="LCSC">C7393837</field>
+        <field name="Footprint">Capacitor_SMD:C_0201_0603Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Device" part="C" description="Unpolarized capacitor"/>
+      <property name="LCSC" value="C7393837"/>
+      <property name="Sheetname" value="Add-on / TX gates and voltage supervisors"/>
+      <property name="Sheetfile" value="Addon_TX_Drivers.kicad_sch"/>
+      <property name="ki_keywords" value="cap capacitor"/>
+      <property name="ki_fp_filters" value="C_*"/>
+      <sheetpath names="/Add-on / TX gates and voltage supervisors/" tstamps="/a0ab5e26-30b4-53d8-800a-5d9cd3960861/"/>
+      <tstamps>95b788ac-f1ef-5f8c-a9a7-3ef7f9599164</tstamps>
+    </comp>
+    <comp ref="C223">
+      <value>100n X7R</value>
+      <footprint>Capacitor_SMD:C_0201_0603Metric</footprint>
+      <fields>
+        <field name="LCSC">C7393837</field>
+        <field name="Footprint">Capacitor_SMD:C_0201_0603Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Device" part="C" description="Unpolarized capacitor"/>
+      <property name="LCSC" value="C7393837"/>
+      <property name="Sheetname" value="Add-on / TX gates and voltage supervisors"/>
+      <property name="Sheetfile" value="Addon_TX_Drivers.kicad_sch"/>
+      <property name="ki_keywords" value="cap capacitor"/>
+      <property name="ki_fp_filters" value="C_*"/>
+      <sheetpath names="/Add-on / TX gates and voltage supervisors/" tstamps="/a0ab5e26-30b4-53d8-800a-5d9cd3960861/"/>
+      <tstamps>d593bc37-4560-5c48-856e-39cfb9061aa6</tstamps>
+    </comp>
+    <comp ref="C224">
+      <value>100n X7R</value>
+      <footprint>Capacitor_SMD:C_0201_0603Metric</footprint>
+      <fields>
+        <field name="LCSC">C7393837</field>
+        <field name="Footprint">Capacitor_SMD:C_0201_0603Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Device" part="C" description="Unpolarized capacitor"/>
+      <property name="LCSC" value="C7393837"/>
+      <property name="Sheetname" value="Add-on / TX gates and voltage supervisors"/>
+      <property name="Sheetfile" value="Addon_TX_Drivers.kicad_sch"/>
+      <property name="ki_keywords" value="cap capacitor"/>
+      <property name="ki_fp_filters" value="C_*"/>
+      <sheetpath names="/Add-on / TX gates and voltage supervisors/" tstamps="/a0ab5e26-30b4-53d8-800a-5d9cd3960861/"/>
+      <tstamps>e83c5607-063b-5c01-ad82-57c1868a6e12</tstamps>
+    </comp>
+    <comp ref="C225">
+      <value>100n X7R</value>
+      <footprint>Capacitor_SMD:C_0201_0603Metric</footprint>
+      <fields>
+        <field name="LCSC">C7393837</field>
+        <field name="Footprint">Capacitor_SMD:C_0201_0603Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Device" part="C" description="Unpolarized capacitor"/>
+      <property name="LCSC" value="C7393837"/>
+      <property name="Sheetname" value="Add-on / TX gates and voltage supervisors"/>
+      <property name="Sheetfile" value="Addon_TX_Drivers.kicad_sch"/>
+      <property name="ki_keywords" value="cap capacitor"/>
+      <property name="ki_fp_filters" value="C_*"/>
+      <sheetpath names="/Add-on / TX gates and voltage supervisors/" tstamps="/a0ab5e26-30b4-53d8-800a-5d9cd3960861/"/>
+      <tstamps>f8ba3916-7128-5567-ae96-6bfd421318cf</tstamps>
+    </comp>
+    <comp ref="C226">
+      <value>100n X7R</value>
+      <footprint>Capacitor_SMD:C_0201_0603Metric</footprint>
+      <fields>
+        <field name="LCSC">C7393837</field>
+        <field name="Footprint">Capacitor_SMD:C_0201_0603Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Device" part="C" description="Unpolarized capacitor"/>
+      <property name="LCSC" value="C7393837"/>
+      <property name="Sheetname" value="Add-on / TX gates and voltage supervisors"/>
+      <property name="Sheetfile" value="Addon_TX_Drivers.kicad_sch"/>
+      <property name="ki_keywords" value="cap capacitor"/>
+      <property name="ki_fp_filters" value="C_*"/>
+      <sheetpath names="/Add-on / TX gates and voltage supervisors/" tstamps="/a0ab5e26-30b4-53d8-800a-5d9cd3960861/"/>
+      <tstamps>1800aa53-4ffb-511f-b465-161bdee78fb0</tstamps>
+    </comp>
+    <comp ref="C227">
+      <value>22n / 25V X7R</value>
+      <footprint>Capacitor_SMD:C_0402_1005Metric</footprint>
+      <fields>
+        <field name="LCSC">C318578</field>
+        <field name="Footprint">Capacitor_SMD:C_0402_1005Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Device" part="C" description="Unpolarized capacitor"/>
+      <property name="LCSC" value="C318578"/>
+      <property name="Sheetname" value="Add-on / TX gates and voltage supervisors"/>
+      <property name="Sheetfile" value="Addon_TX_Drivers.kicad_sch"/>
+      <property name="ki_keywords" value="cap capacitor"/>
+      <property name="ki_fp_filters" value="C_*"/>
+      <sheetpath names="/Add-on / TX gates and voltage supervisors/" tstamps="/a0ab5e26-30b4-53d8-800a-5d9cd3960861/"/>
+      <tstamps>b6a6f677-c448-5006-852a-cca72ea6e42f</tstamps>
+    </comp>
+    <comp ref="C228">
+      <value>100n X7R</value>
+      <footprint>Capacitor_SMD:C_0201_0603Metric</footprint>
+      <fields>
+        <field name="LCSC">C7393837</field>
+        <field name="Footprint">Capacitor_SMD:C_0201_0603Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Device" part="C" description="Unpolarized capacitor"/>
+      <property name="LCSC" value="C7393837"/>
+      <property name="Sheetname" value="Add-on / TX gates and voltage supervisors"/>
+      <property name="Sheetfile" value="Addon_TX_Drivers.kicad_sch"/>
+      <property name="ki_keywords" value="cap capacitor"/>
+      <property name="ki_fp_filters" value="C_*"/>
+      <sheetpath names="/Add-on / TX gates and voltage supervisors/" tstamps="/a0ab5e26-30b4-53d8-800a-5d9cd3960861/"/>
+      <tstamps>a7bde9ca-5fcd-5d96-ba80-267704263f7c</tstamps>
+    </comp>
+    <comp ref="C229">
+      <value>22n / 25V X7R</value>
+      <footprint>Capacitor_SMD:C_0402_1005Metric</footprint>
+      <fields>
+        <field name="LCSC">C318578</field>
+        <field name="Footprint">Capacitor_SMD:C_0402_1005Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Device" part="C" description="Unpolarized capacitor"/>
+      <property name="LCSC" value="C318578"/>
+      <property name="Sheetname" value="Add-on / TX gates and voltage supervisors"/>
+      <property name="Sheetfile" value="Addon_TX_Drivers.kicad_sch"/>
+      <property name="ki_keywords" value="cap capacitor"/>
+      <property name="ki_fp_filters" value="C_*"/>
+      <sheetpath names="/Add-on / TX gates and voltage supervisors/" tstamps="/a0ab5e26-30b4-53d8-800a-5d9cd3960861/"/>
+      <tstamps>b5f5e1bd-379c-5c97-9aae-b943165e864c</tstamps>
+    </comp>
+    <comp ref="R240">
+      <value>10k</value>
+      <footprint>Resistor_SMD:R_0201_0603Metric</footprint>
+      <fields>
+        <field name="LCSC">C143978</field>
+        <field name="Footprint">Resistor_SMD:R_0201_0603Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Device" part="R" description="Resistor"/>
+      <property name="LCSC" value="C143978"/>
+      <property name="Sheetname" value="Add-on / TX gates and voltage supervisors"/>
+      <property name="Sheetfile" value="Addon_TX_Drivers.kicad_sch"/>
+      <property name="ki_keywords" value="R res resistor"/>
+      <property name="ki_fp_filters" value="R_*"/>
+      <sheetpath names="/Add-on / TX gates and voltage supervisors/" tstamps="/a0ab5e26-30b4-53d8-800a-5d9cd3960861/"/>
+      <tstamps>d2b37866-2840-599c-92f8-61e3f10afcf2</tstamps>
+    </comp>
+    <comp ref="R241">
+      <value>10k</value>
+      <footprint>Resistor_SMD:R_0201_0603Metric</footprint>
+      <fields>
+        <field name="LCSC">C143978</field>
+        <field name="Footprint">Resistor_SMD:R_0201_0603Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Device" part="R" description="Resistor"/>
+      <property name="LCSC" value="C143978"/>
+      <property name="Sheetname" value="Add-on / TX gates and voltage supervisors"/>
+      <property name="Sheetfile" value="Addon_TX_Drivers.kicad_sch"/>
+      <property name="ki_keywords" value="R res resistor"/>
+      <property name="ki_fp_filters" value="R_*"/>
+      <sheetpath names="/Add-on / TX gates and voltage supervisors/" tstamps="/a0ab5e26-30b4-53d8-800a-5d9cd3960861/"/>
+      <tstamps>a8c5bbe7-9a38-59e9-99cd-54b1750a8a16</tstamps>
+    </comp>
+    <comp ref="R242">
+      <value>10k</value>
+      <footprint>Resistor_SMD:R_0201_0603Metric</footprint>
+      <fields>
+        <field name="LCSC">C143978</field>
+        <field name="Footprint">Resistor_SMD:R_0201_0603Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Device" part="R" description="Resistor"/>
+      <property name="LCSC" value="C143978"/>
+      <property name="Sheetname" value="Add-on / TX gates and voltage supervisors"/>
+      <property name="Sheetfile" value="Addon_TX_Drivers.kicad_sch"/>
+      <property name="ki_keywords" value="R res resistor"/>
+      <property name="ki_fp_filters" value="R_*"/>
+      <sheetpath names="/Add-on / TX gates and voltage supervisors/" tstamps="/a0ab5e26-30b4-53d8-800a-5d9cd3960861/"/>
+      <tstamps>23d45557-7a44-5341-8c54-66d815abbea1</tstamps>
+    </comp>
+    <comp ref="R243">
+      <value>47k</value>
+      <footprint>Resistor_SMD:R_0201_0603Metric</footprint>
+      <fields>
+        <field name="LCSC">C138139</field>
+        <field name="Footprint">Resistor_SMD:R_0201_0603Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Device" part="R" description="Resistor"/>
+      <property name="LCSC" value="C138139"/>
+      <property name="Sheetname" value="Add-on / TX gates and voltage supervisors"/>
+      <property name="Sheetfile" value="Addon_TX_Drivers.kicad_sch"/>
+      <property name="ki_keywords" value="R res resistor"/>
+      <property name="ki_fp_filters" value="R_*"/>
+      <sheetpath names="/Add-on / TX gates and voltage supervisors/" tstamps="/a0ab5e26-30b4-53d8-800a-5d9cd3960861/"/>
+      <tstamps>b687a04a-9425-51aa-8b72-2afebe3261b5</tstamps>
+    </comp>
+    <comp ref="R244">
+      <value>47k</value>
+      <footprint>Resistor_SMD:R_0201_0603Metric</footprint>
+      <fields>
+        <field name="LCSC">C138139</field>
+        <field name="Footprint">Resistor_SMD:R_0201_0603Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Device" part="R" description="Resistor"/>
+      <property name="LCSC" value="C138139"/>
+      <property name="Sheetname" value="Add-on / TX gates and voltage supervisors"/>
+      <property name="Sheetfile" value="Addon_TX_Drivers.kicad_sch"/>
+      <property name="ki_keywords" value="R res resistor"/>
+      <property name="ki_fp_filters" value="R_*"/>
+      <sheetpath names="/Add-on / TX gates and voltage supervisors/" tstamps="/a0ab5e26-30b4-53d8-800a-5d9cd3960861/"/>
+      <tstamps>943a7e9b-5f09-50e0-bc5c-a581715e9b61</tstamps>
+    </comp>
+    <comp ref="R245">
+      <value>47k</value>
+      <footprint>Resistor_SMD:R_0201_0603Metric</footprint>
+      <fields>
+        <field name="LCSC">C138139</field>
+        <field name="Footprint">Resistor_SMD:R_0201_0603Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Device" part="R" description="Resistor"/>
+      <property name="LCSC" value="C138139"/>
+      <property name="Sheetname" value="Add-on / TX gates and voltage supervisors"/>
+      <property name="Sheetfile" value="Addon_TX_Drivers.kicad_sch"/>
+      <property name="ki_keywords" value="R res resistor"/>
+      <property name="ki_fp_filters" value="R_*"/>
+      <sheetpath names="/Add-on / TX gates and voltage supervisors/" tstamps="/a0ab5e26-30b4-53d8-800a-5d9cd3960861/"/>
+      <tstamps>733025d0-aa8d-5d20-9efe-a6a9b492db26</tstamps>
+    </comp>
+    <comp ref="R246">
+      <value>32.0k / 0.1%</value>
+      <footprint>Resistor_SMD:R_0603_1608Metric</footprint>
+      <fields>
+        <field name="LCSC">C861325</field>
+        <field name="Footprint">Resistor_SMD:R_0603_1608Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Device" part="R" description="Resistor"/>
+      <property name="LCSC" value="C861325"/>
+      <property name="Sheetname" value="Add-on / TX gates and voltage supervisors"/>
+      <property name="Sheetfile" value="Addon_TX_Drivers.kicad_sch"/>
+      <property name="ki_keywords" value="R res resistor"/>
+      <property name="ki_fp_filters" value="R_*"/>
+      <sheetpath names="/Add-on / TX gates and voltage supervisors/" tstamps="/a0ab5e26-30b4-53d8-800a-5d9cd3960861/"/>
+      <tstamps>b53690c4-0f84-5091-bd9e-a5bb4bf2561a</tstamps>
+    </comp>
+    <comp ref="R247">
+      <value>10.0k / 0.1%</value>
+      <footprint>Resistor_SMD:R_0201_0603Metric</footprint>
+      <fields>
+        <field name="LCSC">C7293338</field>
+        <field name="Footprint">Resistor_SMD:R_0201_0603Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Device" part="R" description="Resistor"/>
+      <property name="LCSC" value="C7293338"/>
+      <property name="Sheetname" value="Add-on / TX gates and voltage supervisors"/>
+      <property name="Sheetfile" value="Addon_TX_Drivers.kicad_sch"/>
+      <property name="ki_keywords" value="R res resistor"/>
+      <property name="ki_fp_filters" value="R_*"/>
+      <sheetpath names="/Add-on / TX gates and voltage supervisors/" tstamps="/a0ab5e26-30b4-53d8-800a-5d9cd3960861/"/>
+      <tstamps>1773201d-f7c4-5596-be77-85882af67379</tstamps>
+    </comp>
+    <comp ref="R248">
+      <value>10k</value>
+      <footprint>Resistor_SMD:R_0201_0603Metric</footprint>
+      <fields>
+        <field name="LCSC">C143978</field>
+        <field name="Footprint">Resistor_SMD:R_0201_0603Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Device" part="R" description="Resistor"/>
+      <property name="LCSC" value="C143978"/>
+      <property name="Sheetname" value="Add-on / TX gates and voltage supervisors"/>
+      <property name="Sheetfile" value="Addon_TX_Drivers.kicad_sch"/>
+      <property name="ki_keywords" value="R res resistor"/>
+      <property name="ki_fp_filters" value="R_*"/>
+      <sheetpath names="/Add-on / TX gates and voltage supervisors/" tstamps="/a0ab5e26-30b4-53d8-800a-5d9cd3960861/"/>
+      <tstamps>e7c1f31f-b241-594a-a319-4620893af63f</tstamps>
+    </comp>
+    <comp ref="R254">
+      <value>20.0k / 0.1%</value>
+      <footprint>Resistor_SMD:R_0402_1005Metric</footprint>
+      <fields>
+        <field name="LCSC">C705630</field>
+        <field name="Footprint">Resistor_SMD:R_0402_1005Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Device" part="R" description="Resistor"/>
+      <property name="LCSC" value="C705630"/>
+      <property name="Sheetname" value="Add-on / TX gates and voltage supervisors"/>
+      <property name="Sheetfile" value="Addon_TX_Drivers.kicad_sch"/>
+      <property name="ki_keywords" value="R res resistor"/>
+      <property name="ki_fp_filters" value="R_*"/>
+      <sheetpath names="/Add-on / TX gates and voltage supervisors/" tstamps="/a0ab5e26-30b4-53d8-800a-5d9cd3960861/"/>
+      <tstamps>da0d481c-e940-58a2-83a6-dcf209a1e7b0</tstamps>
+    </comp>
+    <comp ref="R255">
+      <value>11.3k / 0.1%</value>
+      <footprint>Resistor_SMD:R_0402_1005Metric</footprint>
+      <fields>
+        <field name="LCSC">C852492</field>
+        <field name="Footprint">Resistor_SMD:R_0402_1005Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Device" part="R" description="Resistor"/>
+      <property name="LCSC" value="C852492"/>
+      <property name="Sheetname" value="Add-on / TX gates and voltage supervisors"/>
+      <property name="Sheetfile" value="Addon_TX_Drivers.kicad_sch"/>
+      <property name="ki_keywords" value="R res resistor"/>
+      <property name="ki_fp_filters" value="R_*"/>
+      <sheetpath names="/Add-on / TX gates and voltage supervisors/" tstamps="/a0ab5e26-30b4-53d8-800a-5d9cd3960861/"/>
+      <tstamps>566d0f20-584a-5995-87ea-fbf793105ef1</tstamps>
+    </comp>
+    <comp ref="TP201">
+      <value>TX_READY_NCLR</value>
+      <footprint>TestPoint:TestPoint_Pad_D1.0mm</footprint>
+      <fields>
+        <field name="Footprint">TestPoint:TestPoint_Pad_D1.0mm</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Connector" part="TestPoint" description="test point"/>
+      <property name="Sheetname" value="Add-on / TX gates and voltage supervisors"/>
+      <property name="Sheetfile" value="Addon_TX_Drivers.kicad_sch"/>
+      <property name="ki_keywords" value="test point tp"/>
+      <property name="ki_fp_filters" value="Pin* Test*"/>
+      <sheetpath names="/Add-on / TX gates and voltage supervisors/" tstamps="/a0ab5e26-30b4-53d8-800a-5d9cd3960861/"/>
+      <tstamps>67f6747e-aa4b-5467-8699-7f5713565334</tstamps>
+    </comp>
+    <comp ref="U208">
+      <value>TXU0101DCKR</value>
+      <footprint>Package_TO_SOT_SMD:SOT-363_SC-70-6</footprint>
+      <datasheet>https://www.ti.com/lit/ds/symlink/txu0101.pdf</datasheet>
+      <fields>
+        <field name="Assembly">Common interlock; each PHY TXD has its own pull-up</field>
+        <field name="LCSC">C5217868</field>
+        <field name="Footprint">Package_TO_SOT_SMD:SOT-363_SC-70-6</field>
+        <field name="Datasheet">https://www.ti.com/lit/ds/symlink/txu0101.pdf</field>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Gateway" part="TXU0101QDCKRQ1" description=""/>
+      <property name="Assembly" value="Common interlock; each PHY TXD has its own pull-up"/>
+      <property name="LCSC" value="C5217868"/>
+      <property name="Sheetname" value="Add-on / TX gates and voltage supervisors"/>
+      <property name="Sheetfile" value="Addon_TX_Drivers.kicad_sch"/>
+      <sheetpath names="/Add-on / TX gates and voltage supervisors/" tstamps="/a0ab5e26-30b4-53d8-800a-5d9cd3960861/"/>
+      <tstamps>00aaf007-1164-554e-8549-899183f24400</tstamps>
+    </comp>
+    <comp ref="U209">
+      <value>TXU0101DCKR</value>
+      <footprint>Package_TO_SOT_SMD:SOT-363_SC-70-6</footprint>
+      <datasheet>https://www.ti.com/lit/ds/symlink/txu0101.pdf</datasheet>
+      <fields>
+        <field name="Assembly">Common interlock; each PHY TXD has its own pull-up</field>
+        <field name="LCSC">C5217868</field>
+        <field name="Footprint">Package_TO_SOT_SMD:SOT-363_SC-70-6</field>
+        <field name="Datasheet">https://www.ti.com/lit/ds/symlink/txu0101.pdf</field>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Gateway" part="TXU0101QDCKRQ1" description=""/>
+      <property name="Assembly" value="Common interlock; each PHY TXD has its own pull-up"/>
+      <property name="LCSC" value="C5217868"/>
+      <property name="Sheetname" value="Add-on / TX gates and voltage supervisors"/>
+      <property name="Sheetfile" value="Addon_TX_Drivers.kicad_sch"/>
+      <sheetpath names="/Add-on / TX gates and voltage supervisors/" tstamps="/a0ab5e26-30b4-53d8-800a-5d9cd3960861/"/>
+      <tstamps>a77f2712-9710-545f-868b-387be2429472</tstamps>
+    </comp>
+    <comp ref="U210">
+      <value>TXU0101DCKR</value>
+      <footprint>Package_TO_SOT_SMD:SOT-363_SC-70-6</footprint>
+      <datasheet>https://www.ti.com/lit/ds/symlink/txu0101.pdf</datasheet>
+      <fields>
+        <field name="Assembly">Common interlock; each PHY TXD has its own pull-up</field>
+        <field name="LCSC">C5217868</field>
+        <field name="Footprint">Package_TO_SOT_SMD:SOT-363_SC-70-6</field>
+        <field name="Datasheet">https://www.ti.com/lit/ds/symlink/txu0101.pdf</field>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Gateway" part="TXU0101QDCKRQ1" description=""/>
+      <property name="Assembly" value="Common interlock; each PHY TXD has its own pull-up"/>
+      <property name="LCSC" value="C5217868"/>
+      <property name="Sheetname" value="Add-on / TX gates and voltage supervisors"/>
+      <property name="Sheetfile" value="Addon_TX_Drivers.kicad_sch"/>
+      <sheetpath names="/Add-on / TX gates and voltage supervisors/" tstamps="/a0ab5e26-30b4-53d8-800a-5d9cd3960861/"/>
+      <tstamps>84d3c965-8c69-5ccf-9194-7d6944964d78</tstamps>
+    </comp>
+    <comp ref="U211">
+      <value>TPS389001DSER</value>
+      <footprint>Package_SON:WSON-6_1.5x1.5mm_P0.5mm</footprint>
+      <datasheet>https://www.ti.com/lit/ds/symlink/tps3890.pdf</datasheet>
+      <fields>
+        <field name="Assembly">Open-drain reset is wired to the latch CLR only</field>
+        <field name="LCSC">C1509297</field>
+        <field name="Footprint">Package_SON:WSON-6_1.5x1.5mm_P0.5mm</field>
+        <field name="Datasheet">https://www.ti.com/lit/ds/symlink/tps3890.pdf</field>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Gateway" part="TPS3890_DSE" description=""/>
+      <property name="Assembly" value="Open-drain reset is wired to the latch CLR only"/>
+      <property name="LCSC" value="C1509297"/>
+      <property name="Sheetname" value="Add-on / TX gates and voltage supervisors"/>
+      <property name="Sheetfile" value="Addon_TX_Drivers.kicad_sch"/>
+      <sheetpath names="/Add-on / TX gates and voltage supervisors/" tstamps="/a0ab5e26-30b4-53d8-800a-5d9cd3960861/"/>
+      <tstamps>2ee59690-e71b-59df-9554-9c034d2d383b</tstamps>
+    </comp>
+    <comp ref="U212">
+      <value>TPS389001DSER</value>
+      <footprint>Package_SON:WSON-6_1.5x1.5mm_P0.5mm</footprint>
+      <datasheet>https://www.ti.com/lit/ds/symlink/tps3890.pdf</datasheet>
+      <fields>
+        <field name="Assembly">Open-drain reset is wired to the latch CLR only</field>
+        <field name="LCSC">C1509297</field>
+        <field name="Footprint">Package_SON:WSON-6_1.5x1.5mm_P0.5mm</field>
+        <field name="Datasheet">https://www.ti.com/lit/ds/symlink/tps3890.pdf</field>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Gateway" part="TPS3890_DSE" description=""/>
+      <property name="Assembly" value="Open-drain reset is wired to the latch CLR only"/>
+      <property name="LCSC" value="C1509297"/>
+      <property name="Sheetname" value="Add-on / TX gates and voltage supervisors"/>
+      <property name="Sheetfile" value="Addon_TX_Drivers.kicad_sch"/>
+      <sheetpath names="/Add-on / TX gates and voltage supervisors/" tstamps="/a0ab5e26-30b4-53d8-800a-5d9cd3960861/"/>
+      <tstamps>d2729a1e-29b4-5cbc-b40b-e2a7cf64522d</tstamps>
+    </comp>
+    <comp ref="C230">
+      <value>100n X7R</value>
+      <footprint>Capacitor_SMD:C_0201_0603Metric</footprint>
+      <fields>
+        <field name="LCSC">C7393837</field>
+        <field name="Footprint">Capacitor_SMD:C_0201_0603Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Device" part="C" description="Unpolarized capacitor"/>
+      <property name="LCSC" value="C7393837"/>
+      <property name="Sheetname" value="Add-on / TX arm and hardware latch"/>
+      <property name="Sheetfile" value="Addon_TX_Arm.kicad_sch"/>
+      <property name="ki_keywords" value="cap capacitor"/>
+      <property name="ki_fp_filters" value="C_*"/>
+      <sheetpath names="/Add-on / TX arm and hardware latch/" tstamps="/16fa60b5-8aa9-59ef-9160-f43045ea9b95/"/>
+      <tstamps>12593e64-ca9c-56f0-a5cf-2a24906160bc</tstamps>
+    </comp>
+    <comp ref="C231">
+      <value>100n X7R</value>
+      <footprint>Capacitor_SMD:C_0201_0603Metric</footprint>
+      <fields>
+        <field name="LCSC">C7393837</field>
+        <field name="Footprint">Capacitor_SMD:C_0201_0603Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Device" part="C" description="Unpolarized capacitor"/>
+      <property name="LCSC" value="C7393837"/>
+      <property name="Sheetname" value="Add-on / TX arm and hardware latch"/>
+      <property name="Sheetfile" value="Addon_TX_Arm.kicad_sch"/>
+      <property name="ki_keywords" value="cap capacitor"/>
+      <property name="ki_fp_filters" value="C_*"/>
+      <sheetpath names="/Add-on / TX arm and hardware latch/" tstamps="/16fa60b5-8aa9-59ef-9160-f43045ea9b95/"/>
+      <tstamps>dc159b1b-4c29-5ae7-92bf-169b7cdf9871</tstamps>
+    </comp>
+    <comp ref="JP201">
+      <value>TX ARM - OPEN</value>
+      <footprint>Gateway:SolderJumper_1mm_Open</footprint>
+      <fields>
+        <field name="Assembly">Default physically open. Bridge only with power removed for an authorized bench channel.</field>
+        <field name="Footprint">Gateway:SolderJumper_1mm_Open</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Jumper" part="SolderJumper_2_Open" description="Solder Jumper, 2-pole, open"/>
+      <property name="Assembly" value="Default physically open. Bridge only with power removed for an authorized bench channel."/>
+      <property name="Sheetname" value="Add-on / TX arm and hardware latch"/>
+      <property name="Sheetfile" value="Addon_TX_Arm.kicad_sch"/>
+      <property name="exclude_from_bom"/>
+      <property name="ki_keywords" value="solder jumper SPST"/>
+      <property name="ki_fp_filters" value="SolderJumper*Open*"/>
+      <sheetpath names="/Add-on / TX arm and hardware latch/" tstamps="/16fa60b5-8aa9-59ef-9160-f43045ea9b95/"/>
+      <tstamps>c8fdd546-42fc-5eea-b519-6c3978833c52</tstamps>
+    </comp>
+    <comp ref="JP202">
+      <value>TX ARM - OPEN</value>
+      <footprint>Gateway:SolderJumper_1mm_Open</footprint>
+      <fields>
+        <field name="Assembly">Default physically open. Bridge only with power removed for an authorized bench channel.</field>
+        <field name="Footprint">Gateway:SolderJumper_1mm_Open</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Jumper" part="SolderJumper_2_Open" description="Solder Jumper, 2-pole, open"/>
+      <property name="Assembly" value="Default physically open. Bridge only with power removed for an authorized bench channel."/>
+      <property name="Sheetname" value="Add-on / TX arm and hardware latch"/>
+      <property name="Sheetfile" value="Addon_TX_Arm.kicad_sch"/>
+      <property name="exclude_from_bom"/>
+      <property name="ki_keywords" value="solder jumper SPST"/>
+      <property name="ki_fp_filters" value="SolderJumper*Open*"/>
+      <sheetpath names="/Add-on / TX arm and hardware latch/" tstamps="/16fa60b5-8aa9-59ef-9160-f43045ea9b95/"/>
+      <tstamps>254b313b-2004-5eec-a2be-8d0da9bc234a</tstamps>
+    </comp>
+    <comp ref="JP203">
+      <value>TX ARM - OPEN</value>
+      <footprint>Gateway:SolderJumper_1mm_Open</footprint>
+      <fields>
+        <field name="Assembly">Default physically open. Bridge only with power removed for an authorized bench channel.</field>
+        <field name="Footprint">Gateway:SolderJumper_1mm_Open</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Jumper" part="SolderJumper_2_Open" description="Solder Jumper, 2-pole, open"/>
+      <property name="Assembly" value="Default physically open. Bridge only with power removed for an authorized bench channel."/>
+      <property name="Sheetname" value="Add-on / TX arm and hardware latch"/>
+      <property name="Sheetfile" value="Addon_TX_Arm.kicad_sch"/>
+      <property name="exclude_from_bom"/>
+      <property name="ki_keywords" value="solder jumper SPST"/>
+      <property name="ki_fp_filters" value="SolderJumper*Open*"/>
+      <sheetpath names="/Add-on / TX arm and hardware latch/" tstamps="/16fa60b5-8aa9-59ef-9160-f43045ea9b95/"/>
+      <tstamps>79315573-56da-5ae2-a409-18c51896cb8f</tstamps>
+    </comp>
+    <comp ref="R249">
+      <value>47k</value>
+      <footprint>Resistor_SMD:R_0201_0603Metric</footprint>
+      <fields>
+        <field name="LCSC">C138139</field>
+        <field name="Footprint">Resistor_SMD:R_0201_0603Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Device" part="R" description="Resistor"/>
+      <property name="LCSC" value="C138139"/>
+      <property name="Sheetname" value="Add-on / TX arm and hardware latch"/>
+      <property name="Sheetfile" value="Addon_TX_Arm.kicad_sch"/>
+      <property name="ki_keywords" value="R res resistor"/>
+      <property name="ki_fp_filters" value="R_*"/>
+      <sheetpath names="/Add-on / TX arm and hardware latch/" tstamps="/16fa60b5-8aa9-59ef-9160-f43045ea9b95/"/>
+      <tstamps>ae1d94d7-2c81-51ba-92a6-b55fd7e36400</tstamps>
+    </comp>
+    <comp ref="R250">
+      <value>47k</value>
+      <footprint>Resistor_SMD:R_0201_0603Metric</footprint>
+      <fields>
+        <field name="LCSC">C138139</field>
+        <field name="Footprint">Resistor_SMD:R_0201_0603Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Device" part="R" description="Resistor"/>
+      <property name="LCSC" value="C138139"/>
+      <property name="Sheetname" value="Add-on / TX arm and hardware latch"/>
+      <property name="Sheetfile" value="Addon_TX_Arm.kicad_sch"/>
+      <property name="ki_keywords" value="R res resistor"/>
+      <property name="ki_fp_filters" value="R_*"/>
+      <sheetpath names="/Add-on / TX arm and hardware latch/" tstamps="/16fa60b5-8aa9-59ef-9160-f43045ea9b95/"/>
+      <tstamps>440d14bf-9faa-5f60-815b-6fe1a320b1fd</tstamps>
+    </comp>
+    <comp ref="R251">
+      <value>47k</value>
+      <footprint>Resistor_SMD:R_0201_0603Metric</footprint>
+      <fields>
+        <field name="LCSC">C138139</field>
+        <field name="Footprint">Resistor_SMD:R_0201_0603Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Device" part="R" description="Resistor"/>
+      <property name="LCSC" value="C138139"/>
+      <property name="Sheetname" value="Add-on / TX arm and hardware latch"/>
+      <property name="Sheetfile" value="Addon_TX_Arm.kicad_sch"/>
+      <property name="ki_keywords" value="R res resistor"/>
+      <property name="ki_fp_filters" value="R_*"/>
+      <sheetpath names="/Add-on / TX arm and hardware latch/" tstamps="/16fa60b5-8aa9-59ef-9160-f43045ea9b95/"/>
+      <tstamps>66c7701c-dc14-548c-925c-e91b23ed6e5f</tstamps>
+    </comp>
+    <comp ref="R252">
+      <value>47k</value>
+      <footprint>Resistor_SMD:R_0201_0603Metric</footprint>
+      <fields>
+        <field name="LCSC">C138139</field>
+        <field name="Footprint">Resistor_SMD:R_0201_0603Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Device" part="R" description="Resistor"/>
+      <property name="LCSC" value="C138139"/>
+      <property name="Sheetname" value="Add-on / TX arm and hardware latch"/>
+      <property name="Sheetfile" value="Addon_TX_Arm.kicad_sch"/>
+      <property name="ki_keywords" value="R res resistor"/>
+      <property name="ki_fp_filters" value="R_*"/>
+      <sheetpath names="/Add-on / TX arm and hardware latch/" tstamps="/16fa60b5-8aa9-59ef-9160-f43045ea9b95/"/>
+      <tstamps>c627a7d1-715a-5fd2-bf2e-4e9cd86d2eff</tstamps>
+    </comp>
+    <comp ref="U213">
+      <value>SN74HCS74BQAR</value>
+      <footprint>Gateway:TI_BQA0014A</footprint>
+      <datasheet>https://www.ti.com/lit/ds/symlink/sn74hcs74.pdf</datasheet>
+      <fields>
+        <field name="LCSC">C2919014</field>
+        <field name="Footprint">Gateway:TI_BQA0014A</field>
+        <field name="Datasheet">https://www.ti.com/lit/ds/symlink/sn74hcs74.pdf</field>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="74xx" part="74HC74" description="Dual D Flip-flop, Set &amp; Reset"/>
+      <property name="LCSC" value="C2919014"/>
+      <property name="Sheetname" value="Add-on / TX arm and hardware latch"/>
+      <property name="Sheetfile" value="Addon_TX_Arm.kicad_sch"/>
+      <property name="ki_keywords" value="TTL DFF"/>
+      <property name="ki_fp_filters" value="DIP*W7.62mm*"/>
+      <sheetpath names="/Add-on / TX arm and hardware latch/" tstamps="/16fa60b5-8aa9-59ef-9160-f43045ea9b95/"/>
+      <tstamps>f36a824b-62bd-5f17-a57c-88abb7b78e4c bf20d63e-eba9-557c-9ae3-7635c94d5a4f 7d2dbf33-4fd8-5ce1-ad99-bb163b5a7af6</tstamps>
+    </comp>
+    <comp ref="U214">
+      <value>SN74HCS74BQAR</value>
+      <footprint>Gateway:TI_BQA0014A</footprint>
+      <datasheet>https://www.ti.com/lit/ds/symlink/sn74hcs74.pdf</datasheet>
+      <fields>
+        <field name="LCSC">C2919014</field>
+        <field name="Footprint">Gateway:TI_BQA0014A</field>
+        <field name="Datasheet">https://www.ti.com/lit/ds/symlink/sn74hcs74.pdf</field>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="74xx" part="74HC74" description="Dual D Flip-flop, Set &amp; Reset"/>
+      <property name="LCSC" value="C2919014"/>
+      <property name="Sheetname" value="Add-on / TX arm and hardware latch"/>
+      <property name="Sheetfile" value="Addon_TX_Arm.kicad_sch"/>
+      <property name="ki_keywords" value="TTL DFF"/>
+      <property name="ki_fp_filters" value="DIP*W7.62mm*"/>
+      <sheetpath names="/Add-on / TX arm and hardware latch/" tstamps="/16fa60b5-8aa9-59ef-9160-f43045ea9b95/"/>
+      <tstamps>d9d55a6d-123e-52de-a54e-4ce2b5d34d05 7787d3e1-2b55-53c4-8fc2-32698f1eaadc 7137a279-d97f-564a-a1ca-27624702748a</tstamps>
+    </comp>
+  </components>
+  <libparts>
+    <libpart lib="74xGxx" part="74LVC2G17">
+      <description>Dual Buffer, Schmitt Triggered, Low-Voltage CMOS</description>
+      <docs>http://www.ti.com/lit/sg/scyt129e/scyt129e.pdf</docs>
+      <footprints>
+        <fp>SG-*</fp>
+        <fp>SOT*</fp>
+      </footprints>
+      <fields>
+        <field name="Reference">U</field>
+        <field name="Value">74LVC2G17</field>
+        <field name="Footprint"/>
+        <field name="Datasheet">http://www.ti.com/lit/sg/scyt129e/scyt129e.pdf</field>
+        <field name="Description">Dual Buffer, Schmitt Triggered, Low-Voltage CMOS</field>
+      </fields>
+      <pins>
+        <pin num="1" name="" type="input"/>
+        <pin num="2" name="GND" type="power_in"/>
+        <pin num="3" name="" type="input"/>
+        <pin num="4" name="" type="output"/>
+        <pin num="5" name="VCC" type="power_in"/>
+        <pin num="6" name="" type="output"/>
+      </pins>
+    </libpart>
+    <libpart lib="74xx" part="74HC74">
+      <description>Dual D Flip-flop, Set &amp; Reset</description>
+      <docs>74xx/74hc_hct74.pdf</docs>
+      <footprints>
+        <fp>DIP*W7.62mm*</fp>
+      </footprints>
+      <fields>
+        <field name="Reference">U</field>
+        <field name="Value">74HC74</field>
+        <field name="Footprint"/>
+        <field name="Datasheet">74xx/74hc_hct74.pdf</field>
+        <field name="Description">Dual D Flip-flop, Set &amp; Reset</field>
+      </fields>
+      <pins>
+        <pin num="1" name="~{R}" type="input"/>
+        <pin num="2" name="D" type="input"/>
+        <pin num="3" name="C" type="input"/>
+        <pin num="4" name="~{S}" type="input"/>
+        <pin num="5" name="Q" type="output"/>
+        <pin num="6" name="~{Q}" type="output"/>
+        <pin num="7" name="GND" type="power_in"/>
+        <pin num="8" name="~{Q}" type="output"/>
+        <pin num="9" name="Q" type="output"/>
+        <pin num="10" name="~{S}" type="input"/>
+        <pin num="11" name="C" type="input"/>
+        <pin num="12" name="D" type="input"/>
+        <pin num="13" name="~{R}" type="input"/>
+        <pin num="14" name="VCC" type="power_in"/>
+      </pins>
+    </libpart>
+    <libpart lib="Connector" part="TestPoint">
+      <description>test point</description>
+      <docs>~</docs>
+      <footprints>
+        <fp>Pin*</fp>
+        <fp>Test*</fp>
+      </footprints>
+      <fields>
+        <field name="Reference">TP</field>
+        <field name="Value">TestPoint</field>
+        <field name="Footprint"/>
+        <field name="Datasheet">~</field>
+        <field name="Description">test point</field>
+      </fields>
+      <pins>
+        <pin num="1" name="1" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="Connector_Generic" part="Conn_01x06">
+      <description>Generic connector, single row, 01x06, script generated (kicad-library-utils/schlib/autogen/connector/)</description>
+      <docs>~</docs>
+      <footprints>
+        <fp>Connector*:*_1x??_*</fp>
+      </footprints>
+      <fields>
+        <field name="Reference">J</field>
+        <field name="Value">Conn_01x06</field>
+        <field name="Footprint"/>
+        <field name="Datasheet">~</field>
+        <field name="Description">Generic connector, single row, 01x06, script generated (kicad-library-utils/schlib/autogen/connector/)</field>
+      </fields>
+      <pins>
+        <pin num="1" name="Pin_1" type="passive"/>
+        <pin num="2" name="Pin_2" type="passive"/>
+        <pin num="3" name="Pin_3" type="passive"/>
+        <pin num="4" name="Pin_4" type="passive"/>
+        <pin num="5" name="Pin_5" type="passive"/>
+        <pin num="6" name="Pin_6" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="Connector_Generic" part="Conn_01x07">
+      <description>Generic connector, single row, 01x07, script generated (kicad-library-utils/schlib/autogen/connector/)</description>
+      <docs>~</docs>
+      <footprints>
+        <fp>Connector*:*_1x??_*</fp>
+      </footprints>
+      <fields>
+        <field name="Reference">J</field>
+        <field name="Value">Conn_01x07</field>
+        <field name="Footprint"/>
+        <field name="Datasheet">~</field>
+        <field name="Description">Generic connector, single row, 01x07, script generated (kicad-library-utils/schlib/autogen/connector/)</field>
+      </fields>
+      <pins>
+        <pin num="1" name="Pin_1" type="passive"/>
+        <pin num="2" name="Pin_2" type="passive"/>
+        <pin num="3" name="Pin_3" type="passive"/>
+        <pin num="4" name="Pin_4" type="passive"/>
+        <pin num="5" name="Pin_5" type="passive"/>
+        <pin num="6" name="Pin_6" type="passive"/>
+        <pin num="7" name="Pin_7" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="Connector_Generic" part="Conn_02x10_Odd_Even">
+      <description>Generic connector, double row, 02x10, odd/even pin numbering scheme (row 1 odd numbers, row 2 even numbers), script generated (kicad-library-utils/schlib/autogen/connector/)</description>
+      <docs>~</docs>
+      <footprints>
+        <fp>Connector*:*_2x??_*</fp>
+      </footprints>
+      <fields>
+        <field name="Reference">J</field>
+        <field name="Value">Conn_02x10_Odd_Even</field>
+        <field name="Footprint"/>
+        <field name="Datasheet">~</field>
+        <field name="Description">Generic connector, double row, 02x10, odd/even pin numbering scheme (row 1 odd numbers, row 2 even numbers), script generated (kicad-library-utils/schlib/autogen/connector/)</field>
+      </fields>
+      <pins>
+        <pin num="1" name="Pin_1" type="passive"/>
+        <pin num="2" name="Pin_2" type="passive"/>
+        <pin num="3" name="Pin_3" type="passive"/>
+        <pin num="4" name="Pin_4" type="passive"/>
+        <pin num="5" name="Pin_5" type="passive"/>
+        <pin num="6" name="Pin_6" type="passive"/>
+        <pin num="7" name="Pin_7" type="passive"/>
+        <pin num="8" name="Pin_8" type="passive"/>
+        <pin num="9" name="Pin_9" type="passive"/>
+        <pin num="10" name="Pin_10" type="passive"/>
+        <pin num="11" name="Pin_11" type="passive"/>
+        <pin num="12" name="Pin_12" type="passive"/>
+        <pin num="13" name="Pin_13" type="passive"/>
+        <pin num="14" name="Pin_14" type="passive"/>
+        <pin num="15" name="Pin_15" type="passive"/>
+        <pin num="16" name="Pin_16" type="passive"/>
+        <pin num="17" name="Pin_17" type="passive"/>
+        <pin num="18" name="Pin_18" type="passive"/>
+        <pin num="19" name="Pin_19" type="passive"/>
+        <pin num="20" name="Pin_20" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="Device" part="C">
+      <description>Unpolarized capacitor</description>
+      <docs>~</docs>
+      <footprints>
+        <fp>C_*</fp>
+      </footprints>
+      <fields>
+        <field name="Reference">C</field>
+        <field name="Value">C</field>
+        <field name="Footprint"/>
+        <field name="Datasheet">~</field>
+        <field name="Description">Unpolarized capacitor</field>
+      </fields>
+      <pins>
+        <pin num="1" name="" type="passive"/>
+        <pin num="2" name="" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="Device" part="Crystal">
+      <description>Two pin crystal</description>
+      <docs>~</docs>
+      <footprints>
+        <fp>Crystal*</fp>
+      </footprints>
+      <fields>
+        <field name="Reference">Y</field>
+        <field name="Value">Crystal</field>
+        <field name="Footprint"/>
+        <field name="Datasheet">~</field>
+        <field name="Description">Two pin crystal</field>
+      </fields>
+      <pins>
+        <pin num="1" name="1" type="passive"/>
+        <pin num="2" name="2" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="Device" part="Crystal_GND24">
+      <description>Four pin crystal, GND on pins 2 and 4</description>
+      <docs>~</docs>
+      <footprints>
+        <fp>Crystal*</fp>
+      </footprints>
+      <fields>
+        <field name="Reference">Y</field>
+        <field name="Value">Crystal_GND24</field>
+        <field name="Footprint"/>
+        <field name="Datasheet">~</field>
+        <field name="Description">Four pin crystal, GND on pins 2 and 4</field>
+      </fields>
+      <pins>
+        <pin num="1" name="1" type="passive"/>
+        <pin num="2" name="2" type="passive"/>
+        <pin num="3" name="3" type="passive"/>
+        <pin num="4" name="4" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="Device" part="R">
+      <description>Resistor</description>
+      <docs>~</docs>
+      <footprints>
+        <fp>R_*</fp>
+      </footprints>
+      <fields>
+        <field name="Reference">R</field>
+        <field name="Value">R</field>
+        <field name="Footprint"/>
+        <field name="Datasheet">~</field>
+        <field name="Description">Resistor</field>
+      </fields>
+      <pins>
+        <pin num="1" name="" type="passive"/>
+        <pin num="2" name="" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="Gateway" part="TJA1055T_3">
+      <docs>https://www.nxp.com/docs/en/data-sheet/TJA1055.pdf</docs>
+      <fields>
+        <field name="Reference">U</field>
+        <field name="Value">TJA1055T_3</field>
+        <field name="Footprint">Package_SO:SOIC-14_3.9x8.7mm_P1.27mm</field>
+        <field name="Datasheet">https://www.nxp.com/docs/en/data-sheet/TJA1055.pdf</field>
+        <field name="Description"/>
+      </fields>
+      <pins>
+        <pin num="1" name="INH" type="output"/>
+        <pin num="2" name="TXD" type="input"/>
+        <pin num="3" name="RXD" type="open_collector"/>
+        <pin num="4" name="ERR" type="open_collector"/>
+        <pin num="5" name="STB" type="input"/>
+        <pin num="6" name="EN" type="input"/>
+        <pin num="7" name="WAKE" type="input"/>
+        <pin num="8" name="RTH" type="passive"/>
+        <pin num="9" name="RTL" type="passive"/>
+        <pin num="10" name="VCC" type="power_in"/>
+        <pin num="11" name="CANH" type="bidirectional"/>
+        <pin num="12" name="CANL" type="bidirectional"/>
+        <pin num="13" name="GND" type="power_in"/>
+        <pin num="14" name="BAT" type="power_in"/>
+      </pins>
+    </libpart>
+    <libpart lib="Gateway" part="TPS3890_DSE">
+      <docs>https://www.ti.com/lit/ds/symlink/tps3890-q1.pdf</docs>
+      <fields>
+        <field name="Reference">U</field>
+        <field name="Value">TPS3890_DSE</field>
+        <field name="Footprint">Package_SON:WSON-6_1.5x1.5mm_P0.5mm</field>
+        <field name="Datasheet">https://www.ti.com/lit/ds/symlink/tps3890-q1.pdf</field>
+        <field name="Description"/>
+      </fields>
+      <pins>
+        <pin num="1" name="SENSE" type="input"/>
+        <pin num="2" name="GND" type="power_in"/>
+        <pin num="3" name="~{MR}" type="input"/>
+        <pin num="4" name="VDD" type="power_in"/>
+        <pin num="5" name="CT" type="passive"/>
+        <pin num="6" name="~{RESET}" type="open_collector"/>
+      </pins>
+    </libpart>
+    <libpart lib="Gateway" part="TXU0101QDCKRQ1">
+      <docs>https://www.ti.com/lit/ds/symlink/txu0101-q1.pdf</docs>
+      <fields>
+        <field name="Reference">U</field>
+        <field name="Value">TXU0101QDCKRQ1</field>
+        <field name="Footprint">Package_TO_SOT_SMD:SOT-363_SC-70-6</field>
+        <field name="Datasheet">https://www.ti.com/lit/ds/symlink/txu0101-q1.pdf</field>
+        <field name="Description"/>
+      </fields>
+      <pins>
+        <pin num="1" name="VCCA" type="power_in"/>
+        <pin num="2" name="A" type="input"/>
+        <pin num="3" name="GND" type="power_in"/>
+        <pin num="4" name="B" type="output"/>
+        <pin num="5" name="OE" type="input"/>
+        <pin num="6" name="VCCB" type="power_in"/>
+      </pins>
+    </libpart>
+    <libpart lib="Interface_CAN_LIN" part="TJA1042TK-3">
+      <description>High-Speed CAN Transceiver, separate VIO, standby mode, DFN-8-1EP</description>
+      <docs>http://www.nxp.com/docs/en/data-sheet/TJA1042.pdf</docs>
+      <footprints>
+        <fp>DFN*1EP*3x3mm*P0.65mm*</fp>
+        <fp>HVSON*</fp>
+      </footprints>
+      <fields>
+        <field name="Reference">U</field>
+        <field name="Value">TJA1042TK-3</field>
+        <field name="Footprint">Package_DFN_QFN:DFN-8-1EP_3x3mm_P0.65mm_EP1.55x2.4mm</field>
+        <field name="Datasheet">http://www.nxp.com/docs/en/data-sheet/TJA1042.pdf</field>
+        <field name="Description">High-Speed CAN Transceiver, separate VIO, standby mode, DFN-8-1EP</field>
+      </fields>
+      <pins>
+        <pin num="1" name="TXD" type="input"/>
+        <pin num="2" name="GND" type="power_in"/>
+        <pin num="3" name="VCC" type="power_in"/>
+        <pin num="4" name="RXD" type="output"/>
+        <pin num="5" name="VIO" type="power_in"/>
+        <pin num="6" name="CANL" type="bidirectional"/>
+        <pin num="7" name="CANH" type="bidirectional"/>
+        <pin num="8" name="STB" type="input"/>
+        <pin num="9" name="GND" type="power_in"/>
+      </pins>
+    </libpart>
+    <libpart lib="Jumper" part="SolderJumper_2_Open">
+      <description>Solder Jumper, 2-pole, open</description>
+      <docs>~</docs>
+      <footprints>
+        <fp>SolderJumper*Open*</fp>
+      </footprints>
+      <fields>
+        <field name="Reference">JP</field>
+        <field name="Value">SolderJumper_2_Open</field>
+        <field name="Footprint"/>
+        <field name="Datasheet">~</field>
+        <field name="Description">Solder Jumper, 2-pole, open</field>
+      </fields>
+      <pins>
+        <pin num="1" name="A" type="passive"/>
+        <pin num="2" name="B" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="MCU_ST_STM32G4" part="STM32G473CEUx">
+      <description>STMicroelectronics Arm Cortex-M4 MCU, 512KB flash, 128KB RAM, 170 MHz, 1.71-3.6V, 42 GPIO, UFQFPN48</description>
+      <docs>https://www.st.com/resource/en/datasheet/stm32g473ce.pdf</docs>
+      <footprints>
+        <fp>QFN*1EP*7x7mm*P0.5mm*</fp>
+      </footprints>
+      <fields>
+        <field name="Reference">U</field>
+        <field name="Value">STM32G473CEUx</field>
+        <field name="Footprint">Package_DFN_QFN:QFN-48-1EP_7x7mm_P0.5mm_EP5.6x5.6mm</field>
+        <field name="Datasheet">https://www.st.com/resource/en/datasheet/stm32g473ce.pdf</field>
+        <field name="Description">STMicroelectronics Arm Cortex-M4 MCU, 512KB flash, 128KB RAM, 170 MHz, 1.71-3.6V, 42 GPIO, UFQFPN48</field>
+      </fields>
+      <pins>
+        <pin num="1" name="VBAT" type="power_in"/>
+        <pin num="2" name="PC13" type="bidirectional"/>
+        <pin num="3" name="PC14" type="bidirectional"/>
+        <pin num="4" name="PC15" type="bidirectional"/>
+        <pin num="5" name="PF0" type="bidirectional"/>
+        <pin num="6" name="PF1" type="bidirectional"/>
+        <pin num="7" name="PG10" type="bidirectional"/>
+        <pin num="8" name="PA0" type="bidirectional"/>
+        <pin num="9" name="PA1" type="bidirectional"/>
+        <pin num="10" name="PA2" type="bidirectional"/>
+        <pin num="11" name="PA3" type="bidirectional"/>
+        <pin num="12" name="PA4" type="bidirectional"/>
+        <pin num="13" name="PA5" type="bidirectional"/>
+        <pin num="14" name="PA6" type="bidirectional"/>
+        <pin num="15" name="PA7" type="bidirectional"/>
+        <pin num="16" name="PC4" type="bidirectional"/>
+        <pin num="17" name="PB0" type="bidirectional"/>
+        <pin num="18" name="PB1" type="bidirectional"/>
+        <pin num="19" name="PB2" type="bidirectional"/>
+        <pin num="20" name="VREF+" type="input"/>
+        <pin num="21" name="VDDA" type="power_in"/>
+        <pin num="22" name="PB10" type="bidirectional"/>
+        <pin num="23" name="VDD" type="power_in"/>
+        <pin num="24" name="PB11" type="bidirectional"/>
+        <pin num="25" name="PB12" type="bidirectional"/>
+        <pin num="26" name="PB13" type="bidirectional"/>
+        <pin num="27" name="PB14" type="bidirectional"/>
+        <pin num="28" name="PB15" type="bidirectional"/>
+        <pin num="29" name="PC6" type="bidirectional"/>
+        <pin num="30" name="PA8" type="bidirectional"/>
+        <pin num="31" name="PA9" type="bidirectional"/>
+        <pin num="32" name="PA10" type="bidirectional"/>
+        <pin num="33" name="PA11" type="bidirectional"/>
+        <pin num="34" name="PA12" type="bidirectional"/>
+        <pin num="35" name="VDD" type="power_in"/>
+        <pin num="36" name="PA13" type="bidirectional"/>
+        <pin num="37" name="PA14" type="bidirectional"/>
+        <pin num="38" name="PA15" type="bidirectional"/>
+        <pin num="39" name="PC10" type="bidirectional"/>
+        <pin num="40" name="PC11" type="bidirectional"/>
+        <pin num="41" name="PB3" type="bidirectional"/>
+        <pin num="42" name="PB4" type="bidirectional"/>
+        <pin num="43" name="PB5" type="bidirectional"/>
+        <pin num="44" name="PB6" type="bidirectional"/>
+        <pin num="45" name="PB7" type="bidirectional"/>
+        <pin num="46" name="PB8" type="bidirectional"/>
+        <pin num="47" name="PB9" type="bidirectional"/>
+        <pin num="48" name="VDD" type="power_in"/>
+        <pin num="49" name="VSS" type="power_in"/>
+      </pins>
+    </libpart>
+    <libpart lib="Power_Protection" part="NUP2105L">
+      <description>Dual Line CAN Bus Protector, 24Vrwm</description>
+      <docs>https://www.onsemi.com/pub_link/Collateral/NUP2105L-D.PDF</docs>
+      <footprints>
+        <fp>SOT?23*</fp>
+      </footprints>
+      <fields>
+        <field name="Reference">D</field>
+        <field name="Value">NUP2105L</field>
+        <field name="Footprint">Package_TO_SOT_SMD:SOT-23</field>
+        <field name="Datasheet">https://www.onsemi.com/pub_link/Collateral/NUP2105L-D.PDF</field>
+        <field name="Description">Dual Line CAN Bus Protector, 24Vrwm</field>
+      </fields>
+      <pins>
+        <pin num="1" name="K" type="passive"/>
+        <pin num="2" name="K" type="passive"/>
+        <pin num="3" name="A" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="Switch" part="SW_DPDT_x2">
+      <description>Switch, dual pole double throw, separate symbols</description>
+      <docs>~</docs>
+      <footprints>
+        <fp>SW*DPDT*</fp>
+      </footprints>
+      <fields>
+        <field name="Reference">SW</field>
+        <field name="Value">SW_DPDT_x2</field>
+        <field name="Footprint"/>
+        <field name="Datasheet">~</field>
+        <field name="Description">Switch, dual pole double throw, separate symbols</field>
+      </fields>
+      <pins>
+        <pin num="1" name="A" type="passive"/>
+        <pin num="2" name="B" type="passive"/>
+        <pin num="3" name="C" type="passive"/>
+        <pin num="4" name="A" type="passive"/>
+        <pin num="5" name="B" type="passive"/>
+        <pin num="6" name="C" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="Switch" part="SW_Push">
+      <description>Push button switch, generic, two pins</description>
+      <docs>~</docs>
+      <fields>
+        <field name="Reference">SW</field>
+        <field name="Value">SW_Push</field>
+        <field name="Footprint"/>
+        <field name="Datasheet">~</field>
+        <field name="Description">Push button switch, generic, two pins</field>
+      </fields>
+      <pins>
+        <pin num="1" name="1" type="passive"/>
+        <pin num="2" name="2" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="Transistor_BJT" part="Q_NPN_BEC">
+      <description>NPN transistor, base/emitter/collector</description>
+      <docs>~</docs>
+      <fields>
+        <field name="Reference">Q</field>
+        <field name="Value">Q_NPN_BEC</field>
+        <field name="Footprint"/>
+        <field name="Datasheet">~</field>
+        <field name="Description">NPN transistor, base/emitter/collector</field>
+      </fields>
+      <pins>
+        <pin num="1" name="B" type="input"/>
+        <pin num="2" name="E" type="passive"/>
+        <pin num="3" name="C" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="Transistor_BJT" part="Q_PNP_BEC">
+      <description>PNP transistor, base/emitter/collector</description>
+      <docs>~</docs>
+      <fields>
+        <field name="Reference">Q</field>
+        <field name="Value">Q_PNP_BEC</field>
+        <field name="Footprint"/>
+        <field name="Datasheet">~</field>
+        <field name="Description">PNP transistor, base/emitter/collector</field>
+      </fields>
+      <pins>
+        <pin num="1" name="B" type="input"/>
+        <pin num="2" name="E" type="passive"/>
+        <pin num="3" name="C" type="passive"/>
+      </pins>
+    </libpart>
+  </libparts>
+  <libraries>
+    <library logical="74xGxx">
+      <uri>/usr/share/kicad/symbols//74xGxx.kicad_sym</uri>
+    </library>
+    <library logical="74xx">
+      <uri>/usr/share/kicad/symbols//74xx.kicad_sym</uri>
+    </library>
+    <library logical="Connector">
+      <uri>/usr/share/kicad/symbols//Connector.kicad_sym</uri>
+    </library>
+    <library logical="Connector_Generic">
+      <uri>/usr/share/kicad/symbols//Connector_Generic.kicad_sym</uri>
+    </library>
+    <library logical="Device">
+      <uri>/usr/share/kicad/symbols//Device.kicad_sym</uri>
+    </library>
+    <library logical="Gateway">
+      <uri>/workspace/scratch/b6f1143ef185/work/revz/release/Gateway_Addon/../Library/Gateway.kicad_sym</uri>
+    </library>
+    <library logical="Interface_CAN_LIN">
+      <uri>/usr/share/kicad/symbols//Interface_CAN_LIN.kicad_sym</uri>
+    </library>
+    <library logical="Jumper">
+      <uri>/usr/share/kicad/symbols//Jumper.kicad_sym</uri>
+    </library>
+    <library logical="MCU_ST_STM32G4">
+      <uri>/usr/share/kicad/symbols//MCU_ST_STM32G4.kicad_sym</uri>
+    </library>
+    <library logical="Power_Protection">
+      <uri>/usr/share/kicad/symbols//Power_Protection.kicad_sym</uri>
+    </library>
+    <library logical="Switch">
+      <uri>/usr/share/kicad/symbols//Switch.kicad_sym</uri>
+    </library>
+    <library logical="Transistor_BJT">
+      <uri>/usr/share/kicad/symbols//Transistor_BJT.kicad_sym</uri>
+    </library>
+  </libraries>
+  <nets>
+    <net code="1" name="/Add-on / FT independent sleep-mode control/FT_EN_NPN_B" class="Default">
+      <node ref="Q204" pin="1" pinfunction="B" pintype="input"/>
+      <node ref="R223" pin="2" pintype="passive"/>
+      <node ref="R224" pin="1" pintype="passive"/>
+    </net>
+    <net code="2" name="/Add-on / FT independent sleep-mode control/FT_EN_NPN_C" class="Default">
+      <node ref="Q204" pin="3" pinfunction="C" pintype="passive"/>
+      <node ref="R222" pin="2" pintype="passive"/>
+    </net>
+    <net code="3" name="/Add-on / FT independent sleep-mode control/FT_EN_PNP_B" class="Default">
+      <node ref="Q203" pin="1" pinfunction="B" pintype="input"/>
+      <node ref="R221" pin="2" pintype="passive"/>
+      <node ref="R222" pin="1" pintype="passive"/>
+    </net>
+    <net code="4" name="/Add-on / TX arm and hardware latch/FT_TX_ARMED_REQ" class="Default">
+      <node ref="JP203" pin="2" pinfunction="B" pintype="passive"/>
+      <node ref="R251" pin="1" pintype="passive"/>
+      <node ref="U214" pin="2" pinfunction="D" pintype="input"/>
+    </net>
+    <net code="5" name="/Add-on / TX arm and hardware latch/HS1_TX_ARMED_REQ" class="Default">
+      <node ref="JP201" pin="2" pinfunction="B" pintype="passive"/>
+      <node ref="R249" pin="1" pintype="passive"/>
+      <node ref="U213" pin="2" pinfunction="D" pintype="input"/>
+    </net>
+    <net code="6" name="/Add-on / TX arm and hardware latch/HS2_TX_ARMED_REQ" class="Default">
+      <node ref="JP202" pin="2" pinfunction="B" pintype="passive"/>
+      <node ref="R250" pin="1" pintype="passive"/>
+      <node ref="U213" pin="12" pinfunction="D" pintype="input"/>
+    </net>
+    <net code="7" name="/Add-on / TX gates and voltage supervisors/TX_CT1" class="Default">
+      <node ref="C227" pin="1" pintype="passive"/>
+      <node ref="U211" pin="5" pinfunction="CT" pintype="passive"/>
+    </net>
+    <net code="8" name="/Add-on / TX gates and voltage supervisors/TX_CT2" class="Default">
+      <node ref="C229" pin="1" pintype="passive"/>
+      <node ref="U212" pin="5" pinfunction="CT" pintype="passive"/>
+    </net>
+    <net code="9" name="/Add-on / TX gates and voltage supervisors/TX_SENSE3" class="Default">
+      <node ref="R254" pin="2" pintype="passive"/>
+      <node ref="R255" pin="1" pintype="passive"/>
+      <node ref="U211" pin="1" pinfunction="SENSE" pintype="input"/>
+    </net>
+    <net code="10" name="/Add-on / TX gates and voltage supervisors/TX_SENSE5" class="Default">
+      <node ref="R246" pin="2" pintype="passive"/>
+      <node ref="R247" pin="1" pintype="passive"/>
+      <node ref="U212" pin="1" pinfunction="SENSE" pintype="input"/>
+    </net>
+    <net code="11" name="/Add-on / dual HS and fault-tolerant PHY/FT_ERR_5V" class="Default">
+      <node ref="R220" pin="2" pintype="passive"/>
+      <node ref="U203" pin="4" pinfunction="ERR" pintype="open_collector"/>
+      <node ref="U204" pin="3" pintype="input"/>
+    </net>
+    <net code="12" name="/Add-on / dual HS and fault-tolerant PHY/FT_NPN_B" class="Default">
+      <node ref="Q202" pin="1" pinfunction="B" pintype="input"/>
+      <node ref="R216" pin="2" pintype="passive"/>
+      <node ref="R217" pin="1" pintype="passive"/>
+    </net>
+    <net code="13" name="/Add-on / dual HS and fault-tolerant PHY/FT_NPN_C" class="Default">
+      <node ref="Q202" pin="3" pinfunction="C" pintype="passive"/>
+      <node ref="R215" pin="2" pintype="passive"/>
+    </net>
+    <net code="14" name="/Add-on / dual HS and fault-tolerant PHY/FT_PNP_B" class="Default">
+      <node ref="Q201" pin="1" pinfunction="B" pintype="input"/>
+      <node ref="R214" pin="2" pintype="passive"/>
+      <node ref="R215" pin="1" pintype="passive"/>
+    </net>
+    <net code="15" name="/Add-on / dual HS and fault-tolerant PHY/FT_RTH" class="Default">
+      <node ref="R211" pin="2" pintype="passive"/>
+      <node ref="U203" pin="8" pinfunction="RTH" pintype="passive"/>
+    </net>
+    <net code="16" name="/Add-on / dual HS and fault-tolerant PHY/FT_RTL" class="Default">
+      <node ref="R212" pin="2" pintype="passive"/>
+      <node ref="U203" pin="9" pinfunction="RTL" pintype="passive"/>
+    </net>
+    <net code="17" name="/Add-on / dual HS and fault-tolerant PHY/FT_RX_5V" class="Default">
+      <node ref="R219" pin="2" pintype="passive"/>
+      <node ref="U203" pin="3" pinfunction="RXD" pintype="open_collector"/>
+      <node ref="U204" pin="1" pintype="input"/>
+    </net>
+    <net code="18" name="/Add-on / dual HS and fault-tolerant PHY/FT_STB_5V" class="Default">
+      <node ref="Q201" pin="3" pinfunction="C" pintype="passive"/>
+      <node ref="R218" pin="1" pintype="passive"/>
+      <node ref="U203" pin="5" pinfunction="STB" pintype="input"/>
+    </net>
+    <net code="19" name="/Add-on / dual HS and fault-tolerant PHY/FT_VBAT" class="Default">
+      <node ref="C214" pin="1" pintype="passive"/>
+      <node ref="R213" pin="2" pintype="passive"/>
+      <node ref="U203" pin="14" pinfunction="BAT" pintype="power_in"/>
+      <node ref="U203" pin="7" pinfunction="WAKE" pintype="input"/>
+    </net>
+    <net code="20" name="/BOOT0" class="Default">
+      <node ref="J202" pin="6" pinfunction="Pin_6" pintype="passive"/>
+      <node ref="R202" pin="1" pintype="passive"/>
+      <node ref="U201" pin="46" pinfunction="PB8" pintype="bidirectional"/>
+    </net>
+    <net code="21" name="/FT_PRESENT_N" class="Default">
+      <node ref="R225" pin="1" pintype="passive"/>
+      <node ref="U201" pin="2" pinfunction="PC13" pintype="bidirectional"/>
+    </net>
+    <net code="22" name="/HS2 / internal manual termination DIP/TERM_A" class="Default">
+      <node ref="R260" pin="1" pintype="passive"/>
+      <node ref="SW202" pin="3" pinfunction="C" pintype="passive"/>
+    </net>
+    <net code="23" name="/HS2 / internal manual termination DIP/TERM_A_MID" class="Default">
+      <node ref="R260" pin="2" pintype="passive"/>
+      <node ref="R261" pin="1" pintype="passive"/>
+    </net>
+    <net code="24" name="/HS2 / internal manual termination DIP/TERM_A_TAIL" class="Default">
+      <node ref="R261" pin="2" pintype="passive"/>
+      <node ref="R264" pin="1" pintype="passive"/>
+    </net>
+    <net code="25" name="/HS2 / internal manual termination DIP/TERM_B" class="Default">
+      <node ref="R262" pin="1" pintype="passive"/>
+      <node ref="SW202" pin="6" pinfunction="C" pintype="passive"/>
+    </net>
+    <net code="26" name="/HS2 / internal manual termination DIP/TERM_B_MID" class="Default">
+      <node ref="R262" pin="2" pintype="passive"/>
+      <node ref="R263" pin="1" pintype="passive"/>
+    </net>
+    <net code="27" name="/HS2 / internal manual termination DIP/TERM_B_TAIL" class="Default">
+      <node ref="R263" pin="2" pintype="passive"/>
+      <node ref="R265" pin="1" pintype="passive"/>
+    </net>
+    <net code="28" name="/HSE_IN" class="Default">
+      <node ref="C202" pin="1" pintype="passive"/>
+      <node ref="U201" pin="5" pinfunction="PF0" pintype="bidirectional"/>
+      <node ref="Y201" pin="1" pinfunction="1" pintype="passive"/>
+    </net>
+    <net code="29" name="/HSE_OUT" class="Default">
+      <node ref="C203" pin="1" pintype="passive"/>
+      <node ref="U201" pin="6" pinfunction="PF1" pintype="bidirectional"/>
+      <node ref="Y201" pin="3" pinfunction="3" pintype="passive"/>
+    </net>
+    <net code="30" name="/HS_PRESENT_N" class="Default">
+      <node ref="R226" pin="1" pintype="passive"/>
+      <node ref="U201" pin="47" pinfunction="PB9" pintype="bidirectional"/>
+    </net>
+    <net code="31" name="/LSE_IN" class="Default">
+      <node ref="C234" pin="1" pintype="passive"/>
+      <node ref="U201" pin="3" pinfunction="PC14" pintype="bidirectional"/>
+      <node ref="Y202" pin="1" pinfunction="1" pintype="passive"/>
+    </net>
+    <net code="32" name="/LSE_OUT" class="Default">
+      <node ref="C235" pin="1" pintype="passive"/>
+      <node ref="U201" pin="4" pinfunction="PC15" pintype="bidirectional"/>
+      <node ref="Y202" pin="2" pinfunction="2" pintype="passive"/>
+    </net>
+    <net code="33" name="/MOD_CTS_N" class="Default">
+      <node ref="J201" pin="10" pinfunction="Pin_10" pintype="passive"/>
+      <node ref="U201" pin="8" pinfunction="PA0" pintype="bidirectional"/>
+    </net>
+    <net code="34" name="/MOD_RTS_N" class="Default">
+      <node ref="J201" pin="9" pinfunction="Pin_9" pintype="passive"/>
+      <node ref="U201" pin="9" pinfunction="PA1" pintype="bidirectional"/>
+    </net>
+    <net code="35" name="/MOD_RXD" class="Default">
+      <node ref="J201" pin="8" pinfunction="Pin_8" pintype="passive"/>
+      <node ref="U201" pin="11" pinfunction="PA3" pintype="bidirectional"/>
+    </net>
+    <net code="36" name="/MOD_TXD" class="Default">
+      <node ref="J201" pin="7" pinfunction="Pin_7" pintype="passive"/>
+      <node ref="U201" pin="10" pinfunction="PA2" pintype="bidirectional"/>
+    </net>
+    <net code="37" name="/SW201_CONTACT" class="Default">
+      <node ref="R253" pin="2" pintype="passive"/>
+      <node ref="SW201" pin="1" pinfunction="1" pintype="passive"/>
+    </net>
+    <net code="38" name="/SWCLK" class="Default">
+      <node ref="J202" pin="4" pinfunction="Pin_4" pintype="passive"/>
+      <node ref="U201" pin="37" pinfunction="PA14" pintype="bidirectional"/>
+    </net>
+    <net code="39" name="/SWDIO" class="Default">
+      <node ref="J202" pin="3" pinfunction="Pin_3" pintype="passive"/>
+      <node ref="U201" pin="36" pinfunction="PA13" pintype="bidirectional"/>
+    </net>
+    <net code="40" name="/VDDA_REF" class="Default">
+      <node ref="C204" pin="1" pintype="passive"/>
+      <node ref="C205" pin="1" pintype="passive"/>
+      <node ref="R203" pin="2" pintype="passive"/>
+      <node ref="U201" pin="20" pinfunction="VREF+" pintype="input"/>
+      <node ref="U201" pin="21" pinfunction="VDDA" pintype="power_in"/>
+    </net>
+    <net code="41" name="3V3_SYS" class="Default">
+      <node ref="C206" pin="1" pintype="passive"/>
+      <node ref="C207" pin="1" pintype="passive"/>
+      <node ref="C208" pin="1" pintype="passive"/>
+      <node ref="C209" pin="1" pintype="passive"/>
+      <node ref="C212" pin="1" pintype="passive"/>
+      <node ref="C216" pin="1" pintype="passive"/>
+      <node ref="C220" pin="1" pintype="passive"/>
+      <node ref="C221" pin="1" pintype="passive"/>
+      <node ref="C222" pin="1" pintype="passive"/>
+      <node ref="C223" pin="1" pintype="passive"/>
+      <node ref="C224" pin="1" pintype="passive"/>
+      <node ref="C226" pin="1" pintype="passive"/>
+      <node ref="C228" pin="1" pintype="passive"/>
+      <node ref="C230" pin="1" pintype="passive"/>
+      <node ref="C231" pin="1" pintype="passive"/>
+      <node ref="C233" pin="1" pintype="passive"/>
+      <node ref="J201" pin="3" pinfunction="Pin_3" pintype="passive"/>
+      <node ref="J201" pin="4" pinfunction="Pin_4" pintype="passive"/>
+      <node ref="J202" pin="2" pinfunction="Pin_2" pintype="passive"/>
+      <node ref="R201" pin="1" pintype="passive"/>
+      <node ref="R203" pin="1" pintype="passive"/>
+      <node ref="R204" pin="1" pintype="passive"/>
+      <node ref="R205" pin="1" pintype="passive"/>
+      <node ref="R206" pin="1" pintype="passive"/>
+      <node ref="R207" pin="1" pintype="passive"/>
+      <node ref="R240" pin="1" pintype="passive"/>
+      <node ref="R241" pin="1" pintype="passive"/>
+      <node ref="R242" pin="1" pintype="passive"/>
+      <node ref="R248" pin="1" pintype="passive"/>
+      <node ref="R254" pin="1" pintype="passive"/>
+      <node ref="U201" pin="1" pinfunction="VBAT" pintype="power_in"/>
+      <node ref="U201" pin="23" pinfunction="VDD" pintype="power_in"/>
+      <node ref="U201" pin="35" pinfunction="VDD" pintype="power_in"/>
+      <node ref="U201" pin="48" pinfunction="VDD" pintype="power_in"/>
+      <node ref="U202" pin="5" pinfunction="VIO" pintype="power_in"/>
+      <node ref="U204" pin="5" pinfunction="VCC" pintype="power_in"/>
+      <node ref="U208" pin="1" pinfunction="VCCA" pintype="power_in"/>
+      <node ref="U208" pin="6" pinfunction="VCCB" pintype="power_in"/>
+      <node ref="U209" pin="1" pinfunction="VCCA" pintype="power_in"/>
+      <node ref="U209" pin="6" pinfunction="VCCB" pintype="power_in"/>
+      <node ref="U210" pin="1" pinfunction="VCCA" pintype="power_in"/>
+      <node ref="U211" pin="4" pinfunction="VDD" pintype="power_in"/>
+      <node ref="U212" pin="3" pinfunction="~{MR}" pintype="input"/>
+      <node ref="U212" pin="4" pinfunction="VDD" pintype="power_in"/>
+      <node ref="U213" pin="10" pinfunction="~{S}" pintype="input"/>
+      <node ref="U213" pin="14" pinfunction="VCC" pintype="power_in"/>
+      <node ref="U213" pin="4" pinfunction="~{S}" pintype="input"/>
+      <node ref="U214" pin="10" pinfunction="~{S}" pintype="input"/>
+      <node ref="U214" pin="14" pinfunction="VCC" pintype="power_in"/>
+      <node ref="U214" pin="4" pinfunction="~{S}" pintype="input"/>
+      <node ref="U215" pin="5" pinfunction="VIO" pintype="power_in"/>
+    </net>
+    <net code="42" name="5V_CAN" class="Default">
+      <node ref="C210" pin="1" pintype="passive"/>
+      <node ref="C211" pin="1" pintype="passive"/>
+      <node ref="C215" pin="1" pintype="passive"/>
+      <node ref="C225" pin="1" pintype="passive"/>
+      <node ref="C232" pin="1" pintype="passive"/>
+      <node ref="J201" pin="1" pinfunction="Pin_1" pintype="passive"/>
+      <node ref="J201" pin="2" pinfunction="Pin_2" pintype="passive"/>
+      <node ref="Q201" pin="2" pinfunction="E" pintype="passive"/>
+      <node ref="Q203" pin="2" pinfunction="E" pintype="passive"/>
+      <node ref="R210" pin="1" pintype="passive"/>
+      <node ref="R214" pin="1" pintype="passive"/>
+      <node ref="R219" pin="1" pintype="passive"/>
+      <node ref="R220" pin="1" pintype="passive"/>
+      <node ref="R221" pin="1" pintype="passive"/>
+      <node ref="R246" pin="1" pintype="passive"/>
+      <node ref="U202" pin="3" pinfunction="VCC" pintype="power_in"/>
+      <node ref="U203" pin="10" pinfunction="VCC" pintype="power_in"/>
+      <node ref="U210" pin="6" pinfunction="VCCB" pintype="power_in"/>
+      <node ref="U215" pin="3" pinfunction="VCC" pintype="power_in"/>
+    </net>
+    <net code="43" name="FT_BAT_AON" class="Default">
+      <node ref="J201" pin="19" pinfunction="Pin_19" pintype="passive"/>
+      <node ref="R213" pin="1" pintype="passive"/>
+    </net>
+    <net code="44" name="FT_EN_5V" class="Default">
+      <node ref="Q203" pin="3" pinfunction="C" pintype="passive"/>
+      <node ref="R227" pin="1" pintype="passive"/>
+      <node ref="U203" pin="6" pinfunction="EN" pintype="input"/>
+    </net>
+    <net code="45" name="FT_EN_CTL" class="Default">
+      <node ref="R223" pin="1" pintype="passive"/>
+      <node ref="U201" pin="30" pinfunction="PA8" pintype="bidirectional"/>
+    </net>
+    <net code="46" name="FT_ERR_N" class="Default">
+      <node ref="U201" pin="15" pinfunction="PA7" pintype="bidirectional"/>
+      <node ref="U204" pin="4" pintype="output"/>
+    </net>
+    <net code="47" name="FT_H" class="Default">
+      <node ref="D203" pin="1" pinfunction="K" pintype="passive"/>
+      <node ref="J203" pin="6" pinfunction="Pin_6" pintype="passive"/>
+      <node ref="R211" pin="1" pintype="passive"/>
+      <node ref="R232" pin="1" pintype="passive"/>
+      <node ref="U203" pin="11" pinfunction="CANH" pintype="bidirectional"/>
+    </net>
+    <net code="48" name="FT_INH" class="Default">
+      <node ref="J201" pin="12" pinfunction="Pin_12" pintype="passive"/>
+      <node ref="U203" pin="1" pinfunction="INH" pintype="output"/>
+    </net>
+    <net code="49" name="FT_L" class="Default">
+      <node ref="D203" pin="2" pinfunction="K" pintype="passive"/>
+      <node ref="J203" pin="7" pinfunction="Pin_7" pintype="passive"/>
+      <node ref="R212" pin="1" pintype="passive"/>
+      <node ref="R233" pin="1" pintype="passive"/>
+      <node ref="U203" pin="12" pinfunction="CANL" pintype="bidirectional"/>
+    </net>
+    <net code="50" name="FT_RXD" class="Default">
+      <node ref="U201" pin="24" pinfunction="PB11" pintype="bidirectional"/>
+      <node ref="U204" pin="6" pintype="output"/>
+    </net>
+    <net code="51" name="FT_STB_CTL" class="Default">
+      <node ref="R216" pin="1" pintype="passive"/>
+      <node ref="U201" pin="14" pinfunction="PA6" pintype="bidirectional"/>
+    </net>
+    <net code="52" name="FT_TX_MCU" class="Default">
+      <node ref="R242" pin="2" pintype="passive"/>
+      <node ref="U201" pin="22" pinfunction="PB10" pintype="bidirectional"/>
+      <node ref="U210" pin="2" pinfunction="A" pintype="input"/>
+    </net>
+    <net code="53" name="FT_TX_OE" class="Default">
+      <node ref="R245" pin="1" pintype="passive"/>
+      <node ref="U201" pin="28" pinfunction="PB15" pintype="bidirectional"/>
+      <node ref="U210" pin="5" pinfunction="OE" pintype="input"/>
+      <node ref="U214" pin="5" pinfunction="Q" pintype="output"/>
+    </net>
+    <net code="54" name="FT_TX_PHY" class="Default">
+      <node ref="R210" pin="2" pintype="passive"/>
+      <node ref="U203" pin="2" pinfunction="TXD" pintype="input"/>
+      <node ref="U210" pin="4" pinfunction="B" pintype="output"/>
+    </net>
+    <net code="55" name="FT_TX_REQ" class="Default">
+      <node ref="JP203" pin="1" pinfunction="A" pintype="passive"/>
+      <node ref="U201" pin="19" pinfunction="PB2" pintype="bidirectional"/>
+    </net>
+    <net code="56" name="GND" class="Default">
+      <node ref="C201" pin="2" pintype="passive"/>
+      <node ref="C202" pin="2" pintype="passive"/>
+      <node ref="C203" pin="2" pintype="passive"/>
+      <node ref="C204" pin="2" pintype="passive"/>
+      <node ref="C205" pin="2" pintype="passive"/>
+      <node ref="C206" pin="2" pintype="passive"/>
+      <node ref="C207" pin="2" pintype="passive"/>
+      <node ref="C208" pin="2" pintype="passive"/>
+      <node ref="C209" pin="2" pintype="passive"/>
+      <node ref="C210" pin="2" pintype="passive"/>
+      <node ref="C211" pin="2" pintype="passive"/>
+      <node ref="C212" pin="2" pintype="passive"/>
+      <node ref="C214" pin="2" pintype="passive"/>
+      <node ref="C215" pin="2" pintype="passive"/>
+      <node ref="C216" pin="2" pintype="passive"/>
+      <node ref="C220" pin="2" pintype="passive"/>
+      <node ref="C221" pin="2" pintype="passive"/>
+      <node ref="C222" pin="2" pintype="passive"/>
+      <node ref="C223" pin="2" pintype="passive"/>
+      <node ref="C224" pin="2" pintype="passive"/>
+      <node ref="C225" pin="2" pintype="passive"/>
+      <node ref="C226" pin="2" pintype="passive"/>
+      <node ref="C227" pin="2" pintype="passive"/>
+      <node ref="C228" pin="2" pintype="passive"/>
+      <node ref="C229" pin="2" pintype="passive"/>
+      <node ref="C230" pin="2" pintype="passive"/>
+      <node ref="C231" pin="2" pintype="passive"/>
+      <node ref="C232" pin="2" pintype="passive"/>
+      <node ref="C233" pin="2" pintype="passive"/>
+      <node ref="C234" pin="2" pintype="passive"/>
+      <node ref="C235" pin="2" pintype="passive"/>
+      <node ref="D201" pin="3" pinfunction="A" pintype="passive"/>
+      <node ref="D202" pin="3" pinfunction="A" pintype="passive"/>
+      <node ref="D203" pin="3" pinfunction="A" pintype="passive"/>
+      <node ref="J201" pin="20" pinfunction="Pin_20" pintype="passive"/>
+      <node ref="J201" pin="5" pinfunction="Pin_5" pintype="passive"/>
+      <node ref="J201" pin="6" pinfunction="Pin_6" pintype="passive"/>
+      <node ref="J202" pin="1" pinfunction="Pin_1" pintype="passive"/>
+      <node ref="J203" pin="1" pinfunction="Pin_1" pintype="passive"/>
+      <node ref="Q202" pin="2" pinfunction="E" pintype="passive"/>
+      <node ref="Q204" pin="2" pinfunction="E" pintype="passive"/>
+      <node ref="R202" pin="2" pintype="passive"/>
+      <node ref="R217" pin="2" pintype="passive"/>
+      <node ref="R218" pin="2" pintype="passive"/>
+      <node ref="R224" pin="2" pintype="passive"/>
+      <node ref="R225" pin="2" pintype="passive"/>
+      <node ref="R226" pin="2" pintype="passive"/>
+      <node ref="R227" pin="2" pintype="passive"/>
+      <node ref="R243" pin="2" pintype="passive"/>
+      <node ref="R244" pin="2" pintype="passive"/>
+      <node ref="R245" pin="2" pintype="passive"/>
+      <node ref="R247" pin="2" pintype="passive"/>
+      <node ref="R249" pin="2" pintype="passive"/>
+      <node ref="R250" pin="2" pintype="passive"/>
+      <node ref="R251" pin="2" pintype="passive"/>
+      <node ref="R252" pin="2" pintype="passive"/>
+      <node ref="R255" pin="2" pintype="passive"/>
+      <node ref="SW201" pin="2" pinfunction="2" pintype="passive"/>
+      <node ref="U201" pin="49" pinfunction="VSS" pintype="power_in"/>
+      <node ref="U202" pin="2" pinfunction="GND" pintype="power_in"/>
+      <node ref="U202" pin="9" pinfunction="GND" pintype="power_in"/>
+      <node ref="U203" pin="13" pinfunction="GND" pintype="power_in"/>
+      <node ref="U204" pin="2" pinfunction="GND" pintype="power_in"/>
+      <node ref="U208" pin="3" pinfunction="GND" pintype="power_in"/>
+      <node ref="U209" pin="3" pinfunction="GND" pintype="power_in"/>
+      <node ref="U210" pin="3" pinfunction="GND" pintype="power_in"/>
+      <node ref="U211" pin="2" pinfunction="GND" pintype="power_in"/>
+      <node ref="U212" pin="2" pinfunction="GND" pintype="power_in"/>
+      <node ref="U213" pin="7" pinfunction="GND" pintype="power_in"/>
+      <node ref="U214" pin="11" pinfunction="C" pintype="input"/>
+      <node ref="U214" pin="12" pinfunction="D" pintype="input"/>
+      <node ref="U214" pin="13" pinfunction="~{R}" pintype="input"/>
+      <node ref="U214" pin="7" pinfunction="GND" pintype="power_in"/>
+      <node ref="U215" pin="2" pinfunction="GND" pintype="power_in"/>
+      <node ref="U215" pin="9" pinfunction="GND" pintype="power_in"/>
+      <node ref="Y201" pin="2" pinfunction="2" pintype="passive"/>
+      <node ref="Y201" pin="4" pinfunction="4" pintype="passive"/>
+    </net>
+    <net code="57" name="HS1_H" class="Default">
+      <node ref="D201" pin="1" pinfunction="K" pintype="passive"/>
+      <node ref="J203" pin="2" pinfunction="Pin_2" pintype="passive"/>
+      <node ref="R228" pin="1" pintype="passive"/>
+      <node ref="U202" pin="7" pinfunction="CANH" pintype="bidirectional"/>
+    </net>
+    <net code="58" name="HS1_L" class="Default">
+      <node ref="D201" pin="2" pinfunction="K" pintype="passive"/>
+      <node ref="J203" pin="3" pinfunction="Pin_3" pintype="passive"/>
+      <node ref="R229" pin="1" pintype="passive"/>
+      <node ref="U202" pin="6" pinfunction="CANL" pintype="bidirectional"/>
+    </net>
+    <net code="59" name="HS1_RXD" class="Default">
+      <node ref="U201" pin="33" pinfunction="PA11" pintype="bidirectional"/>
+      <node ref="U202" pin="4" pinfunction="RXD" pintype="output"/>
+    </net>
+    <net code="60" name="HS1_STB" class="Default">
+      <node ref="R205" pin="2" pintype="passive"/>
+      <node ref="U201" pin="12" pinfunction="PA4" pintype="bidirectional"/>
+      <node ref="U202" pin="8" pinfunction="STB" pintype="input"/>
+    </net>
+    <net code="61" name="HS1_TX_MCU" class="Default">
+      <node ref="R240" pin="2" pintype="passive"/>
+      <node ref="U201" pin="34" pinfunction="PA12" pintype="bidirectional"/>
+      <node ref="U208" pin="2" pinfunction="A" pintype="input"/>
+    </net>
+    <net code="62" name="HS1_TX_OE" class="Default">
+      <node ref="R243" pin="1" pintype="passive"/>
+      <node ref="U201" pin="26" pinfunction="PB13" pintype="bidirectional"/>
+      <node ref="U208" pin="5" pinfunction="OE" pintype="input"/>
+      <node ref="U213" pin="5" pinfunction="Q" pintype="output"/>
+    </net>
+    <net code="63" name="HS1_TX_PHY" class="Default">
+      <node ref="R204" pin="2" pintype="passive"/>
+      <node ref="U202" pin="1" pinfunction="TXD" pintype="input"/>
+      <node ref="U208" pin="4" pinfunction="B" pintype="output"/>
+    </net>
+    <net code="64" name="HS1_TX_REQ" class="Default">
+      <node ref="JP201" pin="1" pinfunction="A" pintype="passive"/>
+      <node ref="U201" pin="17" pinfunction="PB0" pintype="bidirectional"/>
+    </net>
+    <net code="65" name="HS2_H" class="Default">
+      <node ref="D202" pin="1" pinfunction="K" pintype="passive"/>
+      <node ref="J203" pin="4" pinfunction="Pin_4" pintype="passive"/>
+      <node ref="R230" pin="1" pintype="passive"/>
+      <node ref="SW202" pin="2" pinfunction="B" pintype="passive"/>
+      <node ref="SW202" pin="5" pinfunction="B" pintype="passive"/>
+      <node ref="U215" pin="7" pinfunction="CANH" pintype="bidirectional"/>
+    </net>
+    <net code="66" name="HS2_L" class="Default">
+      <node ref="D202" pin="2" pinfunction="K" pintype="passive"/>
+      <node ref="J203" pin="5" pinfunction="Pin_5" pintype="passive"/>
+      <node ref="R231" pin="1" pintype="passive"/>
+      <node ref="R264" pin="2" pintype="passive"/>
+      <node ref="R265" pin="2" pintype="passive"/>
+      <node ref="U215" pin="6" pinfunction="CANL" pintype="bidirectional"/>
+    </net>
+    <net code="67" name="HS2_RXD" class="Default">
+      <node ref="U201" pin="43" pinfunction="PB5" pintype="bidirectional"/>
+      <node ref="U215" pin="4" pinfunction="RXD" pintype="output"/>
+    </net>
+    <net code="68" name="HS2_STB" class="Default">
+      <node ref="R207" pin="2" pintype="passive"/>
+      <node ref="U201" pin="13" pinfunction="PA5" pintype="bidirectional"/>
+      <node ref="U215" pin="8" pinfunction="STB" pintype="input"/>
+    </net>
+    <net code="69" name="HS2_TX_MCU" class="Default">
+      <node ref="R241" pin="2" pintype="passive"/>
+      <node ref="U201" pin="44" pinfunction="PB6" pintype="bidirectional"/>
+      <node ref="U209" pin="2" pinfunction="A" pintype="input"/>
+    </net>
+    <net code="70" name="HS2_TX_OE" class="Default">
+      <node ref="R244" pin="1" pintype="passive"/>
+      <node ref="U201" pin="27" pinfunction="PB14" pintype="bidirectional"/>
+      <node ref="U209" pin="5" pinfunction="OE" pintype="input"/>
+      <node ref="U213" pin="9" pinfunction="Q" pintype="output"/>
+    </net>
+    <net code="71" name="HS2_TX_PHY" class="Default">
+      <node ref="R206" pin="2" pintype="passive"/>
+      <node ref="U209" pin="4" pinfunction="B" pintype="output"/>
+      <node ref="U215" pin="1" pinfunction="TXD" pintype="input"/>
+    </net>
+    <net code="72" name="HS2_TX_REQ" class="Default">
+      <node ref="JP202" pin="1" pinfunction="A" pintype="passive"/>
+      <node ref="U201" pin="18" pinfunction="PB1" pintype="bidirectional"/>
+    </net>
+    <net code="73" name="LEG_FT_H" class="CAN">
+      <node ref="J201" pin="17" pinfunction="Pin_17" pintype="passive"/>
+      <node ref="R232" pin="2" pintype="passive"/>
+    </net>
+    <net code="74" name="LEG_FT_L" class="CAN">
+      <node ref="J201" pin="18" pinfunction="Pin_18" pintype="passive"/>
+      <node ref="R233" pin="2" pintype="passive"/>
+    </net>
+    <net code="75" name="LEG_HS1_H" class="CAN">
+      <node ref="J201" pin="13" pinfunction="Pin_13" pintype="passive"/>
+      <node ref="R228" pin="2" pintype="passive"/>
+    </net>
+    <net code="76" name="LEG_HS1_L" class="CAN">
+      <node ref="J201" pin="14" pinfunction="Pin_14" pintype="passive"/>
+      <node ref="R229" pin="2" pintype="passive"/>
+    </net>
+    <net code="77" name="LEG_HS2_H" class="CAN">
+      <node ref="J201" pin="15" pinfunction="Pin_15" pintype="passive"/>
+      <node ref="R230" pin="2" pintype="passive"/>
+    </net>
+    <net code="78" name="LEG_HS2_L" class="CAN">
+      <node ref="J201" pin="16" pinfunction="Pin_16" pintype="passive"/>
+      <node ref="R231" pin="2" pintype="passive"/>
+    </net>
+    <net code="79" name="MCU_NRST" class="Default">
+      <node ref="C201" pin="1" pintype="passive"/>
+      <node ref="J201" pin="11" pinfunction="Pin_11" pintype="passive"/>
+      <node ref="J202" pin="5" pinfunction="Pin_5" pintype="passive"/>
+      <node ref="R201" pin="2" pintype="passive"/>
+      <node ref="R253" pin="1" pintype="passive"/>
+      <node ref="U201" pin="7" pinfunction="PG10" pintype="bidirectional"/>
+      <node ref="U211" pin="3" pinfunction="~{MR}" pintype="input"/>
+    </net>
+    <net code="80" name="TX_COMMIT" class="Default">
+      <node ref="R252" pin="1" pintype="passive"/>
+      <node ref="U201" pin="29" pinfunction="PC6" pintype="bidirectional"/>
+      <node ref="U213" pin="11" pinfunction="C" pintype="input"/>
+      <node ref="U213" pin="3" pinfunction="C" pintype="input"/>
+      <node ref="U214" pin="3" pinfunction="C" pintype="input"/>
+    </net>
+    <net code="81" name="TX_READY_NCLR" class="Default">
+      <node ref="R248" pin="2" pintype="passive"/>
+      <node ref="TP201" pin="1" pinfunction="1" pintype="passive"/>
+      <node ref="U201" pin="25" pinfunction="PB12" pintype="bidirectional"/>
+      <node ref="U211" pin="6" pinfunction="~{RESET}" pintype="open_collector"/>
+      <node ref="U212" pin="6" pinfunction="~{RESET}" pintype="open_collector"/>
+      <node ref="U213" pin="1" pinfunction="~{R}" pintype="input"/>
+      <node ref="U213" pin="13" pinfunction="~{R}" pintype="input"/>
+      <node ref="U214" pin="1" pinfunction="~{R}" pintype="input"/>
+    </net>
+    <net code="82" name="unconnected-(SW202A-A-Pad1)" class="Default">
+      <node ref="SW202" pin="1" pinfunction="A" pintype="passive+no_connect"/>
+    </net>
+    <net code="83" name="unconnected-(SW202B-A-Pad4)" class="Default">
+      <node ref="SW202" pin="4" pinfunction="A" pintype="passive+no_connect"/>
+    </net>
+    <net code="84" name="unconnected-(U201-PA9-Pad31)" class="Default">
+      <node ref="U201" pin="31" pinfunction="PA9" pintype="bidirectional+no_connect"/>
+    </net>
+    <net code="85" name="unconnected-(U201-PA10-Pad32)" class="Default">
+      <node ref="U201" pin="32" pinfunction="PA10" pintype="bidirectional+no_connect"/>
+    </net>
+    <net code="86" name="unconnected-(U201-PA15-Pad38)" class="Default">
+      <node ref="U201" pin="38" pinfunction="PA15" pintype="bidirectional+no_connect"/>
+    </net>
+    <net code="87" name="unconnected-(U201-PB3-Pad41)" class="Default">
+      <node ref="U201" pin="41" pinfunction="PB3" pintype="bidirectional+no_connect"/>
+    </net>
+    <net code="88" name="unconnected-(U201-PB4-Pad42)" class="Default">
+      <node ref="U201" pin="42" pinfunction="PB4" pintype="bidirectional+no_connect"/>
+    </net>
+    <net code="89" name="unconnected-(U201-PB7-Pad45)" class="Default">
+      <node ref="U201" pin="45" pinfunction="PB7" pintype="bidirectional+no_connect"/>
+    </net>
+    <net code="90" name="unconnected-(U201-PC4-Pad16)" class="Default">
+      <node ref="U201" pin="16" pinfunction="PC4" pintype="bidirectional+no_connect"/>
+    </net>
+    <net code="91" name="unconnected-(U201-PC10-Pad39)" class="Default">
+      <node ref="U201" pin="39" pinfunction="PC10" pintype="bidirectional+no_connect"/>
+    </net>
+    <net code="92" name="unconnected-(U201-PC11-Pad40)" class="Default">
+      <node ref="U201" pin="40" pinfunction="PC11" pintype="bidirectional+no_connect"/>
+    </net>
+    <net code="93" name="unconnected-(U213A-~{Q}-Pad6)" class="Default">
+      <node ref="U213" pin="6" pinfunction="~{Q}" pintype="output+no_connect"/>
+    </net>
+    <net code="94" name="unconnected-(U213B-~{Q}-Pad8)" class="Default">
+      <node ref="U213" pin="8" pinfunction="~{Q}" pintype="output+no_connect"/>
+    </net>
+    <net code="95" name="unconnected-(U214A-~{Q}-Pad6)" class="Default">
+      <node ref="U214" pin="6" pinfunction="~{Q}" pintype="output+no_connect"/>
+    </net>
+    <net code="96" name="unconnected-(U214B-Q-Pad9)" class="Default">
+      <node ref="U214" pin="9" pinfunction="Q" pintype="output+no_connect"/>
+    </net>
+    <net code="97" name="unconnected-(U214B-~{Q}-Pad8)" class="Default">
+      <node ref="U214" pin="8" pinfunction="~{Q}" pintype="output+no_connect"/>
+    </net>
+  </nets>
+</export>

@@ -1,0 +1,7 @@
+/Gateway_KiCad_RevZ.zip
+*.kicad_prl
+*.kicad_pro-bak
+*.kicad_sch-bak
+*.kicad_pcb-bak
+*.lck
+*-backups/

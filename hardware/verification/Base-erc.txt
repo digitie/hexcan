@@ -1,0 +1,19 @@
+ERC report (2026-11-28T17:55:01+0900, Encoding UTF8)
+
+***** Sheet /
+
+***** Sheet /Input protection and wake / hold/
+
+***** Sheet /ESP32-C6 radio, reset and service interface/
+
+***** Sheet /Vehicle interface and mezzanine sockets/
+
+***** Sheet /FT keep-alive supply and switched ADC/
+
+***** Sheet /Front Pico-Lock power input/
+
+***** Sheet /5.137 V buck-boost and output filter/
+
+***** Sheet /3.36 V buck and sequenced enable/
+
+ ** ERC messages: 0  Errors 0  Warnings 0

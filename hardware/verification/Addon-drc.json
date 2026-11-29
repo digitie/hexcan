@@ -1,0 +1,2334 @@
+{
+    "$schema": "https://schemas.kicad.org/drc.v1.json",
+    "coordinate_units": "mm",
+    "date": "2026-11-28T17:55:07+0900",
+    "kicad_version": "9.0.2",
+    "schematic_parity": [],
+    "source": "Gateway_Addon.kicad_pcb",
+    "unconnected_items": [
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "Pad 2 [GND] of R247 on F.Cu",
+                    "pos": {
+                        "x": 110.26,
+                        "y": 88.165
+                    },
+                    "uuid": "4d368790-b3dd-4108-b5dd-1fa113239a71"
+                },
+                {
+                    "description": "Track [GND] on B.Cu, length 2.1575 mm",
+                    "pos": {
+                        "x": 111.04,
+                        "y": 88.165
+                    },
+                    "uuid": "bf29028a-3b7a-404e-842d-22b5f9b9fc8a"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "Zone [GND] on B.Cu",
+                    "pos": {
+                        "x": 74.1,
+                        "y": 101.65
+                    },
+                    "uuid": "741309fb-1f07-4eb5-8906-27a5d959e06e"
+                },
+                {
+                    "description": "Zone [GND] on F.Cu",
+                    "pos": {
+                        "x": 74.1,
+                        "y": 101.65
+                    },
+                    "uuid": "40043895-f9c1-4e42-8eb9-ad3bba4951b4"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "Pad 2 [GND] of C201 on B.Cu",
+                    "pos": {
+                        "x": 87.73,
+                        "y": 98.805
+                    },
+                    "uuid": "919d9a11-2220-4796-8214-f1d94aa23b18"
+                },
+                {
+                    "description": "Zone [GND] on B.Cu",
+                    "pos": {
+                        "x": 74.1,
+                        "y": 101.65
+                    },
+                    "uuid": "741309fb-1f07-4eb5-8906-27a5d959e06e"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "Track [GND] on F.Cu, length 0.0495 mm",
+                    "pos": {
+                        "x": 91.89,
+                        "y": 88.595
+                    },
+                    "uuid": "0831433c-87b5-4144-8ef8-199b1d393911"
+                },
+                {
+                    "description": "Pad 3 [GND] of U208 on B.Cu",
+                    "pos": {
+                        "x": 90.81,
+                        "y": 89.475
+                    },
+                    "uuid": "9e5b9864-c20d-4b67-8907-4dd792b5f5f3"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "Zone [GND] on B.Cu",
+                    "pos": {
+                        "x": 74.1,
+                        "y": 101.65
+                    },
+                    "uuid": "741309fb-1f07-4eb5-8906-27a5d959e06e"
+                },
+                {
+                    "description": "Zone [GND] on B.Cu",
+                    "pos": {
+                        "x": 74.1,
+                        "y": 101.65
+                    },
+                    "uuid": "741309fb-1f07-4eb5-8906-27a5d959e06e"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "Zone [GND] on F.Cu",
+                    "pos": {
+                        "x": 74.1,
+                        "y": 101.65
+                    },
+                    "uuid": "40043895-f9c1-4e42-8eb9-ad3bba4951b4"
+                },
+                {
+                    "description": "Zone [GND] on B.Cu",
+                    "pos": {
+                        "x": 74.1,
+                        "y": 101.65
+                    },
+                    "uuid": "741309fb-1f07-4eb5-8906-27a5d959e06e"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "Zone [GND] on B.Cu",
+                    "pos": {
+                        "x": 74.1,
+                        "y": 101.65
+                    },
+                    "uuid": "741309fb-1f07-4eb5-8906-27a5d959e06e"
+                },
+                {
+                    "description": "Zone [GND] on B.Cu",
+                    "pos": {
+                        "x": 74.1,
+                        "y": 101.65
+                    },
+                    "uuid": "741309fb-1f07-4eb5-8906-27a5d959e06e"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "Pad 8 [/MOD_CTS_N] of U201 on F.Cu",
+                    "pos": {
+                        "x": 94.375,
+                        "y": 97.1175
+                    },
+                    "uuid": "e30ab74f-d4c6-4e11-9b54-92676043197d"
+                },
+                {
+                    "description": "Pad 10 [/MOD_CTS_N] of J201 on B.Cu",
+                    "pos": {
+                        "x": 97.8,
+                        "y": 95.605
+                    },
+                    "uuid": "52097fb4-2509-4b7c-9b3d-024a5e57bda6"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "Pad 9 [/MOD_RTS_N] of U201 on F.Cu",
+                    "pos": {
+                        "x": 94.875,
+                        "y": 97.1175
+                    },
+                    "uuid": "847d6fd5-5060-4eeb-9a5e-fd1c65eda57a"
+                },
+                {
+                    "description": "Pad 9 [/MOD_RTS_N] of J201 on B.Cu",
+                    "pos": {
+                        "x": 97.8,
+                        "y": 92.895
+                    },
+                    "uuid": "15732733-fbc5-4491-abeb-e8c05231e7f1"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "Pad 11 [/MOD_RXD] of U201 on F.Cu",
+                    "pos": {
+                        "x": 95.875,
+                        "y": 97.1175
+                    },
+                    "uuid": "5284a6d5-d651-438d-9e0d-eac1e9ea3690"
+                },
+                {
+                    "description": "Pad 8 [/MOD_RXD] of J201 on B.Cu",
+                    "pos": {
+                        "x": 97.4,
+                        "y": 95.605
+                    },
+                    "uuid": "9734160d-7dfb-42c4-a112-73180449e543"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "Pad 10 [/MOD_TXD] of U201 on F.Cu",
+                    "pos": {
+                        "x": 95.375,
+                        "y": 97.1175
+                    },
+                    "uuid": "c42ab348-a1eb-4d0a-b308-c9e290ee4e5f"
+                },
+                {
+                    "description": "Pad 7 [/MOD_TXD] of J201 on B.Cu",
+                    "pos": {
+                        "x": 97.4,
+                        "y": 92.895
+                    },
+                    "uuid": "b2e725f6-d3fd-4667-bcdb-5e794b867dc0"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "Track [5V_CAN] on B.Cu, length 0.0100 mm",
+                    "pos": {
+                        "x": 96.205,
+                        "y": 95.6
+                    },
+                    "uuid": "43d6d66e-44dc-483d-8ca2-6bd635deccd0"
+                },
+                {
+                    "description": "Pad 1 [5V_CAN] of J201 on B.Cu",
+                    "pos": {
+                        "x": 96.2,
+                        "y": 92.895
+                    },
+                    "uuid": "301cd6f7-18f2-4cb1-8be3-55cf25a0ed81"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "Pad 1 [5V_CAN] of J201 on B.Cu",
+                    "pos": {
+                        "x": 96.2,
+                        "y": 92.895
+                    },
+                    "uuid": "301cd6f7-18f2-4cb1-8be3-55cf25a0ed81"
+                },
+                {
+                    "description": "Track [5V_CAN] on F.Cu, length 0.7000 mm",
+                    "pos": {
+                        "x": 99.645,
+                        "y": 92.715
+                    },
+                    "uuid": "0d415cba-79de-4dff-abe8-a4ba60746f57"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "Pad 1 [5V_CAN] of J201 on B.Cu",
+                    "pos": {
+                        "x": 96.2,
+                        "y": 92.895
+                    },
+                    "uuid": "301cd6f7-18f2-4cb1-8be3-55cf25a0ed81"
+                },
+                {
+                    "description": "Pad 1 [5V_CAN] of R219 on F.Cu",
+                    "pos": {
+                        "x": 90.02,
+                        "y": 89.02
+                    },
+                    "uuid": "3a7ca2eb-2885-43c9-98bd-9c8eec7bf55b"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "Pad 19 [FT_BAT_AON] of J201 on B.Cu",
+                    "pos": {
+                        "x": 99.8,
+                        "y": 92.895
+                    },
+                    "uuid": "38608241-cf91-4e08-af34-6cd4f2eb08e9"
+                },
+                {
+                    "description": "Pad 1 [FT_BAT_AON] of R213 on B.Cu",
+                    "pos": {
+                        "x": 101.65,
+                        "y": 100.59
+                    },
+                    "uuid": "b53fe423-da99-435a-a288-ff7fb3c85b4c"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "Pad 12 [FT_INH] of J201 on B.Cu",
+                    "pos": {
+                        "x": 98.2,
+                        "y": 95.605
+                    },
+                    "uuid": "cd14e7b4-8d1d-4276-b045-15bb535eb028"
+                },
+                {
+                    "description": "Pad 1 [FT_INH] of U203 on F.Cu",
+                    "pos": {
+                        "x": 102.365,
+                        "y": 93.19
+                    },
+                    "uuid": "ac0d7b67-c3ae-4994-8d30-e6dac95c49ac"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "Pad 17 [LEG_FT_H] of J201 on B.Cu",
+                    "pos": {
+                        "x": 99.4,
+                        "y": 92.895
+                    },
+                    "uuid": "ae5b7c61-02f3-4eb4-ba07-72e5bb5c19a8"
+                },
+                {
+                    "description": "Pad 2 [LEG_FT_H] of R232 on B.Cu",
+                    "pos": {
+                        "x": 102.54,
+                        "y": 95.875
+                    },
+                    "uuid": "643c74c7-26a1-47d4-99b7-5d5636ee14ea"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "Pad 18 [LEG_FT_L] of J201 on B.Cu",
+                    "pos": {
+                        "x": 99.4,
+                        "y": 95.605
+                    },
+                    "uuid": "d9266faa-7c04-4f00-a6e0-58b6ebeb8126"
+                },
+                {
+                    "description": "Pad 2 [LEG_FT_L] of R233 on B.Cu",
+                    "pos": {
+                        "x": 100.48,
+                        "y": 99.25
+                    },
+                    "uuid": "6689f59b-a9b4-432e-8503-924f4adc342d"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "Pad 13 [LEG_HS1_H] of J201 on B.Cu",
+                    "pos": {
+                        "x": 98.6,
+                        "y": 92.895
+                    },
+                    "uuid": "98be4896-0ab2-4a3c-9790-9513fecf0c3e"
+                },
+                {
+                    "description": "Pad 2 [LEG_HS1_H] of R228 on B.Cu",
+                    "pos": {
+                        "x": 103.59,
+                        "y": 95.115
+                    },
+                    "uuid": "807a5f04-9f3a-435f-b171-c3456ed29283"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "Pad 2 [LEG_HS1_L] of R229 on B.Cu",
+                    "pos": {
+                        "x": 80.72,
+                        "y": 90.72
+                    },
+                    "uuid": "432de6d2-da34-4546-a4eb-d7ea20ca6e39"
+                },
+                {
+                    "description": "Pad 14 [LEG_HS1_L] of J201 on B.Cu",
+                    "pos": {
+                        "x": 98.6,
+                        "y": 95.605
+                    },
+                    "uuid": "0c9ef40d-67af-4162-9917-4255420bde8f"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "Pad 2 [LEG_HS2_H] of R230 on F.Cu",
+                    "pos": {
+                        "x": 98.43,
+                        "y": 91.11
+                    },
+                    "uuid": "33142895-4cd4-42d8-8ca4-ca13e9cbf4d9"
+                },
+                {
+                    "description": "Pad 15 [LEG_HS2_H] of J201 on B.Cu",
+                    "pos": {
+                        "x": 99.0,
+                        "y": 92.895
+                    },
+                    "uuid": "b8e1b007-31ce-4059-808d-fd7a004f30bf"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "Pad 16 [LEG_HS2_L] of J201 on B.Cu",
+                    "pos": {
+                        "x": 99.0,
+                        "y": 95.605
+                    },
+                    "uuid": "8c2ef676-dbff-469d-ade2-6761dd8d4674"
+                },
+                {
+                    "description": "Pad 2 [LEG_HS2_L] of R231 on B.Cu",
+                    "pos": {
+                        "x": 101.12,
+                        "y": 96.99
+                    },
+                    "uuid": "c99b1061-7001-41cc-9311-66155b7c6e93"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "Pad 1 [MCU_NRST] of C201 on B.Cu",
+                    "pos": {
+                        "x": 87.73,
+                        "y": 99.445
+                    },
+                    "uuid": "10a515b8-425e-4392-b9a9-779a7bfb0e6b"
+                },
+                {
+                    "description": "Pad 5 [MCU_NRST] of J202 on B.Cu",
+                    "pos": {
+                        "x": 88.905,
+                        "y": 94.25
+                    },
+                    "uuid": "328e9543-b57a-4639-950e-e8b56c1af497"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "Pad 3 [MCU_NRST] of U211 on B.Cu",
+                    "pos": {
+                        "x": 99.875,
+                        "y": 98.125
+                    },
+                    "uuid": "b6159164-a1f6-47a8-aeff-ea1710c016e8"
+                },
+                {
+                    "description": "Pad 11 [MCU_NRST] of J201 on B.Cu",
+                    "pos": {
+                        "x": 98.2,
+                        "y": 92.895
+                    },
+                    "uuid": "0a9a11a4-eac3-4bbf-9ce8-6ddbf2754fab"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "Pad 7 [MCU_NRST] of U201 on F.Cu",
+                    "pos": {
+                        "x": 93.875,
+                        "y": 97.1175
+                    },
+                    "uuid": "cbb4fcf9-d54e-44bf-8631-2bd64a172b43"
+                },
+                {
+                    "description": "Pad 5 [MCU_NRST] of J202 on B.Cu",
+                    "pos": {
+                        "x": 88.905,
+                        "y": 94.25
+                    },
+                    "uuid": "328e9543-b57a-4639-950e-e8b56c1af497"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "Pad 11 [MCU_NRST] of J201 on B.Cu",
+                    "pos": {
+                        "x": 98.2,
+                        "y": 92.895
+                    },
+                    "uuid": "0a9a11a4-eac3-4bbf-9ce8-6ddbf2754fab"
+                },
+                {
+                    "description": "Pad 7 [MCU_NRST] of U201 on F.Cu",
+                    "pos": {
+                        "x": 93.875,
+                        "y": 97.1175
+                    },
+                    "uuid": "cbb4fcf9-d54e-44bf-8631-2bd64a172b43"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "Track [MCU_NRST] on B.Cu, length 0.1068 mm",
+                    "pos": {
+                        "x": 78.89,
+                        "y": 98.805
+                    },
+                    "uuid": "6f21e740-982e-445f-a638-3b0c94b6b142"
+                },
+                {
+                    "description": "Pad 1 [MCU_NRST] of C201 on B.Cu",
+                    "pos": {
+                        "x": 87.73,
+                        "y": 99.445
+                    },
+                    "uuid": "10a515b8-425e-4392-b9a9-779a7bfb0e6b"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "Pad 37 [/SWCLK] of U201 on F.Cu",
+                    "pos": {
+                        "x": 90.1875,
+                        "y": 90.93
+                    },
+                    "uuid": "a0e6636d-2023-46bf-8a66-7643604773cb"
+                },
+                {
+                    "description": "Pad 4 [/SWCLK] of J202 on B.Cu",
+                    "pos": {
+                        "x": 87.635,
+                        "y": 94.25
+                    },
+                    "uuid": "c6d7e7a0-927f-428f-8855-52ae7dc96d09"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "Pad 3 [/SWDIO] of J202 on B.Cu",
+                    "pos": {
+                        "x": 86.365,
+                        "y": 94.25
+                    },
+                    "uuid": "8c6159ca-24a9-4b19-9a74-b321e9a61291"
+                },
+                {
+                    "description": "Pad 36 [/SWDIO] of U201 on F.Cu",
+                    "pos": {
+                        "x": 90.875,
+                        "y": 90.2425
+                    },
+                    "uuid": "516df8e4-93f0-4afd-918d-fe1fbe46f3a7"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "Track [FT_H] on F.Cu, length 0.0085 mm",
+                    "pos": {
+                        "x": 107.309,
+                        "y": 96.994
+                    },
+                    "uuid": "e280fece-464f-4ed6-a449-6eed7e6ea63c"
+                },
+                {
+                    "description": "Pad 1 [FT_H] of R232 on B.Cu",
+                    "pos": {
+                        "x": 101.52,
+                        "y": 95.875
+                    },
+                    "uuid": "a3f829ff-6f02-456b-b59e-849c70e30510"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "Pad 1 [FT_H] of R211 on B.Cu",
+                    "pos": {
+                        "x": 76.855,
+                        "y": 89.375
+                    },
+                    "uuid": "a643ff19-23bc-41f5-9d51-79a52467e745"
+                },
+                {
+                    "description": "Pad 1 [FT_H] of R232 on B.Cu",
+                    "pos": {
+                        "x": 101.52,
+                        "y": 95.875
+                    },
+                    "uuid": "a3f829ff-6f02-456b-b59e-849c70e30510"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "Track [FT_L] on B.Cu, length 0.0206 mm",
+                    "pos": {
+                        "x": 84.41,
+                        "y": 99.27
+                    },
+                    "uuid": "ceee1439-fd4e-4dba-8f7d-24e94c8b581c"
+                },
+                {
+                    "description": "Track [FT_L] on B.Cu, length 0.0250 mm",
+                    "pos": {
+                        "x": 101.27,
+                        "y": 99.25
+                    },
+                    "uuid": "c915f3d5-a289-4fdc-beeb-7434aa2920d2"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "Track [HS1_H] on F.Cu, length 0.1260 mm",
+                    "pos": {
+                        "x": 106.41,
+                        "y": 91.764
+                    },
+                    "uuid": "75a10f48-de14-4bef-ab82-b86d9729103b"
+                },
+                {
+                    "description": "Track [HS1_H] on B.Cu, length 0.1219 mm",
+                    "pos": {
+                        "x": 103.59,
+                        "y": 96.135
+                    },
+                    "uuid": "280bc71f-4434-4813-88a4-8476e7f85d73"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "Track [HS1_L] on F.Cu, length 0.0201 mm",
+                    "pos": {
+                        "x": 103.092,
+                        "y": 90.756
+                    },
+                    "uuid": "65e1babc-1c41-49e6-93c7-33f354b5e05f"
+                },
+                {
+                    "description": "Pad 1 [HS1_L] of R229 on B.Cu",
+                    "pos": {
+                        "x": 80.72,
+                        "y": 91.74
+                    },
+                    "uuid": "1bbd3844-8da2-45f2-adc4-b14793371a4e"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "Track [HS2_H] on F.Cu, length 1.5120 mm",
+                    "pos": {
+                        "x": 100.52,
+                        "y": 99.364
+                    },
+                    "uuid": "9c872502-8594-486d-8ca1-bfbdee6db76a"
+                },
+                {
+                    "description": "Pad 1 [HS2_H] of R230 on F.Cu",
+                    "pos": {
+                        "x": 98.43,
+                        "y": 92.13
+                    },
+                    "uuid": "3ce3bb71-53dc-4481-8df7-066676bbd72a"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "Track [HS2_H] on F.Cu, length 0.0707 mm",
+                    "pos": {
+                        "x": 86.34,
+                        "y": 99.045
+                    },
+                    "uuid": "b5c83935-bf8a-4d90-bd1f-d44a2e3f6088"
+                },
+                {
+                    "description": "Track [HS2_H] on F.Cu, length 0.0594 mm",
+                    "pos": {
+                        "x": 97.034,
+                        "y": 99.406
+                    },
+                    "uuid": "fb8bf871-2491-48dc-960a-837da81164ef"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "Track [HS2_L] on B.Cu, length 0.1123 mm",
+                    "pos": {
+                        "x": 84.22,
+                        "y": 96.05
+                    },
+                    "uuid": "0c7052b8-0e3b-40c5-86ec-98acb7304a64"
+                },
+                {
+                    "description": "Track [HS2_L] on F.Cu, length 0.0124 mm",
+                    "pos": {
+                        "x": 97.022,
+                        "y": 100.112
+                    },
+                    "uuid": "59e33072-9846-474b-b63c-7595077afefb"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "Pad 2 [FT_TX_PHY] of R210 on F.Cu",
+                    "pos": {
+                        "x": 79.67,
+                        "y": 97.57
+                    },
+                    "uuid": "c23a8ddb-c761-4f8d-bccc-5c9ae9aff927"
+                },
+                {
+                    "description": "Pad 4 [FT_TX_PHY] of U210 on B.Cu",
+                    "pos": {
+                        "x": 90.239999,
+                        "y": 96.225
+                    },
+                    "uuid": "7f0c2288-bbe5-4043-b216-a263d1c349f3"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "Pad 4 [FT_TX_PHY] of U210 on B.Cu",
+                    "pos": {
+                        "x": 90.239999,
+                        "y": 96.225
+                    },
+                    "uuid": "7f0c2288-bbe5-4043-b216-a263d1c349f3"
+                },
+                {
+                    "description": "Pad 2 [FT_TX_PHY] of U203 on F.Cu",
+                    "pos": {
+                        "x": 102.365,
+                        "y": 94.46
+                    },
+                    "uuid": "10d53bad-b462-483e-9667-07b39cd90d3f"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "Pad 2 [/Add-on / dual HS and fault-tolerant PHY/FT_RX_5V] of R219 on F.Cu",
+                    "pos": {
+                        "x": 90.66,
+                        "y": 89.02
+                    },
+                    "uuid": "fedeafe8-e523-4854-9857-7e4e650bb4f8"
+                },
+                {
+                    "description": "Pad 1 [/Add-on / dual HS and fault-tolerant PHY/FT_RX_5V] of U204 on B.Cu",
+                    "pos": {
+                        "x": 83.83,
+                        "y": 90.425
+                    },
+                    "uuid": "7db17862-a4ef-4a6d-9aba-b640269244cd"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "Pad 3 [/Add-on / dual HS and fault-tolerant PHY/FT_RX_5V] of U203 on F.Cu",
+                    "pos": {
+                        "x": 102.365,
+                        "y": 95.73
+                    },
+                    "uuid": "95183e6e-f14e-49cd-8e64-b3b5f19f31d4"
+                },
+                {
+                    "description": "Pad 2 [/Add-on / dual HS and fault-tolerant PHY/FT_RX_5V] of R219 on F.Cu",
+                    "pos": {
+                        "x": 90.66,
+                        "y": 89.02
+                    },
+                    "uuid": "fedeafe8-e523-4854-9857-7e4e650bb4f8"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "Pad 3 [/Add-on / dual HS and fault-tolerant PHY/FT_ERR_5V] of U204 on B.Cu",
+                    "pos": {
+                        "x": 85.13,
+                        "y": 90.425
+                    },
+                    "uuid": "141c6cfe-fc1f-4f12-be66-ef14fcf41f40"
+                },
+                {
+                    "description": "Pad 2 [/Add-on / dual HS and fault-tolerant PHY/FT_ERR_5V] of R220 on B.Cu",
+                    "pos": {
+                        "x": 90.35,
+                        "y": 99.5
+                    },
+                    "uuid": "8e0f5bc8-8683-4b68-8a0e-8dee61ba1cc0"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "Pad 2 [/Add-on / dual HS and fault-tolerant PHY/FT_ERR_5V] of R220 on B.Cu",
+                    "pos": {
+                        "x": 90.35,
+                        "y": 99.5
+                    },
+                    "uuid": "8e0f5bc8-8683-4b68-8a0e-8dee61ba1cc0"
+                },
+                {
+                    "description": "Pad 4 [/Add-on / dual HS and fault-tolerant PHY/FT_ERR_5V] of U203 on F.Cu",
+                    "pos": {
+                        "x": 102.365,
+                        "y": 97.0
+                    },
+                    "uuid": "200a9748-c826-4fd2-bdba-946cef36effc"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "Pad 1 [/Add-on / dual HS and fault-tolerant PHY/FT_STB_5V] of R218 on F.Cu",
+                    "pos": {
+                        "x": 98.4,
+                        "y": 96.26
+                    },
+                    "uuid": "207cdb75-a3f5-4d23-af8a-62ca3623a299"
+                },
+                {
+                    "description": "Pad 3 [/Add-on / dual HS and fault-tolerant PHY/FT_STB_5V] of Q201 on B.Cu",
+                    "pos": {
+                        "x": 96.83,
+                        "y": 98.4
+                    },
+                    "uuid": "01fcb0c0-1213-4f67-bb0b-e171934f0644"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "Pad 5 [/Add-on / dual HS and fault-tolerant PHY/FT_STB_5V] of U203 on F.Cu",
+                    "pos": {
+                        "x": 102.365,
+                        "y": 98.27
+                    },
+                    "uuid": "b99a4eba-68b6-42d4-9cb6-272228d5f5dd"
+                },
+                {
+                    "description": "Pad 1 [/Add-on / dual HS and fault-tolerant PHY/FT_STB_5V] of R218 on F.Cu",
+                    "pos": {
+                        "x": 98.4,
+                        "y": 96.26
+                    },
+                    "uuid": "207cdb75-a3f5-4d23-af8a-62ca3623a299"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "Pad 6 [FT_EN_5V] of U203 on F.Cu",
+                    "pos": {
+                        "x": 102.365,
+                        "y": 99.54
+                    },
+                    "uuid": "125f8f58-23ea-4b6a-821c-95527c9c736c"
+                },
+                {
+                    "description": "Track [FT_EN_5V] on B.Cu, length 1.8385 mm",
+                    "pos": {
+                        "x": 81.1,
+                        "y": 95.125
+                    },
+                    "uuid": "590c4f47-2923-47ac-87f2-3419b563a1fc"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "Track [/Add-on / dual HS and fault-tolerant PHY/FT_VBAT] on F.Cu, length 1.1900 mm",
+                    "pos": {
+                        "x": 101.185,
+                        "y": 100.805
+                    },
+                    "uuid": "00b52ce2-7dbd-42e4-afa8-b0b6a3e3915c"
+                },
+                {
+                    "description": "Pad 14 [/Add-on / dual HS and fault-tolerant PHY/FT_VBAT] of U203 on F.Cu",
+                    "pos": {
+                        "x": 107.315,
+                        "y": 93.19
+                    },
+                    "uuid": "26f32059-882c-4669-b1df-53a33418ae0c"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "Pad 2 [/Add-on / dual HS and fault-tolerant PHY/FT_RTL] of R212 on B.Cu",
+                    "pos": {
+                        "x": 85.695,
+                        "y": 99.25
+                    },
+                    "uuid": "6c39c9cf-0677-4d7e-ac93-8d6118d2d5e5"
+                },
+                {
+                    "description": "Pad 9 [/Add-on / dual HS and fault-tolerant PHY/FT_RTL] of U203 on F.Cu",
+                    "pos": {
+                        "x": 107.315,
+                        "y": 99.54
+                    },
+                    "uuid": "ecbe65b4-a0b1-43ad-891c-225ddba2ff50"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "Pad 1 [/FT_PRESENT_N] of R225 on B.Cu",
+                    "pos": {
+                        "x": 79.13,
+                        "y": 91.025
+                    },
+                    "uuid": "93cd652c-6d63-4656-ac98-9958a8daeba0"
+                },
+                {
+                    "description": "Pad 2 [/FT_PRESENT_N] of U201 on F.Cu",
+                    "pos": {
+                        "x": 91.375,
+                        "y": 97.1175
+                    },
+                    "uuid": "128df690-3606-491d-b882-4990aff47581"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "Pad 8 [HS1_STB] of U202 on F.Cu",
+                    "pos": {
+                        "x": 103.11,
+                        "y": 89.465
+                    },
+                    "uuid": "abcfe2a2-c4af-4f01-a234-f11ca6e23a18"
+                },
+                {
+                    "description": "Track [HS1_STB] on B.Cu, length 0.3722 mm",
+                    "pos": {
+                        "x": 103.59,
+                        "y": 93.555
+                    },
+                    "uuid": "f8b9c0de-e6ba-4d49-8ce9-ab6ef3c813b2"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "Pad 12 [HS1_STB] of U201 on F.Cu",
+                    "pos": {
+                        "x": 96.375,
+                        "y": 97.1175
+                    },
+                    "uuid": "2881d12a-d3a9-4cf6-8371-157f69372397"
+                },
+                {
+                    "description": "Pad 2 [HS1_STB] of R205 on B.Cu",
+                    "pos": {
+                        "x": 103.59,
+                        "y": 93.555
+                    },
+                    "uuid": "2694734a-e755-4b47-8f34-40ff3d540039"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "Pad 8 [HS2_STB] of U215 on F.Cu",
+                    "pos": {
+                        "x": 97.01,
+                        "y": 98.815
+                    },
+                    "uuid": "a6809807-fd00-4837-89ad-6f045923ceb1"
+                },
+                {
+                    "description": "Pad 13 [HS2_STB] of U201 on F.Cu",
+                    "pos": {
+                        "x": 97.0625,
+                        "y": 96.43
+                    },
+                    "uuid": "2fd41c11-d7dd-4a32-89e7-7b9ce68b2908"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "Pad 13 [HS2_STB] of U201 on F.Cu",
+                    "pos": {
+                        "x": 97.0625,
+                        "y": 96.43
+                    },
+                    "uuid": "2fd41c11-d7dd-4a32-89e7-7b9ce68b2908"
+                },
+                {
+                    "description": "Pad 2 [HS2_STB] of R207 on B.Cu",
+                    "pos": {
+                        "x": 81.82,
+                        "y": 91.0
+                    },
+                    "uuid": "88ef51c0-d3de-442b-8008-7446383153ae"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "Pad 1 [FT_STB_CTL] of R216 on B.Cu",
+                    "pos": {
+                        "x": 79.15,
+                        "y": 96.32
+                    },
+                    "uuid": "daeb8023-f4f6-4398-9fc2-e96ac31d1b0d"
+                },
+                {
+                    "description": "Pad 14 [FT_STB_CTL] of U201 on F.Cu",
+                    "pos": {
+                        "x": 97.0625,
+                        "y": 95.93
+                    },
+                    "uuid": "2e266768-015b-403d-a267-5f9e19ed2b60"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "Pad 4 [FT_ERR_N] of U204 on B.Cu",
+                    "pos": {
+                        "x": 85.13,
+                        "y": 92.325
+                    },
+                    "uuid": "9e2cb5e1-6ed1-44ee-822e-9b44092606f1"
+                },
+                {
+                    "description": "Pad 15 [FT_ERR_N] of U201 on F.Cu",
+                    "pos": {
+                        "x": 97.0625,
+                        "y": 95.43
+                    },
+                    "uuid": "3713cada-e405-43e1-af73-7bc557f5e9d0"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "Pad 1 [HS2_TX_REQ] of JP202 on F.Cu",
+                    "pos": {
+                        "x": 88.49,
+                        "y": 90.16
+                    },
+                    "uuid": "6371f759-786b-4c62-a616-78c4e6c02b44"
+                },
+                {
+                    "description": "Pad 18 [HS2_TX_REQ] of U201 on F.Cu",
+                    "pos": {
+                        "x": 97.0625,
+                        "y": 93.93
+                    },
+                    "uuid": "cbd53533-648c-4e77-951a-bf58d2e069fc"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "Pad 19 [FT_TX_REQ] of U201 on F.Cu",
+                    "pos": {
+                        "x": 97.0625,
+                        "y": 93.43
+                    },
+                    "uuid": "26339fc1-c6b6-416a-a007-a2fb5d904d21"
+                },
+                {
+                    "description": "Pad 1 [FT_TX_REQ] of JP203 on B.Cu",
+                    "pos": {
+                        "x": 104.6,
+                        "y": 91.28
+                    },
+                    "uuid": "e68b0d62-6154-4b67-ab6c-b3b16d9b8f85"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "Pad 1 [/VDDA_REF] of C205 on B.Cu",
+                    "pos": {
+                        "x": 101.568,
+                        "y": 92.8
+                    },
+                    "uuid": "fb429a56-ec59-434a-bf0e-04459e98c445"
+                },
+                {
+                    "description": "Track [/VDDA_REF] on F.Cu, length 0.0500 mm",
+                    "pos": {
+                        "x": 97.42,
+                        "y": 92.98
+                    },
+                    "uuid": "4ae9b07a-608d-465b-a54a-7907f6e28311"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "Pad 1 [/VDDA_REF] of C204 on B.Cu",
+                    "pos": {
+                        "x": 93.91,
+                        "y": 89.0
+                    },
+                    "uuid": "84482399-2477-4698-8aac-9ae33fdd6289"
+                },
+                {
+                    "description": "Track [/VDDA_REF] on F.Cu, length 0.0071 mm",
+                    "pos": {
+                        "x": 97.0625,
+                        "y": 92.43
+                    },
+                    "uuid": "fd67b32f-651a-42e2-9025-0fce3384b603"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "Track [/VDDA_REF] on B.Cu, length 0.0200 mm",
+                    "pos": {
+                        "x": 93.32,
+                        "y": 96.18
+                    },
+                    "uuid": "37d7a353-7338-43bc-95a4-aee28296290e"
+                },
+                {
+                    "description": "Track [/VDDA_REF] on F.Cu, length 0.0050 mm",
+                    "pos": {
+                        "x": 97.0675,
+                        "y": 92.93
+                    },
+                    "uuid": "1abcdc59-d018-48e4-9e9e-404187836591"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "Pad 2 [FT_TX_MCU] of U210 on B.Cu",
+                    "pos": {
+                        "x": 88.339999,
+                        "y": 96.875
+                    },
+                    "uuid": "1658f1a8-eb51-4b4c-a529-be31a11702c2"
+                },
+                {
+                    "description": "Pad 22 [FT_TX_MCU] of U201 on F.Cu",
+                    "pos": {
+                        "x": 97.0625,
+                        "y": 91.93
+                    },
+                    "uuid": "c8cd971b-543d-4465-9595-1bb8d3f99d16"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "Pad 2 [FT_TX_MCU] of R242 on B.Cu",
+                    "pos": {
+                        "x": 77.17,
+                        "y": 100.18
+                    },
+                    "uuid": "d031e9b3-0aa1-47a0-bccd-5b373f8ebef8"
+                },
+                {
+                    "description": "Pad 2 [FT_TX_MCU] of U210 on B.Cu",
+                    "pos": {
+                        "x": 88.339999,
+                        "y": 96.875
+                    },
+                    "uuid": "1658f1a8-eb51-4b4c-a529-be31a11702c2"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "Pad 6 [FT_RXD] of U204 on B.Cu",
+                    "pos": {
+                        "x": 83.83,
+                        "y": 92.325
+                    },
+                    "uuid": "d780c717-122e-4247-ae64-1330b485040b"
+                },
+                {
+                    "description": "Pad 24 [FT_RXD] of U201 on F.Cu",
+                    "pos": {
+                        "x": 97.0625,
+                        "y": 90.93
+                    },
+                    "uuid": "d7693839-2901-4dcd-be99-05ea93933a07"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "Pad 13 [TX_READY_NCLR] of U213 on B.Cu",
+                    "pos": {
+                        "x": 88.99,
+                        "y": 90.1
+                    },
+                    "uuid": "dc992e89-6184-4562-9bce-d519a200f2d4"
+                },
+                {
+                    "description": "Pad 1 [TX_READY_NCLR] of U213 on B.Cu",
+                    "pos": {
+                        "x": 89.39,
+                        "y": 91.5
+                    },
+                    "uuid": "5ea0deba-3cda-4cef-b501-011cf5511b09"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "Pad 1 [TX_READY_NCLR] of U213 on B.Cu",
+                    "pos": {
+                        "x": 89.39,
+                        "y": 91.5
+                    },
+                    "uuid": "5ea0deba-3cda-4cef-b501-011cf5511b09"
+                },
+                {
+                    "description": "Pad 1 [TX_READY_NCLR] of U214 on B.Cu",
+                    "pos": {
+                        "x": 91.53,
+                        "y": 93.625
+                    },
+                    "uuid": "0ea556a7-0174-4d1b-9873-6c1aa19b404e"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "Pad 6 [TX_READY_NCLR] of U212 on F.Cu",
+                    "pos": {
+                        "x": 112.12,
+                        "y": 88.385
+                    },
+                    "uuid": "f6640c6e-54bf-42c8-8959-4d1d1c6732b7"
+                },
+                {
+                    "description": "Pad 2 [TX_READY_NCLR] of R248 on F.Cu",
+                    "pos": {
+                        "x": 108.72,
+                        "y": 88.165
+                    },
+                    "uuid": "b09ba5c5-9914-49fd-810d-d173d60e23c5"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "Pad 1 [TX_READY_NCLR] of U214 on B.Cu",
+                    "pos": {
+                        "x": 91.53,
+                        "y": 93.625
+                    },
+                    "uuid": "0ea556a7-0174-4d1b-9873-6c1aa19b404e"
+                },
+                {
+                    "description": "Track [TX_READY_NCLR] on F.Cu, length 0.1414 mm",
+                    "pos": {
+                        "x": 96.475,
+                        "y": 90.15
+                    },
+                    "uuid": "cfee07a3-57d3-4476-9ea1-7c7e93b7c0a3"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "Track [TX_READY_NCLR] on F.Cu, length 0.1414 mm",
+                    "pos": {
+                        "x": 96.475,
+                        "y": 90.15
+                    },
+                    "uuid": "cfee07a3-57d3-4476-9ea1-7c7e93b7c0a3"
+                },
+                {
+                    "description": "Track [TX_READY_NCLR] on B.Cu, length 0.2597 mm",
+                    "pos": {
+                        "x": 98.4653,
+                        "y": 97.125
+                    },
+                    "uuid": "8da50ba7-77b9-4aeb-bb62-8fe988a12211"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "Pad 1 [TX_READY_NCLR] of TP201 on F.Cu",
+                    "pos": {
+                        "x": 112.49,
+                        "y": 97.49
+                    },
+                    "uuid": "9e59f981-ad69-4bb0-ae5a-14d13694e258"
+                },
+                {
+                    "description": "Pad 6 [TX_READY_NCLR] of U212 on F.Cu",
+                    "pos": {
+                        "x": 112.12,
+                        "y": 88.385
+                    },
+                    "uuid": "f6640c6e-54bf-42c8-8959-4d1d1c6732b7"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "Pad 5 [HS1_TX_OE] of U213 on B.Cu",
+                    "pos": {
+                        "x": 87.49,
+                        "y": 92.4
+                    },
+                    "uuid": "d1ef71e5-e063-4e42-ba5c-fd24146e892b"
+                },
+                {
+                    "description": "Track [HS1_TX_OE] on B.Cu, length 0.2828 mm",
+                    "pos": {
+                        "x": 92.91,
+                        "y": 90.35
+                    },
+                    "uuid": "9dd7f394-5e11-4220-99e6-e89007cfbbeb"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "Pad 1 [HS1_TX_OE] of R243 on B.Cu",
+                    "pos": {
+                        "x": 79.8,
+                        "y": 89.695
+                    },
+                    "uuid": "929a7325-7a1d-4e1a-a91e-8b6ba4b8fcb7"
+                },
+                {
+                    "description": "Pad 5 [HS1_TX_OE] of U213 on B.Cu",
+                    "pos": {
+                        "x": 87.49,
+                        "y": 92.4
+                    },
+                    "uuid": "d1ef71e5-e063-4e42-ba5c-fd24146e892b"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "Pad 27 [HS2_TX_OE] of U201 on F.Cu",
+                    "pos": {
+                        "x": 95.375,
+                        "y": 90.2425
+                    },
+                    "uuid": "4355b245-4b28-48de-8c27-7fa600e03980"
+                },
+                {
+                    "description": "Track [HS2_TX_OE] on B.Cu, length 0.2376 mm",
+                    "pos": {
+                        "x": 87.152,
+                        "y": 89.93
+                    },
+                    "uuid": "3cbdbd60-8124-4057-a8e6-5143c070c418"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "Pad 28 [FT_TX_OE] of U201 on F.Cu",
+                    "pos": {
+                        "x": 94.875,
+                        "y": 90.2425
+                    },
+                    "uuid": "4fa42e38-7959-40b9-888a-62ae2715256b"
+                },
+                {
+                    "description": "Pad 5 [FT_TX_OE] of U214 on B.Cu",
+                    "pos": {
+                        "x": 93.43,
+                        "y": 92.725
+                    },
+                    "uuid": "a1398a1e-8ee0-40f9-8726-782c221d33b4"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "Pad 5 [FT_TX_OE] of U214 on B.Cu",
+                    "pos": {
+                        "x": 93.43,
+                        "y": 92.725
+                    },
+                    "uuid": "a1398a1e-8ee0-40f9-8726-782c221d33b4"
+                },
+                {
+                    "description": "Pad 5 [FT_TX_OE] of U210 on B.Cu",
+                    "pos": {
+                        "x": 90.239999,
+                        "y": 96.875
+                    },
+                    "uuid": "e7ec10e2-eb1d-47ce-b16c-22a0549b92ae"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "Pad 5 [FT_TX_OE] of U214 on B.Cu",
+                    "pos": {
+                        "x": 93.43,
+                        "y": 92.725
+                    },
+                    "uuid": "a1398a1e-8ee0-40f9-8726-782c221d33b4"
+                },
+                {
+                    "description": "Pad 1 [FT_TX_OE] of R245 on B.Cu",
+                    "pos": {
+                        "x": 102.94,
+                        "y": 99.445
+                    },
+                    "uuid": "6db1e97a-81e8-45f8-86e7-47a53ce14cb3"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "Pad 3 [TX_COMMIT] of U214 on B.Cu",
+                    "pos": {
+                        "x": 92.43,
+                        "y": 92.725
+                    },
+                    "uuid": "a02b1db3-8675-41a0-bd61-77ae7a7155ec"
+                },
+                {
+                    "description": "Pad 29 [TX_COMMIT] of U201 on F.Cu",
+                    "pos": {
+                        "x": 94.375,
+                        "y": 90.2425
+                    },
+                    "uuid": "f4c79414-6de9-4b5a-97d6-bcb1179153ce"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "Pad 1 [TX_COMMIT] of R252 on B.Cu",
+                    "pos": {
+                        "x": 79.15,
+                        "y": 94.82
+                    },
+                    "uuid": "a0006035-2721-49a1-b331-2b5eacdca796"
+                },
+                {
+                    "description": "Track [TX_COMMIT] on B.Cu, length 0.2264 mm",
+                    "pos": {
+                        "x": 88.5036,
+                        "y": 92.9549
+                    },
+                    "uuid": "046f0ce6-8e09-4f66-bb48-47328d6c2a77"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "Pad 1 [FT_EN_CTL] of R223 on B.Cu",
+                    "pos": {
+                        "x": 75.58,
+                        "y": 100.3
+                    },
+                    "uuid": "08c58d66-49e8-438a-9cbc-55a3a78b7102"
+                },
+                {
+                    "description": "Pad 30 [FT_EN_CTL] of U201 on F.Cu",
+                    "pos": {
+                        "x": 93.875,
+                        "y": 90.2425
+                    },
+                    "uuid": "bb8739d8-93bd-46b6-99ea-fc1f1891e8b8"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "Pad 33 [HS1_RXD] of U201 on F.Cu",
+                    "pos": {
+                        "x": 92.375,
+                        "y": 90.2425
+                    },
+                    "uuid": "b7b999f9-22e3-4876-90d2-e17bbb329f8e"
+                },
+                {
+                    "description": "Pad 4 [HS1_RXD] of U202 on F.Cu",
+                    "pos": {
+                        "x": 100.21,
+                        "y": 91.415
+                    },
+                    "uuid": "1ca030d9-79f1-4ca1-be17-ea5ece0e070c"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "Track [HS2_RXD] on F.Cu, length 0.0056 mm",
+                    "pos": {
+                        "x": 90.185,
+                        "y": 93.935
+                    },
+                    "uuid": "ea1282c3-5e3b-4523-83bd-22aa65115fe9"
+                },
+                {
+                    "description": "Pad 4 [HS2_RXD] of U215 on F.Cu",
+                    "pos": {
+                        "x": 94.11,
+                        "y": 100.765
+                    },
+                    "uuid": "bdfb6298-81f6-43a6-9a2f-bc400f3f6bf4"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "Track [HS2_TX_MCU] on F.Cu, length 0.0216 mm",
+                    "pos": {
+                        "x": 84.165,
+                        "y": 91.985
+                    },
+                    "uuid": "6cb2825d-e4cd-44c9-8d9d-51ae7b8374e9"
+                },
+                {
+                    "description": "Pad 44 [HS2_TX_MCU] of U201 on F.Cu",
+                    "pos": {
+                        "x": 90.1875,
+                        "y": 94.43
+                    },
+                    "uuid": "fb2ea773-8bbf-432f-879a-575ae64075e8"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "Pad 2 [HS1_TX_PHY] of R204 on B.Cu",
+                    "pos": {
+                        "x": 102.68,
+                        "y": 92.68
+                    },
+                    "uuid": "37dc0fc7-b1b5-40c9-bff6-5a57a77a78b5"
+                },
+                {
+                    "description": "Pad 1 [HS1_TX_PHY] of U202 on F.Cu",
+                    "pos": {
+                        "x": 100.21,
+                        "y": 89.465
+                    },
+                    "uuid": "384b8c02-0b32-4d3d-844f-745513140b9c"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "Pad 1 [HS2_TX_PHY] of U215 on F.Cu",
+                    "pos": {
+                        "x": 94.11,
+                        "y": 98.815
+                    },
+                    "uuid": "4b75cac6-5fbd-4593-b7fe-a8a64346c15a"
+                },
+                {
+                    "description": "Pad 2 [HS2_TX_PHY] of R206 on B.Cu",
+                    "pos": {
+                        "x": 102.68,
+                        "y": 94.18
+                    },
+                    "uuid": "7437a77c-7a91-42d8-ad21-2258349b7eaf"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "Pad 4 [HS2_TX_PHY] of U209 on F.Cu",
+                    "pos": {
+                        "x": 84.815,
+                        "y": 89.8
+                    },
+                    "uuid": "e343e28d-4da8-4173-9a76-82d4f9b5cb36"
+                },
+                {
+                    "description": "Pad 1 [HS2_TX_PHY] of U215 on F.Cu",
+                    "pos": {
+                        "x": 94.11,
+                        "y": 98.815
+                    },
+                    "uuid": "4b75cac6-5fbd-4593-b7fe-a8a64346c15a"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "Pad 1 [/Add-on / TX arm and hardware latch/HS1_TX_ARMED_REQ] of R249 on B.Cu",
+                    "pos": {
+                        "x": 102.03,
+                        "y": 97.57
+                    },
+                    "uuid": "9b9018fc-03cc-4681-840b-dabb1ed5fa18"
+                },
+                {
+                    "description": "Pad 2 [/Add-on / TX arm and hardware latch/HS1_TX_ARMED_REQ] of U213 on B.Cu",
+                    "pos": {
+                        "x": 88.99,
+                        "y": 92.4
+                    },
+                    "uuid": "d2b09cac-50fb-4477-b2a0-9c86ab45d458"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "Pad 12 [/Add-on / TX arm and hardware latch/HS2_TX_ARMED_REQ] of U213 on B.Cu",
+                    "pos": {
+                        "x": 88.49,
+                        "y": 90.1
+                    },
+                    "uuid": "6eb65515-762f-4b1e-b8df-c41911a122e9"
+                },
+                {
+                    "description": "Pad 2 [/Add-on / TX arm and hardware latch/HS2_TX_ARMED_REQ] of JP202 on F.Cu",
+                    "pos": {
+                        "x": 88.49,
+                        "y": 89.16
+                    },
+                    "uuid": "d9fd8fae-53fe-4e6a-a27a-4269e2ba3978"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "Pad 1 [/Add-on / TX arm and hardware latch/HS2_TX_ARMED_REQ] of R250 on B.Cu",
+                    "pos": {
+                        "x": 79.15,
+                        "y": 93.195
+                    },
+                    "uuid": "87c1c25e-593f-42ae-9355-5ff8a655f28a"
+                },
+                {
+                    "description": "Pad 12 [/Add-on / TX arm and hardware latch/HS2_TX_ARMED_REQ] of U213 on B.Cu",
+                    "pos": {
+                        "x": 88.49,
+                        "y": 90.1
+                    },
+                    "uuid": "6eb65515-762f-4b1e-b8df-c41911a122e9"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "Pad 1 [/Add-on / TX arm and hardware latch/FT_TX_ARMED_REQ] of R251 on F.Cu",
+                    "pos": {
+                        "x": 91.56,
+                        "y": 89.02
+                    },
+                    "uuid": "acfd6466-bf28-4baa-b3ab-068282f84cfc"
+                },
+                {
+                    "description": "Pad 2 [/Add-on / TX arm and hardware latch/FT_TX_ARMED_REQ] of U214 on B.Cu",
+                    "pos": {
+                        "x": 91.93,
+                        "y": 92.725
+                    },
+                    "uuid": "1b180e86-ecb2-4074-9296-2833ec41d63f"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "Pad 2 [/Add-on / TX arm and hardware latch/FT_TX_ARMED_REQ] of U214 on B.Cu",
+                    "pos": {
+                        "x": 91.93,
+                        "y": 92.725
+                    },
+                    "uuid": "1b180e86-ecb2-4074-9296-2833ec41d63f"
+                },
+                {
+                    "description": "Pad 2 [/Add-on / TX arm and hardware latch/FT_TX_ARMED_REQ] of JP203 on B.Cu",
+                    "pos": {
+                        "x": 105.6,
+                        "y": 91.28
+                    },
+                    "uuid": "77cedb02-fac5-44b2-9717-eefe34b3f3c2"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "Pad 1 [/Add-on / dual HS and fault-tolerant PHY/FT_PNP_B] of Q201 on B.Cu",
+                    "pos": {
+                        "x": 96.33,
+                        "y": 97.1
+                    },
+                    "uuid": "19e38367-6ffe-4c63-b6e2-ae3e1b9351b9"
+                },
+                {
+                    "description": "Pad 2 [/Add-on / dual HS and fault-tolerant PHY/FT_PNP_B] of R214 on B.Cu",
+                    "pos": {
+                        "x": 88.64,
+                        "y": 98.805
+                    },
+                    "uuid": "ed362152-e1dc-4c38-9aeb-b28a9b3ecc67"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "Pad 1 [/Add-on / dual HS and fault-tolerant PHY/FT_PNP_B] of R215 on B.Cu",
+                    "pos": {
+                        "x": 104.15,
+                        "y": 98.175
+                    },
+                    "uuid": "3d7ef405-0711-4321-bbc5-c60327199b88"
+                },
+                {
+                    "description": "Pad 1 [/Add-on / dual HS and fault-tolerant PHY/FT_PNP_B] of Q201 on B.Cu",
+                    "pos": {
+                        "x": 96.33,
+                        "y": 97.1
+                    },
+                    "uuid": "19e38367-6ffe-4c63-b6e2-ae3e1b9351b9"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "Pad 2 [/Add-on / dual HS and fault-tolerant PHY/FT_NPN_C] of R215 on B.Cu",
+                    "pos": {
+                        "x": 104.15,
+                        "y": 99.825
+                    },
+                    "uuid": "62e8e9ed-176e-4e1a-878f-d79c3de1f41c"
+                },
+                {
+                    "description": "Pad 3 [/Add-on / dual HS and fault-tolerant PHY/FT_NPN_C] of Q202 on B.Cu",
+                    "pos": {
+                        "x": 86.3,
+                        "y": 95.975
+                    },
+                    "uuid": "32991b72-55c9-4753-ac2e-34773bfd5b13"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "Pad 1 [/Add-on / FT independent sleep-mode control/FT_EN_PNP_B] of Q203 on B.Cu",
+                    "pos": {
+                        "x": 82.4,
+                        "y": 94.625
+                    },
+                    "uuid": "80e1db58-4e94-4285-8082-2cd01c727163"
+                },
+                {
+                    "description": "Pad 2 [/Add-on / FT independent sleep-mode control/FT_EN_PNP_B] of R221 on B.Cu",
+                    "pos": {
+                        "x": 86.82,
+                        "y": 98.805
+                    },
+                    "uuid": "a425c17b-dfec-42a8-b50c-0b0af6b20c03"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "Pad 1 [/Add-on / FT independent sleep-mode control/FT_EN_PNP_B] of R222 on B.Cu",
+                    "pos": {
+                        "x": 87.685,
+                        "y": 88.622
+                    },
+                    "uuid": "cd724ecf-2df8-429f-835f-232beea12eb9"
+                },
+                {
+                    "description": "Pad 1 [/Add-on / FT independent sleep-mode control/FT_EN_PNP_B] of Q203 on B.Cu",
+                    "pos": {
+                        "x": 82.4,
+                        "y": 94.625
+                    },
+                    "uuid": "80e1db58-4e94-4285-8082-2cd01c727163"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "Pad 1 [/Add-on / FT independent sleep-mode control/FT_EN_NPN_B] of Q204 on B.Cu",
+                    "pos": {
+                        "x": 95.12,
+                        "y": 91.4
+                    },
+                    "uuid": "df011e2e-63fa-4a7d-9317-03333c3ba0a0"
+                },
+                {
+                    "description": "Pad 1 [/Add-on / FT independent sleep-mode control/FT_EN_NPN_B] of R224 on B.Cu",
+                    "pos": {
+                        "x": 76.22,
+                        "y": 99.5
+                    },
+                    "uuid": "61d8f064-2f49-4131-b746-8c3a0a853122"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "Pad 2 [/Add-on / FT independent sleep-mode control/FT_EN_NPN_C] of R222 on B.Cu",
+                    "pos": {
+                        "x": 89.335,
+                        "y": 88.622
+                    },
+                    "uuid": "13ae9746-ddba-4724-9a18-acf3acaf6dea"
+                },
+                {
+                    "description": "Pad 3 [/Add-on / FT independent sleep-mode control/FT_EN_NPN_C] of Q204 on B.Cu",
+                    "pos": {
+                        "x": 94.62,
+                        "y": 90.1
+                    },
+                    "uuid": "8e63670a-3c2b-4f44-85ca-772793c91bca"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "Pad 1 [/Add-on / TX gates and voltage supervisors/TX_SENSE3] of U211 on B.Cu",
+                    "pos": {
+                        "x": 99.825,
+                        "y": 97.125
+                    },
+                    "uuid": "879b1132-7a7d-46b5-83a4-e74bfb5d3055"
+                },
+                {
+                    "description": "Track [/Add-on / TX gates and voltage supervisors/TX_SENSE3] on B.Cu, length 1.3939 mm",
+                    "pos": {
+                        "x": 106.44,
+                        "y": 92.625
+                    },
+                    "uuid": "f8b6d783-f026-44e7-b90c-2a25cae87e9e"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "Pad 1 [/Add-on / TX gates and voltage supervisors/TX_SENSE5] of U212 on F.Cu",
+                    "pos": {
+                        "x": 112.12,
+                        "y": 89.485
+                    },
+                    "uuid": "956939aa-a9fc-426c-806a-8b254ef53303"
+                },
+                {
+                    "description": "Pad 1 [/Add-on / TX gates and voltage supervisors/TX_SENSE5] of R247 on F.Cu",
+                    "pos": {
+                        "x": 110.9,
+                        "y": 88.165
+                    },
+                    "uuid": "096e859a-3a76-4514-a14e-25a7b492a39e"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "Pad 1 [/Add-on / TX gates and voltage supervisors/TX_SENSE5] of R247 on F.Cu",
+                    "pos": {
+                        "x": 110.9,
+                        "y": 88.165
+                    },
+                    "uuid": "096e859a-3a76-4514-a14e-25a7b492a39e"
+                },
+                {
+                    "description": "Pad 2 [/Add-on / TX gates and voltage supervisors/TX_SENSE5] of R246 on B.Cu",
+                    "pos": {
+                        "x": 107.995,
+                        "y": 87.945
+                    },
+                    "uuid": "31280d68-b6c1-412b-aa23-57d647764d51"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "Pad 2 [/HS2 / internal manual termination DIP/TERM_B_MID] of R262 on B.Cu",
+                    "pos": {
+                        "x": 76.75,
+                        "y": 91.1375
+                    },
+                    "uuid": "83d4dcb7-d40f-4e51-8122-b0bbb06d24c7"
+                },
+                {
+                    "description": "Pad 1 [/HS2 / internal manual termination DIP/TERM_B_MID] of R263 on B.Cu",
+                    "pos": {
+                        "x": 102.9625,
+                        "y": 89.15
+                    },
+                    "uuid": "9fb4f3d3-c1f2-407c-b393-2e640519b0c8"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "Pad 1 [/HS2 / internal manual termination DIP/TERM_B_TAIL] of R265 on B.Cu",
+                    "pos": {
+                        "x": 84.22,
+                        "y": 97.7
+                    },
+                    "uuid": "c9469295-b70f-4bf3-b1e4-48d1e56bde7a"
+                },
+                {
+                    "description": "Pad 2 [/HS2 / internal manual termination DIP/TERM_B_TAIL] of R263 on B.Cu",
+                    "pos": {
+                        "x": 97.0375,
+                        "y": 89.15
+                    },
+                    "uuid": "83c6c279-9fa2-455f-bcb5-04523fef37be"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        }
+    ],
+    "violations": []
+}

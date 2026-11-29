@@ -1,0 +1,213 @@
+(kicad_sch (version 20250114) (generator "eeschema") (generator_version "9.0")
+(uuid c721d081-6b24-5b6a-b023-c03a0ec45f1f) (paper "A3")
+(title_block (title "Front Pico-Lock power input") (date "2026-11-26") (rev "Z") (company "CAN / ESP-NOW Gateway") (comment 1 "Engineering prototype"))
+(lib_symbols
+(symbol "Connector_Generic:Conn_01x03"
+		(pin_names
+			(offset 1.016)
+			(hide yes)
+		)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(property "Reference" "J"
+			(at 0 5.08 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "Conn_01x03"
+			(at 0 -5.08 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 0 0 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" "~"
+			(at 0 0 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" "Generic connector, single row, 01x03, script generated (kicad-library-utils/schlib/autogen/connector/)"
+			(at 0 0 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "ki_keywords" "connector"
+			(at 0 0 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "ki_fp_filters" "Connector*:*_1x??_*"
+			(at 0 0 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(symbol "Conn_01x03_1_1"
+			(rectangle
+				(start -1.27 3.81)
+				(end 1.27 -3.81)
+				(stroke
+					(width 0.254)
+					(type default)
+				)
+				(fill
+					(type background)
+				)
+			)
+			(rectangle
+				(start -1.27 2.667)
+				(end 0 2.413)
+				(stroke
+					(width 0.1524)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+			(rectangle
+				(start -1.27 0.127)
+				(end 0 -0.127)
+				(stroke
+					(width 0.1524)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+			(rectangle
+				(start -1.27 -2.413)
+				(end 0 -2.667)
+				(stroke
+					(width 0.1524)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+			(pin passive line
+				(at -5.08 2.54 0)
+				(length 3.81)
+				(name "Pin_1"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "1"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+			(pin passive line
+				(at -5.08 0 0)
+				(length 3.81)
+				(name "Pin_2"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "2"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+			(pin passive line
+				(at -5.08 -2.54 0)
+				(length 3.81)
+				(name "Pin_3"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "3"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+		)
+		(embedded_fonts no)
+	)
+)
+(text "Front Pico-Lock power input" (at 15.24 15.24 0) (effects (font (size 2.55 2.55) (bold yes)) (justify left)) (uuid 606acfd0-a693-5756-9dd9-4015fd6eed21))
+(text "Molex Pico-Lock 1.5 mm   |   PCB right-angle header   |   Panel direct access" (at 15.24 22.86 0) (effects (font (size 1.25 1.25)) (justify left)) (uuid 3bfd21cf-a267-5aaa-9383-dadbfdd916cb))
+(text "01  Front board power input" (at 25 44 0) (effects (font (size 1.62 1.62) (bold yes)) (justify left)) (uuid f18b06a5-657e-5206-a404-02a6709ee140))
+(text "VEHICLE HARNESS / 24 AWG" (at 135 67 0) (effects (font (size 1.6 1.6) (bold yes)) (justify left)) (uuid 4e301e6c-7fc9-5be0-893f-2d45d6b18342))
+(text "Pin 1 brown: B+ permanent supply" (at 135 76 0) (effects (font (size 1.27 1.27)) (justify left)) (uuid 4b50f35c-b693-5a39-a1d6-cc5e91cf76c6))
+(text "Pin 2 black: power ground" (at 135 84 0) (effects (font (size 1.27 1.27)) (justify left)) (uuid f7045e42-97da-53dd-879c-94be3d5b01a1))
+(text "Pin 3 orange: IG1 input" (at 135 92 0) (effects (font (size 1.27 1.27)) (justify left)) (uuid bb865dff-27da-53de-8d55-1c29ae0b9a98))
+(text "Populate both non-signal mechanical SMT nails." (at 135 100 0) (effects (font (size 1.27 1.27)) (justify left)) (uuid e94cdabd-635a-585d-8939-ee3e9f63ae3a))
+(text "02  Mating parts and installation" (at 25 121 0) (effects (font (size 1.62 1.62) (bold yes)) (justify left)) (uuid e4c5207a-fd8e-5486-8d2d-65bc23424adc))
+(text "504051-0301 female housing and three 504052-0098 crimp sockets. Use 24 AWG stranded wire." (at 25 135 0) (effects (font (size 1.27 1.27)) (justify left)) (uuid e29068f8-c81a-550f-a627-eade0a7714b5))
+(text "Use molded position numbers. Verify the 1:1 connector map before applying vehicle voltage." (at 25 143 0) (effects (font (size 1.27 1.27)) (justify left)) (uuid 20df9480-37c1-506e-87ed-8b8c3f2a509c))
+(text "Hold PCB axially using the case stops. Keep the first 35 mm of conductors free from ties or sharp bends." (at 25 151 0) (effects (font (size 1.27 1.27)) (justify left)) (uuid 790113b9-b0db-5eae-9939-1e40b44d2994))
+(text "Release both side locks for removal. Disconnect SMA first if more finger access is needed." (at 25 159 0) (effects (font (size 1.27 1.27)) (justify left)) (uuid 50953c64-b1f6-5013-be90-6ecb6754644b))
+(text "03  Power protection and population" (at 25 180 0) (effects (font (size 1.62 1.62) (bold yes)) (justify left)) (uuid d870e81d-ccec-597d-8401-d6d9e513550d))
+(text "Install one 2 A fuse near each source on B+ and IG1. Use pin 2 for return; it is not fused." (at 25 194 0) (effects (font (size 1.27 1.27)) (justify left)) (uuid 2753e9b0-3c57-5612-b3c8-a1ac09f32a70))
+(text "Standard: J106 power and rear J203 CAN. Leave J101 free of wires." (at 25 202 0) (effects (font (size 1.27 1.27)) (justify left)) (uuid 3d70c1e4-1bbf-5bbf-a7a3-e14cd2cd3d67))
+(text "Legacy build: leave J106 unpopulated; use the J101 wired harness and its dedicated cover." (at 25 210 0) (effects (font (size 1.27 1.27)) (justify left)) (uuid d2162834-4a8a-52d4-a303-aa536ffb22a5))
+(text "Use the power and CAN harnesses only on their assigned, mechanically different connector families." (at 25 218 0) (effects (font (size 1.27 1.27)) (justify left)) (uuid 180209ed-734a-5338-a9af-24bfa4fe3273))
+(symbol (lib_id "Connector_Generic:Conn_01x03") (at 106.68 76.2 0) (unit 1) (in_bom yes) (on_board yes) (dnp no) (uuid 2adbb4a4-1904-5da8-b15a-dd2bae0f8be1)
+(property "Reference" "J106" (at 106.68 70.26 0) (effects (font (size 1.13 1.13))))
+(property "Value" "Molex 504050-0391" (at 106.68 67.86 0) (effects (font (size 1.13 1.13))))
+(property "Footprint" "Connector_Molex:Molex_Pico-Lock_504050-0391_1x03-1MP_P1.50mm_Horizontal" (at 106.68 76.2 0) (effects (font (size 1.27 1.27)) (hide yes)))
+(property "Datasheet" "https://www.molex.com/en-us/products/part-detail/000000005040500391" (at 106.68 76.2 0) (effects (font (size 1.27 1.27)) (hide yes)))
+(property "Assembly" "Right-angle SMT, mate forward" (at 106.68 76.2 0) (effects (font (size 1.27 1.27)) (hide yes)))
+(pin "1" (uuid 71a10658-2e01-56bb-b475-5acbc9b908f6))
+(pin "2" (uuid 95b1bdf6-07f3-5c0b-a9ba-c8c98ca89e68))
+(pin "3" (uuid 650f24e0-de44-5a04-8259-75def4363e4f))
+(property "LCSC" "C17265920" (at 106.68 76.2 0) (effects (font (size 1.27 1.27)) (hide yes)))
+(instances (project "Gateway_Base" (path "/c721d081-6b24-5b6a-b023-c03a0ec45f1f" (reference "J106") (unit 1)))))
+(wire (pts (xy 101.6 73.66) (xy 97.79 73.66)) (stroke (width 0) (type default)) (uuid add5afeb-2b2e-5356-91e6-c0286a1bf3f3))
+(global_label "BPLUS_IN" (shape passive) (at 97.79 73.66 180) (effects (font (size 0.95 0.95)) (justify right)) (uuid b3e9e09a-2198-5f4f-bae0-f840f3a30d21) (property "Intersheetrefs" "${INTERSHEET_REFS}" (at 97.79 73.66 0) (effects (font (size 0.95 0.95)) (hide yes))))
+(wire (pts (xy 101.6 76.2) (xy 97.79 76.2)) (stroke (width 0) (type default)) (uuid 00abc6dc-cf8d-501a-9911-9046dccceada))
+(global_label "GND" (shape passive) (at 97.79 76.2 180) (effects (font (size 0.95 0.95)) (justify right)) (uuid dcb92e02-a3b7-59de-a763-8e54894b84e7) (property "Intersheetrefs" "${INTERSHEET_REFS}" (at 97.79 76.2 0) (effects (font (size 0.95 0.95)) (hide yes))))
+(wire (pts (xy 101.6 78.74) (xy 97.79 78.74)) (stroke (width 0) (type default)) (uuid 7c869be2-5cf4-5119-9930-c48830138774))
+(global_label "IG1_IN" (shape passive) (at 97.79 78.74 180) (effects (font (size 0.95 0.95)) (justify right)) (uuid 835bcb01-82c6-5492-b866-09f0767046e3) (property "Intersheetrefs" "${INTERSHEET_REFS}" (at 97.79 78.74 0) (effects (font (size 0.95 0.95)) (hide yes))))
+(sheet_instances (path "/" (page "6")))
+(embedded_fonts no))
