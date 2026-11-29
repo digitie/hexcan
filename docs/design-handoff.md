@@ -2,7 +2,7 @@
 
 ## 다음 작업
 
-Add-on 배선을 먼저 완료한다. A와 B 슬롯은 공통 Add-on PCB를 사용하므로 `hardware/Gateway_Addon/Gateway_Addon.kicad_pro`에서 작업한다. Base 배선은 별도 지시가 있을 때 진행한다.
+Add-on 배선을 먼저 완료한다. A와 B 슬롯은 공통 Add-on PCB를 사용하므로 `hardware/Gateway_Addon/Gateway_Addon.kicad_pro`에서 작업한다. 최신 Base 배선 변경 범위는 전면 J106 주변 전원 및 감지 회로다.
 
 1. 5 V, 접지, 리셋, 송신 인터록의 잔여 배선을 먼저 닫는다. [Add-on DRC](../hardware/verification/Addon-drc.json)에서 미연결의 패드와 위치를 확인할 수 있다.
 2. Add-on의 남은 신호를 배선한 뒤 HS1·HS2·FT의 H/L 경로를 다시 확인한다.
@@ -41,18 +41,22 @@ Add-on의 CAN 보호소자 세 개는 후면 커넥터 바로 위에 배치했�
 
 ### Add-on 전방 연장
 
-PCB 앞쪽 끝을 Base 조립 기준 X9.10 mm에서 X0.50 mm까지 연장했다. 외곽 면적은 598.66 → 648.53 mm²다. J202 서비스 패드를 앞쪽 연장부의 상면 (69.90, 99.35) mm로 옮겼다. Add-on A가 Base 리셋 스위치 SW101 위를 덮고, Add-on B는 J105 서비스 영역 일부 위를 덮는다.
+PCB 앞쪽 끝을 Base 조립 기준 X9.10 mm에서 X0.50 mm까지 연장했다. 외곽 면적은 598.66 → 658.78 mm²다. J202 서비스 패드를 앞쪽 연장부의 상면 (69.90, 99.35) mm로 옮겼다. Add-on A가 Base 리셋 스위치 SW101 위를 덮고, Add-on B는 J105 서비스 영역 일부 위를 덮는다.
 
-두 슬롯의 평면 투영으로 Base J106·C103·C110을 피하는 외곽을 적용했다. 연장부 밑의 SW101과 L102에 대해 공칭 기판 간격 1.50 mm를 기준으로 높이를 대조했다. 기존 외형 PDF는 패널과 체결 위치 참고용이며, 개정된 외곽의 기준은 Add-on KiCad의 `Edge.Cuts`다. 실물 조립 공차와 서비스 접근성 확인이 남아 있다. [기구 검사](../hardware/verification/mechanical-check.json) · [C&K SW101 데이터시트](https://www.ckswitches.com/media/1465/kxt3.pdf) · [Murata L102 데이터시트](https://www.murata.com/~/media/webrenewal/products/inductor/chip/tokoproducts/wirewoundmetalalloychiptype/m_dfe252012f.ashx)
+Base 전면 전원 커넥터 J106을 뒷면으로 옮겨 Add-on과 같은 쪽으로 돌출하던 간섭을 해소했다. 커넥터의 평면 위치와 전방 체결 방향을 유지했다. 주변 전원 보호소자 D101·D102와 C104·C116을 재배치하고 전원·감지 배선을 다시 이었다. 전면 PWR 패널 개구의 수직 위치는 하부 장착 기준으로 실물 대조 후 확정한다. [Molex J106 도면](https://www.molex.com/content/dam/molex/molex-dot-com/products/automated/en-us/salesdrawingpdf/504/504050/5040501091_sd.pdf)
+
+두 슬롯의 평면 투영을 대조해 Base 상면 C103·C110을 피하는 절개를 적용했다. 연장부 밑의 SW101과 L102는 공칭 기판 간격 1.50 mm를 기준으로 높이를 대조했다. 기존 외형 PDF는 개정 전 도면이며, 개정된 외곽의 기준은 Add-on KiCad의 `Edge.Cuts`다. 실물 조립 공차와 서비스 접근성 확인이 남아 있다. [기구 검사](../hardware/verification/mechanical-check.json) · [C&K SW101 데이터시트](https://www.ckswitches.com/media/1465/kxt3.pdf) · [Murata L102 데이터시트](https://www.murata.com/~/media/webrenewal/products/inductor/chip/tokoproducts/wirewoundmetalalloychiptype/m_dfe252012f.ashx)
 
 ## 마지막으로 확인된 배선 상태
 
 | 보드 | DRC 오류 (미연결 제외) | 미연결 | 회로도–PCB 오류 | 남은 작업 |
 | --- | ---: | ---: | ---: | --- |
 | Add-on | 0 | 86 | 0 | 전원·접지·리셋·송신 인터록과 R210.2를 포함한 미연결 해소 |
-| Base | 0 | 80 | 0 | 하네스–DF40 CAN 신호 8개를 포함한 미연결 해소 |
+| Base | 0 | 79 | 0 | 하네스–DF40 CAN 신호 8개를 포함한 미연결 해소 |
 
 KiCad 10.0.6으로 Add-on 구리 영역을 재충전한 뒤 검사했다. 미연결은 101 → 89 → 86건이다. `3V3_SYS`는 0건이며 `GND` 5건, `5V_CAN` 3건, `FT_BAT_AON` 1건, `MCU_NRST` 3건, `TX_READY_NCLR` 4건, `TX_COMMIT` 2건이 남아 있다.
+
+Base의 J106 하부 배치 후 BPLUS와 IG1이 각각 하네스 및 보호 다이오드에 연결되고, J106 접지 핀이 뒷면 접지 동박에 연결되는 것을 확인했다. Base 미연결은 80 → 79건으로 줄었으며, 감소한 항목은 `VIN_OR`다. [Base DRC](../hardware/verification/Base-drc.json)
 
 ERC 오류는 0건이다. 기존 라이브러리 관련 경고는 PCB 95건, 회로도 16건이다. KiCad 10.0.6에서 기존 회로도–PCB 경고 176건도 확인했다. 이 중 112건은 PCB에 없는 Assembly 및 LCSC 필드, 64건은 계층 이름의 슬래시 표기 차이다. 저장소의 DRC·ERC 보고서는 오류 심각도로 생성했다.
 

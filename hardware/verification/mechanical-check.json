@@ -1,7 +1,7 @@
 {
   "area_mm2": {
     "Base": 1516.646,
-    "Addon": 648.53
+    "Addon": 658.78
   },
   "addon_front_extension": {
     "previous_length_mm": 40.45,
@@ -12,7 +12,8 @@
     "board_to_board_nominal_gap_mm": 1.5,
     "edge_path_in_kicad_mm": [
       [71.05, 86.85], [114.55, 86.85], [114.55, 101.65], [65.5, 101.65],
-      [65.5, 98.0], [66.3, 97.15], [74.1, 97.15], [74.1, 90.65],
+      [65.5, 98.0], [66.3, 97.15], [70.0, 97.15], [70.0, 94.65],
+      [74.1, 94.65], [74.1, 90.65],
       [71.45, 90.65], [71.05, 90.25]
     ],
     "service_pads": {
@@ -29,6 +30,13 @@
       "slot_B": ["part of J105"]
     },
     "basis": "Nominal XY projection using the DF40 and support-hole offsets. Confirm assembled Z clearance and probe access on hardware."
+  },
+  "base_front_power_connector": {
+    "reference": "J106",
+    "side": "B.Cu",
+    "position_in_kicad_mm": [79.0, 91.35],
+    "mates_toward": "front panel",
+    "panel_opening_vertical_position": "Confirm using the bottom-mounted plug and enclosure before machining."
   },
   "holes": {
     "Base": [
