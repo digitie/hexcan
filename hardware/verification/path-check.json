@@ -13,7 +13,7 @@
         ]
       ],
       "connected": true,
-      "length_mm": 25.045
+      "length_mm": 45.343
     },
     {
       "net": "A_HS1_L",
@@ -28,7 +28,7 @@
         ]
       ],
       "connected": true,
-      "length_mm": 27.376
+      "length_mm": 40.976
     },
     {
       "net": "A_HS2_H",
@@ -73,7 +73,7 @@
         ]
       ],
       "connected": true,
-      "length_mm": 36.085
+      "length_mm": 54.937
     },
     {
       "net": "A_FT_L",
@@ -103,7 +103,7 @@
         ]
       ],
       "connected": true,
-      "length_mm": 43.427
+      "length_mm": 63.504
     },
     {
       "net": "B_HS1_L",
@@ -117,8 +117,8 @@
           "14"
         ]
       ],
-      "connected": false,
-      "length_mm": null
+      "connected": true,
+      "length_mm": 54.045
     },
     {
       "net": "B_HS2_H",
@@ -132,8 +132,8 @@
           "15"
         ]
       ],
-      "connected": false,
-      "length_mm": null
+      "connected": true,
+      "length_mm": 52.838
     },
     {
       "net": "B_HS2_L",
@@ -262,7 +262,7 @@
       "J106.1–J101.1": {
         "net": "BPLUS_IN",
         "connected": true,
-        "length_mm": 35.079
+        "length_mm": 18.994
       },
       "J106.1–D101.2": {
         "net": "BPLUS_IN",
@@ -272,7 +272,7 @@
       "J106.3–J101.3": {
         "net": "IG1_IN",
         "connected": true,
-        "length_mm": 44.222
+        "length_mm": 25.375
       },
       "J106.3–D102.2": {
         "net": "IG1_IN",
@@ -287,12 +287,12 @@
       "D101.1–C103.1": {
         "net": "VIN_OR",
         "connected": true,
-        "length_mm": 36.431
+        "length_mm": 9.997
       },
       "J103.13–J101.11": {
         "net": "/Vehicle interface and mezzanine sockets/B_HS1_H",
         "connected": true,
-        "length_mm": 43.427
+        "length_mm": 63.504
       },
       "J103.1–J103.2": {
         "net": "5V_CAN",
@@ -308,28 +308,58 @@
         "net": "3V3_SYS",
         "connected": true,
         "length_mm": 3.85
+      },
+      "SW101.1–R129.2": {
+        "net": "/ESP32-C6 radio, reset and service interface/SW101_CONTACT",
+        "connected": true,
+        "length_mm": 3.212
+      },
+      "J105.5–R129.1": {
+        "net": "/ESP32-C6 radio, reset and service interface/ESP_EN",
+        "connected": true,
+        "length_mm": 11.625
+      },
+      "J104.1–R121.2": {
+        "net": "/ESP32-C6 radio, reset and service interface/USB_DM",
+        "connected": true,
+        "length_mm": 20.101
+      },
+      "J104.2–R122.2": {
+        "net": "/ESP32-C6 radio, reset and service interface/USB_DP",
+        "connected": true,
+        "length_mm": 22.68
+      },
+      "L102.2–U106.6": {
+        "net": "/FT keep-alive supply and switched ADC/FT_BOOST_SW",
+        "connected": true,
+        "length_mm": 2.318
+      },
+      "D115.2–U106.6": {
+        "net": "/FT keep-alive supply and switched ADC/FT_BOOST_SW",
+        "connected": true,
+        "length_mm": 4.204
       }
     },
     "addon_moved_and_critical": {
       "J202.3–U201.36": {
         "net": "/SWDIO",
         "connected": true,
-        "length_mm": 42.317
+        "length_mm": 26.28
       },
       "J202.4–U201.37": {
         "net": "/SWCLK",
         "connected": true,
-        "length_mm": 46.268
+        "length_mm": 29.931
       },
       "J202.5–U201.7": {
         "net": "MCU_NRST",
         "connected": true,
-        "length_mm": 57.425
+        "length_mm": 40.416
       },
       "J202.6–U201.46": {
         "net": "/BOOT0",
         "connected": true,
-        "length_mm": 37.651
+        "length_mm": 20.557
       },
       "J201.11–U201.7": {
         "net": "MCU_NRST",

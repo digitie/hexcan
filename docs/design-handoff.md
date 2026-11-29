@@ -2,11 +2,11 @@
 
 ## 다음 작업
 
-RT‑6080에 맞춰 두 PCB를 확장했다. A와 B 슬롯은 공통 Add-on PCB를 사용한다. 기구 및 패널 기준은 [RT‑6080 기구 설계](mechanical/RT6080-fit.md)에 있다.
+RT‑6080에 맞춰 Base의 전면 공간을 활용하고 공통 Add-on PCB의 길이를 50.20 mm로 줄였다. 기구 및 패널 기준은 [RT‑6080 기구 설계](mechanical/RT6080-fit.md)에 있다.
 
-1. `TX_READY_NCLR`의 U213·U214 분기, `FT_TX_OE`, `HS1_TX_ARMED_REQ`의 U213.2 분기 등 남은 송신 인터록을 먼저 연결한다. [Add-on DRC](../hardware/verification/Addon-drc.json)에서 미연결의 패드와 위치를 확인할 수 있다.
-2. Add-on의 남은 신호를 배선한 뒤 HS1·HS2·FT의 H/L 경로를 다시 확인한다.
-3. Add-on의 미연결, DRC 위반, 회로도 불일치, ERC 오류가 모두 0건인지 확인하고 검증 결과를 갱신한다. 케이스 실물 체결 확인은 별도로 남아 있다.
+1. Add-on U214.1의 `TX_READY_NCLR` 분기, `FT_TX_OE`, `HS1_TX_ARMED_REQ` 등 남은 송신 인터록을 연결한다. [Add-on DRC](../hardware/verification/Addon-drc.json)
+2. Base J102의 전원·접지·리셋 분기, `VIN_OR` 분기와 J101–J102/J103 하네스의 미연결 채널을 배선한다. [Base DRC](../hardware/verification/Base-drc.json)
+3. 두 보드의 구리면을 채우고 미연결, DRC 위반, 회로도 불일치, ERC 오류를 확인한다. A/B 슬롯을 조립한 상태에서 케이블 체결과 리셋 접근성을 확인한다.
 
 ## Add-on FT 핀 확정
 
@@ -60,7 +60,7 @@ R245.1의 `FT_TX_OE`와 Q204.3의 `FT_EN_NPN_C`는 미연결이다. 재배치한
 | --- | --- |
 | 케이스 | Case4U RT‑6080, 80 × 60 × 30 mm |
 | Base PCB | 최대 외형 76.30 × 54.70 mm, 4,030.375 mm² |
-| 공통 Add-on PCB | 최대 외형 68.50 × 19.00 mm, 장당 1,256.055 mm² |
+| 공통 Add-on PCB | 외형 50.20 × 19.00 mm, 장당 953.80 mm² |
 | 후면 CAN 포트와 A/B 슬롯 중심 간격 | 27.50 mm |
 | 전면 PWR–SMA 가로 간격 | 25.10 mm, SMA 위치는 검토용 |
 
@@ -68,22 +68,22 @@ Add-on의 CAN 보호소자와 기존 J203–트랜시버 배선을 유지했다.
 
 ### RT‑6080 재배치와 재배선
 
-Add-on 앞뒤·좌우 외곽을 조정해 면적을 658.78 → 1,256.055 mm²로 늘렸다. J202를 앞면 (53.60, 99.35) mm로 옮겨 접지, 3.3 V, SWD, 리셋 및 BOOT0를 다시 연결했다. U203.9–R212.2의 `FT_RTL` 분기도 연결했다.
+Add-on의 앞쪽 연장부를 18.30 mm 줄였다. J202를 앞면 (69.90, 99.35) mm에 배치하고 접지, 3.3 V, SWD, 리셋 및 BOOT0를 연결했다. H201과 이에 대응하는 Base의 H101·H103을 옮겼다.
 
 Base 전면 J106과 D101·D102·C104·C116을 새 전면 패널 쪽으로 재배치했다. J106은 뒷면에서 전방으로 체결한다. `BPLUS_IN`, `IG1_IN`, `VIN_OR`를 새 위치에 맞춰 재배선하고, `VIN_OR`의 연장부 상면 11.95 mm 구간을 1.00 mm 폭으로 넓혔다. 층 전환부와 내층 구간의 전류 용량 및 부하 시 온도는 확인이 남아 있다. B 슬롯의 기존 J103 연결을 복구하고 `B_HOST_CTS_N`, `B_NRST`를 연결했다. [Molex J106 도면](https://www.molex.com/content/dam/molex/molex-dot-com/products/automated/en-us/salesdrawingpdf/504/504050/5040500391_sd.pdf)
 
-두 슬롯의 기판면 간격은 1.50 mm다. Base C103·C110을 피하는 절개와 두 후면 CAN 커넥터용 절개를 적용했다. 기존 `PCB_Outline.pdf`는 Fischer 케이스 기준이다. RT‑6080 외곽은 각 KiCad 보드의 `Edge.Cuts`와 새 조립 모델을 사용한다. 실물 조립 공차와 서비스 접근성 확인이 남아 있다. [기구 검사](../hardware/verification/mechanical-check.json)
+Base의 SW101·R129와 USB·UART 서비스 접점 J104·J105를 두 슬롯 앞쪽에 배치했다. J101 하네스 접점과 C103은 전원 입력 쪽으로, FT 상시전원 승압부 U106·L102·D115와 주변 소자는 전면 하단으로 옮겼다. 기판면 간격 1.50 mm를 적용한 조립 모델에서 두 Add-on 장착 시 SW101 상부의 수직 접근 공간을 확인했다. 기존 `PCB_Outline.pdf`는 Fischer 케이스 기준이다. RT‑6080 외곽은 각 KiCad 보드의 `Edge.Cuts`와 조립 STEP을 사용한다. [기구 검사](../hardware/verification/mechanical-check.json)
 
 ## 마지막으로 확인된 배선 상태
 
 | 보드 | DRC 오류 (미연결 제외) | 미연결 | 회로도–PCB 오류 | 남은 작업 |
 | --- | ---: | ---: | ---: | --- |
-| Add-on | 0 | 65 | 0 | 남은 송신 인터록과 신호 배선 |
-| Base | 0 | 75 | 0 | 남은 전원 분기, 접지, 호스트 및 Legacy 신호 |
+| Add-on | 0 | 57 | 0 | 남은 송신 인터록과 신호 배선 |
+| Base | 0 | 60 | 0 | 남은 전원 분기, 접지, 호스트 및 Legacy 신호 |
 
-KiCad 10.0.6으로 Add-on 구리 영역을 재충전한 뒤 검사했다. RT‑6080 변경 전후 미연결은 66 → 65건이다. `GND`, `MCU_NRST`, `TX_COMMIT`, `3V3_SYS`, `5V_CAN`, `FT_BAT_AON`, `FT_TX_PHY`는 0건이다.
+KiCad 10.0.6으로 두 보드의 구리 영역을 재충전한 뒤 검사했다. Add-on 길이 조정 전후 미연결은 65 → 57건이다. `GND`, `MCU_NRST`, `TX_COMMIT`, `3V3_SYS`, `5V_CAN`, `FT_BAT_AON`, `FT_TX_PHY`는 0건이다.
 
-Base의 J106 입력이 J101과 각 보호 다이오드에 이어지는 것을 확인했다. RT‑6080 변경 전후 미연결은 79 → 75건이다. [Base DRC](../hardware/verification/Base-drc.json)
+Base 재배치 전후 미연결은 75 → 60건이다. J106 입력이 J101과 각 보호 다이오드에 이어지는 것을 확인했다. SW101–R129, J104의 USB 두 신호, U106–L102·D115 승압 스위칭 분기의 동박 연결도 확인했다. [Base DRC](../hardware/verification/Base-drc.json)
 
 두 보드의 ERC 오류는 0건이다. 기존 풋프린트 라이브러리 경고는 Base 105건, Add-on 95건이다. 기존 회로도–PCB 경고는 Base 179건, Add-on 176건이다. 저장소의 DRC·ERC 보고서는 오류 심각도로 생성했다.
 
