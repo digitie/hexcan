@@ -1,7 +1,7 @@
 {
     "$schema": "https://schemas.kicad.org/drc.v1.json",
     "coordinate_units": "mm",
-    "date": "2026-11-29T13:44:06",
+    "date": "2026-11-29T18:57:18",
     "ignored_checks": [
         {
             "description": "Footprint has no courtyard defined",
@@ -45,16 +45,16 @@
                 {
                     "description": "구역 'Outer GND copper' [GND] on B.Cu, 우선순위 0",
                     "pos": {
-                        "x": 75.2,
-                        "y": 102.55
+                        "x": 53.15,
+                        "y": 107.6
                     },
                     "uuid": "f3e061ba-d41e-40ad-82f5-90993a625e0f"
                 },
                 {
                     "description": "구역 'Outer GND copper' [GND] on F.Cu, 우선순위 0",
                     "pos": {
-                        "x": 75.2,
-                        "y": 102.55
+                        "x": 53.15,
+                        "y": 107.6
                     },
                     "uuid": "d111062c-9d77-46f1-80b2-8c40be955623"
                 }
@@ -68,18 +68,18 @@
                 {
                     "description": "구역 'Outer GND copper' [GND] on F.Cu, 우선순위 0",
                     "pos": {
-                        "x": 75.2,
-                        "y": 102.55
+                        "x": 53.15,
+                        "y": 107.6
                     },
                     "uuid": "d111062c-9d77-46f1-80b2-8c40be955623"
                 },
                 {
-                    "description": "패드 5 [GND]의 J103 위F.Cu",
+                    "description": "패드 5 [GND]의 J102 위F.Cu",
                     "pos": {
                         "x": 112.0,
-                        "y": 76.88
+                        "y": 92.68
                     },
-                    "uuid": "67ba1ddd-17bf-4021-9cbd-573f16438bc4"
+                    "uuid": "44738110-5bf8-4414-bb85-e7ff8352127f"
                 }
             ],
             "severity": "error",
@@ -112,29 +112,6 @@
             "description": "Missing connection between items",
             "items": [
                 {
-                    "description": "패드 6 [GND]의 J103 위F.Cu",
-                    "pos": {
-                        "x": 112.0,
-                        "y": 79.52
-                    },
-                    "uuid": "a4ee242d-0f3d-4ffb-b191-e70bc887ccca"
-                },
-                {
-                    "description": "구역 'Outer GND copper' [GND] on F.Cu, 우선순위 0",
-                    "pos": {
-                        "x": 75.2,
-                        "y": 102.55
-                    },
-                    "uuid": "d111062c-9d77-46f1-80b2-8c40be955623"
-                }
-            ],
-            "severity": "error",
-            "type": "unconnected_items"
-        },
-        {
-            "description": "Missing connection between items",
-            "items": [
-                {
                     "description": "패드 5 [GND]의 J102 위F.Cu",
                     "pos": {
                         "x": 112.0,
@@ -142,21 +119,6 @@
                     },
                     "uuid": "44738110-5bf8-4414-bb85-e7ff8352127f"
                 },
-                {
-                    "description": "구역 'Outer GND copper' [GND] on F.Cu, 우선순위 0",
-                    "pos": {
-                        "x": 75.2,
-                        "y": 102.55
-                    },
-                    "uuid": "d111062c-9d77-46f1-80b2-8c40be955623"
-                }
-            ],
-            "severity": "error",
-            "type": "unconnected_items"
-        },
-        {
-            "description": "Missing connection between items",
-            "items": [
                 {
                     "description": "배선 [GND] on B.Cu, 길이 0.6800 mm",
                     "pos": {
@@ -164,14 +126,6 @@
                         "y": 92.375
                     },
                     "uuid": "f42b9919-f6dd-47fc-8bdb-3eca05166778"
-                },
-                {
-                    "description": "패드 5 [GND]의 J102 위F.Cu",
-                    "pos": {
-                        "x": 112.0,
-                        "y": 92.68
-                    },
-                    "uuid": "44738110-5bf8-4414-bb85-e7ff8352127f"
                 }
             ],
             "severity": "error",
@@ -183,41 +137,18 @@
                 {
                     "description": "구역 'Outer GND copper' [GND] on B.Cu, 우선순위 0",
                     "pos": {
-                        "x": 75.2,
-                        "y": 102.55
+                        "x": 53.15,
+                        "y": 107.6
                     },
                     "uuid": "f3e061ba-d41e-40ad-82f5-90993a625e0f"
                 },
                 {
                     "description": "구역 'Outer GND copper' [GND] on F.Cu, 우선순위 0",
                     "pos": {
-                        "x": 75.2,
-                        "y": 102.55
+                        "x": 53.15,
+                        "y": 107.6
                     },
                     "uuid": "d111062c-9d77-46f1-80b2-8c40be955623"
-                }
-            ],
-            "severity": "error",
-            "type": "unconnected_items"
-        },
-        {
-            "description": "Missing connection between items",
-            "items": [
-                {
-                    "description": "패드 2 [IG1_IN]의 D104 위F.Cu",
-                    "pos": {
-                        "x": 94.83,
-                        "y": 86.26
-                    },
-                    "uuid": "cc3bdb89-f0b9-4b59-a919-6954621f61dd"
-                },
-                {
-                    "description": "배선 [IG1_IN] on B.Cu, 길이 0.0747 mm",
-                    "pos": {
-                        "x": 96.0652,
-                        "y": 92.5969
-                    },
-                    "uuid": "53650e51-4246-49ff-9b0b-6a3330e33e69"
                 }
             ],
             "severity": "error",
@@ -241,6 +172,29 @@
                         "y": 92.35
                     },
                     "uuid": "e6e37656-5171-42d0-bb74-8b63251b8e29"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "배선 [IG1_IN] on B.Cu, 길이 0.0747 mm",
+                    "pos": {
+                        "x": 96.0652,
+                        "y": 92.5969
+                    },
+                    "uuid": "53650e51-4246-49ff-9b0b-6a3330e33e69"
+                },
+                {
+                    "description": "패드 2 [IG1_IN]의 D104 위F.Cu",
+                    "pos": {
+                        "x": 94.83,
+                        "y": 86.26
+                    },
+                    "uuid": "cc3bdb89-f0b9-4b59-a919-6954621f61dd"
                 }
             ],
             "severity": "error",
@@ -399,7 +353,7 @@
                     "description": "패드 17 [/Vehicle interface and mezzanine sockets/B_FT_H]의 J103 위F.Cu",
                     "pos": {
                         "x": 114.4,
-                        "y": 76.88
+                        "y": 65.18
                     },
                     "uuid": "18891f56-84f4-4b94-8e65-85ada199332d"
                 }
@@ -445,7 +399,7 @@
                     "description": "패드 18 [/Vehicle interface and mezzanine sockets/B_FT_L]의 J103 위F.Cu",
                     "pos": {
                         "x": 114.4,
-                        "y": 79.52
+                        "y": 67.82
                     },
                     "uuid": "aed0bc55-c66e-4612-beaa-3255a5361920"
                 }
@@ -468,7 +422,7 @@
                     "description": "패드 14 [/Vehicle interface and mezzanine sockets/B_HS1_L]의 J103 위F.Cu",
                     "pos": {
                         "x": 113.6,
-                        "y": 79.52
+                        "y": 67.82
                     },
                     "uuid": "cabc134f-4879-4bb2-9cbd-b525ac4e76a4"
                 }
@@ -483,7 +437,7 @@
                     "description": "패드 15 [/Vehicle interface and mezzanine sockets/B_HS2_H]의 J103 위F.Cu",
                     "pos": {
                         "x": 114.0,
-                        "y": 76.88
+                        "y": 65.18
                     },
                     "uuid": "af1826b2-f563-4079-9bc8-0e434e7726a0"
                 },
@@ -503,20 +457,20 @@
             "description": "Missing connection between items",
             "items": [
                 {
+                    "description": "배선 [/Vehicle interface and mezzanine sockets/B_HS2_L] on B.Cu, 길이 2.3463 mm",
+                    "pos": {
+                        "x": 96.5179,
+                        "y": 79.4485
+                    },
+                    "uuid": "52a5291d-c5c9-4d41-ae85-756dd99e045a"
+                },
+                {
                     "description": "패드 16 [/Vehicle interface and mezzanine sockets/B_HS2_L]의 J103 위F.Cu",
                     "pos": {
                         "x": 114.0,
-                        "y": 79.52
+                        "y": 67.82
                     },
                     "uuid": "a87fc56e-0108-410d-91d9-1d28cdc1cf04"
-                },
-                {
-                    "description": "배선 [/Vehicle interface and mezzanine sockets/B_HS2_L] on F.Cu, 길이 0.2167 mm",
-                    "pos": {
-                        "x": 96.3647,
-                        "y": 79.6017
-                    },
-                    "uuid": "53bf249b-f88c-4362-91ef-c0197dc6dfc4"
                 }
             ],
             "severity": "error",
@@ -549,13 +503,28 @@
             "description": "Missing connection between items",
             "items": [
                 {
+                    "description": "패드 1 [5V_CAN]의 R134 위F.Cu",
+                    "pos": {
+                        "x": 105.62,
+                        "y": 96.61
+                    },
+                    "uuid": "78013561-144b-4315-bf70-d59e41915782"
+                },
+                {
                     "description": "패드 2 [5V_CAN]의 J102 위F.Cu",
                     "pos": {
                         "x": 111.2,
                         "y": 95.32
                     },
                     "uuid": "90c3c6f7-8f8f-42b7-8c3d-3521ee5b984f"
-                },
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
                 {
                     "description": "패드 1 [5V_CAN]의 J102 위F.Cu",
                     "pos": {
@@ -563,14 +532,7 @@
                         "y": 92.68
                     },
                     "uuid": "52e64688-ccc3-4d98-ab97-3f28a5a9d519"
-                }
-            ],
-            "severity": "error",
-            "type": "unconnected_items"
-        },
-        {
-            "description": "Missing connection between items",
-            "items": [
+                },
                 {
                     "description": "패드 2 [5V_CAN]의 J102 위F.Cu",
                     "pos": {
@@ -578,14 +540,6 @@
                         "y": 95.32
                     },
                     "uuid": "90c3c6f7-8f8f-42b7-8c3d-3521ee5b984f"
-                },
-                {
-                    "description": "패드 1 [5V_CAN]의 R134 위F.Cu",
-                    "pos": {
-                        "x": 105.62,
-                        "y": 96.61
-                    },
-                    "uuid": "78013561-144b-4315-bf70-d59e41915782"
                 }
             ],
             "severity": "error",
@@ -595,20 +549,20 @@
             "description": "Missing connection between items",
             "items": [
                 {
-                    "description": "비아 [5V_CAN] on F.Cu - B.Cu",
-                    "pos": {
-                        "x": 115.25,
-                        "y": 85.67
-                    },
-                    "uuid": "6bd79df4-e999-453d-b13e-a085c9ce7802"
-                },
-                {
                     "description": "패드 1 [5V_CAN]의 C118 위F.Cu",
                     "pos": {
                         "x": 114.02,
                         "y": 88.16
                     },
                     "uuid": "d3670fb4-efd7-4ff5-b2b3-3f9f075155b0"
+                },
+                {
+                    "description": "비아 [5V_CAN] on F.Cu - B.Cu",
+                    "pos": {
+                        "x": 115.25,
+                        "y": 85.67
+                    },
+                    "uuid": "6bd79df4-e999-453d-b13e-a085c9ce7802"
                 }
             ],
             "severity": "error",
@@ -787,35 +741,12 @@
                     "uuid": "ea414d6f-6818-446e-88f0-d4260db30617"
                 },
                 {
-                    "description": "배선 [FT_BAT_AON] on F.Cu, 길이 0.2291 mm",
+                    "description": "배선 [FT_BAT_AON] on F.Cu, 길이 3.0240 mm",
                     "pos": {
-                        "x": 102.536,
-                        "y": 91.966
+                        "x": 102.698,
+                        "y": 91.804
                     },
-                    "uuid": "4dc58d64-5d63-4729-ab4e-5f165bff430e"
-                }
-            ],
-            "severity": "error",
-            "type": "unconnected_items"
-        },
-        {
-            "description": "Missing connection between items",
-            "items": [
-                {
-                    "description": "배선 [B_HOST_CTS_N] on B.Cu, 길이 0.2121 mm",
-                    "pos": {
-                        "x": 103.4,
-                        "y": 74.65
-                    },
-                    "uuid": "3272614f-b99a-49a0-88d3-47a7c16e0522"
-                },
-                {
-                    "description": "패드 9 [B_HOST_CTS_N]의 J103 위F.Cu",
-                    "pos": {
-                        "x": 112.8,
-                        "y": 76.88
-                    },
-                    "uuid": "72fde2ce-b4ad-402a-9c51-8c2aa152e780"
+                    "uuid": "9b0e12be-9263-4997-b178-db52bd47daf9"
                 }
             ],
             "severity": "error",
@@ -836,32 +767,9 @@
                     "description": "패드 7 [B_HOST_RX]의 J103 위F.Cu",
                     "pos": {
                         "x": 112.4,
-                        "y": 76.88
+                        "y": 65.18
                     },
                     "uuid": "d0262974-c89e-457f-847d-da22f2497871"
-                }
-            ],
-            "severity": "error",
-            "type": "unconnected_items"
-        },
-        {
-            "description": "Missing connection between items",
-            "items": [
-                {
-                    "description": "패드 11 [B_NRST]의 J103 위F.Cu",
-                    "pos": {
-                        "x": 113.2,
-                        "y": 76.88
-                    },
-                    "uuid": "3412e162-d079-484d-97c2-1df7a2a8caf0"
-                },
-                {
-                    "description": "패드 4 [B_NRST]의 U105 위F.Cu",
-                    "pos": {
-                        "x": 113.47,
-                        "y": 86.83
-                    },
-                    "uuid": "c3b2620f-3eae-4281-bbe6-4c05ac3c5e4d"
                 }
             ],
             "severity": "error",
@@ -963,28 +871,36 @@
             "description": "Missing connection between items",
             "items": [
                 {
+                    "description": "배선 [VIN_OR] on B.Cu, 길이 1.1949 mm",
+                    "pos": {
+                        "x": 84.65,
+                        "y": 84.244
+                    },
+                    "uuid": "d3435485-a06c-4e2f-8a79-77c5368d7fc7"
+                },
+                {
                     "description": "패드 1 [VIN_OR]의 TP104 위F.Cu",
                     "pos": {
                         "x": 90.18,
                         "y": 75.05
                     },
                     "uuid": "277116e1-af83-40d5-b1f0-89a5a40beed5"
-                },
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
                 {
-                    "description": "패드 1 [VIN_OR]의 R103 위B.Cu",
+                    "description": "배선 [VIN_OR] on B.Cu, 길이 0.2115 mm",
                     "pos": {
                         "x": 89.8,
                         "y": 74.54
                     },
-                    "uuid": "51ed7178-074f-446e-b340-0736a06d3191"
-                }
-            ],
-            "severity": "error",
-            "type": "unconnected_items"
-        },
-        {
-            "description": "Missing connection between items",
-            "items": [
+                    "uuid": "ee270e02-2e95-459f-ace9-8859b274bcff"
+                },
                 {
                     "description": "패드 1 [VIN_OR]의 TP104 위F.Cu",
                     "pos": {
@@ -992,14 +908,6 @@
                         "y": 75.05
                     },
                     "uuid": "277116e1-af83-40d5-b1f0-89a5a40beed5"
-                },
-                {
-                    "description": "패드 1 [VIN_OR]의 C104 위B.Cu",
-                    "pos": {
-                        "x": 86.4,
-                        "y": 83.375
-                    },
-                    "uuid": "a04e898d-8760-46eb-8b3d-fe1144c9a97e"
                 }
             ],
             "severity": "error",
@@ -1009,12 +917,12 @@
             "description": "Missing connection between items",
             "items": [
                 {
-                    "description": "패드 2 [VIN_OR]의 U107 위B.Cu",
+                    "description": "배선 [VIN_OR] on B.Cu, 길이 0.5000 mm",
                     "pos": {
                         "x": 108.44,
-                        "y": 97.15
+                        "y": 96.65
                     },
-                    "uuid": "beae6f02-75eb-47b0-a3cd-0e21f4d1d2ce"
+                    "uuid": "934674cf-0c3e-4615-bacc-7d83f8bcfa73"
                 },
                 {
                     "description": "패드 2 [VIN_OR]의 D113 위F.Cu",
@@ -1032,20 +940,20 @@
             "description": "Missing connection between items",
             "items": [
                 {
+                    "description": "배선 [VIN_OR] on B.Cu, 길이 0.5000 mm",
+                    "pos": {
+                        "x": 108.44,
+                        "y": 96.65
+                    },
+                    "uuid": "934674cf-0c3e-4615-bacc-7d83f8bcfa73"
+                },
+                {
                     "description": "패드 1 [VIN_OR]의 D119 위F.Cu",
                     "pos": {
                         "x": 118.3,
                         "y": 97.76
                     },
                     "uuid": "08a348f8-178c-45a4-9a1d-2b74f9849c61"
-                },
-                {
-                    "description": "패드 2 [VIN_OR]의 U107 위B.Cu",
-                    "pos": {
-                        "x": 108.44,
-                        "y": 97.15
-                    },
-                    "uuid": "beae6f02-75eb-47b0-a3cd-0e21f4d1d2ce"
                 }
             ],
             "severity": "error",
@@ -1109,12 +1017,12 @@
                     "uuid": "62739025-e7e2-4149-8586-ac5c89076f0f"
                 },
                 {
-                    "description": "패드 2 [/Input protection and wake / hold/OV_MID]의 C124 위F.Cu",
+                    "description": "배선 [/Input protection and wake / hold/OV_MID] on F.Cu, 길이 0.1128 mm",
                     "pos": {
                         "x": 114.6,
                         "y": 97.47
                     },
-                    "uuid": "371ac19f-208f-409d-b78a-5821b6de268c"
+                    "uuid": "6dbe04df-173a-406d-94e0-be9c2a910d8e"
                 }
             ],
             "severity": "error",
@@ -1124,12 +1032,12 @@
             "description": "Missing connection between items",
             "items": [
                 {
-                    "description": "패드 1 [VIN_PROT]의 C132 위B.Cu",
+                    "description": "배선 [VIN_PROT] on B.Cu, 길이 0.7617 mm",
                     "pos": {
-                        "x": 96.07,
+                        "x": 96.8317,
                         "y": 90.726
                     },
-                    "uuid": "15a4cb55-8f8c-4a69-9c82-b06d707e9163"
+                    "uuid": "3e7f0aa7-00c8-488e-b757-78333b3522cb"
                 },
                 {
                     "description": "패드 1 [VIN_PROT]의 C145 위B.Cu",
@@ -1155,12 +1063,12 @@
                     "uuid": "d3896d69-0331-4147-b722-b2e9a7aa6af8"
                 },
                 {
-                    "description": "배선 [VIN_PROT] on F.Cu, 길이 0.0540 mm",
+                    "description": "배선 [VIN_PROT] on F.Cu, 길이 0.0764 mm",
                     "pos": {
                         "x": 109.557,
-                        "y": 95.166
+                        "y": 95.22
                     },
-                    "uuid": "1edc3943-7da3-4106-b03a-653904471b7f"
+                    "uuid": "34ebe703-947d-4175-869e-0cc4cfe0d64a"
                 }
             ],
             "severity": "error",
@@ -1431,12 +1339,12 @@
                     "uuid": "fabb109f-0e8b-4059-bb7d-8af26e737f3f"
                 },
                 {
-                    "description": "배선 [/FT keep-alive supply and switched ADC/FT_BIAS_6V5] on F.Cu, 길이 2.2540 mm",
+                    "description": "배선 [/FT keep-alive supply and switched ADC/FT_BIAS_6V5] on F.Cu, 길이 0.2602 mm",
                     "pos": {
-                        "x": 105.01,
-                        "y": 95.844
+                        "x": 105.194,
+                        "y": 96.028
                     },
-                    "uuid": "9a0e929e-509c-41e1-9185-3e22aa8ee922"
+                    "uuid": "23d5709b-d19b-4efa-81ef-35b98db7eb5d"
                 }
             ],
             "severity": "error",
@@ -1454,12 +1362,12 @@
                     "uuid": "8541439a-35dd-4a70-bd1e-62918af5748e"
                 },
                 {
-                    "description": "패드 2 [/3.36 V buck and sequenced enable/LOGIC_EN]의 U102 위B.Cu",
+                    "description": "배선 [/3.36 V buck and sequenced enable/LOGIC_EN] on B.Cu, 길이 0.4079 mm",
                     "pos": {
                         "x": 115.75,
-                        "y": 84.54
+                        "y": 84.9479
                     },
-                    "uuid": "4b3a974a-7971-4c71-b630-7ab3b4075485"
+                    "uuid": "b2b5fce0-d22f-4145-bb4e-b7fae56b7650"
                 }
             ],
             "severity": "error",
@@ -1538,12 +1446,12 @@
             "description": "Missing connection between items",
             "items": [
                 {
-                    "description": "패드 2 [/Input protection and wake / hold/IG_MON_B]의 R104 위F.Cu",
+                    "description": "배선 [/Input protection and wake / hold/IG_MON_B] on F.Cu, 길이 0.8768 mm",
                     "pos": {
                         "x": 88.6,
                         "y": 94.62
                     },
-                    "uuid": "7229c994-f4ac-465b-b37e-2a958491266c"
+                    "uuid": "d8dec126-0de3-4bfe-a2a8-60c93bdbfed4"
                 },
                 {
                     "description": "패드 1 [/Input protection and wake / hold/IG_MON_B]의 Q104 위F.Cu",
@@ -1561,12 +1469,12 @@
             "description": "Missing connection between items",
             "items": [
                 {
-                    "description": "배선 [/Input protection and wake / hold/HOLD_B] on F.Cu, 길이 2.4082 mm",
+                    "description": "배선 [/Input protection and wake / hold/HOLD_B] on F.Cu, 길이 0.6010 mm",
                     "pos": {
-                        "x": 104.62,
-                        "y": 86.566
+                        "x": 106.323,
+                        "y": 88.2687
                     },
-                    "uuid": "1f575df5-9bed-4237-b998-cbb3808d9b31"
+                    "uuid": "895de539-d1de-4e39-8d63-cfdf090a38d0"
                 },
                 {
                     "description": "패드 1 [/Input protection and wake / hold/HOLD_B]의 R108 위F.Cu",
@@ -1584,12 +1492,12 @@
             "description": "Missing connection between items",
             "items": [
                 {
-                    "description": "패드 3 [/Input protection and wake / hold/HOLD_G]의 Q108 위F.Cu",
+                    "description": "배선 [/Input protection and wake / hold/HOLD_G] on F.Cu, 길이 2.1335 mm",
                     "pos": {
                         "x": 103.67,
                         "y": 87.9575
                     },
-                    "uuid": "7ec53569-707d-4898-9591-46078e70ea04"
+                    "uuid": "d42e7180-fcbc-43b8-9f42-6b648a154832"
                 },
                 {
                     "description": "패드 2 [/Input protection and wake / hold/HOLD_G]의 R134 위F.Cu",
@@ -1822,12 +1730,12 @@
                     "uuid": "7f94dfb7-25d8-44a3-97e7-78e398accbe6"
                 },
                 {
-                    "description": "비아 [/5.137 V buck-boost and output filter/BB_COMP] on F.Cu - B.Cu",
+                    "description": "배선 [/5.137 V buck-boost and output filter/BB_COMP] on F.Cu, 길이 0.0113 mm",
                     "pos": {
-                        "x": 116.578,
-                        "y": 93.1597
+                        "x": 116.586,
+                        "y": 93.1677
                     },
-                    "uuid": "18145d51-af38-4954-ac93-a9c64301083a"
+                    "uuid": "3e653ebc-0b52-4fbe-a5ed-1606e74ba54d"
                 }
             ],
             "severity": "error",

@@ -1,253 +1,509 @@
 {
-  "area_mm2": {
-    "Base": 1516.646,
-    "Addon": 658.78
-  },
-  "addon_front_extension": {
-    "previous_length_mm": 40.45,
-    "maximum_length_mm": 49.05,
-    "width_mm": 14.8,
-    "front_x_from_base_datum_mm": 0.5,
-    "rear_x_from_base_datum_mm": 49.55,
-    "board_to_board_nominal_gap_mm": 1.5,
-    "edge_path_in_kicad_mm": [
-      [71.05, 86.85], [114.55, 86.85], [114.55, 101.65], [65.5, 101.65],
-      [65.5, 98.0], [66.3, 97.15], [70.0, 97.15], [70.0, 94.65],
-      [74.1, 94.65], [74.1, 90.65],
-      [71.45, 90.65], [71.05, 90.25]
+  "A": {
+    "translation": [
+      15.0,
+      -0.25
     ],
-    "service_pads": {
-      "reference": "J202",
-      "side": "F.Cu",
-      "position_in_kicad_mm": [69.9, 99.35]
-    },
-    "projected_clearance_to_base_footprints_mm": {
-      "slot_A": {"J106": 0.295, "C103": 0.325, "C110": 0.395},
-      "slot_B": {"J106": 0.495, "C103": 5.125, "C110": 0.235}
-    },
-    "covered_access": {
-      "slot_A": ["SW101"],
-      "slot_B": ["part of J105"]
-    },
-    "basis": "Nominal XY projection using the DF40 and support-hole offsets. Confirm assembled Z clearance and probe access on hardware."
-  },
-  "base_front_power_connector": {
-    "reference": "J106",
-    "side": "B.Cu",
-    "position_in_kicad_mm": [79.0, 91.35],
-    "mates_toward": "front panel",
-    "panel_opening_vertical_position": "Confirm using the bottom-mounted plug and enclosure before machining."
-  },
-  "holes": {
-    "Base": [
+    "mounted_holes": [
       [
-        16.75,
-        0.65
+        73.0,
+        87.4
       ],
       [
-        16.75,
-        16.45
-      ],
-      [
-        40.45,
-        11.35
-      ],
-      [
-        40.45,
-        27.15
+        120.45,
+        88.65
       ]
     ],
-    "Addon": [
+    "rear_connector_centre": 94.0,
+    "base_cutout_clearance_mm": 0.85,
+    "nominal_xy_component_overlaps": [
       [
-        1.75,
-        0.4
+        "R265",
+        "R_0603_1608Metric",
+        "R102",
+        "R_0402_1005Metric"
       ],
       [
-        25.45,
-        11.1
+        "R224",
+        "R_0201_0603Metric",
+        "D115",
+        "D_SOD-323"
+      ],
+      [
+        "Y201",
+        "Crystal_SMD_2016-4Pin_2.0x1.6mm",
+        "R131",
+        "R_0402_1005Metric"
+      ],
+      [
+        "R206",
+        "R_0201_0603Metric",
+        "R136",
+        "R_1206_3216Metric"
+      ],
+      [
+        "R231",
+        "R_0402_1005Metric",
+        "R138",
+        "R_0402_1005Metric"
+      ],
+      [
+        "R231",
+        "R_0402_1005Metric",
+        "R132",
+        "R_0402_1005Metric"
+      ],
+      [
+        "R205",
+        "R_0201_0603Metric",
+        "R136",
+        "R_1206_3216Metric"
+      ],
+      [
+        "JP203",
+        "SolderJumper_1mm_Open",
+        "R139",
+        "R_0402_1005Metric"
+      ],
+      [
+        "JP203",
+        "SolderJumper_1mm_Open",
+        "R136",
+        "R_1206_3216Metric"
+      ],
+      [
+        "C208",
+        "C_0201_0603Metric",
+        "R136",
+        "R_1206_3216Metric"
+      ],
+      [
+        "R263",
+        "R_2512_6332Metric",
+        "C119",
+        "C_0402_1005Metric"
+      ],
+      [
+        "R263",
+        "R_2512_6332Metric",
+        "R142",
+        "R_0402_1005Metric"
+      ],
+      [
+        "R263",
+        "R_2512_6332Metric",
+        "C118",
+        "C_0402_1005Metric"
+      ],
+      [
+        "R229",
+        "R_0402_1005Metric",
+        "C105",
+        "C_0805_2012Metric"
+      ],
+      [
+        "R228",
+        "R_0402_1005Metric",
+        "D119",
+        "D_SOD-323"
+      ],
+      [
+        "R233",
+        "R_0402_1005Metric",
+        "R141",
+        "R_0402_1005Metric"
+      ],
+      [
+        "C234",
+        "C_0201_0603Metric",
+        "D113",
+        "D_SOD-323"
+      ],
+      [
+        "R254",
+        "R_0402_1005Metric",
+        "R139",
+        "R_0402_1005Metric"
+      ],
+      [
+        "C225",
+        "C_0201_0603Metric",
+        "R140",
+        "R_0402_1005Metric"
+      ],
+      [
+        "R204",
+        "R_0201_0603Metric",
+        "R136",
+        "R_1206_3216Metric"
+      ],
+      [
+        "R232",
+        "R_0402_1005Metric",
+        "D119",
+        "D_SOD-323"
+      ],
+      [
+        "U214",
+        "TI_BQA0014A",
+        "R130",
+        "R_0402_1005Metric"
+      ],
+      [
+        "U214",
+        "TI_BQA0014A",
+        "R101",
+        "R_0402_1005Metric"
+      ],
+      [
+        "C233",
+        "C_0201_0603Metric",
+        "D107",
+        "SOT-323_SC-70"
+      ],
+      [
+        "R214",
+        "R_0201_0603Metric",
+        "D113",
+        "D_SOD-323"
+      ],
+      [
+        "U213",
+        "TI_BQA0014A",
+        "R116",
+        "R_0402_1005Metric"
+      ],
+      [
+        "U213",
+        "TI_BQA0014A",
+        "R124",
+        "R_0402_1005Metric"
+      ],
+      [
+        "U213",
+        "TI_BQA0014A",
+        "R119",
+        "R_0402_1005Metric"
+      ],
+      [
+        "C202",
+        "C_0201_0603Metric",
+        "C136",
+        "C_0402_1005Metric"
+      ],
+      [
+        "U211",
+        "WSON-6_1.5x1.5mm_P0.5mm",
+        "C124",
+        "C_0402_1005Metric"
       ]
     ]
   },
-  "mechanical_marks": {
-    "Base": {
-      "J104": [
-        6.9,
-        21.0
+  "B": {
+    "translation": [
+      15.0,
+      -27.75
+    ],
+    "mounted_holes": [
+      [
+        73.0,
+        59.9
       ],
-      "J105": [
-        3.4,
-        21.0
-      ],
-      "J106": [
-        -1.0,
-        8.65
-      ],
-      "SW101": [
-        7.35,
-        11.5
+      [
+        120.45,
+        61.15
       ]
-    },
-    "Addon": {
-      "J203": [
-        31.4,
-        5.75
-      ],
-      "SW201": [
-        -3.0,
-        1.7
-      ],
-      "SW202": [
-        6.39,
-        3.555
-      ],
-      "U201": [
-        13.625,
-        6.32
-      ],
-      "U202": [
-        21.66,
-        9.56
-      ],
-      "U215": [
-        15.56,
-        0.21
-      ],
-      "U203": [
-        24.84,
-        3.0
-      ],
-      "D201": [
-        30.9,
-        7.85
-      ],
-      "D202": [
-        30.9,
-        5.05
-      ],
-      "D203": [
-        30.0,
-        1.78
+    ],
+    "rear_connector_centre": 66.5,
+    "base_cutout_clearance_mm": 0.85,
+    "nominal_xy_component_overlaps": [
+      [
+        "C232",
+        "C_0201_0603Metric",
+        "D114",
+        "D_SOD-323"
       ]
-    }
+    ]
   },
-  "xy_obstructions": [],
-  "panel": {
-    "width": 41.3,
-    "height": 16.0,
-    "length": 50.0,
-    "front": {
-      "power_U": 15.4,
-      "SMA_U": 31.05,
-      "center_gap_mm": 15.65
-    },
-    "rear": {
-      "CAN_U": [
-        12.75,
-        28.55
-      ],
-      "center_gap_mm": 15.8
-    }
-  },
-  "candidates": [
+  "Base_outline": [
     [
-      1.75,
-      0.4
+      129.45,
+      52.9
     ],
     [
-      25.45,
-      11.1
+      53.15,
+      52.9
+    ],
+    [
+      53.15,
+      107.6
+    ],
+    [
+      129.45,
+      107.6
+    ],
+    [
+      129.45,
+      99.4
+    ],
+    [
+      123.25,
+      99.4
+    ],
+    [
+      122.8,
+      98.95
+    ],
+    [
+      122.8,
+      89.05
+    ],
+    [
+      123.25,
+      88.6
+    ],
+    [
+      129.45,
+      88.6
+    ],
+    [
+      129.45,
+      71.9
+    ],
+    [
+      123.25,
+      71.9
+    ],
+    [
+      122.8,
+      71.45
+    ],
+    [
+      122.8,
+      61.55
+    ],
+    [
+      123.25,
+      61.1
+    ],
+    [
+      129.45,
+      61.1
     ]
   ],
-  "esd_pad_straight_dist_mm": {
-    "D201": [
-      0.901,
-      0.673
+  "Addon_outline": [
+    [
+      67.7,
+      84.75
     ],
-    "D202": [
-      0.502,
-      0.61
+    [
+      46.05,
+      84.75
     ],
-    "D203": [
-      1.582,
-      0.058
+    [
+      46.05,
+      103.75
+    ],
+    [
+      114.55,
+      103.75
+    ],
+    [
+      114.55,
+      84.75
+    ],
+    [
+      71.05,
+      84.75
+    ],
+    [
+      71.05,
+      90.25
+    ],
+    [
+      71.45,
+      90.65
+    ],
+    [
+      74.1,
+      90.65
+    ],
+    [
+      74.1,
+      94.65
+    ],
+    [
+      67.7,
+      94.65
     ]
+  ],
+  "SlotA_outline": [
+    [
+      82.7,
+      84.5
+    ],
+    [
+      61.05,
+      84.5
+    ],
+    [
+      61.05,
+      103.5
+    ],
+    [
+      129.55,
+      103.5
+    ],
+    [
+      129.55,
+      84.5
+    ],
+    [
+      86.05,
+      84.5
+    ],
+    [
+      86.05,
+      90.0
+    ],
+    [
+      86.45,
+      90.4
+    ],
+    [
+      89.1,
+      90.4
+    ],
+    [
+      89.1,
+      94.4
+    ],
+    [
+      82.7,
+      94.4
+    ]
+  ],
+  "SlotB_outline": [
+    [
+      82.7,
+      57.0
+    ],
+    [
+      61.05,
+      57.0
+    ],
+    [
+      61.05,
+      76.0
+    ],
+    [
+      129.55,
+      76.0
+    ],
+    [
+      129.55,
+      57.0
+    ],
+    [
+      86.05,
+      57.0
+    ],
+    [
+      86.05,
+      62.5
+    ],
+    [
+      86.45,
+      62.900000000000006
+    ],
+    [
+      89.1,
+      62.900000000000006
+    ],
+    [
+      89.1,
+      66.9
+    ],
+    [
+      82.7,
+      66.9
+    ]
+  ],
+  "areas_mm2": {
+    "Base": 4030.375,
+    "Addon": 1256.055
   },
-  "rear_profile": [
-    {
-      "PCB_to_pocket_side_mm": 0.2,
-      "PCB_to_pocket_back_mm": 0.25,
-      "mating_recess_mm": 1.6
+  "min_addon_gap_mm": 8.5,
+  "model": {
+    "body_length": 77.0,
+    "panel_thickness": 1.5,
+    "base_bottom_z": 7.85,
+    "base_top_z": 9.45,
+    "addon_bottom_z": 10.95,
+    "addon_top_z": 11.95,
+    "pocket_inner_x": {
+      "front": 52.8,
+      "rear": 129.8
     },
-    {
-      "PCB_to_pocket_side_mm": 0.2,
-      "PCB_to_pocket_back_mm": 0.25,
-      "mating_recess_mm": 1.6
-    }
-  ],
-  "copper_center": [
-    13.625,
-    6.32
-  ],
-  "bypass_mm": {
-    "C211": {
-      "phy": "U202",
-      "pin": 3,
-      "pad_distance": 1.39,
-      "same_face": true
+    "apertures": {
+      "front": {
+        "pwr": [
+          41.1,
+          6.6,
+          10.2,
+          4.6
+        ],
+        "sma": [
+          16.0,
+          20.0,
+          6.5
+        ]
+      },
+      "rear": {
+        "can_a": [
+          43.75,
+          9.6,
+          11.6,
+          5.2
+        ],
+        "can_b": [
+          16.25,
+          9.6,
+          11.6,
+          5.2
+        ]
+      }
     },
-    "C208": {
-      "phy": "U202",
-      "pin": 5,
-      "pad_distance": 0.24,
-      "same_face": false
-    },
-    "C232": {
-      "phy": "U215",
-      "pin": 3,
-      "pad_distance": 0.1,
-      "same_face": false
-    },
-    "C228": {
-      "phy": "U215",
-      "pin": 5,
-      "pad_distance": 0.12,
-      "same_face": false
-    },
-    "C215": {
-      "phy": "U203",
-      "pin": 10,
-      "pad_distance": 0.1,
-      "same_face": false
-    },
-    "C214": {
-      "phy": "U203",
-      "pin": 7,
-      "pad_distance": 2.45,
-      "same_face": true
-    },
-    "C226": {
-      "phy": "U201",
-      "pin": 23,
-      "pad_distance": 2.12,
-      "same_face": true
-    },
-    "C220": {
-      "phy": "U201",
-      "pin": 35,
-      "pad_distance": 2.2,
-      "same_face": true
-    },
-    "C209": {
-      "phy": "U201",
-      "pin": 1,
-      "pad_distance": 5.61,
-      "same_face": true
-    },
-    "C210": {
-      "phy": "J201",
-      "pin": 1,
-      "pad_distance": 3.56,
-      "same_face": false
+    "solid_intersection_mm3": {
+      "Base/case extrusion": 0.0,
+      "Base/front panel": 0.0,
+      "Base/rear panel": 0.0,
+      "SlotA/case extrusion": 0.0,
+      "SlotA/front panel": 0.0,
+      "SlotA/rear panel": 0.0,
+      "SlotB/case extrusion": 0.0,
+      "SlotB/front panel": 0.0,
+      "SlotB/rear panel": 0.0,
+      "Front J106/case extrusion": 0.0,
+      "Front J106/front panel": 0.0,
+      "Front J106/rear panel": 0.0,
+      "Back J203 A/case extrusion": 0.0,
+      "Back J203 A/front panel": 0.0,
+      "Back J203 A/rear panel": 0.0,
+      "Back J203 B/case extrusion": 0.0,
+      "Back J203 B/front panel": 0.0,
+      "Back J203 B/rear panel": 0.0,
+      "Back J203 A/Base": 0.0,
+      "Back J203 B/Base": 0.0,
+      "power plug envelope/case extrusion": 0.0,
+      "power plug envelope/front panel": 0.0,
+      "power plug envelope/rear panel": 0.0,
+      "CAN A plug envelope/case extrusion": 0.0,
+      "CAN A plug envelope/front panel": 0.0,
+      "CAN A plug envelope/rear panel": 0.0,
+      "CAN B plug envelope/case extrusion": 0.0,
+      "CAN B plug envelope/front panel": 0.0,
+      "CAN B plug envelope/rear panel": 0.0
     }
   }
 }
