@@ -1,0 +1,17 @@
+ERC report (2026-11-28T17:55:08+0900, Encoding UTF8)
+
+***** Sheet /
+
+***** Sheet /Add-on / dual HS and fault-tolerant PHY/
+
+***** Sheet /Add-on / FT independent sleep-mode control/
+
+***** Sheet /Add-on / external CAN and legacy selection/
+
+***** Sheet /HS2 / internal manual termination DIP/
+
+***** Sheet /Add-on / TX gates and voltage supervisors/
+
+***** Sheet /Add-on / TX arm and hardware latch/
+
+ ** ERC messages: 0  Errors 0  Warnings 0

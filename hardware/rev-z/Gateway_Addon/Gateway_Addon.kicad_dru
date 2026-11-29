@@ -1,0 +1,6 @@
+(version 1)
+(rule "General copper to routed edge"
+  (constraint edge_clearance (min 0.50mm)))
+(rule "J203 insulated mechanical tabs"
+  (condition "(A.Type == 'Pad' && A.memberOfFootprint('J203') && A.Pad_Number == 'MP') || (B.Type == 'Pad' && B.memberOfFootprint('J203') && B.Pad_Number == 'MP')")
+  (constraint edge_clearance (min 0.30mm)))

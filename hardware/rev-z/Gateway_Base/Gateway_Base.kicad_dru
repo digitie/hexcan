@@ -1,0 +1,4 @@
+(version 1)
+(rule "Copper to routed perimeter"
+    (constraint edge_clearance (min 0.50mm))
+)
