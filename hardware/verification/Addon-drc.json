@@ -1,7 +1,7 @@
 {
     "$schema": "https://schemas.kicad.org/drc.v1.json",
     "coordinate_units": "mm",
-    "date": "2026-11-29T13:11:11",
+    "date": "2026-11-29T13:30:03",
     "ignored_checks": [
         {
             "description": "Footprint has no courtyard defined",
@@ -43,20 +43,20 @@
             "description": "Missing connection between items",
             "items": [
                 {
-                    "description": "구역 'Outer GND copper' [GND] on B.Cu, 우선순위 0",
-                    "pos": {
-                        "x": 74.1,
-                        "y": 101.65
-                    },
-                    "uuid": "741309fb-1f07-4eb5-8906-27a5d959e06e"
-                },
-                {
                     "description": "패드 2 [GND]의 C201 위B.Cu",
                     "pos": {
                         "x": 87.73,
                         "y": 98.805
                     },
                     "uuid": "919d9a11-2220-4796-8214-f1d94aa23b18"
+                },
+                {
+                    "description": "구역 'Outer GND copper' [GND] on B.Cu, 우선순위 0",
+                    "pos": {
+                        "x": 65.5,
+                        "y": 101.65
+                    },
+                    "uuid": "741309fb-1f07-4eb5-8906-27a5d959e06e"
                 }
             ],
             "severity": "error",
@@ -91,7 +91,7 @@
                 {
                     "description": "구역 'Outer GND copper' [GND] on B.Cu, 우선순위 0",
                     "pos": {
-                        "x": 74.1,
+                        "x": 65.5,
                         "y": 101.65
                     },
                     "uuid": "741309fb-1f07-4eb5-8906-27a5d959e06e"
@@ -99,7 +99,7 @@
                 {
                     "description": "구역 'Outer GND copper' [GND] on B.Cu, 우선순위 0",
                     "pos": {
-                        "x": 74.1,
+                        "x": 65.5,
                         "y": 101.65
                     },
                     "uuid": "741309fb-1f07-4eb5-8906-27a5d959e06e"
@@ -114,7 +114,7 @@
                 {
                     "description": "구역 'Outer GND copper' [GND] on B.Cu, 우선순위 0",
                     "pos": {
-                        "x": 74.1,
+                        "x": 65.5,
                         "y": 101.65
                     },
                     "uuid": "741309fb-1f07-4eb5-8906-27a5d959e06e"
@@ -122,7 +122,7 @@
                 {
                     "description": "구역 'Outer GND copper' [GND] on B.Cu, 우선순위 0",
                     "pos": {
-                        "x": 74.1,
+                        "x": 65.5,
                         "y": 101.65
                     },
                     "uuid": "741309fb-1f07-4eb5-8906-27a5d959e06e"
@@ -134,14 +134,6 @@
         {
             "description": "Missing connection between items",
             "items": [
-                {
-                    "description": "패드 2 [GND]의 R247 위F.Cu",
-                    "pos": {
-                        "x": 110.26,
-                        "y": 88.165
-                    },
-                    "uuid": "4d368790-b3dd-4108-b5dd-1fa113239a71"
-                },
                 {
                     "description": "배선 [GND] on B.Cu, 길이 2.1575 mm",
                     "pos": {
@@ -149,6 +141,14 @@
                         "y": 88.165
                     },
                     "uuid": "bf29028a-3b7a-404e-842d-22b5f9b9fc8a"
+                },
+                {
+                    "description": "패드 2 [GND]의 R247 위F.Cu",
+                    "pos": {
+                        "x": 110.26,
+                        "y": 88.165
+                    },
+                    "uuid": "4d368790-b3dd-4108-b5dd-1fa113239a71"
                 }
             ],
             "severity": "error",
@@ -503,20 +503,20 @@
             "description": "Missing connection between items",
             "items": [
                 {
-                    "description": "패드 5 [MCU_NRST]의 J202 위B.Cu",
-                    "pos": {
-                        "x": 88.905,
-                        "y": 94.25
-                    },
-                    "uuid": "328e9543-b57a-4639-950e-e8b56c1af497"
-                },
-                {
                     "description": "패드 7 [MCU_NRST]의 U201 위F.Cu",
                     "pos": {
                         "x": 93.875,
                         "y": 97.1175
                     },
                     "uuid": "cbb4fcf9-d54e-44bf-8631-2bd64a172b43"
+                },
+                {
+                    "description": "배선 [MCU_NRST] on B.Cu, 길이 0.0707 mm",
+                    "pos": {
+                        "x": 88.449999,
+                        "y": 94.875
+                    },
+                    "uuid": "1bd02dbb-db48-43eb-b41a-a9a50bec5ad6"
                 }
             ],
             "severity": "error",
@@ -526,20 +526,20 @@
             "description": "Missing connection between items",
             "items": [
                 {
-                    "description": "패드 7 [MCU_NRST]의 U201 위F.Cu",
-                    "pos": {
-                        "x": 93.875,
-                        "y": 97.1175
-                    },
-                    "uuid": "cbb4fcf9-d54e-44bf-8631-2bd64a172b43"
-                },
-                {
                     "description": "패드 11 [MCU_NRST]의 J201 위B.Cu",
                     "pos": {
                         "x": 98.2,
                         "y": 92.895
                     },
                     "uuid": "0a9a11a4-eac3-4bbf-9ce8-6ddbf2754fab"
+                },
+                {
+                    "description": "패드 7 [MCU_NRST]의 U201 위F.Cu",
+                    "pos": {
+                        "x": 93.875,
+                        "y": 97.1175
+                    },
+                    "uuid": "cbb4fcf9-d54e-44bf-8631-2bd64a172b43"
                 }
             ],
             "severity": "error",
@@ -572,10 +572,10 @@
             "description": "Missing connection between items",
             "items": [
                 {
-                    "description": "패드 3 [/SWDIO]의 J202 위B.Cu",
+                    "description": "패드 3 [/SWDIO]의 J202 위F.Cu",
                     "pos": {
-                        "x": 86.365,
-                        "y": 94.25
+                        "x": 69.265,
+                        "y": 99.35
                     },
                     "uuid": "8c6159ca-24a9-4b19-9a74-b321e9a61291"
                 },
@@ -641,12 +641,12 @@
             "description": "Missing connection between items",
             "items": [
                 {
-                    "description": "배선 [HS1_H] on B.Cu, 길이 0.1228 mm",
+                    "description": "배선 [HS1_H] on B.Cu, 길이 0.1219 mm",
                     "pos": {
                         "x": 103.59,
                         "y": 96.135
                     },
-                    "uuid": "7de1c657-27fa-4290-be21-bfa6e03768e9"
+                    "uuid": "280bc71f-4434-4813-88a4-8476e7f85d73"
                 },
                 {
                     "description": "배선 [HS1_H] on F.Cu, 길이 0.1260 mm",
@@ -1178,12 +1178,12 @@
                     "uuid": "37d7a353-7338-43bc-95a4-aee28296290e"
                 },
                 {
-                    "description": "배선 [/VDDA_REF] on F.Cu, 길이 0.0075 mm",
+                    "description": "배선 [/VDDA_REF] on F.Cu, 길이 0.0050 mm",
                     "pos": {
-                        "x": 97.0625,
+                        "x": 97.0675,
                         "y": 92.93
                     },
-                    "uuid": "487b15bb-1139-4a62-9743-2b5dae2b9bb7"
+                    "uuid": "1abcdc59-d018-48e4-9e9e-404187836591"
                 }
             ],
             "severity": "error",

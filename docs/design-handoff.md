@@ -4,7 +4,7 @@
 
 Add-on 배선을 먼저 완료한다. A와 B 슬롯은 공통 Add-on PCB를 사용하므로 `hardware/Gateway_Addon/Gateway_Addon.kicad_pro`에서 작업한다. Base 배선은 별도 지시가 있을 때 진행한다.
 
-1. 5 V, 접지, 리셋, 송신 인터록 연결과 FDCAN3의 층 전환 공간을 우선 확보한다. [Add-on DRC](../hardware/verification/Addon-drc.json)에서 미연결의 패드와 위치를 확인할 수 있다.
+1. 5 V, 접지, 리셋, 송신 인터록의 잔여 배선을 먼저 닫는다. [Add-on DRC](../hardware/verification/Addon-drc.json)에서 미연결의 패드와 위치를 확인할 수 있다.
 2. Add-on의 남은 신호를 배선한 뒤 HS1·HS2·FT의 H/L 경로를 다시 확인한다.
 3. Add-on의 미연결, DRC 위반, 회로도 불일치, ERC 오류가 모두 0건인지 확인하고 검증 결과를 갱신한다. 케이스 실물 체결 확인은 별도로 남아 있다.
 
@@ -32,12 +32,18 @@ R242.2–U210.2, PB3–U204.6, PB4–U210.2 및 U210.4–U203.2의 동박 연결
 | --- | --- |
 | 케이스 | Fischer AKG 41 16 50 |
 | Base PCB 본체 | 48.00 × 32.90 mm |
-| 공통 Add-on PCB | 40.45 × 14.80 mm 직사각형, A/B 슬롯 공용 |
+| 공통 Add-on PCB | 최대 외형 49.05 × 14.80 mm, A/B 슬롯 공용 |
 | 후면 패널 | 안쪽에 깊이 0.80 mm의 PCB 수용 포켓. CAN 플러그는 기존 후면 창을 통해 직접 체결 |
 | 후면 CAN 포트 중심 간격 | 15.80 mm |
 | 전면 PWR–SMA 가로 간격 | 15.65 mm |
 
 Add-on의 CAN 보호소자 세 개는 후면 커넥터 바로 위에 배치했다. 트랜시버 CAN 핀은 후면을 향하고, 바이패스 커패시터는 각 전원 핀 가까이 배치했다. 이 배치에 맞춰 L3 전원면을 조정했다. 이전 세션에서는 두 슬롯의 공칭 조립 모델에서 간섭 0건을 보고했다. 실물 체결은 확인하지 않았다.
+
+### Add-on 전방 연장
+
+PCB 앞쪽 끝을 Base 조립 기준 X9.10 mm에서 X0.50 mm까지 연장했다. 외곽 면적은 598.66 → 648.53 mm²다. J202 서비스 패드를 앞쪽 연장부의 상면 (69.90, 99.35) mm로 옮겼다. Add-on A가 Base 리셋 스위치 SW101 위를 덮고, Add-on B는 J105 서비스 영역 일부 위를 덮는다.
+
+두 슬롯의 평면 투영으로 Base J106·C103·C110을 피하는 외곽을 적용했다. 연장부 밑의 SW101과 L102에 대해 공칭 기판 간격 1.50 mm를 기준으로 높이를 대조했다. 기존 외형 PDF는 패널과 체결 위치 참고용이며, 개정된 외곽의 기준은 Add-on KiCad의 `Edge.Cuts`다. 실물 조립 공차와 서비스 접근성 확인이 남아 있다. [기구 검사](../hardware/verification/mechanical-check.json) · [C&K SW101 데이터시트](https://www.ckswitches.com/media/1465/kxt3.pdf) · [Murata L102 데이터시트](https://www.murata.com/~/media/webrenewal/products/inductor/chip/tokoproducts/wirewoundmetalalloychiptype/m_dfe252012f.ashx)
 
 ## 마지막으로 확인된 배선 상태
 
