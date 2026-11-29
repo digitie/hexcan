@@ -8,6 +8,20 @@ Add-on 배선을 먼저 완료한다. A와 B 슬롯은 공통 Add-on PCB를 사�
 2. 미연결 전원·제어 신호를 포함해 Add-on의 남은 배선을 완료한다. 이미 연결을 확인한 HS1·HS2·FT의 H/L 경로를 배선 변경 후 다시 확인한다.
 3. Add-on의 미연결, DRC 위반, 회로도 불일치, ERC 오류가 모두 0건인지 확인하고 검증 결과를 갱신한다. 케이스 실물 체결 확인은 별도로 남아 있다.
 
+## Add-on FT 핀 확정
+
+STM32G473CEU6의 48핀 UFQFPN에서 FT는 FDCAN3의 AF11을 사용한다.
+
+| 신호 | MCU·송신 버퍼 쪽 | 상대 핀 |
+| --- | --- | --- |
+| `FT_RXD` | 41번 PB3 · FDCAN3_RX | U204 6번 출력 |
+| `FT_TX_MCU` | 42번 PB4 · FDCAN3_TX | U210 2번 입력 |
+| `FT_TX_PHY` | U210 4번 출력 | U203 2번 TXD |
+
+기존 PB10(22번)과 PB11(24번)은 회로도에서 미사용으로 표시했다. DS12712 Rev 5 표 13의 PB10/PB11 FDCAN3 표기는 제조사가 확인한 문서 오류다. 디버그에는 PA13/PA14의 SWD를 사용하고 PB3/PB4는 FT 신호에 할당한다. [ST 데이터시트 표 12·13](https://www.st.com/resource/en/datasheet/stm32g473cb.pdf) · [ST 정정 답변](https://community.st.com/stm32-mcus-products-25/stm32g473-fdcan-pinout-contradiction-163472)
+
+현재 배치에서 새 패드는 U204·U210 쪽인 U201의 왼쪽 가장자리에 있다. 패드 중심 간 평면 거리는 RX 13.31 → 6.39 mm, TX 10.03 → 3.91 mm로 줄었다. U201은 앞면, U204·U210은 뒷면이므로 실제 배선에는 층 전환이 필요하다. 부품 재배치 여부는 팬아웃과 비아 위치를 검증한 뒤 결정한다.
+
 ## 확정한 설계
 
 | 항목 | 설계 기준 |
