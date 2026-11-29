@@ -1,7 +1,7 @@
 {
     "$schema": "https://schemas.kicad.org/drc.v1.json",
     "coordinate_units": "mm",
-    "date": "2026-11-29T12:41:22",
+    "date": "2026-11-29T13:11:11",
     "ignored_checks": [
         {
             "description": "Footprint has no courtyard defined",
@@ -250,43 +250,20 @@
             "description": "Missing connection between items",
             "items": [
                 {
+                    "description": "패드 1 [5V_CAN]의 J201 위B.Cu",
+                    "pos": {
+                        "x": 96.2,
+                        "y": 92.895
+                    },
+                    "uuid": "301cd6f7-18f2-4cb1-8be3-55cf25a0ed81"
+                },
+                {
                     "description": "패드 1 [5V_CAN]의 R219 위F.Cu",
                     "pos": {
                         "x": 90.02,
                         "y": 89.02
                     },
                     "uuid": "3a7ca2eb-2885-43c9-98bd-9c8eec7bf55b"
-                },
-                {
-                    "description": "패드 1 [5V_CAN]의 J201 위B.Cu",
-                    "pos": {
-                        "x": 96.2,
-                        "y": 92.895
-                    },
-                    "uuid": "301cd6f7-18f2-4cb1-8be3-55cf25a0ed81"
-                }
-            ],
-            "severity": "error",
-            "type": "unconnected_items"
-        },
-        {
-            "description": "Missing connection between items",
-            "items": [
-                {
-                    "description": "패드 1 [5V_CAN]의 J201 위B.Cu",
-                    "pos": {
-                        "x": 96.2,
-                        "y": 92.895
-                    },
-                    "uuid": "301cd6f7-18f2-4cb1-8be3-55cf25a0ed81"
-                },
-                {
-                    "description": "배선 [5V_CAN] on F.Cu, 길이 0.7000 mm",
-                    "pos": {
-                        "x": 99.645,
-                        "y": 92.715
-                    },
-                    "uuid": "0d415cba-79de-4dff-abe8-a4ba60746f57"
                 }
             ],
             "severity": "error",
@@ -302,6 +279,29 @@
                         "y": 95.6
                     },
                     "uuid": "43d6d66e-44dc-483d-8ca2-6bd635deccd0"
+                },
+                {
+                    "description": "패드 1 [5V_CAN]의 J201 위B.Cu",
+                    "pos": {
+                        "x": 96.2,
+                        "y": 92.895
+                    },
+                    "uuid": "301cd6f7-18f2-4cb1-8be3-55cf25a0ed81"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "배선 [5V_CAN] on F.Cu, 길이 0.7000 mm",
+                    "pos": {
+                        "x": 99.645,
+                        "y": 92.715
+                    },
+                    "uuid": "0d415cba-79de-4dff-abe8-a4ba60746f57"
                 },
                 {
                     "description": "패드 1 [5V_CAN]의 J201 위B.Cu",
@@ -649,12 +649,12 @@
                     "uuid": "7de1c657-27fa-4290-be21-bfa6e03768e9"
                 },
                 {
-                    "description": "배선 [HS1_H] on F.Cu, 길이 1.4255 mm",
+                    "description": "배선 [HS1_H] on F.Cu, 길이 0.1260 mm",
                     "pos": {
-                        "x": 106.284,
+                        "x": 106.41,
                         "y": 91.764
                     },
-                    "uuid": "22ab4ff4-9039-4962-84bb-587cf13bee23"
+                    "uuid": "75a10f48-de14-4bef-ab82-b86d9729103b"
                 }
             ],
             "severity": "error",
@@ -764,35 +764,12 @@
                     "uuid": "c23a8ddb-c761-4f8d-bccc-5c9ae9aff927"
                 },
                 {
-                    "description": "패드 4 [FT_TX_PHY]의 U210 위B.Cu",
+                    "description": "배선 [FT_TX_PHY] on In1.Cu, 길이 0.8839 mm",
                     "pos": {
-                        "x": 90.239999,
-                        "y": 96.225
+                        "x": 90.199999,
+                        "y": 96.199999
                     },
-                    "uuid": "7f0c2288-bbe5-4043-b216-a263d1c349f3"
-                }
-            ],
-            "severity": "error",
-            "type": "unconnected_items"
-        },
-        {
-            "description": "Missing connection between items",
-            "items": [
-                {
-                    "description": "패드 4 [FT_TX_PHY]의 U210 위B.Cu",
-                    "pos": {
-                        "x": 90.239999,
-                        "y": 96.225
-                    },
-                    "uuid": "7f0c2288-bbe5-4043-b216-a263d1c349f3"
-                },
-                {
-                    "description": "패드 2 [FT_TX_PHY]의 U203 위F.Cu",
-                    "pos": {
-                        "x": 102.365,
-                        "y": 94.46
-                    },
-                    "uuid": "10d53bad-b462-483e-9667-07b39cd90d3f"
+                    "uuid": "70fc9489-7123-4cf7-a9de-cfe4412da4ae"
                 }
             ],
             "severity": "error",
@@ -1201,12 +1178,12 @@
                     "uuid": "37d7a353-7338-43bc-95a4-aee28296290e"
                 },
                 {
-                    "description": "패드 20 [/VDDA_REF]의 U201 위F.Cu",
+                    "description": "배선 [/VDDA_REF] on F.Cu, 길이 0.0075 mm",
                     "pos": {
                         "x": 97.0625,
                         "y": 92.93
                     },
-                    "uuid": "b339315a-6e51-4bad-beb2-4a269b90c6e0"
+                    "uuid": "487b15bb-1139-4a62-9743-2b5dae2b9bb7"
                 }
             ],
             "severity": "error",
@@ -1253,52 +1230,6 @@
                         "y": 92.98
                     },
                     "uuid": "4ae9b07a-608d-465b-a54a-7907f6e28311"
-                }
-            ],
-            "severity": "error",
-            "type": "unconnected_items"
-        },
-        {
-            "description": "Missing connection between items",
-            "items": [
-                {
-                    "description": "배선 [FT_TX_MCU] on B.Cu, 길이 0.4250 mm",
-                    "pos": {
-                        "x": 87.875,
-                        "y": 96.824999
-                    },
-                    "uuid": "47c141eb-73c1-4931-9699-bac5e0fa6eac"
-                },
-                {
-                    "description": "패드 42 [FT_TX_MCU]의 U201 위F.Cu",
-                    "pos": {
-                        "x": 90.1875,
-                        "y": 93.43
-                    },
-                    "uuid": "be224c92-c936-468b-bdf5-1da98b61e023"
-                }
-            ],
-            "severity": "error",
-            "type": "unconnected_items"
-        },
-        {
-            "description": "Missing connection between items",
-            "items": [
-                {
-                    "description": "패드 6 [FT_RXD]의 U204 위B.Cu",
-                    "pos": {
-                        "x": 83.83,
-                        "y": 92.325
-                    },
-                    "uuid": "d780c717-122e-4247-ae64-1330b485040b"
-                },
-                {
-                    "description": "패드 41 [FT_RXD]의 U201 위F.Cu",
-                    "pos": {
-                        "x": 90.1875,
-                        "y": 92.93
-                    },
-                    "uuid": "b8e6455a-a56b-4225-bdd8-32b9dbdfc64b"
                 }
             ],
             "severity": "error",
@@ -1431,12 +1362,12 @@
                     "uuid": "d1ef71e5-e063-4e42-ba5c-fd24146e892b"
                 },
                 {
-                    "description": "배선 [HS1_TX_OE] on B.Cu, 길이 0.0250 mm",
+                    "description": "배선 [HS1_TX_OE] on B.Cu, 길이 0.2828 mm",
                     "pos": {
-                        "x": 92.71,
-                        "y": 90.15
+                        "x": 92.91,
+                        "y": 90.35
                     },
-                    "uuid": "10273764-7eb3-41ca-9b7a-3c3cb79cb17d"
+                    "uuid": "9dd7f394-5e11-4220-99e6-e89007cfbbeb"
                 }
             ],
             "severity": "error",
@@ -1538,20 +1469,20 @@
             "description": "Missing connection between items",
             "items": [
                 {
-                    "description": "배선 [TX_COMMIT] on B.Cu, 길이 0.2264 mm",
-                    "pos": {
-                        "x": 88.5036,
-                        "y": 92.9549
-                    },
-                    "uuid": "046f0ce6-8e09-4f66-bb48-47328d6c2a77"
-                },
-                {
                     "description": "배선 [TX_COMMIT] on B.Cu, 길이 0.1332 mm",
                     "pos": {
                         "x": 79.0558,
                         "y": 94.9142
                     },
                     "uuid": "2b018b57-2fce-4217-9a52-97abc9cab9f5"
+                },
+                {
+                    "description": "배선 [TX_COMMIT] on B.Cu, 길이 0.0082 mm",
+                    "pos": {
+                        "x": 88.4835,
+                        "y": 92.6533
+                    },
+                    "uuid": "0b6c0bb9-bca7-4f40-8de1-0645fcca445c"
                 }
             ],
             "severity": "error",
@@ -1561,20 +1492,20 @@
             "description": "Missing connection between items",
             "items": [
                 {
-                    "description": "배선 [TX_COMMIT] on B.Cu, 길이 0.2700 mm",
-                    "pos": {
-                        "x": 92.43,
-                        "y": 92.995
-                    },
-                    "uuid": "da2a75ae-f06e-43dd-bebc-30b34f327cc3"
-                },
-                {
                     "description": "패드 29 [TX_COMMIT]의 U201 위F.Cu",
                     "pos": {
                         "x": 94.375,
                         "y": 90.2425
                     },
                     "uuid": "f4c79414-6de9-4b5a-97d6-bcb1179153ce"
+                },
+                {
+                    "description": "배선 [TX_COMMIT] on B.Cu, 길이 0.2700 mm",
+                    "pos": {
+                        "x": 92.43,
+                        "y": 92.995
+                    },
+                    "uuid": "da2a75ae-f06e-43dd-bebc-30b34f327cc3"
                 }
             ],
             "severity": "error",
