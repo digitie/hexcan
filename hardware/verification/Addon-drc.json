@@ -1,8 +1,41 @@
 {
     "$schema": "https://schemas.kicad.org/drc.v1.json",
     "coordinate_units": "mm",
-    "date": "2026-11-28T17:55:07+0900",
-    "kicad_version": "9.0.2",
+    "date": "2026-11-29T12:41:22",
+    "ignored_checks": [
+        {
+            "description": "Footprint has no courtyard defined",
+            "key": "missing_courtyard"
+        },
+        {
+            "description": "Track endpoint not centered on via",
+            "key": "track_not_centered_on_via"
+        },
+        {
+            "description": "Tuning profile track geometries",
+            "key": "tuning_profile_track_geometries"
+        },
+        {
+            "description": "Footprint doesn't match symbol's footprint filters",
+            "key": "footprint_filters_mismatch"
+        },
+        {
+            "description": "PTH inside courtyard",
+            "key": "pth_inside_courtyard"
+        },
+        {
+            "description": "NPTH inside courtyard",
+            "key": "npth_inside_courtyard"
+        },
+        {
+            "description": "Footprint component type doesn't match footprint pads",
+            "key": "footprint_type_mismatch"
+        }
+    ],
+    "included_severities": [
+        "error"
+    ],
+    "kicad_version": "10.0.6",
     "schematic_parity": [],
     "source": "Gateway_Addon.kicad_pcb",
     "unconnected_items": [
@@ -10,7 +43,99 @@
             "description": "Missing connection between items",
             "items": [
                 {
-                    "description": "Pad 2 [GND] of R247 on F.Cu",
+                    "description": "구역 'Outer GND copper' [GND] on B.Cu, 우선순위 0",
+                    "pos": {
+                        "x": 74.1,
+                        "y": 101.65
+                    },
+                    "uuid": "741309fb-1f07-4eb5-8906-27a5d959e06e"
+                },
+                {
+                    "description": "패드 2 [GND]의 C201 위B.Cu",
+                    "pos": {
+                        "x": 87.73,
+                        "y": 98.805
+                    },
+                    "uuid": "919d9a11-2220-4796-8214-f1d94aa23b18"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "패드 3 [GND]의 U208 위B.Cu",
+                    "pos": {
+                        "x": 90.81,
+                        "y": 89.475
+                    },
+                    "uuid": "9e5b9864-c20d-4b67-8907-4dd792b5f5f3"
+                },
+                {
+                    "description": "배선 [GND] on F.Cu, 길이 0.0495 mm",
+                    "pos": {
+                        "x": 91.89,
+                        "y": 88.595
+                    },
+                    "uuid": "0831433c-87b5-4144-8ef8-199b1d393911"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "구역 'Outer GND copper' [GND] on B.Cu, 우선순위 0",
+                    "pos": {
+                        "x": 74.1,
+                        "y": 101.65
+                    },
+                    "uuid": "741309fb-1f07-4eb5-8906-27a5d959e06e"
+                },
+                {
+                    "description": "구역 'Outer GND copper' [GND] on B.Cu, 우선순위 0",
+                    "pos": {
+                        "x": 74.1,
+                        "y": 101.65
+                    },
+                    "uuid": "741309fb-1f07-4eb5-8906-27a5d959e06e"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "구역 'Outer GND copper' [GND] on B.Cu, 우선순위 0",
+                    "pos": {
+                        "x": 74.1,
+                        "y": 101.65
+                    },
+                    "uuid": "741309fb-1f07-4eb5-8906-27a5d959e06e"
+                },
+                {
+                    "description": "구역 'Outer GND copper' [GND] on B.Cu, 우선순위 0",
+                    "pos": {
+                        "x": 74.1,
+                        "y": 101.65
+                    },
+                    "uuid": "741309fb-1f07-4eb5-8906-27a5d959e06e"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "패드 2 [GND]의 R247 위F.Cu",
                     "pos": {
                         "x": 110.26,
                         "y": 88.165
@@ -18,7 +143,7 @@
                     "uuid": "4d368790-b3dd-4108-b5dd-1fa113239a71"
                 },
                 {
-                    "description": "Track [GND] on B.Cu, length 2.1575 mm",
+                    "description": "배선 [GND] on B.Cu, 길이 2.1575 mm",
                     "pos": {
                         "x": 111.04,
                         "y": 88.165
@@ -33,145 +158,7 @@
             "description": "Missing connection between items",
             "items": [
                 {
-                    "description": "Zone [GND] on B.Cu",
-                    "pos": {
-                        "x": 74.1,
-                        "y": 101.65
-                    },
-                    "uuid": "741309fb-1f07-4eb5-8906-27a5d959e06e"
-                },
-                {
-                    "description": "Zone [GND] on F.Cu",
-                    "pos": {
-                        "x": 74.1,
-                        "y": 101.65
-                    },
-                    "uuid": "40043895-f9c1-4e42-8eb9-ad3bba4951b4"
-                }
-            ],
-            "severity": "error",
-            "type": "unconnected_items"
-        },
-        {
-            "description": "Missing connection between items",
-            "items": [
-                {
-                    "description": "Pad 2 [GND] of C201 on B.Cu",
-                    "pos": {
-                        "x": 87.73,
-                        "y": 98.805
-                    },
-                    "uuid": "919d9a11-2220-4796-8214-f1d94aa23b18"
-                },
-                {
-                    "description": "Zone [GND] on B.Cu",
-                    "pos": {
-                        "x": 74.1,
-                        "y": 101.65
-                    },
-                    "uuid": "741309fb-1f07-4eb5-8906-27a5d959e06e"
-                }
-            ],
-            "severity": "error",
-            "type": "unconnected_items"
-        },
-        {
-            "description": "Missing connection between items",
-            "items": [
-                {
-                    "description": "Track [GND] on F.Cu, length 0.0495 mm",
-                    "pos": {
-                        "x": 91.89,
-                        "y": 88.595
-                    },
-                    "uuid": "0831433c-87b5-4144-8ef8-199b1d393911"
-                },
-                {
-                    "description": "Pad 3 [GND] of U208 on B.Cu",
-                    "pos": {
-                        "x": 90.81,
-                        "y": 89.475
-                    },
-                    "uuid": "9e5b9864-c20d-4b67-8907-4dd792b5f5f3"
-                }
-            ],
-            "severity": "error",
-            "type": "unconnected_items"
-        },
-        {
-            "description": "Missing connection between items",
-            "items": [
-                {
-                    "description": "Zone [GND] on B.Cu",
-                    "pos": {
-                        "x": 74.1,
-                        "y": 101.65
-                    },
-                    "uuid": "741309fb-1f07-4eb5-8906-27a5d959e06e"
-                },
-                {
-                    "description": "Zone [GND] on B.Cu",
-                    "pos": {
-                        "x": 74.1,
-                        "y": 101.65
-                    },
-                    "uuid": "741309fb-1f07-4eb5-8906-27a5d959e06e"
-                }
-            ],
-            "severity": "error",
-            "type": "unconnected_items"
-        },
-        {
-            "description": "Missing connection between items",
-            "items": [
-                {
-                    "description": "Zone [GND] on F.Cu",
-                    "pos": {
-                        "x": 74.1,
-                        "y": 101.65
-                    },
-                    "uuid": "40043895-f9c1-4e42-8eb9-ad3bba4951b4"
-                },
-                {
-                    "description": "Zone [GND] on B.Cu",
-                    "pos": {
-                        "x": 74.1,
-                        "y": 101.65
-                    },
-                    "uuid": "741309fb-1f07-4eb5-8906-27a5d959e06e"
-                }
-            ],
-            "severity": "error",
-            "type": "unconnected_items"
-        },
-        {
-            "description": "Missing connection between items",
-            "items": [
-                {
-                    "description": "Zone [GND] on B.Cu",
-                    "pos": {
-                        "x": 74.1,
-                        "y": 101.65
-                    },
-                    "uuid": "741309fb-1f07-4eb5-8906-27a5d959e06e"
-                },
-                {
-                    "description": "Zone [GND] on B.Cu",
-                    "pos": {
-                        "x": 74.1,
-                        "y": 101.65
-                    },
-                    "uuid": "741309fb-1f07-4eb5-8906-27a5d959e06e"
-                }
-            ],
-            "severity": "error",
-            "type": "unconnected_items"
-        },
-        {
-            "description": "Missing connection between items",
-            "items": [
-                {
-                    "description": "Pad 8 [/MOD_CTS_N] of U201 on F.Cu",
+                    "description": "패드 8 [/MOD_CTS_N]의 U201 위F.Cu",
                     "pos": {
                         "x": 94.375,
                         "y": 97.1175
@@ -179,7 +166,7 @@
                     "uuid": "e30ab74f-d4c6-4e11-9b54-92676043197d"
                 },
                 {
-                    "description": "Pad 10 [/MOD_CTS_N] of J201 on B.Cu",
+                    "description": "패드 10 [/MOD_CTS_N]의 J201 위B.Cu",
                     "pos": {
                         "x": 97.8,
                         "y": 95.605
@@ -194,7 +181,7 @@
             "description": "Missing connection between items",
             "items": [
                 {
-                    "description": "Pad 9 [/MOD_RTS_N] of U201 on F.Cu",
+                    "description": "패드 9 [/MOD_RTS_N]의 U201 위F.Cu",
                     "pos": {
                         "x": 94.875,
                         "y": 97.1175
@@ -202,7 +189,7 @@
                     "uuid": "847d6fd5-5060-4eeb-9a5e-fd1c65eda57a"
                 },
                 {
-                    "description": "Pad 9 [/MOD_RTS_N] of J201 on B.Cu",
+                    "description": "패드 9 [/MOD_RTS_N]의 J201 위B.Cu",
                     "pos": {
                         "x": 97.8,
                         "y": 92.895
@@ -217,7 +204,7 @@
             "description": "Missing connection between items",
             "items": [
                 {
-                    "description": "Pad 11 [/MOD_RXD] of U201 on F.Cu",
+                    "description": "패드 11 [/MOD_RXD]의 U201 위F.Cu",
                     "pos": {
                         "x": 95.875,
                         "y": 97.1175
@@ -225,7 +212,7 @@
                     "uuid": "5284a6d5-d651-438d-9e0d-eac1e9ea3690"
                 },
                 {
-                    "description": "Pad 8 [/MOD_RXD] of J201 on B.Cu",
+                    "description": "패드 8 [/MOD_RXD]의 J201 위B.Cu",
                     "pos": {
                         "x": 97.4,
                         "y": 95.605
@@ -240,7 +227,7 @@
             "description": "Missing connection between items",
             "items": [
                 {
-                    "description": "Pad 10 [/MOD_TXD] of U201 on F.Cu",
+                    "description": "패드 10 [/MOD_TXD]의 U201 위F.Cu",
                     "pos": {
                         "x": 95.375,
                         "y": 97.1175
@@ -248,7 +235,7 @@
                     "uuid": "c42ab348-a1eb-4d0a-b308-c9e290ee4e5f"
                 },
                 {
-                    "description": "Pad 7 [/MOD_TXD] of J201 on B.Cu",
+                    "description": "패드 7 [/MOD_TXD]의 J201 위B.Cu",
                     "pos": {
                         "x": 97.4,
                         "y": 92.895
@@ -263,15 +250,15 @@
             "description": "Missing connection between items",
             "items": [
                 {
-                    "description": "Track [5V_CAN] on B.Cu, length 0.0100 mm",
+                    "description": "패드 1 [5V_CAN]의 R219 위F.Cu",
                     "pos": {
-                        "x": 96.205,
-                        "y": 95.6
+                        "x": 90.02,
+                        "y": 89.02
                     },
-                    "uuid": "43d6d66e-44dc-483d-8ca2-6bd635deccd0"
+                    "uuid": "3a7ca2eb-2885-43c9-98bd-9c8eec7bf55b"
                 },
                 {
-                    "description": "Pad 1 [5V_CAN] of J201 on B.Cu",
+                    "description": "패드 1 [5V_CAN]의 J201 위B.Cu",
                     "pos": {
                         "x": 96.2,
                         "y": 92.895
@@ -286,7 +273,7 @@
             "description": "Missing connection between items",
             "items": [
                 {
-                    "description": "Pad 1 [5V_CAN] of J201 on B.Cu",
+                    "description": "패드 1 [5V_CAN]의 J201 위B.Cu",
                     "pos": {
                         "x": 96.2,
                         "y": 92.895
@@ -294,7 +281,7 @@
                     "uuid": "301cd6f7-18f2-4cb1-8be3-55cf25a0ed81"
                 },
                 {
-                    "description": "Track [5V_CAN] on F.Cu, length 0.7000 mm",
+                    "description": "배선 [5V_CAN] on F.Cu, 길이 0.7000 mm",
                     "pos": {
                         "x": 99.645,
                         "y": 92.715
@@ -309,20 +296,20 @@
             "description": "Missing connection between items",
             "items": [
                 {
-                    "description": "Pad 1 [5V_CAN] of J201 on B.Cu",
+                    "description": "배선 [5V_CAN] on B.Cu, 길이 0.0100 mm",
+                    "pos": {
+                        "x": 96.205,
+                        "y": 95.6
+                    },
+                    "uuid": "43d6d66e-44dc-483d-8ca2-6bd635deccd0"
+                },
+                {
+                    "description": "패드 1 [5V_CAN]의 J201 위B.Cu",
                     "pos": {
                         "x": 96.2,
                         "y": 92.895
                     },
                     "uuid": "301cd6f7-18f2-4cb1-8be3-55cf25a0ed81"
-                },
-                {
-                    "description": "Pad 1 [5V_CAN] of R219 on F.Cu",
-                    "pos": {
-                        "x": 90.02,
-                        "y": 89.02
-                    },
-                    "uuid": "3a7ca2eb-2885-43c9-98bd-9c8eec7bf55b"
                 }
             ],
             "severity": "error",
@@ -332,7 +319,7 @@
             "description": "Missing connection between items",
             "items": [
                 {
-                    "description": "Pad 19 [FT_BAT_AON] of J201 on B.Cu",
+                    "description": "패드 19 [FT_BAT_AON]의 J201 위B.Cu",
                     "pos": {
                         "x": 99.8,
                         "y": 92.895
@@ -340,7 +327,7 @@
                     "uuid": "38608241-cf91-4e08-af34-6cd4f2eb08e9"
                 },
                 {
-                    "description": "Pad 1 [FT_BAT_AON] of R213 on B.Cu",
+                    "description": "패드 1 [FT_BAT_AON]의 R213 위B.Cu",
                     "pos": {
                         "x": 101.65,
                         "y": 100.59
@@ -355,7 +342,7 @@
             "description": "Missing connection between items",
             "items": [
                 {
-                    "description": "Pad 12 [FT_INH] of J201 on B.Cu",
+                    "description": "패드 12 [FT_INH]의 J201 위B.Cu",
                     "pos": {
                         "x": 98.2,
                         "y": 95.605
@@ -363,7 +350,7 @@
                     "uuid": "cd14e7b4-8d1d-4276-b045-15bb535eb028"
                 },
                 {
-                    "description": "Pad 1 [FT_INH] of U203 on F.Cu",
+                    "description": "패드 1 [FT_INH]의 U203 위F.Cu",
                     "pos": {
                         "x": 102.365,
                         "y": 93.19
@@ -378,7 +365,7 @@
             "description": "Missing connection between items",
             "items": [
                 {
-                    "description": "Pad 17 [LEG_FT_H] of J201 on B.Cu",
+                    "description": "패드 17 [LEG_FT_H]의 J201 위B.Cu",
                     "pos": {
                         "x": 99.4,
                         "y": 92.895
@@ -386,7 +373,7 @@
                     "uuid": "ae5b7c61-02f3-4eb4-ba07-72e5bb5c19a8"
                 },
                 {
-                    "description": "Pad 2 [LEG_FT_H] of R232 on B.Cu",
+                    "description": "패드 2 [LEG_FT_H]의 R232 위B.Cu",
                     "pos": {
                         "x": 102.54,
                         "y": 95.875
@@ -401,7 +388,7 @@
             "description": "Missing connection between items",
             "items": [
                 {
-                    "description": "Pad 18 [LEG_FT_L] of J201 on B.Cu",
+                    "description": "패드 18 [LEG_FT_L]의 J201 위B.Cu",
                     "pos": {
                         "x": 99.4,
                         "y": 95.605
@@ -409,7 +396,7 @@
                     "uuid": "d9266faa-7c04-4f00-a6e0-58b6ebeb8126"
                 },
                 {
-                    "description": "Pad 2 [LEG_FT_L] of R233 on B.Cu",
+                    "description": "패드 2 [LEG_FT_L]의 R233 위B.Cu",
                     "pos": {
                         "x": 100.48,
                         "y": 99.25
@@ -424,7 +411,7 @@
             "description": "Missing connection between items",
             "items": [
                 {
-                    "description": "Pad 13 [LEG_HS1_H] of J201 on B.Cu",
+                    "description": "패드 13 [LEG_HS1_H]의 J201 위B.Cu",
                     "pos": {
                         "x": 98.6,
                         "y": 92.895
@@ -432,7 +419,7 @@
                     "uuid": "98be4896-0ab2-4a3c-9790-9513fecf0c3e"
                 },
                 {
-                    "description": "Pad 2 [LEG_HS1_H] of R228 on B.Cu",
+                    "description": "패드 2 [LEG_HS1_H]의 R228 위B.Cu",
                     "pos": {
                         "x": 103.59,
                         "y": 95.115
@@ -447,7 +434,7 @@
             "description": "Missing connection between items",
             "items": [
                 {
-                    "description": "Pad 2 [LEG_HS1_L] of R229 on B.Cu",
+                    "description": "패드 2 [LEG_HS1_L]의 R229 위B.Cu",
                     "pos": {
                         "x": 80.72,
                         "y": 90.72
@@ -455,7 +442,7 @@
                     "uuid": "432de6d2-da34-4546-a4eb-d7ea20ca6e39"
                 },
                 {
-                    "description": "Pad 14 [LEG_HS1_L] of J201 on B.Cu",
+                    "description": "패드 14 [LEG_HS1_L]의 J201 위B.Cu",
                     "pos": {
                         "x": 98.6,
                         "y": 95.605
@@ -470,7 +457,7 @@
             "description": "Missing connection between items",
             "items": [
                 {
-                    "description": "Pad 2 [LEG_HS2_H] of R230 on F.Cu",
+                    "description": "패드 2 [LEG_HS2_H]의 R230 위F.Cu",
                     "pos": {
                         "x": 98.43,
                         "y": 91.11
@@ -478,7 +465,7 @@
                     "uuid": "33142895-4cd4-42d8-8ca4-ca13e9cbf4d9"
                 },
                 {
-                    "description": "Pad 15 [LEG_HS2_H] of J201 on B.Cu",
+                    "description": "패드 15 [LEG_HS2_H]의 J201 위B.Cu",
                     "pos": {
                         "x": 99.0,
                         "y": 92.895
@@ -493,7 +480,7 @@
             "description": "Missing connection between items",
             "items": [
                 {
-                    "description": "Pad 16 [LEG_HS2_L] of J201 on B.Cu",
+                    "description": "패드 16 [LEG_HS2_L]의 J201 위B.Cu",
                     "pos": {
                         "x": 99.0,
                         "y": 95.605
@@ -501,7 +488,7 @@
                     "uuid": "8c2ef676-dbff-469d-ade2-6761dd8d4674"
                 },
                 {
-                    "description": "Pad 2 [LEG_HS2_L] of R231 on B.Cu",
+                    "description": "패드 2 [LEG_HS2_L]의 R231 위B.Cu",
                     "pos": {
                         "x": 101.12,
                         "y": 96.99
@@ -516,20 +503,20 @@
             "description": "Missing connection between items",
             "items": [
                 {
-                    "description": "Pad 1 [MCU_NRST] of C201 on B.Cu",
-                    "pos": {
-                        "x": 87.73,
-                        "y": 99.445
-                    },
-                    "uuid": "10a515b8-425e-4392-b9a9-779a7bfb0e6b"
-                },
-                {
-                    "description": "Pad 5 [MCU_NRST] of J202 on B.Cu",
+                    "description": "패드 5 [MCU_NRST]의 J202 위B.Cu",
                     "pos": {
                         "x": 88.905,
                         "y": 94.25
                     },
                     "uuid": "328e9543-b57a-4639-950e-e8b56c1af497"
+                },
+                {
+                    "description": "패드 7 [MCU_NRST]의 U201 위F.Cu",
+                    "pos": {
+                        "x": 93.875,
+                        "y": 97.1175
+                    },
+                    "uuid": "cbb4fcf9-d54e-44bf-8631-2bd64a172b43"
                 }
             ],
             "severity": "error",
@@ -539,7 +526,30 @@
             "description": "Missing connection between items",
             "items": [
                 {
-                    "description": "Pad 3 [MCU_NRST] of U211 on B.Cu",
+                    "description": "패드 7 [MCU_NRST]의 U201 위F.Cu",
+                    "pos": {
+                        "x": 93.875,
+                        "y": 97.1175
+                    },
+                    "uuid": "cbb4fcf9-d54e-44bf-8631-2bd64a172b43"
+                },
+                {
+                    "description": "패드 11 [MCU_NRST]의 J201 위B.Cu",
+                    "pos": {
+                        "x": 98.2,
+                        "y": 92.895
+                    },
+                    "uuid": "0a9a11a4-eac3-4bbf-9ce8-6ddbf2754fab"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "패드 3 [MCU_NRST]의 U211 위B.Cu",
                     "pos": {
                         "x": 99.875,
                         "y": 98.125
@@ -547,7 +557,7 @@
                     "uuid": "b6159164-a1f6-47a8-aeff-ea1710c016e8"
                 },
                 {
-                    "description": "Pad 11 [MCU_NRST] of J201 on B.Cu",
+                    "description": "패드 11 [MCU_NRST]의 J201 위B.Cu",
                     "pos": {
                         "x": 98.2,
                         "y": 92.895
@@ -562,99 +572,7 @@
             "description": "Missing connection between items",
             "items": [
                 {
-                    "description": "Pad 7 [MCU_NRST] of U201 on F.Cu",
-                    "pos": {
-                        "x": 93.875,
-                        "y": 97.1175
-                    },
-                    "uuid": "cbb4fcf9-d54e-44bf-8631-2bd64a172b43"
-                },
-                {
-                    "description": "Pad 5 [MCU_NRST] of J202 on B.Cu",
-                    "pos": {
-                        "x": 88.905,
-                        "y": 94.25
-                    },
-                    "uuid": "328e9543-b57a-4639-950e-e8b56c1af497"
-                }
-            ],
-            "severity": "error",
-            "type": "unconnected_items"
-        },
-        {
-            "description": "Missing connection between items",
-            "items": [
-                {
-                    "description": "Pad 11 [MCU_NRST] of J201 on B.Cu",
-                    "pos": {
-                        "x": 98.2,
-                        "y": 92.895
-                    },
-                    "uuid": "0a9a11a4-eac3-4bbf-9ce8-6ddbf2754fab"
-                },
-                {
-                    "description": "Pad 7 [MCU_NRST] of U201 on F.Cu",
-                    "pos": {
-                        "x": 93.875,
-                        "y": 97.1175
-                    },
-                    "uuid": "cbb4fcf9-d54e-44bf-8631-2bd64a172b43"
-                }
-            ],
-            "severity": "error",
-            "type": "unconnected_items"
-        },
-        {
-            "description": "Missing connection between items",
-            "items": [
-                {
-                    "description": "Track [MCU_NRST] on B.Cu, length 0.1068 mm",
-                    "pos": {
-                        "x": 78.89,
-                        "y": 98.805
-                    },
-                    "uuid": "6f21e740-982e-445f-a638-3b0c94b6b142"
-                },
-                {
-                    "description": "Pad 1 [MCU_NRST] of C201 on B.Cu",
-                    "pos": {
-                        "x": 87.73,
-                        "y": 99.445
-                    },
-                    "uuid": "10a515b8-425e-4392-b9a9-779a7bfb0e6b"
-                }
-            ],
-            "severity": "error",
-            "type": "unconnected_items"
-        },
-        {
-            "description": "Missing connection between items",
-            "items": [
-                {
-                    "description": "Pad 37 [/SWCLK] of U201 on F.Cu",
-                    "pos": {
-                        "x": 90.1875,
-                        "y": 90.93
-                    },
-                    "uuid": "a0e6636d-2023-46bf-8a66-7643604773cb"
-                },
-                {
-                    "description": "Pad 4 [/SWCLK] of J202 on B.Cu",
-                    "pos": {
-                        "x": 87.635,
-                        "y": 94.25
-                    },
-                    "uuid": "c6d7e7a0-927f-428f-8855-52ae7dc96d09"
-                }
-            ],
-            "severity": "error",
-            "type": "unconnected_items"
-        },
-        {
-            "description": "Missing connection between items",
-            "items": [
-                {
-                    "description": "Pad 3 [/SWDIO] of J202 on B.Cu",
+                    "description": "패드 3 [/SWDIO]의 J202 위B.Cu",
                     "pos": {
                         "x": 86.365,
                         "y": 94.25
@@ -662,7 +580,7 @@
                     "uuid": "8c6159ca-24a9-4b19-9a74-b321e9a61291"
                 },
                 {
-                    "description": "Pad 36 [/SWDIO] of U201 on F.Cu",
+                    "description": "패드 36 [/SWDIO]의 U201 위F.Cu",
                     "pos": {
                         "x": 90.875,
                         "y": 90.2425
@@ -677,30 +595,7 @@
             "description": "Missing connection between items",
             "items": [
                 {
-                    "description": "Track [FT_H] on F.Cu, length 0.0085 mm",
-                    "pos": {
-                        "x": 107.309,
-                        "y": 96.994
-                    },
-                    "uuid": "e280fece-464f-4ed6-a449-6eed7e6ea63c"
-                },
-                {
-                    "description": "Pad 1 [FT_H] of R232 on B.Cu",
-                    "pos": {
-                        "x": 101.52,
-                        "y": 95.875
-                    },
-                    "uuid": "a3f829ff-6f02-456b-b59e-849c70e30510"
-                }
-            ],
-            "severity": "error",
-            "type": "unconnected_items"
-        },
-        {
-            "description": "Missing connection between items",
-            "items": [
-                {
-                    "description": "Pad 1 [FT_H] of R211 on B.Cu",
+                    "description": "패드 1 [FT_H]의 R211 위B.Cu",
                     "pos": {
                         "x": 76.855,
                         "y": 89.375
@@ -708,12 +603,12 @@
                     "uuid": "a643ff19-23bc-41f5-9d51-79a52467e745"
                 },
                 {
-                    "description": "Pad 1 [FT_H] of R232 on B.Cu",
+                    "description": "배선 [FT_H] on In2.Cu, 길이 0.9750 mm",
                     "pos": {
-                        "x": 101.52,
-                        "y": 95.875
+                        "x": 101.05,
+                        "y": 96.175
                     },
-                    "uuid": "a3f829ff-6f02-456b-b59e-849c70e30510"
+                    "uuid": "304c5bff-6706-47b0-ad40-f9e43f323acb"
                 }
             ],
             "severity": "error",
@@ -723,20 +618,20 @@
             "description": "Missing connection between items",
             "items": [
                 {
-                    "description": "Track [FT_L] on B.Cu, length 0.0206 mm",
-                    "pos": {
-                        "x": 84.41,
-                        "y": 99.27
-                    },
-                    "uuid": "ceee1439-fd4e-4dba-8f7d-24e94c8b581c"
-                },
-                {
-                    "description": "Track [FT_L] on B.Cu, length 0.0250 mm",
+                    "description": "배선 [FT_L] on B.Cu, 길이 0.0250 mm",
                     "pos": {
                         "x": 101.27,
                         "y": 99.25
                     },
                     "uuid": "c915f3d5-a289-4fdc-beeb-7434aa2920d2"
+                },
+                {
+                    "description": "배선 [FT_L] on B.Cu, 길이 0.0206 mm",
+                    "pos": {
+                        "x": 84.41,
+                        "y": 99.27
+                    },
+                    "uuid": "ceee1439-fd4e-4dba-8f7d-24e94c8b581c"
                 }
             ],
             "severity": "error",
@@ -746,20 +641,20 @@
             "description": "Missing connection between items",
             "items": [
                 {
-                    "description": "Track [HS1_H] on F.Cu, length 0.1260 mm",
-                    "pos": {
-                        "x": 106.41,
-                        "y": 91.764
-                    },
-                    "uuid": "75a10f48-de14-4bef-ab82-b86d9729103b"
-                },
-                {
-                    "description": "Track [HS1_H] on B.Cu, length 0.1219 mm",
+                    "description": "배선 [HS1_H] on B.Cu, 길이 0.1228 mm",
                     "pos": {
                         "x": 103.59,
                         "y": 96.135
                     },
-                    "uuid": "280bc71f-4434-4813-88a4-8476e7f85d73"
+                    "uuid": "7de1c657-27fa-4290-be21-bfa6e03768e9"
+                },
+                {
+                    "description": "배선 [HS1_H] on F.Cu, 길이 1.4255 mm",
+                    "pos": {
+                        "x": 106.284,
+                        "y": 91.764
+                    },
+                    "uuid": "22ab4ff4-9039-4962-84bb-587cf13bee23"
                 }
             ],
             "severity": "error",
@@ -769,7 +664,7 @@
             "description": "Missing connection between items",
             "items": [
                 {
-                    "description": "Track [HS1_L] on F.Cu, length 0.0201 mm",
+                    "description": "배선 [HS1_L] on F.Cu, 길이 0.0201 mm",
                     "pos": {
                         "x": 103.092,
                         "y": 90.756
@@ -777,7 +672,7 @@
                     "uuid": "65e1babc-1c41-49e6-93c7-33f354b5e05f"
                 },
                 {
-                    "description": "Pad 1 [HS1_L] of R229 on B.Cu",
+                    "description": "패드 1 [HS1_L]의 R229 위B.Cu",
                     "pos": {
                         "x": 80.72,
                         "y": 91.74
@@ -792,7 +687,30 @@
             "description": "Missing connection between items",
             "items": [
                 {
-                    "description": "Track [HS2_H] on F.Cu, length 1.5120 mm",
+                    "description": "배선 [HS2_H] on F.Cu, 길이 0.0707 mm",
+                    "pos": {
+                        "x": 86.34,
+                        "y": 99.045
+                    },
+                    "uuid": "b5c83935-bf8a-4d90-bd1f-d44a2e3f6088"
+                },
+                {
+                    "description": "배선 [HS2_H] on F.Cu, 길이 0.0248 mm",
+                    "pos": {
+                        "x": 96.992,
+                        "y": 99.448
+                    },
+                    "uuid": "003f8e6f-5a91-43be-8481-0991ecff5797"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "배선 [HS2_H] on F.Cu, 길이 1.5120 mm",
                     "pos": {
                         "x": 100.52,
                         "y": 99.364
@@ -800,7 +718,7 @@
                     "uuid": "9c872502-8594-486d-8ca1-bfbdee6db76a"
                 },
                 {
-                    "description": "Pad 1 [HS2_H] of R230 on F.Cu",
+                    "description": "패드 1 [HS2_H]의 R230 위F.Cu",
                     "pos": {
                         "x": 98.43,
                         "y": 92.13
@@ -815,43 +733,20 @@
             "description": "Missing connection between items",
             "items": [
                 {
-                    "description": "Track [HS2_H] on F.Cu, length 0.0707 mm",
-                    "pos": {
-                        "x": 86.34,
-                        "y": 99.045
-                    },
-                    "uuid": "b5c83935-bf8a-4d90-bd1f-d44a2e3f6088"
-                },
-                {
-                    "description": "Track [HS2_H] on F.Cu, length 0.0594 mm",
-                    "pos": {
-                        "x": 97.034,
-                        "y": 99.406
-                    },
-                    "uuid": "fb8bf871-2491-48dc-960a-837da81164ef"
-                }
-            ],
-            "severity": "error",
-            "type": "unconnected_items"
-        },
-        {
-            "description": "Missing connection between items",
-            "items": [
-                {
-                    "description": "Track [HS2_L] on B.Cu, length 0.1123 mm",
-                    "pos": {
-                        "x": 84.22,
-                        "y": 96.05
-                    },
-                    "uuid": "0c7052b8-0e3b-40c5-86ec-98acb7304a64"
-                },
-                {
-                    "description": "Track [HS2_L] on F.Cu, length 0.0124 mm",
+                    "description": "배선 [HS2_L] on F.Cu, 길이 0.0124 mm",
                     "pos": {
                         "x": 97.022,
                         "y": 100.112
                     },
                     "uuid": "59e33072-9846-474b-b63c-7595077afefb"
+                },
+                {
+                    "description": "배선 [HS2_L] on B.Cu, 길이 0.1123 mm",
+                    "pos": {
+                        "x": 84.22,
+                        "y": 96.05
+                    },
+                    "uuid": "0c7052b8-0e3b-40c5-86ec-98acb7304a64"
                 }
             ],
             "severity": "error",
@@ -861,7 +756,7 @@
             "description": "Missing connection between items",
             "items": [
                 {
-                    "description": "Pad 2 [FT_TX_PHY] of R210 on F.Cu",
+                    "description": "패드 2 [FT_TX_PHY]의 R210 위F.Cu",
                     "pos": {
                         "x": 79.67,
                         "y": 97.57
@@ -869,7 +764,7 @@
                     "uuid": "c23a8ddb-c761-4f8d-bccc-5c9ae9aff927"
                 },
                 {
-                    "description": "Pad 4 [FT_TX_PHY] of U210 on B.Cu",
+                    "description": "패드 4 [FT_TX_PHY]의 U210 위B.Cu",
                     "pos": {
                         "x": 90.239999,
                         "y": 96.225
@@ -884,7 +779,7 @@
             "description": "Missing connection between items",
             "items": [
                 {
-                    "description": "Pad 4 [FT_TX_PHY] of U210 on B.Cu",
+                    "description": "패드 4 [FT_TX_PHY]의 U210 위B.Cu",
                     "pos": {
                         "x": 90.239999,
                         "y": 96.225
@@ -892,7 +787,7 @@
                     "uuid": "7f0c2288-bbe5-4043-b216-a263d1c349f3"
                 },
                 {
-                    "description": "Pad 2 [FT_TX_PHY] of U203 on F.Cu",
+                    "description": "패드 2 [FT_TX_PHY]의 U203 위F.Cu",
                     "pos": {
                         "x": 102.365,
                         "y": 94.46
@@ -907,7 +802,7 @@
             "description": "Missing connection between items",
             "items": [
                 {
-                    "description": "Pad 2 [/Add-on / dual HS and fault-tolerant PHY/FT_RX_5V] of R219 on F.Cu",
+                    "description": "패드 2 [/Add-on / dual HS and fault-tolerant PHY/FT_RX_5V]의 R219 위F.Cu",
                     "pos": {
                         "x": 90.66,
                         "y": 89.02
@@ -915,7 +810,7 @@
                     "uuid": "fedeafe8-e523-4854-9857-7e4e650bb4f8"
                 },
                 {
-                    "description": "Pad 1 [/Add-on / dual HS and fault-tolerant PHY/FT_RX_5V] of U204 on B.Cu",
+                    "description": "패드 1 [/Add-on / dual HS and fault-tolerant PHY/FT_RX_5V]의 U204 위B.Cu",
                     "pos": {
                         "x": 83.83,
                         "y": 90.425
@@ -930,7 +825,7 @@
             "description": "Missing connection between items",
             "items": [
                 {
-                    "description": "Pad 3 [/Add-on / dual HS and fault-tolerant PHY/FT_RX_5V] of U203 on F.Cu",
+                    "description": "패드 3 [/Add-on / dual HS and fault-tolerant PHY/FT_RX_5V]의 U203 위F.Cu",
                     "pos": {
                         "x": 102.365,
                         "y": 95.73
@@ -938,7 +833,7 @@
                     "uuid": "95183e6e-f14e-49cd-8e64-b3b5f19f31d4"
                 },
                 {
-                    "description": "Pad 2 [/Add-on / dual HS and fault-tolerant PHY/FT_RX_5V] of R219 on F.Cu",
+                    "description": "패드 2 [/Add-on / dual HS and fault-tolerant PHY/FT_RX_5V]의 R219 위F.Cu",
                     "pos": {
                         "x": 90.66,
                         "y": 89.02
@@ -953,7 +848,7 @@
             "description": "Missing connection between items",
             "items": [
                 {
-                    "description": "Pad 3 [/Add-on / dual HS and fault-tolerant PHY/FT_ERR_5V] of U204 on B.Cu",
+                    "description": "패드 3 [/Add-on / dual HS and fault-tolerant PHY/FT_ERR_5V]의 U204 위B.Cu",
                     "pos": {
                         "x": 85.13,
                         "y": 90.425
@@ -961,7 +856,7 @@
                     "uuid": "141c6cfe-fc1f-4f12-be66-ef14fcf41f40"
                 },
                 {
-                    "description": "Pad 2 [/Add-on / dual HS and fault-tolerant PHY/FT_ERR_5V] of R220 on B.Cu",
+                    "description": "패드 2 [/Add-on / dual HS and fault-tolerant PHY/FT_ERR_5V]의 R220 위B.Cu",
                     "pos": {
                         "x": 90.35,
                         "y": 99.5
@@ -976,7 +871,7 @@
             "description": "Missing connection between items",
             "items": [
                 {
-                    "description": "Pad 2 [/Add-on / dual HS and fault-tolerant PHY/FT_ERR_5V] of R220 on B.Cu",
+                    "description": "패드 2 [/Add-on / dual HS and fault-tolerant PHY/FT_ERR_5V]의 R220 위B.Cu",
                     "pos": {
                         "x": 90.35,
                         "y": 99.5
@@ -984,7 +879,7 @@
                     "uuid": "8e0f5bc8-8683-4b68-8a0e-8dee61ba1cc0"
                 },
                 {
-                    "description": "Pad 4 [/Add-on / dual HS and fault-tolerant PHY/FT_ERR_5V] of U203 on F.Cu",
+                    "description": "패드 4 [/Add-on / dual HS and fault-tolerant PHY/FT_ERR_5V]의 U203 위F.Cu",
                     "pos": {
                         "x": 102.365,
                         "y": 97.0
@@ -999,7 +894,7 @@
             "description": "Missing connection between items",
             "items": [
                 {
-                    "description": "Pad 1 [/Add-on / dual HS and fault-tolerant PHY/FT_STB_5V] of R218 on F.Cu",
+                    "description": "패드 1 [/Add-on / dual HS and fault-tolerant PHY/FT_STB_5V]의 R218 위F.Cu",
                     "pos": {
                         "x": 98.4,
                         "y": 96.26
@@ -1007,7 +902,7 @@
                     "uuid": "207cdb75-a3f5-4d23-af8a-62ca3623a299"
                 },
                 {
-                    "description": "Pad 3 [/Add-on / dual HS and fault-tolerant PHY/FT_STB_5V] of Q201 on B.Cu",
+                    "description": "패드 3 [/Add-on / dual HS and fault-tolerant PHY/FT_STB_5V]의 Q201 위B.Cu",
                     "pos": {
                         "x": 96.83,
                         "y": 98.4
@@ -1022,7 +917,7 @@
             "description": "Missing connection between items",
             "items": [
                 {
-                    "description": "Pad 5 [/Add-on / dual HS and fault-tolerant PHY/FT_STB_5V] of U203 on F.Cu",
+                    "description": "패드 5 [/Add-on / dual HS and fault-tolerant PHY/FT_STB_5V]의 U203 위F.Cu",
                     "pos": {
                         "x": 102.365,
                         "y": 98.27
@@ -1030,7 +925,7 @@
                     "uuid": "b99a4eba-68b6-42d4-9cb6-272228d5f5dd"
                 },
                 {
-                    "description": "Pad 1 [/Add-on / dual HS and fault-tolerant PHY/FT_STB_5V] of R218 on F.Cu",
+                    "description": "패드 1 [/Add-on / dual HS and fault-tolerant PHY/FT_STB_5V]의 R218 위F.Cu",
                     "pos": {
                         "x": 98.4,
                         "y": 96.26
@@ -1045,7 +940,7 @@
             "description": "Missing connection between items",
             "items": [
                 {
-                    "description": "Pad 6 [FT_EN_5V] of U203 on F.Cu",
+                    "description": "패드 6 [FT_EN_5V]의 U203 위F.Cu",
                     "pos": {
                         "x": 102.365,
                         "y": 99.54
@@ -1053,7 +948,7 @@
                     "uuid": "125f8f58-23ea-4b6a-821c-95527c9c736c"
                 },
                 {
-                    "description": "Track [FT_EN_5V] on B.Cu, length 1.8385 mm",
+                    "description": "배선 [FT_EN_5V] on B.Cu, 길이 1.8385 mm",
                     "pos": {
                         "x": 81.1,
                         "y": 95.125
@@ -1068,7 +963,7 @@
             "description": "Missing connection between items",
             "items": [
                 {
-                    "description": "Track [/Add-on / dual HS and fault-tolerant PHY/FT_VBAT] on F.Cu, length 1.1900 mm",
+                    "description": "배선 [/Add-on / dual HS and fault-tolerant PHY/FT_VBAT] on F.Cu, 길이 1.1900 mm",
                     "pos": {
                         "x": 101.185,
                         "y": 100.805
@@ -1076,7 +971,7 @@
                     "uuid": "00b52ce2-7dbd-42e4-afa8-b0b6a3e3915c"
                 },
                 {
-                    "description": "Pad 14 [/Add-on / dual HS and fault-tolerant PHY/FT_VBAT] of U203 on F.Cu",
+                    "description": "패드 14 [/Add-on / dual HS and fault-tolerant PHY/FT_VBAT]의 U203 위F.Cu",
                     "pos": {
                         "x": 107.315,
                         "y": 93.19
@@ -1091,7 +986,7 @@
             "description": "Missing connection between items",
             "items": [
                 {
-                    "description": "Pad 2 [/Add-on / dual HS and fault-tolerant PHY/FT_RTL] of R212 on B.Cu",
+                    "description": "패드 2 [/Add-on / dual HS and fault-tolerant PHY/FT_RTL]의 R212 위B.Cu",
                     "pos": {
                         "x": 85.695,
                         "y": 99.25
@@ -1099,7 +994,7 @@
                     "uuid": "6c39c9cf-0677-4d7e-ac93-8d6118d2d5e5"
                 },
                 {
-                    "description": "Pad 9 [/Add-on / dual HS and fault-tolerant PHY/FT_RTL] of U203 on F.Cu",
+                    "description": "패드 9 [/Add-on / dual HS and fault-tolerant PHY/FT_RTL]의 U203 위F.Cu",
                     "pos": {
                         "x": 107.315,
                         "y": 99.54
@@ -1114,7 +1009,7 @@
             "description": "Missing connection between items",
             "items": [
                 {
-                    "description": "Pad 1 [/FT_PRESENT_N] of R225 on B.Cu",
+                    "description": "패드 1 [/FT_PRESENT_N]의 R225 위B.Cu",
                     "pos": {
                         "x": 79.13,
                         "y": 91.025
@@ -1122,7 +1017,7 @@
                     "uuid": "93cd652c-6d63-4656-ac98-9958a8daeba0"
                 },
                 {
-                    "description": "Pad 2 [/FT_PRESENT_N] of U201 on F.Cu",
+                    "description": "패드 2 [/FT_PRESENT_N]의 U201 위F.Cu",
                     "pos": {
                         "x": 91.375,
                         "y": 97.1175
@@ -1137,43 +1032,20 @@
             "description": "Missing connection between items",
             "items": [
                 {
-                    "description": "Pad 8 [HS1_STB] of U202 on F.Cu",
-                    "pos": {
-                        "x": 103.11,
-                        "y": 89.465
-                    },
-                    "uuid": "abcfe2a2-c4af-4f01-a234-f11ca6e23a18"
-                },
-                {
-                    "description": "Track [HS1_STB] on B.Cu, length 0.3722 mm",
+                    "description": "배선 [HS1_STB] on B.Cu, 길이 0.3722 mm",
                     "pos": {
                         "x": 103.59,
                         "y": 93.555
                     },
                     "uuid": "f8b9c0de-e6ba-4d49-8ce9-ab6ef3c813b2"
-                }
-            ],
-            "severity": "error",
-            "type": "unconnected_items"
-        },
-        {
-            "description": "Missing connection between items",
-            "items": [
+                },
                 {
-                    "description": "Pad 12 [HS1_STB] of U201 on F.Cu",
+                    "description": "패드 12 [HS1_STB]의 U201 위F.Cu",
                     "pos": {
                         "x": 96.375,
                         "y": 97.1175
                     },
                     "uuid": "2881d12a-d3a9-4cf6-8371-157f69372397"
-                },
-                {
-                    "description": "Pad 2 [HS1_STB] of R205 on B.Cu",
-                    "pos": {
-                        "x": 103.59,
-                        "y": 93.555
-                    },
-                    "uuid": "2694734a-e755-4b47-8f34-40ff3d540039"
                 }
             ],
             "severity": "error",
@@ -1183,20 +1055,20 @@
             "description": "Missing connection between items",
             "items": [
                 {
-                    "description": "Pad 8 [HS2_STB] of U215 on F.Cu",
+                    "description": "배선 [HS1_STB] on B.Cu, 길이 1.9710 mm",
                     "pos": {
-                        "x": 97.01,
-                        "y": 98.815
+                        "x": 103.853,
+                        "y": 93.2916
                     },
-                    "uuid": "a6809807-fd00-4837-89ad-6f045923ceb1"
+                    "uuid": "706033f5-0397-43c8-b770-3196ed1aa050"
                 },
                 {
-                    "description": "Pad 13 [HS2_STB] of U201 on F.Cu",
+                    "description": "패드 8 [HS1_STB]의 U202 위F.Cu",
                     "pos": {
-                        "x": 97.0625,
-                        "y": 96.43
+                        "x": 103.11,
+                        "y": 89.465
                     },
-                    "uuid": "2fd41c11-d7dd-4a32-89e7-7b9ce68b2908"
+                    "uuid": "abcfe2a2-c4af-4f01-a234-f11ca6e23a18"
                 }
             ],
             "severity": "error",
@@ -1206,15 +1078,15 @@
             "description": "Missing connection between items",
             "items": [
                 {
-                    "description": "Pad 13 [HS2_STB] of U201 on F.Cu",
+                    "description": "배선 [HS2_STB] on F.Cu, 길이 0.0135 mm",
                     "pos": {
-                        "x": 97.0625,
-                        "y": 96.43
+                        "x": 97.074999,
+                        "y": 96.425
                     },
-                    "uuid": "2fd41c11-d7dd-4a32-89e7-7b9ce68b2908"
+                    "uuid": "b71ada3d-242b-4ecf-a7db-6870c9581c94"
                 },
                 {
-                    "description": "Pad 2 [HS2_STB] of R207 on B.Cu",
+                    "description": "패드 2 [HS2_STB]의 R207 위B.Cu",
                     "pos": {
                         "x": 81.82,
                         "y": 91.0
@@ -1229,7 +1101,7 @@
             "description": "Missing connection between items",
             "items": [
                 {
-                    "description": "Pad 1 [FT_STB_CTL] of R216 on B.Cu",
+                    "description": "패드 1 [FT_STB_CTL]의 R216 위B.Cu",
                     "pos": {
                         "x": 79.15,
                         "y": 96.32
@@ -1237,7 +1109,7 @@
                     "uuid": "daeb8023-f4f6-4398-9fc2-e96ac31d1b0d"
                 },
                 {
-                    "description": "Pad 14 [FT_STB_CTL] of U201 on F.Cu",
+                    "description": "패드 14 [FT_STB_CTL]의 U201 위F.Cu",
                     "pos": {
                         "x": 97.0625,
                         "y": 95.93
@@ -1252,7 +1124,7 @@
             "description": "Missing connection between items",
             "items": [
                 {
-                    "description": "Pad 4 [FT_ERR_N] of U204 on B.Cu",
+                    "description": "패드 4 [FT_ERR_N]의 U204 위B.Cu",
                     "pos": {
                         "x": 85.13,
                         "y": 92.325
@@ -1260,7 +1132,7 @@
                     "uuid": "9e2cb5e1-6ed1-44ee-822e-9b44092606f1"
                 },
                 {
-                    "description": "Pad 15 [FT_ERR_N] of U201 on F.Cu",
+                    "description": "패드 15 [FT_ERR_N]의 U201 위F.Cu",
                     "pos": {
                         "x": 97.0625,
                         "y": 95.43
@@ -1275,7 +1147,7 @@
             "description": "Missing connection between items",
             "items": [
                 {
-                    "description": "Pad 1 [HS2_TX_REQ] of JP202 on F.Cu",
+                    "description": "패드 1 [HS2_TX_REQ]의 JP202 위F.Cu",
                     "pos": {
                         "x": 88.49,
                         "y": 90.16
@@ -1283,7 +1155,7 @@
                     "uuid": "6371f759-786b-4c62-a616-78c4e6c02b44"
                 },
                 {
-                    "description": "Pad 18 [HS2_TX_REQ] of U201 on F.Cu",
+                    "description": "패드 18 [HS2_TX_REQ]의 U201 위F.Cu",
                     "pos": {
                         "x": 97.0625,
                         "y": 93.93
@@ -1298,7 +1170,7 @@
             "description": "Missing connection between items",
             "items": [
                 {
-                    "description": "Pad 19 [FT_TX_REQ] of U201 on F.Cu",
+                    "description": "패드 19 [FT_TX_REQ]의 U201 위F.Cu",
                     "pos": {
                         "x": 97.0625,
                         "y": 93.43
@@ -1306,7 +1178,7 @@
                     "uuid": "26339fc1-c6b6-416a-a007-a2fb5d904d21"
                 },
                 {
-                    "description": "Pad 1 [FT_TX_REQ] of JP203 on B.Cu",
+                    "description": "패드 1 [FT_TX_REQ]의 JP203 위B.Cu",
                     "pos": {
                         "x": 104.6,
                         "y": 91.28
@@ -1321,20 +1193,20 @@
             "description": "Missing connection between items",
             "items": [
                 {
-                    "description": "Pad 1 [/VDDA_REF] of C205 on B.Cu",
+                    "description": "배선 [/VDDA_REF] on B.Cu, 길이 0.0200 mm",
                     "pos": {
-                        "x": 101.568,
-                        "y": 92.8
+                        "x": 93.32,
+                        "y": 96.18
                     },
-                    "uuid": "fb429a56-ec59-434a-bf0e-04459e98c445"
+                    "uuid": "37d7a353-7338-43bc-95a4-aee28296290e"
                 },
                 {
-                    "description": "Track [/VDDA_REF] on F.Cu, length 0.0500 mm",
+                    "description": "패드 20 [/VDDA_REF]의 U201 위F.Cu",
                     "pos": {
-                        "x": 97.42,
-                        "y": 92.98
+                        "x": 97.0625,
+                        "y": 92.93
                     },
-                    "uuid": "4ae9b07a-608d-465b-a54a-7907f6e28311"
+                    "uuid": "b339315a-6e51-4bad-beb2-4a269b90c6e0"
                 }
             ],
             "severity": "error",
@@ -1344,7 +1216,7 @@
             "description": "Missing connection between items",
             "items": [
                 {
-                    "description": "Pad 1 [/VDDA_REF] of C204 on B.Cu",
+                    "description": "패드 1 [/VDDA_REF]의 C204 위B.Cu",
                     "pos": {
                         "x": 93.91,
                         "y": 89.0
@@ -1352,7 +1224,7 @@
                     "uuid": "84482399-2477-4698-8aac-9ae33fdd6289"
                 },
                 {
-                    "description": "Track [/VDDA_REF] on F.Cu, length 0.0071 mm",
+                    "description": "배선 [/VDDA_REF] on F.Cu, 길이 0.0071 mm",
                     "pos": {
                         "x": 97.0625,
                         "y": 92.43
@@ -1367,20 +1239,20 @@
             "description": "Missing connection between items",
             "items": [
                 {
-                    "description": "Track [/VDDA_REF] on B.Cu, length 0.0200 mm",
+                    "description": "패드 1 [/VDDA_REF]의 C205 위B.Cu",
                     "pos": {
-                        "x": 93.32,
-                        "y": 96.18
+                        "x": 101.568,
+                        "y": 92.8
                     },
-                    "uuid": "37d7a353-7338-43bc-95a4-aee28296290e"
+                    "uuid": "fb429a56-ec59-434a-bf0e-04459e98c445"
                 },
                 {
-                    "description": "Track [/VDDA_REF] on F.Cu, length 0.0050 mm",
+                    "description": "배선 [/VDDA_REF] on F.Cu, 길이 0.0500 mm",
                     "pos": {
-                        "x": 97.0675,
-                        "y": 92.93
+                        "x": 97.42,
+                        "y": 92.98
                     },
-                    "uuid": "1abcdc59-d018-48e4-9e9e-404187836591"
+                    "uuid": "4ae9b07a-608d-465b-a54a-7907f6e28311"
                 }
             ],
             "severity": "error",
@@ -1390,20 +1262,20 @@
             "description": "Missing connection between items",
             "items": [
                 {
-                    "description": "Pad 2 [FT_TX_MCU] of U210 on B.Cu",
+                    "description": "배선 [FT_TX_MCU] on B.Cu, 길이 0.4250 mm",
                     "pos": {
-                        "x": 88.339999,
-                        "y": 96.875
+                        "x": 87.875,
+                        "y": 96.824999
                     },
-                    "uuid": "1658f1a8-eb51-4b4c-a529-be31a11702c2"
+                    "uuid": "47c141eb-73c1-4931-9699-bac5e0fa6eac"
                 },
                 {
-                    "description": "Pad 22 [FT_TX_MCU] of U201 on F.Cu",
+                    "description": "패드 42 [FT_TX_MCU]의 U201 위F.Cu",
                     "pos": {
-                        "x": 97.0625,
-                        "y": 91.93
+                        "x": 90.1875,
+                        "y": 93.43
                     },
-                    "uuid": "c8cd971b-543d-4465-9595-1bb8d3f99d16"
+                    "uuid": "be224c92-c936-468b-bdf5-1da98b61e023"
                 }
             ],
             "severity": "error",
@@ -1413,30 +1285,7 @@
             "description": "Missing connection between items",
             "items": [
                 {
-                    "description": "Pad 2 [FT_TX_MCU] of R242 on B.Cu",
-                    "pos": {
-                        "x": 77.17,
-                        "y": 100.18
-                    },
-                    "uuid": "d031e9b3-0aa1-47a0-bccd-5b373f8ebef8"
-                },
-                {
-                    "description": "Pad 2 [FT_TX_MCU] of U210 on B.Cu",
-                    "pos": {
-                        "x": 88.339999,
-                        "y": 96.875
-                    },
-                    "uuid": "1658f1a8-eb51-4b4c-a529-be31a11702c2"
-                }
-            ],
-            "severity": "error",
-            "type": "unconnected_items"
-        },
-        {
-            "description": "Missing connection between items",
-            "items": [
-                {
-                    "description": "Pad 6 [FT_RXD] of U204 on B.Cu",
+                    "description": "패드 6 [FT_RXD]의 U204 위B.Cu",
                     "pos": {
                         "x": 83.83,
                         "y": 92.325
@@ -1444,12 +1293,12 @@
                     "uuid": "d780c717-122e-4247-ae64-1330b485040b"
                 },
                 {
-                    "description": "Pad 24 [FT_RXD] of U201 on F.Cu",
+                    "description": "패드 41 [FT_RXD]의 U201 위F.Cu",
                     "pos": {
-                        "x": 97.0625,
-                        "y": 90.93
+                        "x": 90.1875,
+                        "y": 92.93
                     },
-                    "uuid": "d7693839-2901-4dcd-be99-05ea93933a07"
+                    "uuid": "b8e6455a-a56b-4225-bdd8-32b9dbdfc64b"
                 }
             ],
             "severity": "error",
@@ -1459,7 +1308,7 @@
             "description": "Missing connection between items",
             "items": [
                 {
-                    "description": "Pad 13 [TX_READY_NCLR] of U213 on B.Cu",
+                    "description": "패드 13 [TX_READY_NCLR]의 U213 위B.Cu",
                     "pos": {
                         "x": 88.99,
                         "y": 90.1
@@ -1467,7 +1316,7 @@
                     "uuid": "dc992e89-6184-4562-9bce-d519a200f2d4"
                 },
                 {
-                    "description": "Pad 1 [TX_READY_NCLR] of U213 on B.Cu",
+                    "description": "패드 1 [TX_READY_NCLR]의 U213 위B.Cu",
                     "pos": {
                         "x": 89.39,
                         "y": 91.5
@@ -1482,7 +1331,7 @@
             "description": "Missing connection between items",
             "items": [
                 {
-                    "description": "Pad 1 [TX_READY_NCLR] of U213 on B.Cu",
+                    "description": "패드 1 [TX_READY_NCLR]의 U213 위B.Cu",
                     "pos": {
                         "x": 89.39,
                         "y": 91.5
@@ -1490,7 +1339,7 @@
                     "uuid": "5ea0deba-3cda-4cef-b501-011cf5511b09"
                 },
                 {
-                    "description": "Pad 1 [TX_READY_NCLR] of U214 on B.Cu",
+                    "description": "패드 1 [TX_READY_NCLR]의 U214 위B.Cu",
                     "pos": {
                         "x": 91.53,
                         "y": 93.625
@@ -1505,43 +1354,20 @@
             "description": "Missing connection between items",
             "items": [
                 {
-                    "description": "Pad 6 [TX_READY_NCLR] of U212 on F.Cu",
+                    "description": "배선 [TX_READY_NCLR] on F.Cu, 길이 0.0075 mm",
                     "pos": {
-                        "x": 112.12,
-                        "y": 88.385
+                        "x": 96.375,
+                        "y": 90.25
                     },
-                    "uuid": "f6640c6e-54bf-42c8-8959-4d1d1c6732b7"
+                    "uuid": "abb06922-f271-4e69-b9d8-d311034b4640"
                 },
                 {
-                    "description": "Pad 2 [TX_READY_NCLR] of R248 on F.Cu",
-                    "pos": {
-                        "x": 108.72,
-                        "y": 88.165
-                    },
-                    "uuid": "b09ba5c5-9914-49fd-810d-d173d60e23c5"
-                }
-            ],
-            "severity": "error",
-            "type": "unconnected_items"
-        },
-        {
-            "description": "Missing connection between items",
-            "items": [
-                {
-                    "description": "Pad 1 [TX_READY_NCLR] of U214 on B.Cu",
+                    "description": "패드 1 [TX_READY_NCLR]의 U214 위B.Cu",
                     "pos": {
                         "x": 91.53,
                         "y": 93.625
                     },
                     "uuid": "0ea556a7-0174-4d1b-9873-6c1aa19b404e"
-                },
-                {
-                    "description": "Track [TX_READY_NCLR] on F.Cu, length 0.1414 mm",
-                    "pos": {
-                        "x": 96.475,
-                        "y": 90.15
-                    },
-                    "uuid": "cfee07a3-57d3-4476-9ea1-7c7e93b7c0a3"
                 }
             ],
             "severity": "error",
@@ -1551,43 +1377,20 @@
             "description": "Missing connection between items",
             "items": [
                 {
-                    "description": "Track [TX_READY_NCLR] on F.Cu, length 0.1414 mm",
-                    "pos": {
-                        "x": 96.475,
-                        "y": 90.15
-                    },
-                    "uuid": "cfee07a3-57d3-4476-9ea1-7c7e93b7c0a3"
-                },
-                {
-                    "description": "Track [TX_READY_NCLR] on B.Cu, length 0.2597 mm",
+                    "description": "배선 [TX_READY_NCLR] on B.Cu, 길이 0.2597 mm",
                     "pos": {
                         "x": 98.4653,
                         "y": 97.125
                     },
                     "uuid": "8da50ba7-77b9-4aeb-bb62-8fe988a12211"
-                }
-            ],
-            "severity": "error",
-            "type": "unconnected_items"
-        },
-        {
-            "description": "Missing connection between items",
-            "items": [
-                {
-                    "description": "Pad 1 [TX_READY_NCLR] of TP201 on F.Cu",
-                    "pos": {
-                        "x": 112.49,
-                        "y": 97.49
-                    },
-                    "uuid": "9e59f981-ad69-4bb0-ae5a-14d13694e258"
                 },
                 {
-                    "description": "Pad 6 [TX_READY_NCLR] of U212 on F.Cu",
+                    "description": "배선 [TX_READY_NCLR] on F.Cu, 길이 0.0075 mm",
                     "pos": {
-                        "x": 112.12,
-                        "y": 88.385
+                        "x": 96.375,
+                        "y": 90.25
                     },
-                    "uuid": "f6640c6e-54bf-42c8-8959-4d1d1c6732b7"
+                    "uuid": "abb06922-f271-4e69-b9d8-d311034b4640"
                 }
             ],
             "severity": "error",
@@ -1597,30 +1400,7 @@
             "description": "Missing connection between items",
             "items": [
                 {
-                    "description": "Pad 5 [HS1_TX_OE] of U213 on B.Cu",
-                    "pos": {
-                        "x": 87.49,
-                        "y": 92.4
-                    },
-                    "uuid": "d1ef71e5-e063-4e42-ba5c-fd24146e892b"
-                },
-                {
-                    "description": "Track [HS1_TX_OE] on B.Cu, length 0.2828 mm",
-                    "pos": {
-                        "x": 92.91,
-                        "y": 90.35
-                    },
-                    "uuid": "9dd7f394-5e11-4220-99e6-e89007cfbbeb"
-                }
-            ],
-            "severity": "error",
-            "type": "unconnected_items"
-        },
-        {
-            "description": "Missing connection between items",
-            "items": [
-                {
-                    "description": "Pad 1 [HS1_TX_OE] of R243 on B.Cu",
+                    "description": "패드 1 [HS1_TX_OE]의 R243 위B.Cu",
                     "pos": {
                         "x": 79.8,
                         "y": 89.695
@@ -1628,7 +1408,7 @@
                     "uuid": "929a7325-7a1d-4e1a-a91e-8b6ba4b8fcb7"
                 },
                 {
-                    "description": "Pad 5 [HS1_TX_OE] of U213 on B.Cu",
+                    "description": "패드 5 [HS1_TX_OE]의 U213 위B.Cu",
                     "pos": {
                         "x": 87.49,
                         "y": 92.4
@@ -1643,43 +1423,43 @@
             "description": "Missing connection between items",
             "items": [
                 {
-                    "description": "Pad 27 [HS2_TX_OE] of U201 on F.Cu",
+                    "description": "패드 5 [HS1_TX_OE]의 U213 위B.Cu",
                     "pos": {
-                        "x": 95.375,
-                        "y": 90.2425
+                        "x": 87.49,
+                        "y": 92.4
                     },
-                    "uuid": "4355b245-4b28-48de-8c27-7fa600e03980"
+                    "uuid": "d1ef71e5-e063-4e42-ba5c-fd24146e892b"
                 },
                 {
-                    "description": "Track [HS2_TX_OE] on B.Cu, length 0.2376 mm",
+                    "description": "배선 [HS1_TX_OE] on B.Cu, 길이 0.0250 mm",
+                    "pos": {
+                        "x": 92.71,
+                        "y": 90.15
+                    },
+                    "uuid": "10273764-7eb3-41ca-9b7a-3c3cb79cb17d"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "배선 [HS2_TX_OE] on B.Cu, 길이 0.2376 mm",
                     "pos": {
                         "x": 87.152,
                         "y": 89.93
                     },
                     "uuid": "3cbdbd60-8124-4057-a8e6-5143c070c418"
-                }
-            ],
-            "severity": "error",
-            "type": "unconnected_items"
-        },
-        {
-            "description": "Missing connection between items",
-            "items": [
+                },
                 {
-                    "description": "Pad 28 [FT_TX_OE] of U201 on F.Cu",
+                    "description": "패드 27 [HS2_TX_OE]의 U201 위F.Cu",
                     "pos": {
-                        "x": 94.875,
+                        "x": 95.375,
                         "y": 90.2425
                     },
-                    "uuid": "4fa42e38-7959-40b9-888a-62ae2715256b"
-                },
-                {
-                    "description": "Pad 5 [FT_TX_OE] of U214 on B.Cu",
-                    "pos": {
-                        "x": 93.43,
-                        "y": 92.725
-                    },
-                    "uuid": "a1398a1e-8ee0-40f9-8726-782c221d33b4"
+                    "uuid": "4355b245-4b28-48de-8c27-7fa600e03980"
                 }
             ],
             "severity": "error",
@@ -1689,7 +1469,7 @@
             "description": "Missing connection between items",
             "items": [
                 {
-                    "description": "Pad 5 [FT_TX_OE] of U214 on B.Cu",
+                    "description": "패드 5 [FT_TX_OE]의 U214 위B.Cu",
                     "pos": {
                         "x": 93.43,
                         "y": 92.725
@@ -1697,7 +1477,7 @@
                     "uuid": "a1398a1e-8ee0-40f9-8726-782c221d33b4"
                 },
                 {
-                    "description": "Pad 5 [FT_TX_OE] of U210 on B.Cu",
+                    "description": "패드 5 [FT_TX_OE]의 U210 위B.Cu",
                     "pos": {
                         "x": 90.239999,
                         "y": 96.875
@@ -1712,7 +1492,7 @@
             "description": "Missing connection between items",
             "items": [
                 {
-                    "description": "Pad 5 [FT_TX_OE] of U214 on B.Cu",
+                    "description": "패드 5 [FT_TX_OE]의 U214 위B.Cu",
                     "pos": {
                         "x": 93.43,
                         "y": 92.725
@@ -1720,7 +1500,7 @@
                     "uuid": "a1398a1e-8ee0-40f9-8726-782c221d33b4"
                 },
                 {
-                    "description": "Pad 1 [FT_TX_OE] of R245 on B.Cu",
+                    "description": "패드 1 [FT_TX_OE]의 R245 위B.Cu",
                     "pos": {
                         "x": 102.94,
                         "y": 99.445
@@ -1735,15 +1515,61 @@
             "description": "Missing connection between items",
             "items": [
                 {
-                    "description": "Pad 3 [TX_COMMIT] of U214 on B.Cu",
+                    "description": "패드 28 [FT_TX_OE]의 U201 위F.Cu",
                     "pos": {
-                        "x": 92.43,
-                        "y": 92.725
+                        "x": 94.875,
+                        "y": 90.2425
                     },
-                    "uuid": "a02b1db3-8675-41a0-bd61-77ae7a7155ec"
+                    "uuid": "4fa42e38-7959-40b9-888a-62ae2715256b"
                 },
                 {
-                    "description": "Pad 29 [TX_COMMIT] of U201 on F.Cu",
+                    "description": "패드 5 [FT_TX_OE]의 U214 위B.Cu",
+                    "pos": {
+                        "x": 93.43,
+                        "y": 92.725
+                    },
+                    "uuid": "a1398a1e-8ee0-40f9-8726-782c221d33b4"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "배선 [TX_COMMIT] on B.Cu, 길이 0.2264 mm",
+                    "pos": {
+                        "x": 88.5036,
+                        "y": 92.9549
+                    },
+                    "uuid": "046f0ce6-8e09-4f66-bb48-47328d6c2a77"
+                },
+                {
+                    "description": "배선 [TX_COMMIT] on B.Cu, 길이 0.1332 mm",
+                    "pos": {
+                        "x": 79.0558,
+                        "y": 94.9142
+                    },
+                    "uuid": "2b018b57-2fce-4217-9a52-97abc9cab9f5"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "배선 [TX_COMMIT] on B.Cu, 길이 0.2700 mm",
+                    "pos": {
+                        "x": 92.43,
+                        "y": 92.995
+                    },
+                    "uuid": "da2a75ae-f06e-43dd-bebc-30b34f327cc3"
+                },
+                {
+                    "description": "패드 29 [TX_COMMIT]의 U201 위F.Cu",
                     "pos": {
                         "x": 94.375,
                         "y": 90.2425
@@ -1758,30 +1584,7 @@
             "description": "Missing connection between items",
             "items": [
                 {
-                    "description": "Pad 1 [TX_COMMIT] of R252 on B.Cu",
-                    "pos": {
-                        "x": 79.15,
-                        "y": 94.82
-                    },
-                    "uuid": "a0006035-2721-49a1-b331-2b5eacdca796"
-                },
-                {
-                    "description": "Track [TX_COMMIT] on B.Cu, length 0.2264 mm",
-                    "pos": {
-                        "x": 88.5036,
-                        "y": 92.9549
-                    },
-                    "uuid": "046f0ce6-8e09-4f66-bb48-47328d6c2a77"
-                }
-            ],
-            "severity": "error",
-            "type": "unconnected_items"
-        },
-        {
-            "description": "Missing connection between items",
-            "items": [
-                {
-                    "description": "Pad 1 [FT_EN_CTL] of R223 on B.Cu",
+                    "description": "패드 1 [FT_EN_CTL]의 R223 위B.Cu",
                     "pos": {
                         "x": 75.58,
                         "y": 100.3
@@ -1789,7 +1592,7 @@
                     "uuid": "08c58d66-49e8-438a-9cbc-55a3a78b7102"
                 },
                 {
-                    "description": "Pad 30 [FT_EN_CTL] of U201 on F.Cu",
+                    "description": "패드 30 [FT_EN_CTL]의 U201 위F.Cu",
                     "pos": {
                         "x": 93.875,
                         "y": 90.2425
@@ -1804,7 +1607,7 @@
             "description": "Missing connection between items",
             "items": [
                 {
-                    "description": "Pad 33 [HS1_RXD] of U201 on F.Cu",
+                    "description": "패드 33 [HS1_RXD]의 U201 위F.Cu",
                     "pos": {
                         "x": 92.375,
                         "y": 90.2425
@@ -1812,7 +1615,7 @@
                     "uuid": "b7b999f9-22e3-4876-90d2-e17bbb329f8e"
                 },
                 {
-                    "description": "Pad 4 [HS1_RXD] of U202 on F.Cu",
+                    "description": "패드 4 [HS1_RXD]의 U202 위F.Cu",
                     "pos": {
                         "x": 100.21,
                         "y": 91.415
@@ -1827,7 +1630,7 @@
             "description": "Missing connection between items",
             "items": [
                 {
-                    "description": "Track [HS2_RXD] on F.Cu, length 0.0056 mm",
+                    "description": "배선 [HS2_RXD] on F.Cu, 길이 0.0056 mm",
                     "pos": {
                         "x": 90.185,
                         "y": 93.935
@@ -1835,7 +1638,7 @@
                     "uuid": "ea1282c3-5e3b-4523-83bd-22aa65115fe9"
                 },
                 {
-                    "description": "Pad 4 [HS2_RXD] of U215 on F.Cu",
+                    "description": "패드 4 [HS2_RXD]의 U215 위F.Cu",
                     "pos": {
                         "x": 94.11,
                         "y": 100.765
@@ -1850,43 +1653,20 @@
             "description": "Missing connection between items",
             "items": [
                 {
-                    "description": "Track [HS2_TX_MCU] on F.Cu, length 0.0216 mm",
-                    "pos": {
-                        "x": 84.165,
-                        "y": 91.985
-                    },
-                    "uuid": "6cb2825d-e4cd-44c9-8d9d-51ae7b8374e9"
-                },
-                {
-                    "description": "Pad 44 [HS2_TX_MCU] of U201 on F.Cu",
+                    "description": "패드 44 [HS2_TX_MCU]의 U201 위F.Cu",
                     "pos": {
                         "x": 90.1875,
                         "y": 94.43
                     },
                     "uuid": "fb2ea773-8bbf-432f-879a-575ae64075e8"
-                }
-            ],
-            "severity": "error",
-            "type": "unconnected_items"
-        },
-        {
-            "description": "Missing connection between items",
-            "items": [
-                {
-                    "description": "Pad 2 [HS1_TX_PHY] of R204 on B.Cu",
-                    "pos": {
-                        "x": 102.68,
-                        "y": 92.68
-                    },
-                    "uuid": "37dc0fc7-b1b5-40c9-bff6-5a57a77a78b5"
                 },
                 {
-                    "description": "Pad 1 [HS1_TX_PHY] of U202 on F.Cu",
+                    "description": "배선 [HS2_TX_MCU] on F.Cu, 길이 0.0216 mm",
                     "pos": {
-                        "x": 100.21,
-                        "y": 89.465
+                        "x": 84.165,
+                        "y": 91.985
                     },
-                    "uuid": "384b8c02-0b32-4d3d-844f-745513140b9c"
+                    "uuid": "6cb2825d-e4cd-44c9-8d9d-51ae7b8374e9"
                 }
             ],
             "severity": "error",
@@ -1896,7 +1676,30 @@
             "description": "Missing connection between items",
             "items": [
                 {
-                    "description": "Pad 1 [HS2_TX_PHY] of U215 on F.Cu",
+                    "description": "패드 4 [HS2_TX_PHY]의 U209 위F.Cu",
+                    "pos": {
+                        "x": 84.815,
+                        "y": 89.8
+                    },
+                    "uuid": "e343e28d-4da8-4173-9a76-82d4f9b5cb36"
+                },
+                {
+                    "description": "패드 1 [HS2_TX_PHY]의 U215 위F.Cu",
+                    "pos": {
+                        "x": 94.11,
+                        "y": 98.815
+                    },
+                    "uuid": "4b75cac6-5fbd-4593-b7fe-a8a64346c15a"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "패드 1 [HS2_TX_PHY]의 U215 위F.Cu",
                     "pos": {
                         "x": 94.11,
                         "y": 98.815
@@ -1904,7 +1707,7 @@
                     "uuid": "4b75cac6-5fbd-4593-b7fe-a8a64346c15a"
                 },
                 {
-                    "description": "Pad 2 [HS2_TX_PHY] of R206 on B.Cu",
+                    "description": "패드 2 [HS2_TX_PHY]의 R206 위B.Cu",
                     "pos": {
                         "x": 102.68,
                         "y": 94.18
@@ -1919,43 +1722,20 @@
             "description": "Missing connection between items",
             "items": [
                 {
-                    "description": "Pad 4 [HS2_TX_PHY] of U209 on F.Cu",
-                    "pos": {
-                        "x": 84.815,
-                        "y": 89.8
-                    },
-                    "uuid": "e343e28d-4da8-4173-9a76-82d4f9b5cb36"
-                },
-                {
-                    "description": "Pad 1 [HS2_TX_PHY] of U215 on F.Cu",
-                    "pos": {
-                        "x": 94.11,
-                        "y": 98.815
-                    },
-                    "uuid": "4b75cac6-5fbd-4593-b7fe-a8a64346c15a"
-                }
-            ],
-            "severity": "error",
-            "type": "unconnected_items"
-        },
-        {
-            "description": "Missing connection between items",
-            "items": [
-                {
-                    "description": "Pad 1 [/Add-on / TX arm and hardware latch/HS1_TX_ARMED_REQ] of R249 on B.Cu",
-                    "pos": {
-                        "x": 102.03,
-                        "y": 97.57
-                    },
-                    "uuid": "9b9018fc-03cc-4681-840b-dabb1ed5fa18"
-                },
-                {
-                    "description": "Pad 2 [/Add-on / TX arm and hardware latch/HS1_TX_ARMED_REQ] of U213 on B.Cu",
+                    "description": "패드 2 [/Add-on / TX arm and hardware latch/HS1_TX_ARMED_REQ]의 U213 위B.Cu",
                     "pos": {
                         "x": 88.99,
                         "y": 92.4
                     },
                     "uuid": "d2b09cac-50fb-4477-b2a0-9c86ab45d458"
+                },
+                {
+                    "description": "패드 1 [/Add-on / TX arm and hardware latch/HS1_TX_ARMED_REQ]의 R249 위B.Cu",
+                    "pos": {
+                        "x": 102.03,
+                        "y": 97.57
+                    },
+                    "uuid": "9b9018fc-03cc-4681-840b-dabb1ed5fa18"
                 }
             ],
             "severity": "error",
@@ -1965,7 +1745,30 @@
             "description": "Missing connection between items",
             "items": [
                 {
-                    "description": "Pad 12 [/Add-on / TX arm and hardware latch/HS2_TX_ARMED_REQ] of U213 on B.Cu",
+                    "description": "패드 1 [/Add-on / TX arm and hardware latch/HS2_TX_ARMED_REQ]의 R250 위B.Cu",
+                    "pos": {
+                        "x": 79.15,
+                        "y": 93.195
+                    },
+                    "uuid": "87c1c25e-593f-42ae-9355-5ff8a655f28a"
+                },
+                {
+                    "description": "패드 12 [/Add-on / TX arm and hardware latch/HS2_TX_ARMED_REQ]의 U213 위B.Cu",
+                    "pos": {
+                        "x": 88.49,
+                        "y": 90.1
+                    },
+                    "uuid": "6eb65515-762f-4b1e-b8df-c41911a122e9"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "패드 12 [/Add-on / TX arm and hardware latch/HS2_TX_ARMED_REQ]의 U213 위B.Cu",
                     "pos": {
                         "x": 88.49,
                         "y": 90.1
@@ -1973,7 +1776,7 @@
                     "uuid": "6eb65515-762f-4b1e-b8df-c41911a122e9"
                 },
                 {
-                    "description": "Pad 2 [/Add-on / TX arm and hardware latch/HS2_TX_ARMED_REQ] of JP202 on F.Cu",
+                    "description": "패드 2 [/Add-on / TX arm and hardware latch/HS2_TX_ARMED_REQ]의 JP202 위F.Cu",
                     "pos": {
                         "x": 88.49,
                         "y": 89.16
@@ -1988,30 +1791,7 @@
             "description": "Missing connection between items",
             "items": [
                 {
-                    "description": "Pad 1 [/Add-on / TX arm and hardware latch/HS2_TX_ARMED_REQ] of R250 on B.Cu",
-                    "pos": {
-                        "x": 79.15,
-                        "y": 93.195
-                    },
-                    "uuid": "87c1c25e-593f-42ae-9355-5ff8a655f28a"
-                },
-                {
-                    "description": "Pad 12 [/Add-on / TX arm and hardware latch/HS2_TX_ARMED_REQ] of U213 on B.Cu",
-                    "pos": {
-                        "x": 88.49,
-                        "y": 90.1
-                    },
-                    "uuid": "6eb65515-762f-4b1e-b8df-c41911a122e9"
-                }
-            ],
-            "severity": "error",
-            "type": "unconnected_items"
-        },
-        {
-            "description": "Missing connection between items",
-            "items": [
-                {
-                    "description": "Pad 1 [/Add-on / TX arm and hardware latch/FT_TX_ARMED_REQ] of R251 on F.Cu",
+                    "description": "패드 1 [/Add-on / TX arm and hardware latch/FT_TX_ARMED_REQ]의 R251 위F.Cu",
                     "pos": {
                         "x": 91.56,
                         "y": 89.02
@@ -2019,7 +1799,7 @@
                     "uuid": "acfd6466-bf28-4baa-b3ab-068282f84cfc"
                 },
                 {
-                    "description": "Pad 2 [/Add-on / TX arm and hardware latch/FT_TX_ARMED_REQ] of U214 on B.Cu",
+                    "description": "패드 2 [/Add-on / TX arm and hardware latch/FT_TX_ARMED_REQ]의 U214 위B.Cu",
                     "pos": {
                         "x": 91.93,
                         "y": 92.725
@@ -2034,7 +1814,7 @@
             "description": "Missing connection between items",
             "items": [
                 {
-                    "description": "Pad 2 [/Add-on / TX arm and hardware latch/FT_TX_ARMED_REQ] of U214 on B.Cu",
+                    "description": "패드 2 [/Add-on / TX arm and hardware latch/FT_TX_ARMED_REQ]의 U214 위B.Cu",
                     "pos": {
                         "x": 91.93,
                         "y": 92.725
@@ -2042,7 +1822,7 @@
                     "uuid": "1b180e86-ecb2-4074-9296-2833ec41d63f"
                 },
                 {
-                    "description": "Pad 2 [/Add-on / TX arm and hardware latch/FT_TX_ARMED_REQ] of JP203 on B.Cu",
+                    "description": "패드 2 [/Add-on / TX arm and hardware latch/FT_TX_ARMED_REQ]의 JP203 위B.Cu",
                     "pos": {
                         "x": 105.6,
                         "y": 91.28
@@ -2057,7 +1837,7 @@
             "description": "Missing connection between items",
             "items": [
                 {
-                    "description": "Pad 1 [/Add-on / dual HS and fault-tolerant PHY/FT_PNP_B] of Q201 on B.Cu",
+                    "description": "패드 1 [/Add-on / dual HS and fault-tolerant PHY/FT_PNP_B]의 Q201 위B.Cu",
                     "pos": {
                         "x": 96.33,
                         "y": 97.1
@@ -2065,7 +1845,7 @@
                     "uuid": "19e38367-6ffe-4c63-b6e2-ae3e1b9351b9"
                 },
                 {
-                    "description": "Pad 2 [/Add-on / dual HS and fault-tolerant PHY/FT_PNP_B] of R214 on B.Cu",
+                    "description": "패드 2 [/Add-on / dual HS and fault-tolerant PHY/FT_PNP_B]의 R214 위B.Cu",
                     "pos": {
                         "x": 88.64,
                         "y": 98.805
@@ -2080,7 +1860,7 @@
             "description": "Missing connection between items",
             "items": [
                 {
-                    "description": "Pad 1 [/Add-on / dual HS and fault-tolerant PHY/FT_PNP_B] of R215 on B.Cu",
+                    "description": "패드 1 [/Add-on / dual HS and fault-tolerant PHY/FT_PNP_B]의 R215 위B.Cu",
                     "pos": {
                         "x": 104.15,
                         "y": 98.175
@@ -2088,7 +1868,7 @@
                     "uuid": "3d7ef405-0711-4321-bbc5-c60327199b88"
                 },
                 {
-                    "description": "Pad 1 [/Add-on / dual HS and fault-tolerant PHY/FT_PNP_B] of Q201 on B.Cu",
+                    "description": "패드 1 [/Add-on / dual HS and fault-tolerant PHY/FT_PNP_B]의 Q201 위B.Cu",
                     "pos": {
                         "x": 96.33,
                         "y": 97.1
@@ -2103,7 +1883,7 @@
             "description": "Missing connection between items",
             "items": [
                 {
-                    "description": "Pad 2 [/Add-on / dual HS and fault-tolerant PHY/FT_NPN_C] of R215 on B.Cu",
+                    "description": "패드 2 [/Add-on / dual HS and fault-tolerant PHY/FT_NPN_C]의 R215 위B.Cu",
                     "pos": {
                         "x": 104.15,
                         "y": 99.825
@@ -2111,7 +1891,7 @@
                     "uuid": "62e8e9ed-176e-4e1a-878f-d79c3de1f41c"
                 },
                 {
-                    "description": "Pad 3 [/Add-on / dual HS and fault-tolerant PHY/FT_NPN_C] of Q202 on B.Cu",
+                    "description": "패드 3 [/Add-on / dual HS and fault-tolerant PHY/FT_NPN_C]의 Q202 위B.Cu",
                     "pos": {
                         "x": 86.3,
                         "y": 95.975
@@ -2126,38 +1906,15 @@
             "description": "Missing connection between items",
             "items": [
                 {
-                    "description": "Pad 1 [/Add-on / FT independent sleep-mode control/FT_EN_PNP_B] of Q203 on B.Cu",
-                    "pos": {
-                        "x": 82.4,
-                        "y": 94.625
-                    },
-                    "uuid": "80e1db58-4e94-4285-8082-2cd01c727163"
-                },
-                {
-                    "description": "Pad 2 [/Add-on / FT independent sleep-mode control/FT_EN_PNP_B] of R221 on B.Cu",
+                    "description": "패드 2 [/Add-on / FT independent sleep-mode control/FT_EN_PNP_B]의 R221 위B.Cu",
                     "pos": {
                         "x": 86.82,
                         "y": 98.805
                     },
                     "uuid": "a425c17b-dfec-42a8-b50c-0b0af6b20c03"
-                }
-            ],
-            "severity": "error",
-            "type": "unconnected_items"
-        },
-        {
-            "description": "Missing connection between items",
-            "items": [
-                {
-                    "description": "Pad 1 [/Add-on / FT independent sleep-mode control/FT_EN_PNP_B] of R222 on B.Cu",
-                    "pos": {
-                        "x": 87.685,
-                        "y": 88.622
-                    },
-                    "uuid": "cd724ecf-2df8-429f-835f-232beea12eb9"
                 },
                 {
-                    "description": "Pad 1 [/Add-on / FT independent sleep-mode control/FT_EN_PNP_B] of Q203 on B.Cu",
+                    "description": "패드 1 [/Add-on / FT independent sleep-mode control/FT_EN_PNP_B]의 Q203 위B.Cu",
                     "pos": {
                         "x": 82.4,
                         "y": 94.625
@@ -2172,7 +1929,7 @@
             "description": "Missing connection between items",
             "items": [
                 {
-                    "description": "Pad 1 [/Add-on / FT independent sleep-mode control/FT_EN_NPN_B] of Q204 on B.Cu",
+                    "description": "패드 1 [/Add-on / FT independent sleep-mode control/FT_EN_NPN_B]의 Q204 위B.Cu",
                     "pos": {
                         "x": 95.12,
                         "y": 91.4
@@ -2180,7 +1937,7 @@
                     "uuid": "df011e2e-63fa-4a7d-9317-03333c3ba0a0"
                 },
                 {
-                    "description": "Pad 1 [/Add-on / FT independent sleep-mode control/FT_EN_NPN_B] of R224 on B.Cu",
+                    "description": "패드 1 [/Add-on / FT independent sleep-mode control/FT_EN_NPN_B]의 R224 위B.Cu",
                     "pos": {
                         "x": 76.22,
                         "y": 99.5
@@ -2195,7 +1952,7 @@
             "description": "Missing connection between items",
             "items": [
                 {
-                    "description": "Pad 2 [/Add-on / FT independent sleep-mode control/FT_EN_NPN_C] of R222 on B.Cu",
+                    "description": "패드 2 [/Add-on / FT independent sleep-mode control/FT_EN_NPN_C]의 R222 위B.Cu",
                     "pos": {
                         "x": 89.335,
                         "y": 88.622
@@ -2203,7 +1960,7 @@
                     "uuid": "13ae9746-ddba-4724-9a18-acf3acaf6dea"
                 },
                 {
-                    "description": "Pad 3 [/Add-on / FT independent sleep-mode control/FT_EN_NPN_C] of Q204 on B.Cu",
+                    "description": "패드 3 [/Add-on / FT independent sleep-mode control/FT_EN_NPN_C]의 Q204 위B.Cu",
                     "pos": {
                         "x": 94.62,
                         "y": 90.1
@@ -2218,15 +1975,15 @@
             "description": "Missing connection between items",
             "items": [
                 {
-                    "description": "Pad 1 [/Add-on / TX gates and voltage supervisors/TX_SENSE3] of U211 on B.Cu",
+                    "description": "배선 [/Add-on / TX gates and voltage supervisors/TX_SENSE3] on B.Cu, 길이 0.1613 mm",
                     "pos": {
                         "x": 99.825,
                         "y": 97.125
                     },
-                    "uuid": "879b1132-7a7d-46b5-83a4-e74bfb5d3055"
+                    "uuid": "95e2c9d2-a5ae-4ffd-a5e8-a07fa84195ee"
                 },
                 {
-                    "description": "Track [/Add-on / TX gates and voltage supervisors/TX_SENSE3] on B.Cu, length 1.3939 mm",
+                    "description": "배선 [/Add-on / TX gates and voltage supervisors/TX_SENSE3] on B.Cu, 길이 1.3939 mm",
                     "pos": {
                         "x": 106.44,
                         "y": 92.625
@@ -2241,30 +1998,7 @@
             "description": "Missing connection between items",
             "items": [
                 {
-                    "description": "Pad 1 [/Add-on / TX gates and voltage supervisors/TX_SENSE5] of U212 on F.Cu",
-                    "pos": {
-                        "x": 112.12,
-                        "y": 89.485
-                    },
-                    "uuid": "956939aa-a9fc-426c-806a-8b254ef53303"
-                },
-                {
-                    "description": "Pad 1 [/Add-on / TX gates and voltage supervisors/TX_SENSE5] of R247 on F.Cu",
-                    "pos": {
-                        "x": 110.9,
-                        "y": 88.165
-                    },
-                    "uuid": "096e859a-3a76-4514-a14e-25a7b492a39e"
-                }
-            ],
-            "severity": "error",
-            "type": "unconnected_items"
-        },
-        {
-            "description": "Missing connection between items",
-            "items": [
-                {
-                    "description": "Pad 1 [/Add-on / TX gates and voltage supervisors/TX_SENSE5] of R247 on F.Cu",
+                    "description": "패드 1 [/Add-on / TX gates and voltage supervisors/TX_SENSE5]의 R247 위F.Cu",
                     "pos": {
                         "x": 110.9,
                         "y": 88.165
@@ -2272,7 +2006,7 @@
                     "uuid": "096e859a-3a76-4514-a14e-25a7b492a39e"
                 },
                 {
-                    "description": "Pad 2 [/Add-on / TX gates and voltage supervisors/TX_SENSE5] of R246 on B.Cu",
+                    "description": "패드 2 [/Add-on / TX gates and voltage supervisors/TX_SENSE5]의 R246 위B.Cu",
                     "pos": {
                         "x": 107.995,
                         "y": 87.945
@@ -2287,7 +2021,30 @@
             "description": "Missing connection between items",
             "items": [
                 {
-                    "description": "Pad 2 [/HS2 / internal manual termination DIP/TERM_B_MID] of R262 on B.Cu",
+                    "description": "패드 1 [/Add-on / TX gates and voltage supervisors/TX_SENSE5]의 U212 위F.Cu",
+                    "pos": {
+                        "x": 112.12,
+                        "y": 89.485
+                    },
+                    "uuid": "956939aa-a9fc-426c-806a-8b254ef53303"
+                },
+                {
+                    "description": "패드 1 [/Add-on / TX gates and voltage supervisors/TX_SENSE5]의 R247 위F.Cu",
+                    "pos": {
+                        "x": 110.9,
+                        "y": 88.165
+                    },
+                    "uuid": "096e859a-3a76-4514-a14e-25a7b492a39e"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "패드 2 [/HS2 / internal manual termination DIP/TERM_B_MID]의 R262 위B.Cu",
                     "pos": {
                         "x": 76.75,
                         "y": 91.1375
@@ -2295,7 +2052,7 @@
                     "uuid": "83d4dcb7-d40f-4e51-8122-b0bbb06d24c7"
                 },
                 {
-                    "description": "Pad 1 [/HS2 / internal manual termination DIP/TERM_B_MID] of R263 on B.Cu",
+                    "description": "패드 1 [/HS2 / internal manual termination DIP/TERM_B_MID]의 R263 위B.Cu",
                     "pos": {
                         "x": 102.9625,
                         "y": 89.15
@@ -2310,7 +2067,7 @@
             "description": "Missing connection between items",
             "items": [
                 {
-                    "description": "Pad 1 [/HS2 / internal manual termination DIP/TERM_B_TAIL] of R265 on B.Cu",
+                    "description": "패드 1 [/HS2 / internal manual termination DIP/TERM_B_TAIL]의 R265 위B.Cu",
                     "pos": {
                         "x": 84.22,
                         "y": 97.7
@@ -2318,7 +2075,7 @@
                     "uuid": "c9469295-b70f-4bf3-b1e4-48d1e56bde7a"
                 },
                 {
-                    "description": "Pad 2 [/HS2 / internal manual termination DIP/TERM_B_TAIL] of R263 on B.Cu",
+                    "description": "패드 2 [/HS2 / internal manual termination DIP/TERM_B_TAIL]의 R263 위B.Cu",
                     "pos": {
                         "x": 97.0375,
                         "y": 89.15
