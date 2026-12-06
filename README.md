@@ -6,7 +6,9 @@ HexCAN 게이트웨이의 KiCad 원본, 설계 문서, 펌웨어를 관리하는
 | --- | --- |
 | [hardware/](hardware/) | Base·Addon 회로도 및 PCB, 공용 KiCad 라이브러리, 검증 산출물 |
 | [docs/](docs/) | 설계서, 회로도 PDF, PCB 배치·배선·외형 자료 |
-| [firmware/](firmware/) | 펌웨어 소스 배치 안내. 제공된 자료에는 펌웨어 소스가 없습니다. |
+| [firmware/](firmware/README.md) | ESP32-C6 TPMS 디스플레이, 도너 수신 벤치와 OTA |
+
+[2W200 게이트웨이 설계](docs/2w200-gateway.md)와 [캐스퍼 EV 표시 신호 제안서](docs/casper-ev-display-proposal.md)에 차량·도너 CAN 분리, 압력·온도 수집과 EV 신호 후보를 정리했다.
 
 ## 하드웨어
 

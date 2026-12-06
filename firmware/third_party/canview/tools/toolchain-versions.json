@@ -1,0 +1,54 @@
+{
+  "schemaVersion": 1,
+  "checkedAt": "2026-09-05",
+  "host": {
+    "os": "windows",
+    "architecture": "x64"
+  },
+  "tools": {
+    "cmake": {
+      "version": "4.4.3",
+      "source": "https://cmake.org/download/"
+    },
+    "ninja": {
+      "version": "1.13.2",
+      "source": "https://github.com/ninja-build/ninja/releases/tag/v1.13.2"
+    },
+    "armGnuToolchain": {
+      "release": "15.3.Rel1",
+      "compilerVersionPrefix": "15.3",
+      "triplet": "arm-none-eabi",
+      "source": "https://gitlab.arm.com/gnu-t/gnu-toolchain-for-arm/-/releases",
+      "archiveUrl": "https://gitlab.arm.com/api/v4/projects/tooling%2Fgnu-toolchains-for-arm/packages/generic/gnu-toolchain/15.3.rel1/arm-gnu-toolchain-15.3.rel1-mingw-w64-x86_64-arm-none-eabi.zip",
+      "archiveSha256": "b85669d3408e2ae713b17b0cc59bc4ea26369a7f2bd19108fd11df7095f159e6"
+    }
+  },
+  "eda": {
+    "kicad": {
+      "version": "10.0.6",
+      "source": "https://www.kicad.org/blog/2026/08/KiCad-10.0.6-Release/",
+      "cli": "kicad-cli"
+    }
+  },
+  "sdk": {
+    "mcuboot": {
+      "version": "v2.4.0",
+      "gitCommit": "6d3b3d2c38ab20c242e5b9abb04d050086383eb2",
+      "repository": "https://github.com/mcu-tools/mcuboot.git"
+    },
+    "espIdf": {
+      "version": "v6.0.3",
+      "gitCommit": "76f5dedd9950a3012fee8fb7d5586df21fc67802",
+      "repository": "https://github.com/espressif/esp-idf.git",
+      "targets": [
+        "esp32s3"
+      ]
+    },
+    "stm32CubeG4": {
+      "version": "v1.6.3",
+      "gitCommit": "d11b194a9f05d1b143d154771f3dbc282c8052a5",
+      "repository": "https://github.com/STMicroelectronics/STM32CubeG4.git",
+      "mcu": "STM32G474CEU6"
+    }
+  }
+}

@@ -1,0 +1,23 @@
+COM4 UI seq=0 quality=3 age_ms=0 psi10=345,352,333,341 warn=0 missing=0
+COM4 UI seq=1 quality=3 age_ms=0 psi10=345,352,333,341 warn=0 missing=0
+COM4 UI seq=2 quality=3 age_ms=0 psi10=345,352,333,341 warn=0 missing=0
+COM4 UI seq=3 quality=3 age_ms=0 psi10=345,352,276,341 warn=4 missing=0
+COM4 UI seq=4 quality=3 age_ms=0 psi10=345,352,276,341 warn=4 missing=0
+COM3 TX seq=0 warn=0 missing=0 queued=ESP_OK
+COM3 TX seq=1 warn=0 missing=0 queued=ESP_OK
+COM3 TX seq=2 warn=0 missing=0 queued=ESP_OK
+COM3 TX seq=3 warn=4 missing=0 queued=ESP_OK
+COM3 TX seq=4 warn=4 missing=0 queued=ESP_OK
+COM4 UI seq=5 quality=3 age_ms=0 psi10=345,352,276,341 warn=4 missing=0
+COM3 TX seq=5 warn=4 missing=0 queued=ESP_OK
+COM4 UI seq=6 quality=3 age_ms=0 psi10=345,352,333,0 warn=0 missing=8
+COM3 TX seq=6 warn=0 missing=8 queued=ESP_OK
+COM4 UI seq=7 quality=3 age_ms=0 psi10=345,352,333,0 warn=0 missing=8
+COM3 TX seq=7 warn=0 missing=8 queued=ESP_OK
+COM4 UI seq=8 quality=3 age_ms=0 psi10=345,352,333,0 warn=0 missing=8
+COM3 TX seq=8 warn=0 missing=8 queued=ESP_OK
+COM4 UI seq=8 quality=4 age_ms=2029 psi10=345,352,333,0 warn=0 missing=8
+COM4 UI seq=8 quality=0 age_ms=10059 psi10=345,352,333,0 warn=0 missing=8
+COM3 TX seq=9 warn=0 missing=0 queued=ESP_OK
+COM4 UI seq=9 quality=3 age_ms=0 psi10=345,352,333,341 warn=0 missing=0
+PASS: normal, RL warning, RR missing, stale, unavailable, recovery

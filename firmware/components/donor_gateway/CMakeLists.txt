@@ -1,0 +1,6 @@
+if(ESP_PLATFORM)
+    idf_component_register(SRCS "donor_gateway.c" INCLUDE_DIRS "include")
+else()
+    add_library(donor_gateway STATIC donor_gateway.c)
+    target_include_directories(donor_gateway PUBLIC include)
+endif()
