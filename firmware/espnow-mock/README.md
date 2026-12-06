@@ -9,6 +9,18 @@ COM3은 기동 시 **DONOR** 모드다. USB로 받은 도너 버스의 허용된
 | `7DE ` + 48개 hex 문자 | 도너 전용 캡처에서 순서대로 받은 진단 응답 FF·CF1·CF2. 후보 압력·온도 표시 |
 | `MOCK` | 합성 데이터 초당 1회. 정상, RL 저압, RR 유실 각 3회, 첫 9회 뒤 12초 휴지 후 복구. 버스 0 전용 온도 레코드를 동반 |
 
+## 휠 입력 시험
+
+이 폴더에서 ESP-IDF Python으로 `python -B tests/wheel_matrix.py`를 실행한다. 시험은 COM3 장치 ID를 확인하고 리셋한 뒤 동일한 합성 표본을 네 번 재생한다. 기대 출력은 NONE에서 0건, PULSE에서 0x387만 3건, SPEED에서 0x386만 3건, BOTH에서 6건이다. COM4는 기존 압력·온도 시험에 사용한다. [선택 근거와 실물 시험 조건](../../docs/2w200-wheel-input.md)
+
+| USB 명령 | 동작 |
+| --- | --- |
+| `WHEEL NONE`, `WHEEL PULSE`, `WHEEL SPEED`, `WHEEL BOTH` | 조건을 선택하고 두 ID의 이전 시각을 초기화한다. 압력·온도 소스는 DONOR가 된다. 기동 시와 `DONOR`·`MOCK` 전환 시 휠 출력은 비활성이다. |
+| `WFRAME 387 0000000A FE017EA4E41B` | 0x387, 가상시각 10 ms, DLC 6. PULSE 또는 BOTH일 때 USB에 `WHEEL OUT 387 6 FE017EA4E41B`가 나온다. |
+| `WFRAME 386 0000000A 23C15682458312C4` | 같은 시각 0x386, DLC 8. SPEED 또는 BOTH일 때 USB에 원본 8바이트가 나온다. |
+
+시각은 8자리 16진수, 단위는 ms다. 각 ID에서 시각이 앞으로 진행해야 하며 32비트 래핑을 허용한다. 비선택 ID나 중복·역순 시각에는 `WHEEL DROP`, ID·DLC·hex 형식 오류에는 `WHEEL ERROR`가 나온다. wheel 출력은 입력당 USB 한 줄이며 CAN 송신이나 주기적 재전송을 수행하는 태스크는 없다. 가상시각을 수신과 처리에 함께 쓰므로 이 시험에서의 표본 나이는 항상 0이다. 실제 주기·전송 지연·소스 만료는 차량과 별도 도너 CAN에서 계측한다.
+
 ## 두 보드 유선 페어링
 
 COM3 STA `D4:05:92:B7:54:7C`는 Communicator, COM4 STA `D4:05:92:B6:B4:F0`는 읽기 전용 Controller다. 두 앱은 채널 1, 고정된 대상 MAC, peer별 CCMP LMK를 쓴다. commissioning은 두 endpoint를 USB로 직접 결속하는 벤치 방식이다. [페어링 도구](../tools/commission_pair.py)
