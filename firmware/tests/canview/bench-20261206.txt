@@ -1,0 +1,38 @@
+COM3 trial rollback
+PASS reject truncated
+PASS reject corrupt-body
+PASS trial reset rollback ota_0 -> factory release=1
+
+COM3 confirmation
+PASS reject truncated
+PASS reject corrupt-body
+PASS reject other board
+PASS confirmed ota_0 release=2 survives reset
+
+COM4 partial-write reset
+PASS reset during transfer at 327680/1708032 bytes; factory release=1
+
+COM4 confirmation
+PASS reject truncated
+PASS reject corrupt-body
+PASS reject other board
+PASS confirmed ota_0 release=2 survives reset
+
+COM3 to COM4 after both OTA confirmations
+COM4 Viewer ready
+COM3 USB ready
+COM4 CANView online session=2145cba8
+COM4 quality=3 age_ms=5 psi10=350,360,330,340 warn=0 missing=0 temp=22,23,24,25
+COM4 quality=3 age_ms=7 psi10=350,360,280,340 warn=4 missing=0
+COM4 quality=3 age_ms=4 psi10=350,360,330,0 warn=0 missing=8 temp=22,23,24,-128
+COM4 quality=4 age_ms=2037
+COM4 quality=0 age_ms=10018
+COM4 quality=3 age_ms=4 psi10=350,360,330,340
+COM4 Viewer ready
+COM4 CANView online session=30ab708a
+COM4 quality=3
+COM3 USB ready
+COM4 CANView online session=3a1e611c
+COM4 quality=1 age_ms=52 psi10=0,0,0,0 warn=0 missing=0 temp=0,0,0,0 raw=1 diag=0
+COM4 quality=1 age_ms=6 psi10=364,396,358,352 warn=0 missing=0 temp=45,49,34,30 raw=0 diag=1
+PASS encrypted pair, single-board restarts, fixture, stale/recovery, donor pressure and temperature
