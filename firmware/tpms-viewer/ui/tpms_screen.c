@@ -71,7 +71,7 @@ static void render(void)
             const unsigned pressure = data->tenth_psi[wheel];
             lv_label_set_text_fmt(values[wheel], "%u.%u", pressure / 10U, pressure % 10U);
             if (reading == TPMS_WARNING) {
-                status = "psi  /  Warning";
+                status = (data->warning_mask & (1U << wheel)) ? "psi  /  Warning" : "psi  /  Low";
                 color = COLOR_WARNING;
             }
         }

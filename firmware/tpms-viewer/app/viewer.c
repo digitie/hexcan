@@ -2,6 +2,7 @@
 #include "display.h"
 #include "mock_input.h"
 #include "esp_log.h"
+#include "sdkconfig.h"
 #include <inttypes.h>
 
 #define TPMS_STALE_MS 2000
@@ -22,9 +23,17 @@ void app_main(void)
     bool have_raw = false;
     bool received = false;
     bool pending = false;
+    uint8_t placard_low = 0U;
     for (;;) {
         mock_input_event_t event;
-        if (mock_input_next(&event)) {
+        /* The raw and decoded queues can deliver captures out of time order.
+         * At the same millisecond prefer the decoded measurement. */
+        if (mock_input_next(&event) &&
+            (!received || event.received_ms > last.received_ms ||
+             (event.received_ms == last.received_ms && !event.snapshot.donor_raw))) {
+            if (received && event.received_ms - last.received_ms >= TPMS_STALE_MS) {
+                placard_low = 0U;
+            }
             if (event.snapshot.donor_raw) {
                 raw = event;
                 have_raw = true;
@@ -56,15 +65,19 @@ void app_main(void)
             last.snapshot.quality = quality;
             pending = true;
         }
+        placard_low = tpms_placard_low_mask(&last.snapshot, placard_low,
+                                            CONFIG_HEXCAN_PLACARD_FRONT_TENTH_PSI,
+                                            CONFIG_HEXCAN_PLACARD_REAR_TENTH_PSI);
+        last.snapshot.placard_low_mask = placard_low;
         if (pending && display_update(&last.snapshot)) {
             const uint16_t *p = last.snapshot.tenth_psi;
             ESP_LOGI("tpms", "UI seq=%u quality=%d age_ms=%" PRId64
-                     " psi10=%u,%u,%u,%u warn=%u missing=%u temp=%d,%d,%d,%d raw=%d diag=%d",
+                     " psi10=%u,%u,%u,%u warn=%u missing=%u temp=%d,%d,%d,%d raw=%d diag=%d placard=%u",
                      last.seq, quality, age, p[0], p[1], p[2], p[3],
                      last.snapshot.warning_mask, last.snapshot.unavailable_mask,
                      last.snapshot.temperature[0], last.snapshot.temperature[1],
                      last.snapshot.temperature[2], last.snapshot.temperature[3],
-                     last.snapshot.donor_raw, last.snapshot.donor_diag);
+                     last.snapshot.donor_raw, last.snapshot.donor_diag, placard_low);
             pending = false;
         }
     }

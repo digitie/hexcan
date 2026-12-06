@@ -15,27 +15,34 @@ class DonorCapture:
         self.start = 0
         self.previous = 0
 
-    def feed(self, identifier, data, timestamp):
-        if identifier == 0x593 and len(data) == 6:
-            return "593 " + data.hex()
-        if identifier != 0x7de:
-            return None
-        if len(data) != 8:
+    def diagnostic_frames(self, data, dlc, stamp_ns):
+        if dlc != 8 or len(data) != 8:
             self.parts = []
             return None
         if data[:4] == bytes.fromhex("10126106"):
             self.parts = [data]
-            self.start = self.previous = timestamp
+            self.start = self.previous = stamp_ns
             return None
-        if not self.parts or not self.previous <= timestamp <= self.start + 0.065 or data[0] != 0x20 + len(self.parts):
+        if (not self.parts or not self.previous <= stamp_ns <= self.start + 65_000_000
+                or data[0] != 0x20 + len(self.parts)):
             self.parts = []
             return None
         self.parts.append(data)
-        self.previous = timestamp
+        self.previous = stamp_ns
         if len(self.parts) == 3:
-            line = "7DE " + b"".join(self.parts).hex()
+            frames = tuple(self.parts)
             self.parts = []
-            return line
+            return frames
+        return None
+
+    def feed(self, identifier, data, timestamp, dlc=None):
+        dlc = len(data) if dlc is None else dlc
+        if identifier == 0x593 and dlc == len(data) == 6:
+            return "593 " + data.hex()
+        if identifier == 0x7de:
+            frames = self.diagnostic_frames(data, dlc, round(timestamp * 1e9))
+            if frames:
+                return "7DE " + b"".join(frames).hex()
         return None
 
 
@@ -111,7 +118,7 @@ def main():
             if (not msg.is_rx or msg.is_extended_id or msg.is_fd or msg.is_remote_frame
                     or msg.is_error_frame or not -0.05 <= age <= 0.25):
                 continue
-            line = capture.feed(msg.arbitration_id, bytes(msg.data), msg.timestamp)
+            line = capture.feed(msg.arbitration_id, bytes(msg.data), msg.timestamp, msg.dlc)
             if line:
                 port.write((line + "\n").encode("ascii"))
 

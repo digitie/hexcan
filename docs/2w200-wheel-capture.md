@@ -72,3 +72,5 @@ python firmware/tools/wheel_report.py firmware/espnow-mock/tests/wheel-capture-c
 COM3 release 3에서 네 바퀴 × 두 방향의 모의 회전을 실행했다. 실제 USB 응답은 0x386/DLC 8과 0x387/DLC 6 각각 24건이다. 여덟 구간 모두 가상 수신 간격은 20 ms였고, 회전당 raw 변화는 표시 바퀴에서 정방향 +10·역방향 −10, 다른 세 바퀴에서 0이었다. payload는 보드 응답에서 기록했다. 시각과 회전 표시는 호스트의 시나리오 값이다. COM3가 출력하지 않는 0x1F1은 0건으로 보고됐다. 0x1F1의 실제 입력 처리 경로는 별도 호스트 표본에서 네 바퀴 값을 대조했다. [COM3 원본](../firmware/espnow-mock/tests/wheel-capture-com3.jsonl) · [호스트 시험](../firmware/tests/test_wheel_capture.py)
 
 실기 재현은 COM3 시리얼 모니터를 닫고 ESP-IDF Python으로 `python -B firmware/espnow-mock/tests/wheel_capture_hil.py new-com3.jsonl`을 실행한다. PCAN·SocketCAN 기동 검사와 전체 프레임 보존 회귀 시험은 수집용 환경에서 `python -B firmware/tests/test_wheel_capture.py`로 실행한다. 2W200 실물, 물리 CAN 어댑터의 listen-only 전기 동작, 실제 회전과의 동기는 후속 현물 검증 항목이다.
+
+수집한 파일에서 `donor_evidence`의 TPMS 방송·진단 응답·추가 입력 후보를 판독하는 방법은 [2W200 설계 및 로그 판독](2w200-pdf-design.md)에 있다.
