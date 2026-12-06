@@ -4,6 +4,8 @@
 
 ## 어떤 차의 자료인가
 
+DM 차종을 명시한 Racelogic OBD 프로필의 휠 속도는 0x1F1이다. 95800-2W200 접속점에 0x386·0x387이 존재하는지, 있다면 길이와 주기가 얼마인지 확인할 도너 로그는 확보 전이다. [부품 적용·DM 자료 조사와 판정](2w200-dm-evidence.md)
+
 | 자료 | 확인한 범위 |
 | --- | --- |
 | 당근파일럿의 캐스퍼 EV 2024 | `HYUNDAI_CASPER_EV`는 Classic `HyundaiPlatformConfig`를 사용한다. 기본 동력계 DBC는 `hyundai_kia_generic`이다. Classic CarState는 네 휠 속도를 읽는다. 소프트웨어의 DBC 선택과 소비 신호를 확인할 수 있으나 사용자 차량의 접속 지점에서 두 ID가 실제 보이는지는 캡처해야 한다. [차종](https://github.com/ajouatom/openpilot/blob/62d004320d5a8683b919379f16811a832a894cf5/opendbc_repo/opendbc/car/hyundai/values.py#L448-L452) · [DBC 선택](https://github.com/ajouatom/openpilot/blob/62d004320d5a8683b919379f16811a832a894cf5/opendbc_repo/opendbc/car/hyundai/values.py#L173-L178) · [파서](https://github.com/ajouatom/openpilot/blob/62d004320d5a8683b919379f16811a832a894cf5/opendbc_repo/opendbc/car/hyundai/carstate.py#L451-L458) |
