@@ -1,0 +1,13 @@
+menu "HexCAN TPMS viewer"
+
+config HEXCAN_PLACARD_FRONT_TENTH_PSI
+    int "Front cold placard pressure (0.1 psi, 0 disables)"
+    range 0 999
+    default 0
+
+config HEXCAN_PLACARD_REAR_TENTH_PSI
+    int "Rear cold placard pressure (0.1 psi, 0 disables)"
+    range 0 999
+    default 0
+
+endmenu

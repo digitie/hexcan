@@ -11,8 +11,46 @@ from pathlib import Path
 from statistics import median
 
 from wheel_capture import FORMAT, WHEELS
+from donor_bridge import DonorCapture
 
 TARGETS = (0x1F1, 0x386, 0x387)
+DONOR_OBSERVATIONS = (0x316, 0x5B0, 0x51B, 0x593, 0x7D6, 0x7DE)
+
+
+class DonorEvidence:
+    """Passive observations, keeping unconfirmed response layouts in raw units."""
+    def __init__(self):
+        self.capture = DonorCapture()
+        self.latest_broadcast = None
+        self.requests = 0
+        self.response_lengths = Counter()
+        self.complete_dm_candidate = 0
+        self.last_dm_payload = None
+
+    def observe(self, identifier, data, stamp, dlc):
+        if identifier == 0x593 and dlc == 6:
+            self.latest_broadcast = dict(bus_ns=stamp, raw=data.hex(),
+                                         tpms_lamp_code=data[0] & 3, tread_lamp_code=(data[0] >> 2) & 3,
+                                         position_warning_nibble=data[0] >> 4, status=data[1] & 7,
+                                         unit_code=(data[1] >> 3) & 3, pressure_bytes=list(data[2:]))
+        elif identifier == 0x7D6 and dlc <= 8 and data[:3] == bytes.fromhex("022106"):
+            self.requests += 1
+        elif identifier == 0x7DE:
+            if dlc == 8 and data[0] >> 4 == 1 and data[2:4] == bytes.fromhex("6106"):
+                length = ((data[0] & 15) << 8) | data[1]
+                if length > 7:
+                    self.response_lengths[length] += 1
+            frames = self.capture.diagnostic_frames(data, dlc, stamp)
+            if frames:
+                first, second, third = frames
+                self.last_dm_payload = (first[2:] + second[1:] + third[1:6]).hex()
+                self.complete_dm_candidate += 1
+
+    def result(self):
+        return dict(last_tpms11_candidate=self.latest_broadcast, observed_read_requests=self.requests,
+                    positive_first_frame_lengths=dict(self.response_lengths),
+                    complete_18_byte_candidates=self.complete_dm_candidate,
+                    last_18_byte_payload=self.last_dm_payload)
 
 
 def rows(lines):
@@ -202,6 +240,8 @@ def analyze(path, max_gap_ms=None, max_raw_rate=None):
         per_turn = [{i: Stream() for i in TARGETS} for _ in windows]
         comparisons = [Comparison() for _ in windows]
         overall = {i: Stream() for i in TARGETS}
+        donor_streams = {i: Stream() for i in DONOR_OBSERVATIONS}
+        donor = DonorEvidence()
         inventory = Counter()
         file.seek(0)
         previous_host = None
@@ -214,12 +254,17 @@ def analyze(path, max_gap_ms=None, max_raw_rate=None):
             previous_host = host
             flags = tuple(row[k] for k in ("rx", "ext", "fd", "rtr", "error"))
             inventory[(identifier, dlc, *flags)] += 1
-            if flags != (True, False, False, False, False) or identifier not in overall:
+            if flags != (True, False, False, False, False) or (
+                    identifier not in overall and identifier not in donor_streams):
                 continue
             data = bytes.fromhex(row["data"])
             if not 0 <= dlc <= 15 or len(data) != min(dlc, 8):
                 raise ValueError("classic data frame length disagrees with DLC")
             epoch = row.get("host_epoch_ns")
+            if identifier in donor_streams:
+                donor_streams[identifier].add(stamp, dlc, host, epoch)
+                donor.observe(identifier, data, stamp, dlc)
+                continue
             overall[identifier].add(stamp, dlc, host, epoch)
             index = bisect_right(starts, host) - 1
             if index >= 0 and host < windows[index]["end_ns"]:
@@ -237,6 +282,7 @@ def analyze(path, max_gap_ms=None, max_raw_rate=None):
                 inventory=[dict(id=hex(i), dlc=d, rx=rx, ext=ex, fd=fd, rtr=rtr, error=err, count=n)
                            for (i,d,rx,ex,fd,rtr,err), n in sorted(inventory.items())],
                 targets=results(overall),
+                donor_evidence=dict(streams=results(donor_streams), **donor.result()),
                 turns=[dict(reference=w, targets=results(s,w),
                             **c.result(w, s[0x387], end is not None, session["source"]=="donor-can",
                                        max_gap_ms, max_raw_rate))

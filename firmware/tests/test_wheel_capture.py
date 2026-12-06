@@ -13,7 +13,7 @@ import can
 from can.interfaces.pcan import basic
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "tools"))
-from donor_bridge import open_passive
+from donor_bridge import DonorCapture, open_passive
 from wheel_capture import FORMAT, Markers, record, write_record
 from wheel_report import analyze
 
@@ -58,6 +58,38 @@ class PassiveAdapterTests(unittest.TestCase):
 
 
 class CaptureTests(unittest.TestCase):
+    def test_donor_evidence_preserves_layouts_and_separates_incomplete_responses(self):
+        file = io.StringIO()
+        write_record(file, "session", format=FORMAT, source="fixture")
+        frames = [(0x593, "a01901234567"), (0x7d6, "022106"),
+                  (0x7de, "1022610600000000"), (0x7de, "10126106b65f0000"),
+                  (0x7de, "21c6630000b35400"), (0x7de, "2200b05000003535"),
+                  (0x7de, "10126106b65f0000"), (0x7de, "2200b05000003535")]
+        for i, (identifier, data) in enumerate(frames):
+            write_record(file, "frame", host_ns=i*1000000, bus_ns=i*1000000, id=identifier,
+                         dlc=len(data)//2, data=data, rx=True, ext=False, fd=False, rtr=False, error=False)
+        write_record(file, "end", frames=len(frames))
+        result = self.analyze_text(file.getvalue())["donor_evidence"]
+        self.assertEqual(result["last_tpms11_candidate"], dict(bus_ns=0, raw=frames[0][1],
+                         tpms_lamp_code=0, tread_lamp_code=0, position_warning_nibble=10,
+                         status=1, unit_code=3, pressure_bytes=[1,35,69,103]))
+        self.assertEqual(result["observed_read_requests"], 1)
+        self.assertEqual(result["positive_first_frame_lengths"], {34:1, 18:2})
+        self.assertEqual(result["complete_18_byte_candidates"], 1)
+        self.assertEqual(result["last_18_byte_payload"], "6106b65f0000c6630000b3540000b0500000")
+        self.assertEqual(result["streams"]["0x7de"]["frames"], 6)
+        self.assertEqual(result["streams"]["0x316"]["frames"], 0)
+
+    def test_diagnostic_deadline_and_raw_dlc(self):
+        first, second, third = map(bytes.fromhex, ("10126106b65f0000", "21c6630000b35400",
+                                                   "2200b05000003535"))
+        stamp = 1796500000123456000
+        for dlc, delta, valid in ((8, 65000000, True), (8, 65000001, False), (9, 100, False)):
+            capture = DonorCapture()
+            capture.diagnostic_frames(first, 8, stamp)
+            capture.diagnostic_frames(second, dlc, stamp + 1)
+            self.assertEqual(bool(capture.diagnostic_frames(third, 8, stamp + delta)), valid)
+
     def analyze_text(self, text, *bounds):
         with tempfile.TemporaryDirectory() as tmp:
             log = Path(tmp)/"run.jsonl"

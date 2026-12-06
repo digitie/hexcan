@@ -26,3 +26,7 @@ add_executable(test_donor test_donor.c "${bench}/donor_sample.c" "${bench}/tpms_
 target_include_directories(test_donor PRIVATE "${bench}/include")
 target_link_libraries(test_donor PRIVATE donor_gateway canview_espnow)
 add_test(NAME donor-policy-and-decode COMMAND test_donor)
+set(viewer_module "../../tpms-viewer/module")
+add_executable(test_placard "../../tpms-viewer/tests/tpms_test.c" "${viewer_module}/tpms.c")
+target_include_directories(test_placard PRIVATE "${viewer_module}")
+add_test(NAME viewer-placard-hysteresis COMMAND test_placard)

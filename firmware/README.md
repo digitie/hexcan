@@ -2,6 +2,8 @@
 
 ## Waveshare 개발 환경
 
+뷰어 앞·뒤 차축의 냉간 권장압 설정과 수신 로그에서 도너 진단 형식을 구분하는 방법은 [2W200 표시 설계](../docs/2w200-pdf-design.md)를 참조한다.
+
 도너를 연결할 때는 [2W200 전체 CAN 기록과 바퀴 회전 대조](../docs/2w200-wheel-capture.md)의 PCAN·SocketCAN 명령을 사용한다.
 
 현재 [COM3 수신기·COM4 페어링](espnow-mock/README.md), [서명된 C6 OTA](../docs/c6-ota.md), [2W200 신호 경로](../docs/2w200-gateway.md), [캐스퍼 EV 표시 제안](../docs/casper-ev-display-proposal.md), [통합 검증](../docs/casper-bench-results.md)을 참조한다. COM3은 기동 시 실제 도너 캡처 대기 상태이며 USB에서 `MOCK`를 선택하면 모의 데이터를 송신한다.
