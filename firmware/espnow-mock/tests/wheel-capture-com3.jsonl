@@ -1,0 +1,58 @@
+{"kind":"session","format":"hexcan-wheel-v1","source":"COM3-USB-mock","interface":"usb","channel":"COM3","specimen":"synthetic one-wheel movements; no donor CAN","bus_clock":"host stimulus virtual ms converted to ns","marker_clock":"same virtual clock; scripted turns"}
+{"kind":"frame","host_ns":0,"bus_ns":0,"id":902,"dlc":8,"data":"0000000000000000","rx":true,"ext":false,"fd":false,"rtr":false,"error":false,"usb_reply":"WHEEL OUT 386 8 0000000000000000"}
+{"kind":"frame","host_ns":0,"bus_ns":0,"id":903,"dlc":6,"data":"FC0000000100","rx":true,"ext":false,"fd":false,"rtr":false,"error":false,"usb_reply":"WHEEL OUT 387 6 FC0000000100"}
+{"kind":"frame","host_ns":20000000,"bus_ns":20000000,"id":902,"dlc":8,"data":"4000000000000000","rx":true,"ext":false,"fd":false,"rtr":false,"error":false,"usb_reply":"WHEEL OUT 386 8 4000000000000000"}
+{"kind":"frame","host_ns":20000000,"bus_ns":20000000,"id":903,"dlc":6,"data":"010000000100","rx":true,"ext":false,"fd":false,"rtr":false,"error":false,"usb_reply":"WHEEL OUT 387 6 010000000100"}
+{"kind":"frame","host_ns":40000000,"bus_ns":40000000,"id":902,"dlc":8,"data":"8000000000000000","rx":true,"ext":false,"fd":false,"rtr":false,"error":false,"usb_reply":"WHEEL OUT 386 8 8000000000000000"}
+{"kind":"frame","host_ns":40000000,"bus_ns":40000000,"id":903,"dlc":6,"data":"060000000100","rx":true,"ext":false,"fd":false,"rtr":false,"error":false,"usb_reply":"WHEEL OUT 387 6 060000000100"}
+{"kind":"turn","wheel":"FL","direction":"forward","turns":1,"start_ns":0,"end_ns":60000000}
+{"kind":"frame","host_ns":60000000,"bus_ns":60000000,"id":902,"dlc":8,"data":"0000000000000000","rx":true,"ext":false,"fd":false,"rtr":false,"error":false,"usb_reply":"WHEEL OUT 386 8 0000000000000000"}
+{"kind":"frame","host_ns":60000000,"bus_ns":60000000,"id":903,"dlc":6,"data":"FC0000000200","rx":true,"ext":false,"fd":false,"rtr":false,"error":false,"usb_reply":"WHEEL OUT 387 6 FC0000000200"}
+{"kind":"frame","host_ns":80000000,"bus_ns":80000000,"id":902,"dlc":8,"data":"4000000000000000","rx":true,"ext":false,"fd":false,"rtr":false,"error":false,"usb_reply":"WHEEL OUT 386 8 4000000000000000"}
+{"kind":"frame","host_ns":80000000,"bus_ns":80000000,"id":903,"dlc":6,"data":"F70000000200","rx":true,"ext":false,"fd":false,"rtr":false,"error":false,"usb_reply":"WHEEL OUT 387 6 F70000000200"}
+{"kind":"frame","host_ns":100000000,"bus_ns":100000000,"id":902,"dlc":8,"data":"8000000000000000","rx":true,"ext":false,"fd":false,"rtr":false,"error":false,"usb_reply":"WHEEL OUT 386 8 8000000000000000"}
+{"kind":"frame","host_ns":100000000,"bus_ns":100000000,"id":903,"dlc":6,"data":"F20000000200","rx":true,"ext":false,"fd":false,"rtr":false,"error":false,"usb_reply":"WHEEL OUT 387 6 F20000000200"}
+{"kind":"turn","wheel":"FL","direction":"reverse","turns":1,"start_ns":60000000,"end_ns":120000000}
+{"kind":"frame","host_ns":120000000,"bus_ns":120000000,"id":902,"dlc":8,"data":"0000000000000000","rx":true,"ext":false,"fd":false,"rtr":false,"error":false,"usb_reply":"WHEEL OUT 386 8 0000000000000000"}
+{"kind":"frame","host_ns":120000000,"bus_ns":120000000,"id":903,"dlc":6,"data":"00FC00000400","rx":true,"ext":false,"fd":false,"rtr":false,"error":false,"usb_reply":"WHEEL OUT 387 6 00FC00000400"}
+{"kind":"frame","host_ns":140000000,"bus_ns":140000000,"id":902,"dlc":8,"data":"0000400000000000","rx":true,"ext":false,"fd":false,"rtr":false,"error":false,"usb_reply":"WHEEL OUT 386 8 0000400000000000"}
+{"kind":"frame","host_ns":140000000,"bus_ns":140000000,"id":903,"dlc":6,"data":"000100000400","rx":true,"ext":false,"fd":false,"rtr":false,"error":false,"usb_reply":"WHEEL OUT 387 6 000100000400"}
+{"kind":"frame","host_ns":160000000,"bus_ns":160000000,"id":902,"dlc":8,"data":"0000800000000000","rx":true,"ext":false,"fd":false,"rtr":false,"error":false,"usb_reply":"WHEEL OUT 386 8 0000800000000000"}
+{"kind":"frame","host_ns":160000000,"bus_ns":160000000,"id":903,"dlc":6,"data":"000600000400","rx":true,"ext":false,"fd":false,"rtr":false,"error":false,"usb_reply":"WHEEL OUT 387 6 000600000400"}
+{"kind":"turn","wheel":"FR","direction":"forward","turns":1,"start_ns":120000000,"end_ns":180000000}
+{"kind":"frame","host_ns":180000000,"bus_ns":180000000,"id":902,"dlc":8,"data":"0000000000000000","rx":true,"ext":false,"fd":false,"rtr":false,"error":false,"usb_reply":"WHEEL OUT 386 8 0000000000000000"}
+{"kind":"frame","host_ns":180000000,"bus_ns":180000000,"id":903,"dlc":6,"data":"00FC00000800","rx":true,"ext":false,"fd":false,"rtr":false,"error":false,"usb_reply":"WHEEL OUT 387 6 00FC00000800"}
+{"kind":"frame","host_ns":200000000,"bus_ns":200000000,"id":902,"dlc":8,"data":"0000400000000000","rx":true,"ext":false,"fd":false,"rtr":false,"error":false,"usb_reply":"WHEEL OUT 386 8 0000400000000000"}
+{"kind":"frame","host_ns":200000000,"bus_ns":200000000,"id":903,"dlc":6,"data":"00F700000800","rx":true,"ext":false,"fd":false,"rtr":false,"error":false,"usb_reply":"WHEEL OUT 387 6 00F700000800"}
+{"kind":"frame","host_ns":220000000,"bus_ns":220000000,"id":902,"dlc":8,"data":"0000800000000000","rx":true,"ext":false,"fd":false,"rtr":false,"error":false,"usb_reply":"WHEEL OUT 386 8 0000800000000000"}
+{"kind":"frame","host_ns":220000000,"bus_ns":220000000,"id":903,"dlc":6,"data":"00F200000800","rx":true,"ext":false,"fd":false,"rtr":false,"error":false,"usb_reply":"WHEEL OUT 387 6 00F200000800"}
+{"kind":"turn","wheel":"FR","direction":"reverse","turns":1,"start_ns":180000000,"end_ns":240000000}
+{"kind":"frame","host_ns":240000000,"bus_ns":240000000,"id":902,"dlc":8,"data":"0000000000000000","rx":true,"ext":false,"fd":false,"rtr":false,"error":false,"usb_reply":"WHEEL OUT 386 8 0000000000000000"}
+{"kind":"frame","host_ns":240000000,"bus_ns":240000000,"id":903,"dlc":6,"data":"0000FC001000","rx":true,"ext":false,"fd":false,"rtr":false,"error":false,"usb_reply":"WHEEL OUT 387 6 0000FC001000"}
+{"kind":"frame","host_ns":260000000,"bus_ns":260000000,"id":902,"dlc":8,"data":"0000000040000000","rx":true,"ext":false,"fd":false,"rtr":false,"error":false,"usb_reply":"WHEEL OUT 386 8 0000000040000000"}
+{"kind":"frame","host_ns":260000000,"bus_ns":260000000,"id":903,"dlc":6,"data":"000001001000","rx":true,"ext":false,"fd":false,"rtr":false,"error":false,"usb_reply":"WHEEL OUT 387 6 000001001000"}
+{"kind":"frame","host_ns":280000000,"bus_ns":280000000,"id":902,"dlc":8,"data":"0000000080000000","rx":true,"ext":false,"fd":false,"rtr":false,"error":false,"usb_reply":"WHEEL OUT 386 8 0000000080000000"}
+{"kind":"frame","host_ns":280000000,"bus_ns":280000000,"id":903,"dlc":6,"data":"000006001000","rx":true,"ext":false,"fd":false,"rtr":false,"error":false,"usb_reply":"WHEEL OUT 387 6 000006001000"}
+{"kind":"turn","wheel":"RL","direction":"forward","turns":1,"start_ns":240000000,"end_ns":300000000}
+{"kind":"frame","host_ns":300000000,"bus_ns":300000000,"id":902,"dlc":8,"data":"0000000000000000","rx":true,"ext":false,"fd":false,"rtr":false,"error":false,"usb_reply":"WHEEL OUT 386 8 0000000000000000"}
+{"kind":"frame","host_ns":300000000,"bus_ns":300000000,"id":903,"dlc":6,"data":"0000FC002000","rx":true,"ext":false,"fd":false,"rtr":false,"error":false,"usb_reply":"WHEEL OUT 387 6 0000FC002000"}
+{"kind":"frame","host_ns":320000000,"bus_ns":320000000,"id":902,"dlc":8,"data":"0000000040000000","rx":true,"ext":false,"fd":false,"rtr":false,"error":false,"usb_reply":"WHEEL OUT 386 8 0000000040000000"}
+{"kind":"frame","host_ns":320000000,"bus_ns":320000000,"id":903,"dlc":6,"data":"0000F7002000","rx":true,"ext":false,"fd":false,"rtr":false,"error":false,"usb_reply":"WHEEL OUT 387 6 0000F7002000"}
+{"kind":"frame","host_ns":340000000,"bus_ns":340000000,"id":902,"dlc":8,"data":"0000000080000000","rx":true,"ext":false,"fd":false,"rtr":false,"error":false,"usb_reply":"WHEEL OUT 386 8 0000000080000000"}
+{"kind":"frame","host_ns":340000000,"bus_ns":340000000,"id":903,"dlc":6,"data":"0000F2002000","rx":true,"ext":false,"fd":false,"rtr":false,"error":false,"usb_reply":"WHEEL OUT 387 6 0000F2002000"}
+{"kind":"turn","wheel":"RL","direction":"reverse","turns":1,"start_ns":300000000,"end_ns":360000000}
+{"kind":"frame","host_ns":360000000,"bus_ns":360000000,"id":902,"dlc":8,"data":"0000000000000000","rx":true,"ext":false,"fd":false,"rtr":false,"error":false,"usb_reply":"WHEEL OUT 386 8 0000000000000000"}
+{"kind":"frame","host_ns":360000000,"bus_ns":360000000,"id":903,"dlc":6,"data":"000000FC4000","rx":true,"ext":false,"fd":false,"rtr":false,"error":false,"usb_reply":"WHEEL OUT 387 6 000000FC4000"}
+{"kind":"frame","host_ns":380000000,"bus_ns":380000000,"id":902,"dlc":8,"data":"0000000000004000","rx":true,"ext":false,"fd":false,"rtr":false,"error":false,"usb_reply":"WHEEL OUT 386 8 0000000000004000"}
+{"kind":"frame","host_ns":380000000,"bus_ns":380000000,"id":903,"dlc":6,"data":"000000014000","rx":true,"ext":false,"fd":false,"rtr":false,"error":false,"usb_reply":"WHEEL OUT 387 6 000000014000"}
+{"kind":"frame","host_ns":400000000,"bus_ns":400000000,"id":902,"dlc":8,"data":"0000000000008000","rx":true,"ext":false,"fd":false,"rtr":false,"error":false,"usb_reply":"WHEEL OUT 386 8 0000000000008000"}
+{"kind":"frame","host_ns":400000000,"bus_ns":400000000,"id":903,"dlc":6,"data":"000000064000","rx":true,"ext":false,"fd":false,"rtr":false,"error":false,"usb_reply":"WHEEL OUT 387 6 000000064000"}
+{"kind":"turn","wheel":"RR","direction":"forward","turns":1,"start_ns":360000000,"end_ns":420000000}
+{"kind":"frame","host_ns":420000000,"bus_ns":420000000,"id":902,"dlc":8,"data":"0000000000000000","rx":true,"ext":false,"fd":false,"rtr":false,"error":false,"usb_reply":"WHEEL OUT 386 8 0000000000000000"}
+{"kind":"frame","host_ns":420000000,"bus_ns":420000000,"id":903,"dlc":6,"data":"000000FC8000","rx":true,"ext":false,"fd":false,"rtr":false,"error":false,"usb_reply":"WHEEL OUT 387 6 000000FC8000"}
+{"kind":"frame","host_ns":440000000,"bus_ns":440000000,"id":902,"dlc":8,"data":"0000000000004000","rx":true,"ext":false,"fd":false,"rtr":false,"error":false,"usb_reply":"WHEEL OUT 386 8 0000000000004000"}
+{"kind":"frame","host_ns":440000000,"bus_ns":440000000,"id":903,"dlc":6,"data":"000000F78000","rx":true,"ext":false,"fd":false,"rtr":false,"error":false,"usb_reply":"WHEEL OUT 387 6 000000F78000"}
+{"kind":"frame","host_ns":460000000,"bus_ns":460000000,"id":902,"dlc":8,"data":"0000000000008000","rx":true,"ext":false,"fd":false,"rtr":false,"error":false,"usb_reply":"WHEEL OUT 386 8 0000000000008000"}
+{"kind":"frame","host_ns":460000000,"bus_ns":460000000,"id":903,"dlc":6,"data":"000000F28000","rx":true,"ext":false,"fd":false,"rtr":false,"error":false,"usb_reply":"WHEEL OUT 387 6 000000F28000"}
+{"kind":"turn","wheel":"RR","direction":"reverse","turns":1,"start_ns":420000000,"end_ns":480000000}
+{"kind":"end","frames":48,"reason":"mock-complete","unfinished_turn":null}
