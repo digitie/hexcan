@@ -2,6 +2,8 @@
 
 ## 다음 작업
 
+2W200 작업은 [도너 게이트웨이 인수 시험](2w200-gateway.md)을 따른다. 두 C6 벤치 다음 단계는 실물 도너 단독 CAN과 정비기 관측을 대조해 압력·온도와 꼭 필요한 입력을 확정하는 일이다. [캐스퍼 EV 신호 우선순위](casper-ev-display-proposal.md)
+
 RT‑6080에 맞춰 Base의 전면 공간을 활용하고 공통 Add-on PCB의 길이를 50.20 mm로 줄였다. 기구 및 패널 기준은 [RT‑6080 기구 설계](mechanical/RT6080-fit.md)에 있다.
 
 1. Add-on U214.1의 `TX_READY_NCLR` 분기, `FT_TX_OE`, `HS1_TX_ARMED_REQ` 등 남은 송신 인터록을 연결한다. [Add-on DRC](../hardware/verification/Addon-drc.json)

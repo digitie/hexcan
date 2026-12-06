@@ -1,0 +1,9 @@
+menu "HexCAN OTA identity"
+    config HEXCAN_OTA_ROOT
+        string "Manifest P-256 public point in hex"
+        default ""
+    config HEXCAN_OTA_SEQUENCE
+        int "Signed release sequence"
+        range 1 2147483647
+        default 1
+endmenu

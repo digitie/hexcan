@@ -1,6 +1,49 @@
 # HexCAN 펌웨어
 
-제공된 자료에는 펌웨어 소스와 빌드 설정이 없습니다. 소스가 추가되면 기존 빌드 진입점과 프로젝트 의존성을 확인한 후 아래 경로에 배치합니다.
+## Waveshare 개발 환경
+
+현재 [COM3 수신기·COM4 페어링](espnow-mock/README.md), [서명된 C6 OTA](../docs/c6-ota.md), [2W200 신호 경로](../docs/2w200-gateway.md), [캐스퍼 EV 표시 제안](../docs/casper-ev-display-proposal.md), [통합 검증](../docs/casper-bench-results.md)을 참조한다. COM3은 기동 시 실제 도너 캡처 대기 상태이며 USB에서 `MOCK`를 선택하면 모의 데이터를 송신한다.
+
+두 보드 모두 Waveshare ESP32-C6-Touch-AMOLED-1.8이며 ESP-IDF v6.1.1의 `esp32c6` 타깃을 사용한다. Windows PC에 Espressif Installation Manager로 SDK를 설치하고 VS Code에 Espressif ESP-IDF 확장 v2.3.0을 설치했다.
+
+| 역할 | 포트 | USB 장치 식별자 | Windows 작업 폴더 |
+| --- | --- | --- | --- |
+| CAN UI 개발 | COM4 | `D4:05:92:B6:B4:F0` | `F:\dev\hexcan\firmware\tpms-viewer` |
+| ESP-NOW 모의 송신기 개발 | COM3 | `D4:05:92:B7:54:7C` | `F:\dev\hexcan\firmware\espnow-mock` |
+
+USB를 다시 연결해 포트가 바뀌면 장치 관리자에서 USB 장치 식별자를 대조하고 프로젝트의 `.vscode/settings.json`에 있는 `idf.port`를 갱신한다.
+
+두 포트에서 `esptool flash-id`로 ESP32-C6 리비전 v0.2, USB Serial/JTAG, 16 MB 플래시를 확인했다. 두 예제 모두 ESP-IDF v6.1.1로 빌드했다. COM4에는 TPMS 뷰어를 설치하고 디스플레이와 터치 초기화를 확인했다. COM3 송신과 COM4 수신·화면 모델 갱신, 송신 중단과 복구를 두 실물 보드에서 확인했다. 화면 육안 확인과 손가락 터치는 미검증이다.
+
+- COM4의 기본 앱은 [TPMS 뷰어](tpms-viewer/README.md)다. 화면 동작, CANView 참조 문서, 압력 품질 규칙과 수신 인터페이스를 해당 문서에 정리했다.
+- COM3의 [ESP-NOW 모의 송신기](espnow-mock/README.md)는 채널 1에서 COM4에 네 바퀴 데이터를 보낸다.
+- [CANView ESP-NOW·OTA 프로토콜](../docs/canview-protocols.md)에 원본 버전, ESP-NOW v1.3과 CVOTA002의 코드 위치, 검증 결과, C6 앱에 연결할 항목을 정리했다.
+
+### 빌드와 플래시
+
+바탕 화면의 `IDF_v6.1.1_Powershell` 바로가기를 실행하고 대상 폴더를 연다. 기존 PowerShell에서는 `. C:/Espressif/tools/Microsoft.v6.1.1.PowerShell_profile.ps1`로 환경을 활성화한다. 두 프로젝트 모두 `sdkconfig.defaults`에서 ESP32-C6와 USB Serial/JTAG 콘솔을 지정한다.
+
+```powershell
+Set-Location F:/dev/hexcan/firmware/tpms-viewer
+idf.py build
+
+Set-Location F:/dev/hexcan/firmware/espnow-mock
+idf.py build
+```
+
+기존 보드 펌웨어를 교체할 때는 해당 프로젝트 폴더에서 아래 명령을 실행한다. 모니터는 `Ctrl+]`로 닫는다.
+
+```powershell
+# CAN UI 폴더
+idf.py -p COM4 flash monitor
+
+# ESP-NOW 폴더
+idf.py -p COM3 flash monitor
+```
+
+## HexCAN 소스 구성
+
+프로젝트 소스를 추가할 때는 아래 구조를 사용한다.
 
 | 경로 | 용도 |
 | --- | --- |
@@ -11,5 +54,3 @@
 | `platform/<target>/` | MCU별 코드와 SDK 설정 |
 | `middleware/` | 외부 미들웨어 |
 | `docs/`, `tools/`, `tests/` | 펌웨어 문서, 빌드·디버깅 도구, 테스트 |
-
-빌드와 플래시 절차는 펌웨어 프로젝트를 가져온 뒤 해당 도구 체인과 보드 설정에 맞춰 기록합니다.
