@@ -40,19 +40,46 @@ class DonorCapture:
 
 
 def open_passive(can, args):
+    if args.bitrate <= 0:
+        raise ValueError("bitrate must be positive")
     if args.interface == "pcan":
         import uptime  # python-can uses boot time to convert PCAN timestamps to epoch
+        from can.interfaces.pcan import basic
         if uptime.boottime() is None:
             raise RuntimeError("PCAN boot time unavailable")
-        return can.Bus(interface="pcan", channel=args.channel, bitrate=args.bitrate,
-                       state=can.BusState.PASSIVE, ignore_config=True)
+        handle = basic.PCAN_CHANNEL_NAMES.get(args.channel)
+        if handle is None or args.bitrate not in basic.PCAN_BITRATES:
+            raise ValueError("unsupported PCAN channel or bitrate")
+        api = basic.PCANBasic()
+
+        def require(parameter, expected):
+            status, value = api.GetValue(handle, parameter)
+            if status != basic.PCAN_ERROR_OK or value != expected:
+                raise RuntimeError(f"PCAN parameter {parameter.value:#x} could not be verified")
+
+        require(basic.PCAN_CHANNEL_CONDITION, basic.PCAN_CHANNEL_AVAILABLE)
+        # python-can 4.6.1 does not check SetValue's return in the PASSIVE setter.
+        if api.SetValue(handle, basic.PCAN_LISTEN_ONLY, basic.PCAN_PARAMETER_ON) != basic.PCAN_ERROR_OK:
+            raise RuntimeError("PCAN refused listen-only preset before initialization")
+        require(basic.PCAN_LISTEN_ONLY, basic.PCAN_PARAMETER_ON)
+        bus = can.Bus(interface="pcan", channel=args.channel, bitrate=args.bitrate,
+                      state=can.BusState.PASSIVE, ignore_config=True)
+        try:
+            require(basic.PCAN_LISTEN_ONLY, basic.PCAN_PARAMETER_ON)
+            require(basic.PCAN_MESSAGE_FILTER, basic.PCAN_FILTER_OPEN)
+        except BaseException:
+            bus.shutdown()
+            raise
+        return bus
     reply = subprocess.check_output(["ip", "-details", "-json", "link", "show", "dev", args.channel])
     device, = json.loads(reply)
     info = device["linkinfo"]
     settings = info["info_data"]
+    modes = settings.get("ctrlmode", [])
     if (info["info_kind"] != "can" or "UP" not in device["flags"]
-            or "LISTEN-ONLY" not in settings.get("ctrlmode", [])
-            or settings.get("bittiming", {}).get("bitrate") != args.bitrate):
+            or "LISTEN-ONLY" not in modes or "LOOPBACK" in modes or "FD" in modes
+            or device.get("mtu") != 16 or settings.get("state") != "ERROR-ACTIVE"
+            or settings.get("bittiming", {}).get("bitrate", settings.get("bittiming_bitrate")) != args.bitrate):
         raise RuntimeError("donor SocketCAN must be UP with verified bitrate and LISTEN-ONLY")
     return can.Bus(interface="socketcan", channel=args.channel, ignore_config=True)
 
