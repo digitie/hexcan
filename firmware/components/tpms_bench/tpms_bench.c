@@ -352,6 +352,7 @@ static void receive_frame(const pair_frame_t *frame, int64_t now)
     link.last_peer = now;
     if (state != CANVIEW_LINK_ONLINE && candidate.state == CANVIEW_LINK_ONLINE) {
         ESP_LOGI("pair","CANView online session=%08"PRIx32" role=%u",link.sid,role(link.sender));
+        (void)pair_radio_log_text("CANView telemetry session online");
     }
 }
 

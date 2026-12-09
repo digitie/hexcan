@@ -17,7 +17,7 @@ void app_main(void)
         ESP_LOGE("tpms", "Display or radio startup failed");
         return;
     }
-    hexcan_ota_health(true);
+    hexcan_ota_health(hexcan_ota_display_start());
     mock_input_event_t last = {0};
     mock_input_event_t raw = {0};
     bool have_raw = false;
@@ -71,7 +71,7 @@ void app_main(void)
         last.snapshot.placard_low_mask = placard_low;
         if (pending && display_update(&last.snapshot)) {
             const uint16_t *p = last.snapshot.tenth_psi;
-            ESP_LOGI("tpms", "UI seq=%u quality=%d age_ms=%" PRId64
+            hexcan_diag_info("tpms", "UI seq=%" PRIu32 " quality=%d age_ms=%" PRId64
                      " psi10=%u,%u,%u,%u warn=%u missing=%u temp=%d,%d,%d,%d raw=%d diag=%d placard=%u",
                      last.seq, quality, age, p[0], p[1], p[2], p[3],
                      last.snapshot.warning_mask, last.snapshot.unavailable_mask,

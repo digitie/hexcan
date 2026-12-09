@@ -1,5 +1,7 @@
 # HexCAN 펌웨어
 
+[HexCAN Controller · Display · Debug의 ESP-NOW OTA, 로그 및 J105 서비스](../docs/c6-radio-update.md)에서 세 제품의 빌드·페어링·업데이트 방법을 확인할 수 있다.
+
 ## Waveshare 개발 환경
 
 뷰어 앞·뒤 차축의 냉간 권장압 설정과 수신 로그에서 도너 진단 형식을 구분하는 방법은 [2W200 표시 설계](../docs/2w200-pdf-design.md)를 참조한다.

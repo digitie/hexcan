@@ -1,0 +1,3 @@
+config HEXCAN_DEBUG_FIXED_ANTENNA_TEST_FIXTURE
+    bool "HIL only: fixed-antenna surrogate (skip XIAO RF switch)"
+    default n

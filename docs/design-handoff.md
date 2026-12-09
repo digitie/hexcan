@@ -2,6 +2,10 @@
 
 ## 다음 작업
 
+HexCAN Debug는 순정 Seeed Studio XIAO ESP32C6를 사용한다. XIAO·Controller·Waveshare Display 실물이 모이면 세 보드를 등록하고, Debug 연결·분리와 대상별 OTA 중 양쪽 로그 및 TPMS 갱신 간격을 측정한다. Controller 실물에서는 J105 유선 업데이트도 확인한다. [무선 인수 조건](c6-radio-topology.md) · [펌웨어 설치·시험 기록](c6-radio-update.md)
+
+Add-on STM32 원격 업데이트에는 슬롯별 상주 부트매니저와 차량 CAN 송신 차단 검증이 남아 있다. [STM32 UART 업데이트 설계](stm32-uart-ota-design.md)
+
 2W200 도너 입고 시 [압력·온도 검증 순서 및 로그 판독](2w200-pdf-design.md)을 사용한다.
 
 2W200 작업은 [도너 게이트웨이 인수 시험](2w200-gateway.md)을 따른다. 두 C6 벤치 다음 단계는 실물 도너 단독 CAN과 정비기 관측을 대조해 압력·온도와 꼭 필요한 입력을 확정하는 일이다. [캐스퍼 EV 신호 우선순위](casper-ev-display-proposal.md)

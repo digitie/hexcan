@@ -19,6 +19,7 @@
 #include <unistd.h>
 
 static const char *const tag = "ota";
+static esp_err_t release_floor(bool advance);
 static esp_timer_handle_t trial_timer;
 static const char home[] =
     "<!doctype html><meta charset=utf-8><title>HexCAN update</title>"
@@ -89,27 +90,57 @@ static void service(void)
 
 bool hexcan_ota_boot(void)
 {
+    return hexcan_ota_boot_with_radio(true);
+}
+
+bool hexcan_ota_boot_with_radio(bool radio_available)
+{
     const esp_partition_t *running = esp_ota_get_running_partition();
-    esp_ota_img_states_t state;
-    ESP_LOGI(tag, "board=%s slot=%s release=%d", HEXCAN_BOARD, running->label, CONFIG_HEXCAN_OTA_SEQUENCE);
-    if (esp_ota_get_state_partition(running, &state) == ESP_OK && state == ESP_OTA_IMG_PENDING_VERIFY) {
-        ESP_LOGI(tag, "trial pending");
-        trial_timer = reset_after(30ULL * 1000000ULL);
-        return false;
+    ESP_LOGI(tag, "board=%s slot=%s release=%d", HEXCAN_BOARD, running ? running->label : "?",
+             CONFIG_HEXCAN_OTA_SEQUENCE);
+    if (running == NULL || running->subtype != ESP_PARTITION_SUBTYPE_APP_FACTORY) {
+        esp_ota_img_states_t state = ESP_OTA_IMG_UNDEFINED;
+        esp_err_t err = esp_ota_get_state_partition(running, &state);
+        if (err == ESP_OK && state == ESP_OTA_IMG_PENDING_VERIFY) {
+            ESP_LOGI(tag, "trial pending");
+            trial_timer = reset_after(30ULL * 1000000ULL);
+            return false;
+        }
+        if (err != ESP_OK || state != ESP_OTA_IMG_VALID) {
+            ESP_LOGE(tag, "Unconfirmed OTA slot (read=%s state=%" PRIu32 "); retrying boot in 30s",
+                     esp_err_to_name(err), (uint32_t)state);
+            (void)reset_after(30ULL * 1000000ULL);
+            return true;
+        }
     }
     if (!hexcan_ota_trust_ready()) { return false; }
-    ESP_LOGI(tag, "USB service window: type OTA and Enter within 3 seconds");
-    unsigned matched = 0;
+    if (release_floor(true) != ESP_OK) {
+        ESP_LOGE(tag, "Confirmed release floor unavailable");
+        return false;
+    }
+    ESP_LOGI(tag, "USB service window: OTA, OTATX, OTARX or OTAWIRE within 3 seconds");
+    char mode[12] = {0};
+    size_t used = 0;
     const int64_t deadline = esp_timer_get_time() + 3000000;
     while (esp_timer_get_time() < deadline) {
         char c;
         if (read(STDIN_FILENO, &c, 1) == 1) {
-            if (matched == 3 && (c == '\r' || c == '\n')) {
-                service();
-                return true;
+            if (c == '\r' || c == '\n') {
+                if (radio_available && strcmp(mode, "OTA") == 0) {
+                    service();
+                    return true;
+                }
+                if ((radio_available && (!strcmp(mode, "OTATX") || !strcmp(mode, "OTARX"))) ||
+                    !strcmp(mode, "OTAWIRE")) {
+                    hexcan_ota_transport_run(mode);
+                    return true;
+                }
+                used = 0;
+                mode[0] = '\0';
+            } else if (used < sizeof(mode) - 1U) {
+                mode[used++] = c;
+                mode[used] = '\0';
             }
-            matched = (c == "OTA"[matched]) ? matched + 1 : (c == 'O');
-            if (matched > 3) { matched = 0; }
         } else {
             vTaskDelay(pdMS_TO_TICKS(10));
         }
@@ -117,20 +148,20 @@ bool hexcan_ota_boot(void)
     return false;
 }
 
-static esp_err_t retain_floor(void)
+static esp_err_t release_floor(bool advance)
 {
     nvs_handle_t handle;
     uint64_t retained = 0;
     esp_err_t err = nvs_flash_init();
-    if (err == ESP_OK) { err = nvs_open("cvota", NVS_READWRITE, &handle); }
+    if (err == ESP_OK) { err = nvs_open("cvota", advance ? NVS_READWRITE : NVS_READONLY, &handle); }
     if (err != ESP_OK) { return err; }
     err = nvs_get_u64(handle, "floor", &retained);
     bool first_factory_boot = err == ESP_ERR_NVS_NOT_FOUND &&
                               esp_ota_get_running_partition()->subtype == ESP_PARTITION_SUBTYPE_APP_FACTORY;
-    if (err == ESP_OK && retained > CONFIG_HEXCAN_OTA_SEQUENCE && trial_timer != NULL) {
+    if (!advance && err == ESP_OK && (!retained || retained > CONFIG_HEXCAN_OTA_SEQUENCE)) {
         err = ESP_ERR_INVALID_STATE;
     }
-    if (first_factory_boot || (err == ESP_OK && retained < CONFIG_HEXCAN_OTA_SEQUENCE)) {
+    if (advance && (first_factory_boot || (err == ESP_OK && retained < CONFIG_HEXCAN_OTA_SEQUENCE))) {
         err = nvs_set_u64(handle, "floor", CONFIG_HEXCAN_OTA_SEQUENCE);
         if (err == ESP_OK) { err = nvs_commit(handle); }
     }
@@ -144,8 +175,8 @@ void hexcan_ota_health(bool passed)
     if (passed && trial_timer != NULL) {
         vTaskDelay(pdMS_TO_TICKS(2000)); // Keep reset/watchdog rollback armed during peripheral startup.
     }
-    if (passed && sizeof(CONFIG_HEXCAN_OTA_ROOT) == 131) {
-        esp_err_t err = retain_floor();
+    if (passed && trial_timer != NULL) {
+        esp_err_t err = release_floor(false);
         if (err != ESP_OK) {
             ESP_LOGE(tag, "floor unavailable: %s", esp_err_to_name(err));
             passed = false;
@@ -153,7 +184,7 @@ void hexcan_ota_health(bool passed)
     }
     if (trial_timer == NULL) { return; }
     if (!passed) {
-        ESP_LOGE(tag, "trial diagnostics or floor commit failed");
+        ESP_LOGE(tag, "trial diagnostics or floor check failed");
         ESP_ERROR_CHECK(esp_ota_mark_app_invalid_rollback_and_reboot());
         return;
     }
@@ -161,5 +192,10 @@ void hexcan_ota_health(bool passed)
     ESP_ERROR_CHECK(esp_timer_stop(trial_timer));
     ESP_ERROR_CHECK(esp_timer_delete(trial_timer));
     trial_timer = NULL;
-    ESP_LOGI(tag, "trial confirmed");
+    /* A power loss here leaves a valid running image. Its compiled sequence
+     * already bounds subsequent installs; next boot reconciles NVS. */
+    if (release_floor(true) != ESP_OK) {
+        ESP_LOGE(tag, "Confirmed floor persistence deferred until next boot");
+    }
+    hexcan_diag_info(tag, "trial confirmed release %d", CONFIG_HEXCAN_OTA_SEQUENCE);
 }

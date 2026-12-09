@@ -11,6 +11,7 @@
 #include "nvs_flash.h"
 #include "sdkconfig.h"
 #include <stdlib.h>
+#include <stdatomic.h>
 #include <string.h>
 
 #define CHUNK_BYTES 2048U
@@ -81,7 +82,7 @@ static bool floor_read(canview_ota_floor_t *floor)
     return true;
 }
 
-static bool receive_prefix(upload_t *u, httpd_req_t *request)
+static bool receive_prefix(upload_t *u, uint32_t length, hexcan_ota_reader_t reader, void *ctx)
 {
     canview_status_t status = canview_ota_prefix_init(&u->prefix);
     if (status != CANVIEW_OK) { return false; }
@@ -90,9 +91,9 @@ static bool receive_prefix(upload_t *u, httpd_req_t *request)
                       CANVIEW_OTA_ENVELOPE_HEADER_BYTES - u->prefix.received :
                       u->prefix.expected_size - u->prefix.received;
         if (want > sizeof(u->chunk)) { want = sizeof(u->chunk); }
-        if (want == 0 || want > request->content_len - u->prefix.received) { return false; }
-        int got = httpd_req_recv(request, (char *)u->chunk, want);
-        if (got <= 0) { return false; }
+        if (want == 0 || want > length - u->prefix.received) { return false; }
+        int got = reader(ctx, u->prefix.received, u->chunk, want);
+        if (got <= 0 || (size_t)got > want) { return false; }
         size_t consumed = 0;
         status = canview_ota_prefix_feed(&u->prefix, u->prefix.received, u->chunk, got, &consumed);
         if (consumed != (size_t)got) { return false; }
@@ -100,25 +101,27 @@ static bool receive_prefix(upload_t *u, httpd_req_t *request)
     return status == CANVIEW_OK;
 }
 
-static bool stage_image(upload_t *u, const esp_partition_t *target, httpd_req_t *req)
+static bool stage_image(upload_t *u, const esp_partition_t *target, uint32_t length,
+                        hexcan_ota_reader_t reader, void *ctx)
 {
     canview_ota_floor_t floor = {0};
-    if (!floor_read(&floor) || !receive_prefix(u, req)) { return false; }
+    if (!floor_read(&floor) || !receive_prefix(u, length, reader, ctx)) { return false; }
     canview_ota_hash_t hash = canview_esp_ota_hash_provider(&u->crypto);
     if (canview_ota_body_open(&u->body, u->prefix.data, u->prefix.received, &identity, &runtime, &floor,
             canview_esp_ota_manifest_verify, &u->crypto, &hash) != CANVIEW_OK) { return false; }
     const canview_ota_manifest_t *manifest = &u->body.manifest;
     const canview_ota_image_t *image = &manifest->images[0];
-    if (manifest->image_count != 1 || manifest->total_size != req->content_len ||
+    if (manifest->image_count != 1 || manifest->total_size != length ||
         image->length > target->size || image->release_sequence <= floor.records[0].minimum_sequence ||
-        image->offset >= req->content_len || image->length != req->content_len - image->offset) { return false; }
+        image->offset >= length || image->length != length - image->offset) { return false; }
     if (esp_ota_begin(target, OTA_WITH_SEQUENTIAL_WRITES, &u->writer) != ESP_OK) { return false; }
     uint32_t offset = u->prefix.received;
-    while (offset < req->content_len) {
-        size_t want = req->content_len - offset;
+    while (offset < length) {
+        size_t want = length - offset;
         if (want > sizeof(u->chunk)) { want = sizeof(u->chunk); }
-        int got = httpd_req_recv(req, (char *)u->chunk, want);
-        if (got <= 0 || canview_ota_body_feed(&u->body, offset, u->chunk, got) != CANVIEW_OK) { return false; }
+        int got = reader(ctx, offset, u->chunk, want);
+        if (got <= 0 || (size_t)got > want ||
+            canview_ota_body_feed(&u->body, offset, u->chunk, got) != CANVIEW_OK) { return false; }
         size_t skip = offset < image->offset ? image->offset - offset : 0;
         if (skip < (size_t)got && esp_ota_write(u->writer, u->chunk + skip, (size_t)got - skip) != ESP_OK) {
             return false;
@@ -135,6 +138,12 @@ static bool stage_image(upload_t *u, const esp_partition_t *target, httpd_req_t 
                                           &identity, image) == CANVIEW_OK;
 }
 
+static int http_read(void *ctx, uint32_t offset, uint8_t *data, size_t size)
+{
+    (void)offset;
+    return httpd_req_recv(ctx, (char *)data, size);
+}
+
 esp_err_t hexcan_ota_upload(httpd_req_t *request)
 {
     // Reject simple cross-origin browser requests. The service does not implement CORS.
@@ -145,31 +154,50 @@ esp_err_t hexcan_ota_upload(httpd_req_t *request)
         strcmp(header, "application/octet-stream") != 0) {
         return httpd_resp_send_err(request, HTTPD_400_BAD_REQUEST, "Expected a CVOTA002 file");
     }
+    if (!hexcan_ota_install(request->content_len, http_read, request)) {
+        httpd_resp_send_err(request, HTTPD_400_BAD_REQUEST, "Update rejected; current boot slot retained");
+        return ESP_FAIL;
+    }
+    httpd_resp_sendstr(request, "Verified. Restarting for local diagnostics.");
+    vTaskDelay(pdMS_TO_TICKS(200));
+    esp_restart();
+    return ESP_OK;
+}
+
+static bool install_locked(uint32_t length, hexcan_ota_reader_t reader, void *ctx)
+{
     const esp_partition_t *target = esp_ota_get_next_update_partition(NULL);
     const esp_partition_t *running = esp_ota_get_running_partition();
     if (target == NULL || running != esp_ota_get_boot_partition() || running == target ||
         (target->subtype != ESP_PARTITION_SUBTYPE_APP_OTA_0 && target->subtype != ESP_PARTITION_SUBTYPE_APP_OTA_1) ||
-        request->content_len < CANVIEW_OTA_ENVELOPE_IMAGE_ALIGNMENT ||
-        request->content_len > CANVIEW_OTA_ENVELOPE_IMAGE_ALIGNMENT + target->size) {
-        return httpd_resp_send_err(request, HTTPD_400_BAD_REQUEST, "Invalid slot or package length");
+        !reader || !hexcan_ota_trust_ready() || length < CANVIEW_OTA_ENVELOPE_IMAGE_ALIGNMENT ||
+        length > CANVIEW_OTA_ENVELOPE_IMAGE_ALIGNMENT + target->size) {
+        return false;
     }
     upload_t *u = calloc(1, sizeof(*u));
-    if (u == NULL) { return httpd_resp_send_err(request, HTTPD_500_INTERNAL_SERVER_ERROR, "No upload buffer"); }
+    if (u == NULL) { return false; }
     uint8_t key[CANVIEW_ESP_OTA_PUBLIC_KEY_BYTES];
     bool ok = trusted_key(key) && canview_esp_ota_crypto_init(&u->crypto, key) == CANVIEW_OK &&
-              stage_image(u, target, request);
+              stage_image(u, target, length, reader, ctx);
     if (u->writer != 0 && esp_ota_abort(u->writer) != ESP_OK) { ok = false; }
     if (canview_ota_body_reset(&u->body) != CANVIEW_OK || canview_esp_ota_crypto_close(&u->crypto) != CANVIEW_OK) {
         ESP_LOGE("ota", "verification provider cleanup failed");
         esp_restart();
     }
     free(u);
-    if (!ok || esp_ota_set_boot_partition(target) != ESP_OK) {
-        httpd_resp_send_err(request, HTTPD_400_BAD_REQUEST, "Update rejected; current boot slot retained");
-        return ESP_FAIL; // Discard unread request bytes on this socket.
-    }
-    httpd_resp_sendstr(request, "Verified. Restarting for local diagnostics.");
-    vTaskDelay(pdMS_TO_TICKS(200));
-    esp_restart();
-    return ESP_OK;
+    return ok && esp_ota_set_boot_partition(target) == ESP_OK;
+}
+
+bool hexcan_ota_install(uint32_t length, hexcan_ota_reader_t reader, void *ctx)
+{
+    static atomic_flag busy = ATOMIC_FLAG_INIT;
+    if (atomic_flag_test_and_set(&busy)) { return false; }
+    const esp_partition_t *running = esp_ota_get_running_partition();
+    esp_ota_img_states_t state = ESP_OTA_IMG_UNDEFINED;
+    bool confirmed = running != NULL &&
+                     (running->subtype == ESP_PARTITION_SUBTYPE_APP_FACTORY ||
+                      (esp_ota_get_state_partition(running, &state) == ESP_OK && state == ESP_OTA_IMG_VALID));
+    bool ok = confirmed && install_locked(length, reader, ctx);
+    atomic_flag_clear(&busy);
+    return ok;
 }
