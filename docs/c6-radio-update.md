@@ -2,7 +2,7 @@
 
 | 제품 | 하드웨어 | 평상시 역할 | 현장 서비스 |
 | --- | --- | --- | --- |
-| **HexCAN Controller** | Base PCB의 ESP32-C6-MINI-1U-H4, 4 MiB | 대시보드 내부. 이 저장소의 C6 서비스 이미지는 무선 수신과 J105에 응답한다. | 전원이 켜지면 버튼 없이 ESP-NOW 또는 J105 요청을 받는다. 이 이미지는 Add-on을 리셋 상태에 유지한다. 차량 CAN 게이트웨이 앱 및 STM32 설치기는 별도 설계 대상이다. |
+| **HexCAN Controller** | Base PCB의 ESP32-C6-MINI-1U-H4, 4 MiB | 대시보드 내부. C6 서비스 이미지는 무선 수신과 J105에 응답한다. | 기본 서비스 설정은 두 Add-on을 리셋 상태에 유지한다. [슬롯 런타임](stm32-can-uart.md)을 선택한 빌드는 해당 슬롯과 통신한다. STM32 설치기는 별도 설계 대상이다. |
 | **HexCAN Display** | Waveshare ESP32-C6-Touch-AMOLED-1.8, 16 MiB | TPMS 화면, Controller 텔레메트리 수신 | 서명 프로필로 기동하면 표시 중에도 Debug의 OTA 요청을 수신한다. 화면 터치나 부팅 시 USB 명령이 필요하지 않다. |
 | **HexCAN Debug** | **Seeed Studio XIAO ESP32C6**, 4 MiB | Controller와 Display의 진단 로그를 USB-C로 출력하고 선택한 한 대에 패키지를 전달 | 기본 세라믹 안테나 사용. BSP가 무선 시작 전 GPIO14를 Low로 선택하고 GPIO3을 Low로 설정해 RF 스위치를 켠다. PC가 패키지를 보관하므로 SD 카드·쉴드·외부 안테나가 필요하지 않다. [Seeed 보드 핀맵](https://wiki.seeedstudio.com/xiao_esp32c6_getting_started/) |
 
