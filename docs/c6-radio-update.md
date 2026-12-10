@@ -2,7 +2,7 @@
 
 | 제품 | 하드웨어 | 평상시 역할 | 현장 서비스 |
 | --- | --- | --- | --- |
-| **HexCAN Controller** | Base PCB의 ESP32-C6-MINI-1U-H4, 4 MiB | 대시보드 내부. C6 서비스 이미지는 무선 수신과 J105에 응답한다. | 기본 서비스 설정은 두 Add-on을 리셋 상태에 유지한다. [슬롯 런타임](stm32-can-uart.md)을 선택한 빌드는 해당 슬롯과 통신한다. STM32 설치기는 별도 설계 대상이다. |
+| **HexCAN Controller** | Base PCB의 ESP32-C6-MINI-1U-H4, 4 MiB | 대시보드 내부. C6 서비스 이미지는 무선 수신과 J105에 응답한다. | 기본 서비스 설정은 두 Add-on을 리셋 상태에 유지한다. [슬롯 런타임](stm32-can-uart.md)을 선택한 빌드는 해당 슬롯과 통신한다. 활성 슬롯의 STM32는 서명된 Add-on 패키지로 갱신한다. |
 | **HexCAN Display** | Waveshare ESP32-C6-Touch-AMOLED-1.8, 16 MiB | TPMS 화면, Controller 텔레메트리 수신 | 서명 프로필로 기동하면 표시 중에도 Debug의 OTA 요청을 수신한다. 화면 터치나 부팅 시 USB 명령이 필요하지 않다. |
 | **HexCAN Debug** | **Seeed Studio XIAO ESP32C6**, 4 MiB | Controller와 Display의 진단 로그를 USB-C로 출력하고 선택한 한 대에 패키지를 전달 | 기본 세라믹 안테나 사용. BSP가 무선 시작 전 GPIO14를 Low로 선택하고 GPIO3을 Low로 설정해 RF 스위치를 켠다. PC가 패키지를 보관하므로 SD 카드·쉴드·외부 안테나가 필요하지 않다. [Seeed 보드 핀맵](https://wiki.seeedstudio.com/xiao_esp32c6_getting_started/) |
 
@@ -17,7 +17,7 @@ flowchart LR
   DBG <-->|"ESP-NOW · OTA / 로그"| D["HexCAN Display"]
   C -->|"차량 데이터용 링크"| D
   PC -->|"선택 · 3.3 V UART / J105"| C
-  C -.->|"설계 · 슬롯 USART2"| STM["STM32 Add-on A 또는 B"]
+  C -.->|"STM 내장 ROM · 슬롯 USART2"| STM["STM32 Add-on A 또는 B"]
 ```
 
 공장 설치 때 각 장치의 station MAC을 지정해 페어링 정보를 유선으로 기록한다. HCP2에서 Debug만 두 대상의 유지보수 송신자가 된다. 기존 HCP1 두 보드 벤치에서는 등록한 Display 또는 개발 보드를 전용 중계기로 쓸 수 있다. HCP2로 전환하면 예전 HCP1 피어와의 암호 키도 바뀌므로 한 설치의 세 장을 같은 provisioning 실행 결과로 맞춘다. ESP-NOW 2.0의 피어·채널 한계, CANView와의 호환성 및 Wi-Fi 병용안은 [3노드 무선 설계](c6-radio-topology.md)에 있다.
@@ -88,7 +88,7 @@ HCP1 호환 벤치는 릴레이에서 부팅 창 `OTATX`, 수신기에서 `OTARX
 2. 릴레이는 USB 파일에서 요청 범위만 읽어 전달한다. 같은 요청은 캐시한 조각을 재전송한다. 수신기는 세션·challenge·오프셋·길이가 일치할 때만 검증기를 전진시킨다. 응답이 없으면 약 250 ms마다 요청하며 한 조각에서 15초간 진전이 없으면 중단한다. 전원 차단 뒤에는 처음부터 새 세션으로 시작한다.
 3. HTTP·ESP-NOW·유선 입력이 같은 설치 함수에 합류한다. 동시 쓰기와 trial 상태의 덮어쓰기를 차단한다. 서명된 manifest, 보드·레이아웃, release 하한·ABI를 먼저 확인한 후 비활성 앱 슬롯에만 쓴다. 본문 SHA-256, 네이티브 RSA 서명, 플래시 재판독 및 이미지 메타데이터가 모두 맞아야 부팅 슬롯을 선택한다. [공통 설치기](../firmware/components/hexcan_ota/upload.c)
 4. `STAGED`는 슬롯 선택 완료다. 새 앱의 로컬 초기화와 롤백 확인이 끝나면 대상 로그의 `trial confirmed release N`으로 확인한다. 실패·watchdog·미확정 리셋은 기존 IDF 롤백 경로를 따른다. `UNKNOWN` 또는 PC 시간초과는 마지막 결과의 유실일 수 있다. 대상의 실제 릴리스·trial 상태를 확인한 뒤에만 다시 시도한다. [기존 서명·롤백 계약](c6-ota.md)
-5. STM32 응용 이미지의 수신·검증·설치는 별도 대상이다. 슬롯 A/B 선택, BOOT0가 Base에 노출되지 않은 현 회로의 복구 조건, 최신 회로의 USART3 물리 서비스 지점과 차량 CAN TX 인터록은 [STM32 ROM UART OTA 설계](stm32-uart-ota-design.md)에 정리했다.
+5. 실행 중인 Controller에서 슬롯과 UID를 지정해 STM32 앱을 갱신한다. 서비스 콘솔은 단일 슬롯 J105, DUAL J104다. [출고 준비·서명·설치·복구 절차](stm32-uart-ota-design.md)
 
 ### 2026-12-10 벤치 검증
 

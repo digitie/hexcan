@@ -5,8 +5,17 @@
 #include "slot_uart.h"
 #include "slot_recovery.h"
 #include "can_console.h"
+#include "slot_update.h"
+#include "stm_console.h"
 #include "esp_timer.h"
 #include <inttypes.h>
+#include <string.h>
+
+static void local_console(const char *line)
+{
+    if (!strncmp(line, "STM ", 4)) { slot_update_console(line); }
+    else { hexcan_can_console(line); }
+}
 
 /* The UART worker serializes callbacks from both ports. Throttle samples independently
  * so traffic on a busy HS1 cannot hide another bus. Loss is aggregate per Add-on. */
@@ -53,7 +62,7 @@ void app_main(void)
     hexcan_ota_set_stage_hook(slot_uart_inhibit);
     if (!hexcan_ota_boot()) {
         hexcan_watchdog_feed();
-        bool ready = hexcan_ota_receiver_start_with_console(hexcan_can_console);
+        bool ready = hexcan_ota_receiver_start_with_console(local_console);
         if (ready && pair_radio_local_role() == PAIR_ROLE_CONTROLLER) {
             /* Establish the Display session. Only real donor records supplied
              * by an ingress adapter can populate the default telemetry queue. */
@@ -70,6 +79,11 @@ void app_main(void)
             (void)slot_uart_inhibit();
             hexcan_diag_info("slot", "INHIBITED recovery candidate not confirmed or guard not cleared");
         }
+#ifndef CONFIG_HEXCAN_SLOT_OFF
+        else if (ready && slot_ready && !slot_recovery_trial_readonly()) {
+            hexcan_ota_set_stm_installer(slot_update_install);
+        }
+#endif
     }
     hexcan_watchdog_unsubscribe();
 }

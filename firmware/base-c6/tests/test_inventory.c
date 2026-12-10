@@ -16,6 +16,7 @@ enum { GPIO_NUM_3 = 3, GPIO_NUM_14 = 14 };
 #define portEXIT_CRITICAL(lock) ((void)(lock))
 
 static int64_t now;
+static void (*while_waiting)(void);
 static bool trial_readonly;
 bool slot_recovery_trial_readonly(void) { return trial_readonly; }
 static int levels[15];
@@ -36,7 +37,7 @@ int uart_set_pin(int port, int tx, int rx, int rts, int cts) { return ESP_OK; }
 int uart_driver_install(int port, int rx, int tx, int n, void *queue, int flags) { return ESP_OK; }
 int uart_driver_delete(int port) { return ESP_OK; }
 int xTaskCreate(void (*fn)(void *), const char *name, int stack, void *arg, int prio, void *handle) { return pdPASS; }
-void vTaskDelay(int ticks) { now += 10000 * ticks; }
+void vTaskDelay(int ticks) { now += 10000 * ticks; if (while_waiting) { while_waiting(); } }
 void vTaskDelete(void *task) {}
 void hexcan_diag_info(const char *tag, const char *fmt, ...) {}
 void hexcan_watchdog_subscribe(void) {}
@@ -95,6 +96,11 @@ static void check(slot_presence_t a, slot_presence_t b, unsigned count)
 }
 
 #ifndef CONFIG_HEXCAN_SLOT_OFF
+static void worker_pass(void)
+{
+    for (size_t i=0;i<ENDPOINTS;++i) { service_slot(&endpoints[i]); }
+}
+
 static void advance(unsigned ticks)
 {
     for (unsigned t = 0; t < ticks; ++t) {
@@ -106,6 +112,8 @@ static void advance(unsigned ticks)
 
 int main(int argc, char **argv)
 {
+    /* Refuse configuration-only reassignment of active NRST pins to BOOT0. */
+    assert(!slot_maintenance_has_boot0('A') && !slot_maintenance_has_boot0('B'));
     levels[GPIO_NUM_3] = levels[GPIO_NUM_14] = 1;
     assert(slot_uart_hold_at_boot());
     assert(levels[GPIO_NUM_3] == 0 && levels[GPIO_NUM_14] == 0);
@@ -167,7 +175,38 @@ int main(int argc, char **argv)
     advance(50);
     check(a ? SLOT_NO_REPLY : SLOT_DISABLED, b ? SLOT_NO_REPLY : SLOT_DISABLED, 0);
     assert(reset_writes == startup_writes);
+    /* The updater takes only one port after a complete poll-worker handoff. */
+    endpoint_t *selected=&endpoints[0];
+    slot_maintenance_t lease, stale;
+    trial_readonly=true;
+    assert(!slot_maintenance_acquire(selected->name,&lease));
+    trial_readonly=false;
+    selected->owned_mask=1;
+    assert(!slot_maintenance_acquire(selected->name,&lease));
+    selected->owned_mask=0;
+    while_waiting=worker_pass;
+    assert(slot_maintenance_acquire(selected->name,&lease));
+    assert(!slot_maintenance_acquire(selected->name,&stale));
+    assert(slot_maintenance_active(&lease));
+    unsigned writes_before_boot0=reset_writes;
+    assert(!slot_maintenance_boot0(&lease,true) && reset_writes==writes_before_boot0);
+    assert((a ? slot_uart_inventory().a : slot_uart_inventory().b)==SLOT_MAINTENANCE);
+    assert(slot_maintenance_reset(&lease,true) && !levels[selected->reset_n]);
+    if (ENDPOINTS==2) {
+        endpoint_t *other=&endpoints[1];
+        assert(levels[other->reset_n]);
+        uint32_t seq=other->sequence;
+        advance(100);
+        assert(levels[other->reset_n] && other->sequence!=seq);
+    }
+    assert(slot_maintenance_reset(&lease,false));
+    slot_maintenance_release(&lease,true);
+    assert(!slot_maintenance_reset(&lease,true) && !slot_maintenance_active(&lease));
+    assert(slot_maintenance_acquire(selected->name,&stale) && stale.id!=lease.id);
+    assert(!slot_maintenance_reset(&lease,true));
     assert(slot_uart_inhibit());
+    assert(!slot_maintenance_reset(&stale,false));
+    slot_maintenance_release(&stale,true);
     assert(!levels[GPIO_NUM_3] && !levels[GPIO_NUM_14]);
     check(a ? SLOT_INHIBITED : SLOT_DISABLED, b ? SLOT_INHIBITED : SLOT_DISABLED, 0);
 #endif

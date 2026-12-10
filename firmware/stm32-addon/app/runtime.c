@@ -1,5 +1,8 @@
 #include "runtime.h"
 #include "addon_io.h"
+#ifdef HEXCAN_STM_RELEASE
+#include "identity.h"
+#endif
 
 #define HOST_LEASE_MS 300U
 #ifndef HEXCAN_TX_RULES_FILE
@@ -69,7 +72,8 @@ void addon_runtime_run(void)
         addon_io_stop();
         return;
     }
-    if (addon_io_seed(&seed)) { hexcan_slot_control_init(&reply, seed); }
+    const bool seeded = addon_io_seed(&seed);
+    if (seeded) { hexcan_slot_control_init(&reply, seed); }
     while (addon_io_service()) {
         uint32_t now = addon_io_now_ms();
         if ((live && (uint32_t)(now - last_poll) >= HOST_LEASE_MS) ||
@@ -96,6 +100,13 @@ void addon_runtime_run(void)
                 canview_wire_view_t view;
                 if (canview_uart_stream_feed(&parser, (uint8_t)byte, &view) != CANVIEW_OK ||
                     sent != size) { continue; }
+#ifdef HEXCAN_STM_RELEASE
+                if (seeded) {
+                    static uint8_t identity[HEXCAN_STM_INFO_PACKET];
+                    size_t bytes=addon_identity_reply(&view,identity);
+                    if (bytes) { out=identity; size=bytes; sent=0; continue; }
+                }
+#endif
                 if (view.header.message_type == HEXCAN_SLOT_POLL) {
                     bool fresh = view.header.sequence != reply.token;
                     size = hexcan_slot_reply(&queue, addon_io_loopback(), &view, &reply);

@@ -21,7 +21,7 @@ cmake --build "$out/native"
 ctest --test-dir "$out/native" --output-on-failure
 ```
 
-각 타깃은 `addon.elf`와 `addon.bin`을 생성한다. 현재 링커 스크립트는 벤치 전용으로 0x08000000부터 128 KiB, SRAM1의 첫 16 KiB만 사용한다. 출고 부트매니저나 서명된 OTA 레이아웃은 별도다. 실물 최초 설치 대상은 독립 벤치 Add-on이며, 송신 점퍼 JP201·JP202·JP203을 개방하고 외부 CAN을 분리한 상태에서 J202의 SWD로 ELF를 기록·검증한다. 정상 부팅 시 BOOT0 스트랩은 개방한다. [J202 및 슬롯 리셋 배선](../../docs/stm32-uart-ota-design.md)
+각 타깃은 `addon.elf`와 `addon.bin`을 생성한다. 일반 앱은 0x08000000에 링크하고 SRAM1의 첫 16 KiB를 사용한다. ROM 업데이트용 빌드는 같은 시작 주소를 사용하며 이미지 안에 릴리스 식별자를 넣는다. 실물 최초 설치 대상은 독립 벤치 Add-on이며, 송신 점퍼 JP201·JP202·JP203을 개방하고 외부 CAN을 분리한 상태에서 J202의 SWD로 ELF를 기록·검증한다. 정상 부팅 시 BOOT0 스트랩은 개방한다. [J202 및 슬롯 리셋 배선](../../docs/stm32-uart-ota-design.md)
 
 ## 두 슬롯 C6 빌드
 
@@ -70,3 +70,24 @@ CAN MODE A RO RO RO
 네이티브 CTest는 실제 코덱·STM 런타임으로 세 버스 수신, 점퍼 개방 거절, 혼합 마스크와 전체 RW, 채널별 1회 TX, ID·주기 제한, 단방향 링크 고장 후 300 ms RO 복귀를 검사한다. 별도 테스트로 중복 명령, CRC·길이 오류, 큐 포화, 콘솔 명령 형식을 확인한다. 호스트 시험은 GPIO·CAN 주변장치를 대역으로 사용한다. 실물 6채널 배선·ACK·종단·전원과 차량에서의 동작은 미검증이다.
 
 원자료는 [STM32CubeG4 v1.6.1](https://github.com/STMicroelectronics/STM32CubeG4/tree/1e6984e6cdeb9e5c01f5badbfd18e5cf4345d02f), [TCAN1044A-Q1 데이터시트](https://www.ti.com/lit/ds/symlink/tcan1044a-q1.pdf), [TJA1055 데이터시트](https://www.nxp.com/docs/en/data-sheet/TJA1055.pdf)에 있다. CANView 코덱의 기존 [라이선스](../third_party/canview/LICENSE)를 따른다.
+
+## ST ROM에 설치하는 앱
+
+HexCAN Controller에서 설치할 `addon.bin`은 STM32G473CE 일반 플래시의 `0x08000000`에서 실행한다. 릴리스 번호는 `1`부터 `2147483647`까지 지정한다. 기본값 `0`은 기존 벤치 이미지를 생성한다. 아래 예는 `STM32CubeG4` 경로를 `sdk`에 둔 상태에서 릴리스 6을 빌드한다.
+
+```sh
+cmake -S firmware/stm32-addon -B "$out/rom-release-6" -G Ninja \
+  -DSTM32_CUBE_G4="$sdk" -DHEXCAN_STM_RELEASE=6
+cmake --build "$out/rom-release-6"
+```
+
+벡터 테이블 뒤 `0x08000200`에는 32바이트 읽기 전용 식별자가 있다. 패키저는 원본 바이너리에서 릴리스를 읽고, 실제 앱도 같은 플래시 위치에서 정보를 읽어 Controller에 답한다. 다중 바이트 값의 순서는 little-endian이다.
+
+| 앱 내 오프셋 | 길이 | 값 |
+| --- | --- | --- |
+| `0x200` | 8 | ASCII `HXG4APP2` |
+| `0x208`, `0x20c` | 각 4 | 보드 `0x473`, 레이아웃 `2` |
+| `0x210`, `0x214` | 각 4 | 릴리스, 릴리스의 32비트 보수 |
+| `0x218`, `0x21c` | 각 4 | 벡터 주소 `0x08000000`, 식별자 길이 `32` |
+
+정상 앱은 USART2에서 CANView/COBS `0xf4`의 버전 2 조회에 동일 시퀀스 `0xf5`로 응답한다. 이 응답에는 STM32 UID96 레지스터의 12바이트, 보드, 레이아웃, 실행 중인 릴리스가 들어간다. 세 CAN 채널의 RO 초기화, 하드웨어 RNG 초기화와 SysTick·TIM2가 함께 전진한 정상 워치독 갱신 40회(최소 1초)를 거친 뒤 응답한다. 이 검사는 CAN 트래픽을 요구하지 않는다. 응답이 없으면 Controller는 설치 후 정상 동작 확인을 완료할 수 없다. 이미지 인증, 설치·전원 복구, ROM readback 및 인수시험은 [STM32 UART OTA 설계](../../docs/stm32-uart-ota-design.md)를 따른다.

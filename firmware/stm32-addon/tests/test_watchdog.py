@@ -13,6 +13,10 @@ MODEL = r"""
 #include <stdbool.h>
 #include <assert.h>
 #include <stdio.h>
+#include <string.h>
+#define HEXCAN_STM_RELEASE 6U
+static uint8_t healthy_feeds, uid_data[12];
+#define UID_BASE uid_data
 enum { RCC_CSR_IWDGRSTF=1, RCC_CSR_BORRSTF=2, RCC_CSR_PINRSTF=4,
        RCC_CSR_SFTRSTF=8, RCC_CSR_WWDGRSTF=16, RCC_CSR_LPWRRSTF=32,
        RCC_CSR_OBLRSTF=64, RCC_APB1RSTR1_FDCANRST=8 };
@@ -77,6 +81,16 @@ int main(void) {
     ms=20; timer.CNT=16000;
     addon_io_watchdog_progress(); assert(watchdog.KR==0xAAAA);
 
+    uint8_t uid[12]={0}; healthy_feeds=0;
+    for (unsigned k=0;k<39;k++) {
+        assert(!addon_io_healthy_uid(uid)); ms+=25; timer.CNT+=25000; addon_io_watchdog_progress();
+    }
+    for (unsigned k=0;k<100;k++) { ++ms; addon_io_watchdog_progress(); }
+    assert(healthy_feeds==39 && !addon_io_healthy_uid(uid)); /* stopped TIM2 */
+    timer.CNT+=25000; addon_io_watchdog_progress(); assert(healthy_feeds==40);
+    assert(!addon_io_healthy_uid(uid)); memset(uid_data,255,12); assert(!addon_io_healthy_uid(uid));
+    uid_data[3]=0x81; assert(addon_io_healthy_uid(uid) && !memcmp(uid,uid_data,12));
+    initialized=false; assert(!addon_io_healthy_uid(uid)); initialized=true;
     rcc.APB1RSTR1=RCC_APB1RSTR1_FDCANRST;
     pins[0].MODER=3UL<<24; pins[1].MODER=(3UL<<8)|(3UL<<12);
     pins[0].IDR=GPIO_PIN_4|GPIO_PIN_5;
@@ -92,7 +106,7 @@ int main(void) {
 class WatchdogTests(unittest.TestCase):
     def test_recovery_and_feed(self):
         source = MODEL + target_functions(("allow_boot", "addon_io_boot_watchdog",
-                                           "addon_io_watchdog_progress", "quarantine_contained")) + CASES
+                                           "addon_io_watchdog_progress", "addon_io_healthy_uid", "quarantine_contained")) + CASES
         with tempfile.TemporaryDirectory() as tmp:
             binary = Path(tmp) / ("watchdog.exe" if os.name == "nt" else "watchdog")
             subprocess.run([os.environ.get("CC", "cc"), "-std=c11", "-Wall", "-Werror", "-x", "c",

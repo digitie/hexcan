@@ -26,3 +26,8 @@ add_executable(guard_test ../../base-c6/tests/test_slot_guard.c ../../base-c6/mo
 target_include_directories(guard_test PRIVATE ../../base-c6/interface ../../base-c6/module)
 target_compile_options(guard_test PRIVATE -Wall -Wextra -Werror)
 add_test(NAME controller_reset_guard COMMAND guard_test)
+add_executable(identity_test test_identity.c ../app/identity.c ${wire}/protocol/src/canview_wire.c)
+target_include_directories(identity_test PRIVATE ../app ../interface ${slot}/include ${wire}/interface ${wire}/protocol/include)
+target_compile_definitions(identity_test PRIVATE HEXCAN_STM_RELEASE=6U)
+target_compile_options(identity_test PRIVATE -Wall -Wextra -Werror -UNDEBUG)
+add_test(NAME stm32_healthy_inventory COMMAND identity_test)

@@ -28,7 +28,7 @@ bool slot_uart_start(slot_batch_fn consume);
 /** Verify a local POLL FIFO write and an RX driver pass per selected port within 200 ms. */
 bool slot_uart_local_ready(void);
 typedef enum {
-    SLOT_DISABLED, SLOT_PROBING, SLOT_ONLINE, SLOT_NO_REPLY, SLOT_INHIBITED
+    SLOT_DISABLED, SLOT_PROBING, SLOT_ONLINE, SLOT_NO_REPLY, SLOT_INHIBITED, SLOT_MAINTENANCE
 } slot_presence_t;
 typedef struct {
     slot_presence_t a, b;

@@ -28,6 +28,15 @@ target_compile_definitions(addon.elf PRIVATE STM32G473xx USE_HAL_DRIVER HSE_VALU
 target_compile_options(addon.elf PRIVATE -mcpu=cortex-m4 -mthumb -mfloat-abi=soft -Os
     -Wall -Wextra -Werror=implicit-function-declaration -ffunction-sections -fdata-sections)
 set(script "${CMAKE_CURRENT_SOURCE_DIR}/${board}/bench.ld")
+set(HEXCAN_STM_RELEASE "0" CACHE STRING "Release for a ROM-programmable app, 0 builds the original bench image")
+if(NOT HEXCAN_STM_RELEASE MATCHES "^(0|[1-9][0-9]*)$" OR HEXCAN_STM_RELEASE GREATER 2147483647)
+    message(FATAL_ERROR "HEXCAN_STM_RELEASE must be a decimal integer in 0..2147483647")
+endif()
+if(NOT HEXCAN_STM_RELEASE STREQUAL "0")
+    target_sources(addon.elf PRIVATE app/identity.c)
+    target_compile_definitions(addon.elf PRIVATE HEXCAN_STM_RELEASE=${HEXCAN_STM_RELEASE}U)
+    target_link_options(addon.elf PRIVATE -Wl,--defsym=hexcan_release_image=1)
+endif()
 set_property(TARGET addon.elf PROPERTY LINK_DEPENDS "${script}")
 target_link_options(addon.elf PRIVATE -mcpu=cortex-m4 -mthumb -mfloat-abi=soft --specs=nosys.specs
     -T${script} -Wl,--gc-sections)

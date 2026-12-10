@@ -6,4 +6,10 @@ menu "HexCAN OTA identity"
         int "Signed release sequence"
         range 1 2147483647
         default 1
+    config HEXCAN_STM_MANIFEST_ROOT
+        string "Add-on CVOTA manifest P-256 public point (04 || X || Y in hex)"
+        default ""
+        help
+            Public verification key for the communicator/comm_stm envelope.
+            Empty disables Controller installation of Add-on firmware.
 endmenu

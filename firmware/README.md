@@ -6,6 +6,8 @@
 
 [HexCAN Controller · Display · Debug의 ESP-NOW OTA, 로그 및 J105 서비스](../docs/c6-radio-update.md)에서 세 제품의 빌드·페어링·업데이트 방법을 확인할 수 있다.
 
+[Controller 범용 기능 점검](../docs/controller-capabilities.md)과 [슬롯별 STM32 서명 업데이트](../docs/stm32-uart-ota-design.md)에서 포트별 개발 순서, 출고 준비, 유선·무선 설치 절차를 확인할 수 있다.
+
 ## Waveshare 개발 환경
 
 뷰어 앞·뒤 차축의 냉간 권장압 설정과 수신 로그에서 도너 진단 형식을 구분하는 방법은 [2W200 표시 설계](../docs/2w200-pdf-design.md)를 참조한다.

@@ -5,6 +5,10 @@
 bool addon_io_boot_watchdog(void);
 /** Call only after one complete healthy foreground iteration, including lease checks. */
 void addon_io_watchdog_progress(void);
+#ifdef HEXCAN_STM_RELEASE
+/** Read the physical 96-bit UID after healthy foreground and watchdog progress. */
+bool addon_io_healthy_uid(uint8_t uid[12]);
+#endif
 /** Park with CAN hardware inhibited until a new external reset or power cycle. */
 void addon_io_quarantine(void);
 /** Set application clocks, TX inhibits, USART2 and all three FDCAN controllers. */

@@ -24,6 +24,7 @@ def main():
             exe = root / ("inventory.exe" if os.name == "nt" else "inventory")
             subprocess.run([os.environ.get("CC", "cc"), "-std=c11", "-Wall", "-Wextra",
                             "-Werror", "-Wno-unused-parameter", "-DCONFIG_HEXCAN_SLOT_" + profile,
+                            "-DCONFIG_HEXCAN_SLOT_A_BOOT0_GPIO=3", "-DCONFIG_HEXCAN_SLOT_B_BOOT0_GPIO=14",
                             "-DCONFIG_ESP_CONSOLE_USB_SERIAL_JTAG", "-DCONFIG_ESP_CONSOLE_SECONDARY_NONE",
                             *["-I" + str(path) for path in include], str(tests / "test_inventory.c"),
                             str(slot / "slot.c"), str(common / "protocol/src/canview_wire.c"),
@@ -33,6 +34,16 @@ def main():
                 for fault in ("short-write", "read-error", "late-error", "stalled"):
                     subprocess.run([str(exe), fault], check=True)
             print(profile, "OK", flush=True)
+        module = tests.parent / "module"
+        include = [tests.parent / "interface", module, firmware / "components/hexcan_ota/include",
+                   slot / "include", common / "interface", common / "protocol/include"]
+        exe = root / ("stm-update.exe" if os.name == "nt" else "stm-update")
+        subprocess.run([os.environ.get("CC", "cc"), "-std=c11", "-Wall", "-Wextra", "-Werror",
+                        *["-I" + str(path) for path in include], str(tests / "test_stm_rom.c"),
+                        str(module / "stm_rom.c"), str(module / "stm_program.c"),
+                        str(common / "protocol/src/canview_wire.c"),
+                        "-o", str(exe)], check=True)
+        subprocess.run([str(exe)], check=True)
 
 
 if __name__ == "__main__":

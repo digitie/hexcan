@@ -318,6 +318,19 @@ bool addon_io_boot_watchdog(void)
     return false;
 }
 
+#ifdef HEXCAN_STM_RELEASE
+/* 40 real feeds, each gated by SysTick and TIM2, take at least one second. */
+static uint8_t healthy_feeds;
+bool addon_io_healthy_uid(uint8_t uid[12])
+{
+    if (!uid || healthy_feeds<40 || !initialized || !watchdog_started) { return false; }
+    memcpy(uid,(const void *)UID_BASE,12);
+    uint8_t any=0, all=UINT8_MAX;
+    for (size_t i=0;i<12;++i) { any|=uid[i]; all&=uid[i]; }
+    return any!=0 && all!=UINT8_MAX;
+}
+#endif
+
 void addon_io_watchdog_progress(void)
 {
     uint32_t ms = HAL_GetTick(), us = TIM2->CNT;
@@ -326,6 +339,9 @@ void addon_io_watchdog_progress(void)
         last_feed_ms = ms;
         last_feed_us = us;
         IWDG->KR = 0xAAAAU;
+#ifdef HEXCAN_STM_RELEASE
+        if (healthy_feeds<40) { ++healthy_feeds; }
+#endif
     }
 }
 

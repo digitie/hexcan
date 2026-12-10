@@ -1,6 +1,25 @@
 #ifndef HEXCAN_OTA_H
 #define HEXCAN_OTA_H
 #include <stdbool.h>
+#include <stddef.h>
+#include <stdint.h>
+
+typedef int (*hexcan_stm_reader_t)(void *context, uint32_t offset, uint8_t *data, size_t size);
+typedef struct {
+    char slot;
+    uint8_t uid[12], sha256[32];
+    uint32_t length;
+    uint64_t sequence;
+    bool restore_confirmed; /* Explicit repair of the exact device-specific confirmed file. */
+    hexcan_stm_reader_t read;
+    void *context;
+} hexcan_stm_install_t;
+/** Register before starting Controller transports. Callback returns true only after app confirmation. */
+void hexcan_ota_set_stm_installer(bool (*install)(const hexcan_stm_install_t *));
+/** Revalidate the latest committed package and apply it only to the named socket and physical UID. */
+bool hexcan_ota_resume_stm(char slot, const uint8_t uid[12]);
+/** Reapply the last confirmed image retained for this physical device. */
+bool hexcan_ota_restore_stm(char slot, const uint8_t uid[12]);
 
 /* Call before radio startup. True means the service owns the radio until reset. */
 bool hexcan_ota_boot(void);

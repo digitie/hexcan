@@ -15,4 +15,16 @@ config HEXCAN_SLOT_DUAL
         J104 USB Serial/JTAG must be the primary console, with no secondary
         console. Runtime J105 UART0 console and wired OTA move to J104.
 endchoice
+config HEXCAN_SLOT_A_BOOT0_GPIO
+    int "Reviewed slot A BOOT0 GPIO (-1 disables ROM programming)"
+    range -1 23
+    default -1
+    help
+        Requires a matching released BSP pin assignment and a physical pull-down.
+config HEXCAN_SLOT_B_BOOT0_GPIO
+    int "Reviewed slot B BOOT0 GPIO (-1 disables ROM programming)"
+    range -1 23
+    default -1
+    help
+        Requires a matching independent BSP pin assignment and a physical pull-down.
 endmenu

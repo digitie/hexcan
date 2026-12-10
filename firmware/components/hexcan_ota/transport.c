@@ -95,20 +95,22 @@ static void receive_worker(void *temporary)
         hx_session_t session = {p.h.source, nonce()};
         uint32_t length = p.h.count;
         hexcan_diag_info("ota", "signed update offered (%" PRIu32 " bytes)", length);
-        bool ok = hexcan_ota_install(length, radio_read, &session);
-        hexcan_diag_info("ota", "update %s", ok ? "staged" : "rejected");
+        bool stm_allowed = !temporary && pair_radio_local_role() == PAIR_ROLE_CONTROLLER;
+        hexcan_update_result_t result = hexcan_ota_receive(length, radio_read, &session, stm_allowed);
+        hexcan_diag_info("ota", "update %s", result == HEXCAN_UPDATE_STM_APPLIED ? "Add-on confirmed" :
+                         result == HEXCAN_UPDATE_C6_STAGED ? "C6 staged" : "rejected");
         idle_limit = esp_timer_get_time() + 600000000;
         int64_t deadline = esp_timer_get_time() + 3000000, retry = 0;
         while (esp_timer_get_time() < deadline) {
             int64_t now = esp_timer_get_time();
             if (now >= retry) {
-                (void)send_packet(session, HX_RESULT, length, ok, NULL);
+                (void)send_packet(session, HX_RESULT, length, (uint32_t)result, NULL);
                 retry = now + HX_RETRY_US;
             }
             if (receive_packet(&p) && p.h.kind == HX_CLOSE && p.h.source == session.source &&
                 p.h.challenge == session.challenge) { break; }
         }
-        if (ok) { esp_restart(); }
+        if (result == HEXCAN_UPDATE_C6_STAGED) { esp_restart(); }
     }
 }
 
@@ -213,7 +215,8 @@ static const char *relay(uint32_t length)
         if (p.h.kind == HX_RESULT && p.h.offset == length) {
             session.challenge = p.h.challenge;
             (void)send_packet(session, HX_CLOSE, length, 0, NULL);
-            return p.h.count == 1 ? "STAGED" : "FAILED";
+            if (p.h.count == HEXCAN_UPDATE_STM_APPLIED) { return "APPLIED"; }
+            return p.h.count == HEXCAN_UPDATE_C6_STAGED ? "STAGED" : "FAILED";
         }
         if (p.h.kind != HX_READ || !p.h.count || p.h.count > HX_DATA || p.h.offset >= length ||
             p.h.count > length - p.h.offset) { continue; }
@@ -229,12 +232,14 @@ static const char *relay(uint32_t length)
             cached_count = p.h.count;
         }
         (void)send_packet(session, HX_DATA_REPLY, cached_offset, cached_count, cache);
-        deadline = esp_timer_get_time() + HX_IDLE_US;
+        /* The final read can be followed by STM ROM identification and programming,
+         * full readback and healthy application inventory. */
+        deadline = esp_timer_get_time() + (cached_offset + cached_count == length ? 180000000 : HX_IDLE_US);
     }
     return "UNKNOWN";
 }
 
-static bool serve_file(bool wireless)
+static bool serve_file(bool wireless, bool live)
 {
     char line[16], *end = NULL;
     printf("HXREADY %s\n", wireless ? "TX" : "WIRE");
@@ -244,7 +249,11 @@ static bool serve_file(bool wireless)
     ok = ok && end != line && *end == '\0' && size > 0 && size <= HX_MAX_FILE;
     const char *result = "FAILED";
     if (ok && wireless) { result = relay(size); }
-    if (ok && !wireless && hexcan_ota_install(size, serial_read, NULL)) { result = "STAGED"; }
+    if (ok && !wireless) {
+        hexcan_update_result_t installed = hexcan_ota_receive(size, serial_read, NULL, live);
+        if (installed == HEXCAN_UPDATE_C6_STAGED) { result = "STAGED"; }
+        if (installed == HEXCAN_UPDATE_STM_APPLIED) { result = "APPLIED"; }
+    }
     printf("HXRESULT %s\n", result);
     fflush(stdout);
     return !strcmp(result, "STAGED");
@@ -276,7 +285,7 @@ static void wired_console(void *unused)
         if (count && !discard) {
             command[count] = '\0';
             if (!strcmp(command, "OTAWIRE")) {
-                if (hexcan_ota_trust_ready() && serve_file(false)) {
+                if (hexcan_ota_trust_ready() && serve_file(false, true)) {
                     vTaskDelay(pdMS_TO_TICKS(250));
                     esp_restart();
                 }
@@ -319,7 +328,7 @@ static void debug_console(void *unused)
         if (!strcmp(command, "OTATX controller")) { target = PAIR_ROLE_CONTROLLER; }
         else if (!strcmp(command, "OTATX display")) { target = PAIR_ROLE_DISPLAY; }
         else { continue; }
-        if (pair_radio_select_update(target)) { (void)serve_file(true); }
+        if (pair_radio_select_update(target)) { (void)serve_file(true, true); }
         else { printf("HXRESULT NO_TARGET\n"); }
     }
 }
@@ -334,7 +343,7 @@ bool hexcan_ota_debug_start(void)
 static void host_service(void *arg)
 {
     hexcan_watchdog_subscribe();
-    (void)serve_file(arg != NULL);
+    (void)serve_file(arg != NULL, false);
     vTaskDelay(pdMS_TO_TICKS(250));
     esp_restart();
 }

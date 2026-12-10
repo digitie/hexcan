@@ -30,3 +30,12 @@ set(viewer_module "../../tpms-viewer/module")
 add_executable(test_placard "../../tpms-viewer/tests/tpms_test.c" "${viewer_module}/tpms.c")
 target_include_directories(test_placard PRIVATE "${viewer_module}")
 add_test(NAME viewer-placard-hysteresis COMMAND test_placard)
+
+add_executable(test_stm_stage stm_stage/test_stage.c ../../components/hexcan_ota/stm_stage.c)
+target_include_directories(test_stm_stage PRIVATE stm_stage ../../components/hexcan_ota
+    ../../components/hexcan_ota/include ../../components/hexcan_stm_image/include)
+add_test(NAME controller-stm-stage-power-loss COMMAND test_stm_stage)
+
+add_executable(test_stm_floor stm_stage/test_floor.c ../../components/hexcan_ota/stm_floor.c)
+target_include_directories(test_stm_floor PRIVATE stm_stage ../../components/hexcan_ota)
+add_test(NAME controller-stm-floor-by-uid COMMAND test_stm_floor)

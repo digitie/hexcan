@@ -7,7 +7,7 @@ import unittest
 from unittest.mock import patch
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "tools"))
-from c6_ota_serial import transfer
+from c6_ota_serial import deployment_header, transfer
 
 
 class Link:
@@ -29,6 +29,31 @@ class Link:
 
 
 class UpdateTests(unittest.TestCase):
+    def test_uid_envelope_crossing_reads_and_final_confirmation(self):
+        uid = "1032547698badcfe01234567"
+        envelope = b"HXSTM001B\0\0\0" + bytes.fromhex(uid) + b"test"
+        link = Link(b"HXREADY TX", b"HXREAD 0 23", b"HXREAD 20 6", b"HXREAD 26 2",
+                    (110, b""), (140, b"HXRESULT APPLIED"))
+        with patch("c6_ota_serial.time.monotonic", side_effect=lambda: link.now):
+            transfer(link, io.BytesIO(b"test"), 4, target="controller", live=True, slot="B", uid=uid)
+        self.assertEqual(link.written, [b"OTATX controller\n", b"28\n",
+                         *(b.hex().encode()+b"\n" for b in (envelope[:23], envelope[20:26], envelope[26:]))])
+
+    def test_stm_selection_validates_destination_and_result(self):
+        uid = "120000000000000000000001"
+        for args in (("A", None, True, None, True), (None, uid, True, None, True),
+                     ("B", uid, False, "display", True), ("A", uid, True, None, False),
+                     ("A", "00"*12, True, None, True), ("A", " f"*12, True, None, True)):
+            with self.subTest(args=args), self.assertRaises(ValueError):
+                deployment_header(*args)
+        for reply in (b"HXRESULT STAGED", b"HXRESULT APPLIED"):
+            with self.subTest(reply=reply), self.assertRaises(RuntimeError):
+                transfer(Link(b"HXREADY WIRE", reply), io.BytesIO(b"x"), 1, wired=True, live=True,
+                         slot="A", uid=uid)
+        with self.assertRaises(RuntimeError):
+            transfer(Link(b"HXREADY TX", b"HXREAD 0 1", b"HXRESULT APPLIED"),
+                     io.BytesIO(b"x"), 1, target="controller", live=True)
+
     def test_live_target_and_duplicate_read(self):
         link = Link(b"HXREADY TX", b"HXREAD 0 2", b"HXREAD 0 2", b"HXREAD 2 1", b"HXRESULT STAGED")
         transfer(link, io.BytesIO(b"abc"), 3, target="display", live=True)

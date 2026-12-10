@@ -1,7 +1,11 @@
 #include "slot_uart.h"
+#include "slot_maintenance.h"
 #include "slot_recovery.h"
 #include "sdkconfig.h"
 #include "driver/gpio.h"
+#include "slot_boot_pins.h"
+
+bool slot_maintenance_has_boot0(char slot) { return slot_boot_gpio(slot)>=0; }
 
 bool slot_uart_hold_at_boot(void)
 {
@@ -11,6 +15,11 @@ bool slot_uart_hold_at_boot(void)
     for (size_t i = 0; i < sizeof(reset_pins) / sizeof(reset_pins[0]); i++) {
         if (gpio_set_level(reset_pins[i], 0) != ESP_OK ||
             gpio_set_direction(reset_pins[i], GPIO_MODE_OUTPUT) != ESP_OK) { ok = false; }
+    }
+    for (char slot='A';slot<='B';++slot) {
+        int pin=slot_boot_gpio(slot);
+        if (pin>=0 && (gpio_set_level(pin,0)!=ESP_OK ||
+                       gpio_set_direction(pin,GPIO_MODE_OUTPUT)!=ESP_OK)) { ok=false; }
     }
     return ok;
 }
@@ -49,6 +58,8 @@ typedef struct {
     int64_t last_reply;
     bool seen;
     bool claimed;
+    bool borrowed, parked, quarantine;
+    uint32_t borrow_id;
     uint8_t owned_mask;
     slot_uart_status_t status;
     hexcan_slot_command_t command;
@@ -84,7 +95,8 @@ slot_inventory_t slot_uart_inventory(void)
     for (size_t i = 0; i < ENDPOINTS; ++i) {
         endpoint_t *ep = &endpoints[i];
         slot_presence_t presence = SLOT_PROBING;
-        if (inhibited) { presence = SLOT_INHIBITED; }
+        if (inhibited || (ep->quarantine && !ep->borrowed)) { presence = SLOT_INHIBITED; }
+        else if (ep->borrowed) { presence = SLOT_MAINTENANCE; }
         else if (polling_started && now - ep->last_reply >= PRESENCE_TIMEOUT_US) { presence = SLOT_NO_REPLY; }
         else if (ep->seen) { presence = SLOT_ONLINE; ++result.count; }
         if (ep->name == 'A') { result.a = presence; }
@@ -100,6 +112,94 @@ static endpoint_t *find_slot(char slot)
         if (endpoints[i].name == slot) { return &endpoints[i]; }
     }
     return NULL;
+}
+
+bool slot_maintenance_acquire(char slot, slot_maintenance_t *out)
+{
+    endpoint_t *ep = find_slot(slot);
+    if (!ep || !out || slot_recovery_trial_readonly()) { return false; }
+    portENTER_CRITICAL(&lock);
+    bool available = polling_started && !inhibited && !ep->borrowed && !ep->claimed && !ep->owned_mask;
+    if (available) {
+        ep->borrowed = true;
+        ep->parked = false;
+        if (!++ep->borrow_id) { ++ep->borrow_id; }
+        *out = (slot_maintenance_t){slot, ep->port, ep->borrow_id, ep->quarantine};
+    }
+    portEXIT_CRITICAL(&lock);
+    if (!available) { return false; }
+    int64_t deadline = esp_timer_get_time() + REQUEST_US;
+    for (;;) {
+        portENTER_CRITICAL(&lock);
+        bool parked = ep->parked && !inhibited;
+        bool failed = inhibited || esp_timer_get_time() >= deadline;
+        if (!parked && failed) { ep->borrowed = false; }
+        portEXIT_CRITICAL(&lock);
+        if (parked || failed) { return parked; }
+        vTaskDelay(1);
+    }
+}
+
+bool slot_maintenance_active(const slot_maintenance_t *lease)
+{
+    endpoint_t *ep = lease ? find_slot(lease->slot) : NULL;
+    if (!ep) { return false; }
+    portENTER_CRITICAL(&lock);
+    bool active = !inhibited && ep->borrowed && ep->parked && ep->borrow_id == lease->id;
+    portEXIT_CRITICAL(&lock);
+    return active;
+}
+
+bool slot_maintenance_reset(const slot_maintenance_t *lease, bool asserted)
+{
+    endpoint_t *ep = lease ? find_slot(lease->slot) : NULL;
+    if (!ep) { return false; }
+    portENTER_CRITICAL(&lock);
+    bool active = !inhibited && ep->borrowed && ep->parked && ep->borrow_id == lease->id;
+    bool ok = active && gpio_set_level(ep->reset_n, asserted ? 0 : 1) == ESP_OK;
+    portEXIT_CRITICAL(&lock);
+    return ok;
+}
+
+bool slot_maintenance_boot0(const slot_maintenance_t *lease, bool high)
+{
+    endpoint_t *ep=lease ? find_slot(lease->slot) : NULL;
+    int pin=ep ? slot_boot_gpio(lease->slot) : -1;
+    if (pin<0) { return false; }
+    portENTER_CRITICAL(&lock);
+    bool ok=!inhibited && ep->borrowed && ep->parked && ep->borrow_id==lease->id &&
+            gpio_set_level(pin,high ? 1 : 0)==ESP_OK;
+    portEXIT_CRITICAL(&lock);
+    return ok;
+}
+
+void slot_maintenance_quarantine(const slot_maintenance_t *lease, bool hold)
+{
+    endpoint_t *ep=lease ? find_slot(lease->slot) : NULL;
+    if (!ep) { return; }
+    portENTER_CRITICAL(&lock);
+    if (ep->borrowed && ep->parked && ep->borrow_id==lease->id) { ep->quarantine=hold; }
+    portEXIT_CRITICAL(&lock);
+}
+
+void slot_maintenance_release(const slot_maintenance_t *lease, bool target_restarted)
+{
+    endpoint_t *ep = lease ? find_slot(lease->slot) : NULL;
+    if (!ep) { return; }
+    portENTER_CRITICAL(&lock);
+    if (ep->borrowed && ep->parked && ep->borrow_id == lease->id) {
+        (void)canview_uart_stream_reset(&ep->parser);
+        ep->waiting = IDLE;
+        ep->snapshot_seq = 0;
+        ep->next_poll = 0;
+        if (target_restarted) {
+            ep->seen = false; ep->status.online = false; ep->status.mask_known = false;
+            ep->owned_mask = 0;
+            ep->last_reply = esp_timer_get_time();
+        }
+        ep->borrowed = ep->parked = false;
+    }
+    portEXIT_CRITICAL(&lock);
 }
 
 /* Called under lock. A stale or unconfirmed mask is never presented as actual state. */
@@ -154,7 +254,8 @@ void slot_uart_control(char slot, const slot_uart_request_t *request, slot_uart_
     }
     portENTER_CRITICAL(&lock);
     int64_t now = esp_timer_get_time();
-    if (inhibited) { out->state = SLOT_UART_INHIBITED; }
+    if (inhibited || ep->quarantine) { out->state = SLOT_UART_INHIBITED; }
+    else if (ep->borrowed) { out->state = SLOT_UART_BUSY; }
     else if (!ep->status.online || now - ep->last_reply >= REQUEST_US) { out->state = SLOT_UART_OFFLINE; }
     else if (ep->claimed) { out->state = SLOT_UART_BUSY; }
     else if (cmd.op == HEXCAN_SLOT_TX && !(ep->owned_mask & (1U << cmd.tx.bus_id))) {
@@ -306,6 +407,12 @@ static void on_result(endpoint_t *ep, const canview_wire_view_t *view)
 
 static void service_slot(endpoint_t *ep)
 {
+    portENTER_CRITICAL(&lock);
+    bool park = ep->borrowed;
+    if (park) { ep->parked = true; }
+    park = park || ep->quarantine;
+    portEXIT_CRITICAL(&lock);
+    if (park) { return; }
     int64_t now = esp_timer_get_time();
     portENTER_CRITICAL(&lock);
     bool stale = ep->status.online && now - ep->last_reply >= REQUEST_US;
@@ -433,6 +540,12 @@ fail:
     return false;
 }
 #else
+bool slot_maintenance_acquire(char slot, slot_maintenance_t *out) { (void)slot; (void)out; return false; }
+bool slot_maintenance_active(const slot_maintenance_t *lease) { (void)lease; return false; }
+bool slot_maintenance_boot0(const slot_maintenance_t *lease, bool high) { (void)lease; (void)high; return false; }
+void slot_maintenance_quarantine(const slot_maintenance_t *lease, bool hold) { (void)lease; (void)hold; }
+bool slot_maintenance_reset(const slot_maintenance_t *lease, bool asserted) { (void)lease; (void)asserted; return false; }
+void slot_maintenance_release(const slot_maintenance_t *lease, bool restarted) { (void)lease; (void)restarted; }
 slot_inventory_t slot_uart_inventory(void) { return (slot_inventory_t){0}; }
 bool slot_uart_start(slot_batch_fn consume) { (void)consume; return true; }
 bool slot_uart_local_ready(void) { return true; }
@@ -458,6 +571,7 @@ const char *slot_presence_name(slot_presence_t state)
     case SLOT_ONLINE: return "ONLINE";
     case SLOT_NO_REPLY: return "NO_REPLY";
     case SLOT_INHIBITED: return "INHIBITED";
+    case SLOT_MAINTENANCE: return "MAINTENANCE";
     }
     return "UNKNOWN";
 }

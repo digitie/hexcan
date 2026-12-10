@@ -12,6 +12,9 @@
 #include "freertos/task.h"
 #include "nvs_flash.h"
 #include "sdkconfig.h"
+#if HEXCAN_HAS_STM_INSTALLER
+#include "stm_stage.h"
+#endif
 #include <stdlib.h>
 #include <stdatomic.h>
 #include <string.h>
@@ -202,16 +205,66 @@ static bool install_locked(uint32_t length, hexcan_ota_reader_t reader, void *ct
     return ok && esp_ota_set_boot_partition(target) == ESP_OK;
 }
 
-bool hexcan_ota_install(uint32_t length, hexcan_ota_reader_t reader, void *ctx)
+static atomic_flag update_busy = ATOMIC_FLAG_INIT;
+
+static bool confirmed_app(void)
 {
-    static atomic_flag busy = ATOMIC_FLAG_INIT;
-    if (atomic_flag_test_and_set(&busy)) { return false; }
     const esp_partition_t *running = esp_ota_get_running_partition();
     esp_ota_img_states_t state = ESP_OTA_IMG_UNDEFINED;
-    bool confirmed = running != NULL &&
-                     (running->subtype == ESP_PARTITION_SUBTYPE_APP_FACTORY ||
-                      (esp_ota_get_state_partition(running, &state) == ESP_OK && state == ESP_OTA_IMG_VALID));
-    bool ok = confirmed && install_locked(length, reader, ctx);
-    atomic_flag_clear(&busy);
+    return running && running == esp_ota_get_boot_partition() &&
+           (running->subtype == ESP_PARTITION_SUBTYPE_APP_FACTORY ||
+            (esp_ota_get_state_partition(running, &state) == ESP_OK && state == ESP_OTA_IMG_VALID));
+}
+
+#if HEXCAN_HAS_STM_INSTALLER
+/* Wired and radio maintenance readers are offset-addressable. Normal C6
+ * installation requests its prefix again from offset zero after this probe.
+ * HTTP is a sequential stream and always uses the C6-only path. */
+static hexcan_update_result_t receive_package(uint32_t length, hexcan_ota_reader_t reader, void *ctx, bool allow_stm)
+{
+    uint8_t magic[8];
+    if (length <= sizeof(magic) || !hexcan_ota_trust_ready()) { return HEXCAN_UPDATE_FAILED; }
+    for (size_t used = 0; allow_stm && used < sizeof(magic);) {
+        int got = reader(ctx, used, magic + used, sizeof(magic) - used);
+        if (got <= 0 || (size_t)got > sizeof(magic) - used) { return HEXCAN_UPDATE_FAILED; }
+        used += (size_t)got;
+    }
+    if (allow_stm && !memcmp(magic, "HXSTM001", sizeof(magic))) {
+        return hexcan_stm_receive_stage(length, reader, ctx) ? HEXCAN_UPDATE_STM_APPLIED : HEXCAN_UPDATE_FAILED;
+    }
+    return install_locked(length, reader, ctx) ? HEXCAN_UPDATE_C6_STAGED : HEXCAN_UPDATE_FAILED;
+}
+#endif
+
+hexcan_update_result_t hexcan_ota_receive(uint32_t length, hexcan_ota_reader_t reader, void *ctx, bool allow_stm)
+{
+    if (!reader || atomic_flag_test_and_set(&update_busy)) { return HEXCAN_UPDATE_FAILED; }
+    hexcan_update_result_t result = HEXCAN_UPDATE_FAILED;
+    if (confirmed_app()) {
+#if HEXCAN_HAS_STM_INSTALLER
+        result = receive_package(length, reader, ctx, allow_stm);
+#else
+        (void)allow_stm;
+        if (install_locked(length, reader, ctx)) { result = HEXCAN_UPDATE_C6_STAGED; }
+#endif
+    }
+    atomic_flag_clear(&update_busy);
+    return result;
+}
+
+bool hexcan_ota_install(uint32_t length, hexcan_ota_reader_t reader, void *ctx)
+{
+    return hexcan_ota_receive(length, reader, ctx, false) == HEXCAN_UPDATE_C6_STAGED;
+}
+
+#if HEXCAN_HAS_STM_INSTALLER
+static bool reuse_stm(char slot, const uint8_t uid[12], bool restore)
+{
+    if (atomic_flag_test_and_set(&update_busy)) { return false; }
+    bool ok = confirmed_app() && hexcan_ota_trust_ready() && hexcan_stm_resume_stage(slot, uid, restore);
+    atomic_flag_clear(&update_busy);
     return ok;
 }
+bool hexcan_ota_resume_stm(char slot, const uint8_t uid[12]) { return reuse_stm(slot, uid, false); }
+bool hexcan_ota_restore_stm(char slot, const uint8_t uid[12]) { return reuse_stm(slot, uid, true); }
+#endif
