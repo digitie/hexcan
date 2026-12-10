@@ -1,10 +1,20 @@
 #pragma once
 #include "hexcan_slot.h"
 
-/** Set the application clocks, TX inhibits, USART2 and HS1 FDCAN. */
+/** Set application clocks, TX inhibits, USART2 and all three FDCAN controllers. */
 bool addon_io_start(void);
-/** Called on fatal errors. Leaves HS1 in standby. */
+/** Called on fatal errors. Disconnects all CAN transmitters. */
 void addon_io_stop(void);
+/** Set the three-bit RW mask. Failure must remove TX permission for all channels. */
+bool addon_io_set_modes(uint8_t mask);
+/** Report active feedback-checked RW channels (logical channels in loopback). */
+uint8_t addon_io_modes(void);
+/** Submit one authorized classic data frame, without automatic retransmission. */
+bool addon_io_send(const canview_wire_can_record_t *record);
+/** Monotonic milliseconds, wraps at UINT32_MAX. */
+uint32_t addon_io_now_ms(void);
+/** Obtain a nonzero, random per-boot seed for control token freshness. */
+bool addon_io_seed(uint32_t *seed);
 /** Nonblocking, one CAN FIFO element and at most one counted HW loss event. */
 void addon_io_capture(hexcan_slot_queue_t *queue);
 /** Return one byte or -1 when idle, -2 when stream continuity was lost. */

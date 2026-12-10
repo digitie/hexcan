@@ -2,7 +2,7 @@
 
 ## 다음 작업
 
-STM32G473 Add-on 실물 입고 시 [HS1 및 슬롯 UART 인수 순서](../firmware/stm32-addon/README.md)를 따른다. 내부 루프백, 알려진 500 kbit/s 송신기의 수동 수신, RTS/CTS 정지·복구, 두 슬롯 교차 확인 순으로 진행한다. HS2·FT, 도너 측 외부 송신 정책, 차량 DBC 연동은 [CAN·UART 설계](stm32-can-uart.md)에서 추적한다.
+STM32G473 Add-on 입고 시 [여섯 CAN 채널의 실물 인수 절차](../firmware/stm32-addon/README.md)를 따른다. 기본 점퍼 OPEN에서 무송신과 RW 거절을 확인한 후, 격리 벤치에서 슬롯별·채널별 RW와 ACK, 두 슬롯 동시 부하·손실 및 전원 복귀를 확인한다. 도너용 메시지 규칙과 차량 DBC 연동은 별도 작업이다. [CAN·UART 설계](stm32-can-uart.md)
 
 HexCAN Debug는 순정 Seeed Studio XIAO ESP32C6를 사용한다. XIAO·Controller·Waveshare Display 실물이 모이면 세 보드를 등록하고, Debug 연결·분리와 대상별 OTA 중 양쪽 로그 및 TPMS 갱신 간격을 측정한다. Controller 실물에서는 J105 유선 업데이트도 확인한다. [무선 인수 조건](c6-radio-topology.md) · [펌웨어 설치·시험 기록](c6-radio-update.md)
 

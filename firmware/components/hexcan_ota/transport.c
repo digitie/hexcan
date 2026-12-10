@@ -110,6 +110,7 @@ static void receive_worker(void *temporary)
 }
 
 static void wired_console(void *unused);
+static void (*local_command)(const char *);
 
 bool hexcan_ota_display_start(void)
 {
@@ -120,8 +121,16 @@ bool hexcan_ota_display_start(void)
 
 bool hexcan_ota_receiver_start(void)
 {
-    if (!hexcan_ota_trust_ready()) { return false; }
+    return hexcan_ota_receiver_start_with_console(NULL);
+}
+
+bool hexcan_ota_receiver_start_with_console(void (*command)(const char *))
+{
+    bool trusted = hexcan_ota_trust_ready();
+    if (!trusted && !command) { return false; }
+    local_command = command;
     if (xTaskCreate(wired_console, "ota-uart", 16384, NULL, 4, NULL) != pdPASS) { return false; }
+    if (!trusted) { return false; }
     esp_err_t init = nvs_flash_init_partition("paircfg");
     if (init != ESP_OK) {
         printf("HXERROR paircfg %s (wired service available)\n", esp_err_to_name(init));
@@ -240,14 +249,35 @@ static bool serve_file(bool wireless)
 static void wired_console(void *unused)
 {
     (void)unused;
-    char command[24];
+    char command[80];
+    size_t count = 0;
+    bool discard = false;
+    int64_t expires = 0;
     puts("HXLIVE WIRE");
     fflush(stdout);
     for (;;) {
-        if (read_line(command, sizeof(command)) && !strcmp(command, "OTAWIRE") && serve_file(false)) {
-            vTaskDelay(pdMS_TO_TICKS(250));
-            esp_restart();
+        char c;
+        if (count && esp_timer_get_time() >= expires) { discard = true; }
+        if (read(STDIN_FILENO, &c, 1) != 1) { vTaskDelay(1); continue; }
+        if (c != '\n' && c != '\r') {
+            if (c < ' ' || c > '~' || count >= sizeof(command) - 1) { discard = true; }
+            if (!discard) {
+                if (!count) { expires = esp_timer_get_time() + HX_IDLE_US; }
+                command[count++] = c;
+            }
+            continue;
         }
+        if (count && !discard) {
+            command[count] = '\0';
+            if (!strcmp(command, "OTAWIRE")) {
+                if (hexcan_ota_trust_ready() && serve_file(false)) {
+                    vTaskDelay(pdMS_TO_TICKS(250));
+                    esp_restart();
+                }
+            } else if (local_command) { local_command(command); }
+        }
+        count = 0;
+        discard = false;
     }
 }
 

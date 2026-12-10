@@ -10,6 +10,10 @@ bool hexcan_ota_boot_with_radio(bool radio_available);
 void hexcan_ota_health(bool passed);
 /** Start Base maintenance. An uncommissioned Base supports wired updates only. */
 bool hexcan_ota_receiver_start(void);
+/** Base startup only. Hand complete local non-OTA lines to the application on the console task. */
+bool hexcan_ota_receiver_start_with_console(void (*command)(const char *));
+/** Base startup only. Called after manifest validation, before the first flash write. */
+void hexcan_ota_set_stage_hook(bool (*inhibit)(void));
 /** Add OTA reception and remote diagnostics to an already running radio. */
 bool hexcan_ota_display_start(void);
 /** Start the dedicated serial debug console and the two-source log receiver. */

@@ -1,6 +1,6 @@
 menu "HexCAN Controller Add-on"
 choice HEXCAN_SLOT_SELECT
-    prompt "Runtime UART1 slot"
+    prompt "Runtime Add-on slots"
     default HEXCAN_SLOT_OFF
 config HEXCAN_SLOT_OFF
     bool "Service only (both Add-ons held in reset)"
@@ -8,5 +8,11 @@ config HEXCAN_SLOT_A
     bool "Slot A"
 config HEXCAN_SLOT_B
     bool "Slot B"
+config HEXCAN_SLOT_DUAL
+    bool "Slots A + B (UART1 A, UART0 B)"
+    depends on ESP_CONSOLE_USB_SERIAL_JTAG && ESP_CONSOLE_SECONDARY_NONE
+    help
+        J104 USB Serial/JTAG must be the primary console, with no secondary
+        console. Runtime J105 UART0 console and wired OTA move to J104.
 endchoice
 endmenu

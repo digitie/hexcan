@@ -1,4 +1,5 @@
 #include "profile.h"
+#include "hexcan_ota.h"
 #include "body.h"
 #include "native_metadata.h"
 #include "ota_crypto.h"
@@ -15,6 +16,12 @@
 #include <string.h>
 
 #define CHUNK_BYTES 2048U
+static bool (*stage_hook)(void);
+
+void hexcan_ota_set_stage_hook(bool (*inhibit)(void))
+{
+    stage_hook = inhibit;
+}
 static const canview_ota_identity_t identity = {
     .role = CANVIEW_OTA_ROLE_CONTROLLER, .board_revision = HEXCAN_BOARD,
     .layout_id = HEXCAN_LAYOUT, .security_epoch = 1, .key_id = 1
@@ -114,6 +121,7 @@ static bool stage_image(upload_t *u, const esp_partition_t *target, uint32_t len
     if (manifest->image_count != 1 || manifest->total_size != length ||
         image->length > target->size || image->release_sequence <= floor.records[0].minimum_sequence ||
         image->offset >= length || image->length != length - image->offset) { return false; }
+    if (stage_hook && !stage_hook()) { return false; }
     if (esp_ota_begin(target, OTA_WITH_SEQUENTIAL_WRITES, &u->writer) != ESP_OK) { return false; }
     uint32_t offset = u->prefix.received;
     while (offset < length) {

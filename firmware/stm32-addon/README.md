@@ -1,6 +1,6 @@
 # HexCAN STM32G473 Add-on 벤치 펌웨어
 
-동일한 Add-on A/B에 쓰는 STM32G473CEU6 독립 실행 이미지다. 기본 빌드는 HS1에서 Classic CAN을 수신해 Controller UART1의 요청에 응답한다. 내부 루프백 빌드는 100 ms마다 고정된 4바이트 시험 프레임을 FDCAN1 TX FIFO에 넣고 RX FIFO에서 회수한다. 두 빌드 모두 PA12는 아날로그 입력이고 TX 허용 래치를 클럭하지 않는다. [통신 계약과 회로](../../docs/stm32-can-uart.md)
+슬롯 A/B 공통 STM32G473CEU6 이미지다. 일반 빌드는 J203의 HS1·HS2·FT 세 버스를 RO로 시작한다. C6가 요청한 RW 채널만 점퍼·감독·피드백 확인을 거쳐 활성화한다. 내부 루프백 빌드에서는 같은 명령이 논리 모드와 FDCAN FIFO를 구동하며 세 PHY는 대기, TX 핀은 분리 상태를 유지한다. [회로 및 통신 계약](../../docs/stm32-can-uart.md)
 
 ## 빌드
 
@@ -12,8 +12,8 @@ git clone --depth 1 --branch v1.6.1 https://github.com/STMicroelectronics/STM32C
 git -C "$sdk" submodule update --init --depth 1 Drivers/CMSIS/Device/ST/STM32G4xx Drivers/STM32G4xx_HAL_Driver
 src=firmware/stm32-addon
 out="$HOME/dev/hexcan-addon-build"
-cmake -S "$src" -B "$out/monitor" -G Ninja -DSTM32_CUBE_G4="$sdk"
-cmake --build "$out/monitor"
+cmake -S "$src" -B "$out/physical" -G Ninja -DSTM32_CUBE_G4="$sdk"
+cmake --build "$out/physical"
 cmake -S "$src" -B "$out/loopback" -G Ninja -DSTM32_CUBE_G4="$sdk" -DHEXCAN_INTERNAL_LOOPBACK=ON
 cmake --build "$out/loopback"
 cmake -S "$src/tests" -B "$out/native" -G Ninja
@@ -23,23 +23,47 @@ ctest --test-dir "$out/native" --output-on-failure
 
 각 타깃은 `addon.elf`와 `addon.bin`을 생성한다. 현재 링커 스크립트는 벤치 전용으로 0x08000000부터 128 KiB, SRAM1의 첫 16 KiB만 사용한다. 출고 부트매니저나 서명된 OTA 레이아웃은 별도다. 실물 최초 설치 대상은 독립 벤치 Add-on이며, 송신 점퍼 JP201·JP202·JP203을 개방하고 외부 CAN을 분리한 상태에서 J202의 SWD로 ELF를 기록·검증한다. 정상 부팅 시 BOOT0 스트랩은 개방한다. [J202 및 슬롯 리셋 배선](../../docs/stm32-uart-ota-design.md)
 
-C6는 ESP-IDF v6.1.1에서 `firmware/base-c6`를 빌드한다. `idf.py menuconfig`의 **HexCAN Controller Add-on → Runtime UART1 slot**에서 A 또는 B를 선택한다. 기본값은 서비스 전용이다. 예전 서비스 이미지를 갱신하려면 기존 서명 패키지 절차와 릴리스 하한을 적용한다. [Controller 빌드 및 설치](../../docs/c6-radio-update.md)
+## 두 슬롯 C6 빌드
 
-## 실행 구조
+ESP-IDF v6.1.1 PowerShell에서 아래 명령을 실행한다. 시험용 새 빌드 디렉터리를 사용한다. DUAL은 UART1=A, UART0=B로 연결하고 콘솔과 유선 OTA를 J104 USB로 보낸다. 기존 서비스 전용이나 단일 슬롯 프로필은 J105를 계속 사용할 수 있다. 서명 릴리스는 아래 defaults 뒤에 해당 키 프로필을 추가한다. [Controller 서명 및 최초 설치](../../docs/c6-radio-update.md)
 
-- `app/main.c`의 단일 루프가 CAN FIFO·UART 수신기를 폴링하고 UART TX FIFO 여유만큼 응답한다. 한 번에 CAN 요소 하나, USART RX 최대 16바이트, TX 최대 1바이트를 처리한다. SysTick ISR은 HAL 틱만 증가시킨다.
-- `interface/addon_io.h`와 `platform/stm32g473/board.c`가 핀, 타이머, 클럭, FIFO 접근을 분리한다. Y201 HSE 16 MHz, FDCAN DIV1, prescaler 2, TSEG1 13, TSEG2 2, SJW 1로 500 kbit/s·샘플 지점 87.5%를 설정한다. TIM2는 1 MHz로 동작한다.
-- `components/hexcan_slot`은 양쪽에서 같은 CANView UART 인코더·파서를 사용한다. 32개 수신 큐에서 응답당 최대 12개, 첫 프레임 대비 65,535 µs 이내를 묶는다. 소프트웨어 큐·하드웨어 FIFO 손실 합계는 배치당 255에서 포화하므로 하한이다.
-- C6에서는 하나의 UART1 태스크(우선순위 4, 스택 6,144바이트)가 송수신과 현재 요청을 소유한다. 최소 10 ms 폴링, 응답 대기 50 ms, 1초간 유효 응답이 없으면 연결 소실로 표시한다. 선택한 슬롯·모드·프레임 수·손실과 초당 최대 한 개의 raw 샘플을 서비스 로그로 전달한다. 유효 배치 전체는 동기 콜백에서만 유효하며, DBC 해석 및 무선 TPMS로의 자동 전달은 후속 단계다.
-- PC 시험은 실제 코덱으로 양쪽 바이트 스트림을 왕복시켜 CRC 손상·재동기화, 요청 상관관계, 잘못된 메시지 방향, 큐 포화, 빈 배치, 긴 시간 간격의 배치 분할, 확장 ID와 RTR 데이터 처리를 확인한다. STM32·C6 실물 통신은 별도 검증 대상이다.
+```powershell
+Set-Location firmware/base-c6
+$out = "$env:LOCALAPPDATA/hexcan-build/base-dual"
+idf.py -B $out -D "SDKCONFIG=$out/sdkconfig" -D "SDKCONFIG_DEFAULTS=sdkconfig.defaults;sdkconfig.defaults.dual" build
+```
 
-## 실물 인수
+## 로컬 콘솔
 
-2026-12-10에 두 STM32 이미지의 최종 ELF 링크와 호스트 왕복 시험을 확인했다. GNU size의 text/data/bss는 monitor가 8,960/20/3,912바이트, loopback이 9,224/20/3,912바이트였다. ELF 심볼 검사에서 실제 TX FIFO 제출 함수 `HAL_FDCAN_AddMessageToTxFifoQ`는 loopback에만 포함됐다. C6 서명 빌드도 슬롯 A·B 및 서비스 전용 설정에서 각각 통과했다. A/B 앱은 각 `0x111000`바이트로 슬롯 여유가 60 KiB였고, 서비스 전용은 `0x101000`바이트였다. 아래 절차는 실물에서 수행할 시험이다.
+한 줄에 명령 하나를 입력한다. MODE의 세 인자는 항상 **HS1 HS2 FT 순서**이며, 한 슬롯의 원하는 전체 상태를 지정한다. 아래 예는 A의 HS2만 RW로 사용한 뒤 다시 RO로 되돌린다. 같은 형식으로 슬롯 B를 선택할 수 있다.
 
-1. 외부 CAN을 분리한 채 선택 슬롯에 루프백 앱을 설치한다. C6 UART에서 `online`, `loopback`, CAN ID 0x321, DLC 4, 첫 바이트 0x48과 증가하는 프레임 수를 확인한다. 반대쪽 NRST는 Low, PA12는 비구동, HS1_STB는 High, PB13은 Low여야 한다.
-2. 수동 모니터 앱으로 교체한다. HS1_STB가 Low이고 PB13·TX_COMMIT은 Low인지 측정한다. **J203.2/.3과 J201.13/.14는 같은 HS1 선로다.** 차량과 도너는 독립 채널에 연결한다. 분리된 시험 버스에 양 끝 종단·기준 송신기·ACK 담당 노드를 준비하고, 분석기 기록과 C6의 ID·길이·데이터·순서를 대조한다.
-3. 별도 시험에서 기준 송신기만 남기고 ACK 슬롯을 스코프로 관측한다. 모니터의 접속·리셋·탈거 시 dominant ACK가 생기지 않아야 한다. CTS를 막고 RX 큐를 포화시킨 뒤 복구했을 때 손실과 새 응답을 확인한다. 잘못된 baud, 단선, 재부팅 뒤에는 새 POLL만 수용해야 한다. 슬롯을 바꿔 같은 절차를 반복한다.
-4. 전원·UART·CAN 오류 중 외부 송신 부재를 확인한 뒤 수신률·손실·처리 지연을 부하별로 기록한다. 내부 루프백 통과만으로 외부 핀·트랜시버·비트레이트를 검증할 수 없다.
+```text
+CAN STATUS A
+CAN STATUS B
+CAN MODE A RO RW RO
+CAN TX A HS2 STD 321 48584C42
+CAN MODE A RO RO RO
+```
 
-원자료는 [ST STM32G473 데이터시트](https://www.st.com/resource/en/datasheet/stm32g473ce.pdf), [TCAN1044A-Q1 데이터시트](https://www.ti.com/lit/ds/symlink/tcan1044a-q1.pdf), [빌드에 사용한 STM32CubeG4](https://github.com/STMicroelectronics/STM32CubeG4/tree/1e6984e6cdeb9e5c01f5badbfd18e5cf4345d02f)에서 확인할 수 있다. CANView 코덱의 라이선스는 기존 [COPYING](../third_party/canview/LICENSE)에 따른다.
+기본 BOM 그대로면 RW 요청은 REFUSED, 후속 TX는 NOT_ARMED가 된다. 일반 빌드에서 물리 RW 시험을 할 때는 차량에서 분리한 벤치에서 전원을 끄고 그 채널의 송신 점퍼만 연결한다. 재부팅 뒤 모드 응답이 OK이고 해당 채널이 RW인지 확인한다. RW에서는 컨트롤러가 정상 프레임에 ACK를 낼 수 있다. TX 형식은 STD/EXT와 16진수 ID·데이터를 사용하고 빈 데이터는 `-`로 표시한다. 기본 STM 송신 규칙은 각 버스에 표준 0x321, DLC 4, 간격 100 ms다. 다른 검증된 ID는 [규칙 파일](app/bench_tx_rules.inc)과 같은 형식으로 작성하고 CMake의 `-DHEXCAN_TX_RULES_FILE=/absolute/path/rules.inc`를 빌드 시 지정한다. 이 변경에는 STM 재빌드가 필요하다.
+
+- OK와 모드 출력은 STM의 응답이다. HW_QUEUED는 프레임을 FDCAN에 제출했다는 뜻이며 실제 전달은 독립 노드에서 확인한다.
+- REFUSED는 STM의 점퍼·모드·송신 정책 등 허가 조건이 맞지 않을 때, STM_BUSY는 송신 주기 제한 등에 걸릴 때 반환한다. NOT_ARMED는 C6가 해당 채널의 RW 승인을 보유하지 않은 경우다.
+- TIMEOUT_UNKNOWN 및 IO_UNKNOWN에서는 이미 제출됐을 수 있다. 새 TX를 보내기 전에 수신 측 기록을 확인한다. 모드 조회와 결과 수집은 차량 CAN에 프레임을 생성하지 않는다.
+
+## 실물 인수 순서
+
+기존 HS1 전용 펌웨어에서 전환할 때는 Controller C6를 먼저 업데이트한다. 구형 C6는 HS2·FT 프레임이 포함된 UART 응답 묶음을 해석하지 못한다.
+
+1. JP201·202·203 개방 및 외부 CAN 분리 상태에서 A/B에 루프백 이미지를 설치한다. RO에서 100 ms마다 HS1·HS2·FT 순으로 순환하는 내부 0x321·322·323 프레임을 확인한다. 두 슬롯 각각 한 채널씩 RW를 요청해 단발 TX의 수신을 확인한다. 이 이미지에서 실제 OE는 모두 Low, 물리 TX 핀은 비구동이어야 한다.
+2. 일반 이미지로 교체하고 슬롯별 세 채널이 모두 RO로 시작하는지 확인한다. HS 버스는 500 kbit/s, FT는 FT 대응 트랜시버와 125 kbit/s 시험망을 사용한다. 기준 송신기·ACK 담당 노드·분석기로 프레임을 대조한 뒤 ACK 담당 노드를 제거하고 HexCAN이 자체 ACK나 dominant 비트를 내보내지 않는지 관측한다. J203 2/3, 4/5, 6/7은 서로 독립된 채널이다. 기본 조립에서는 R228–R233이 미실장이므로 J201의 Legacy CAN 핀에서는 수신하지 않는다. [조립 BOM](../../docs/BOM.md)
+3. 기본 점퍼 OPEN으로 RW를 요청해 거절과 전체 RO를 확인한다. 전원을 차단하고 한 채널만 점퍼를 연결한다. RW 승인 후 0x321 DLC 4 한 건을 보내 독립 분석기에 정확히 한 번 나타나는지, 다른 채널로 전달되지 않는지 확인한다. 슬롯 및 버스를 바꿔 여섯 조합을 시험한다.
+4. 응답선 단선·CTS 차단·버스오프·전원 복귀·OTA 진입을 시험한다. 모드 재설정 뒤 오래된 TX가 나타나지 않아야 한다. 수신 공백과 누락 계수는 세 채널 동시 부하에서 측정한다. TJA1055의 INH·전원 유지·주차 소비전류도 실측한다.
+
+## 검증 범위
+
+저장소 루트에서 `python3 -B firmware/stm32-addon/tests/test_board_gates.py`를 실행하면 호스트 C 컴파일러로 실제 보드 드라이버를 검사한다. 일반·루프백 프로필에서 각각 점퍼, 전압 감독, 모드 요청 조합 144개와 송신 대기 시간 초과·복구를 시험한다.
+
+네이티브 CTest는 실제 코덱·STM 런타임으로 세 버스 수신, 점퍼 개방 거절, 혼합 마스크와 전체 RW, 채널별 1회 TX, ID·주기 제한, 단방향 링크 고장 후 300 ms RO 복귀를 검사한다. 별도 테스트로 중복 명령, CRC·길이 오류, 큐 포화, 콘솔 명령 형식을 확인한다. 호스트 시험은 GPIO·CAN 주변장치를 대역으로 사용한다. 실물 6채널 배선·ACK·종단·전원과 차량에서의 동작은 미검증이다.
+
+원자료는 [STM32CubeG4 v1.6.1](https://github.com/STMicroelectronics/STM32CubeG4/tree/1e6984e6cdeb9e5c01f5badbfd18e5cf4345d02f), [TCAN1044A-Q1 데이터시트](https://www.ti.com/lit/ds/symlink/tcan1044a-q1.pdf), [TJA1055 데이터시트](https://www.nxp.com/docs/en/data-sheet/TJA1055.pdf)에 있다. CANView 코덱의 기존 [라이선스](../third_party/canview/LICENSE)를 따른다.

@@ -2,37 +2,46 @@
 #include "pair_radio.h"
 #include "tpms_bench.h"
 #include "slot_uart.h"
+#include "can_console.h"
 #include "esp_timer.h"
 #include <inttypes.h>
 
-/* Runs only on the UART1 worker. Expose one raw sample per second for bring-up. */
+/* The UART worker serializes callbacks from both ports. Throttle samples independently
+ * so traffic on a busy HS1 cannot hide another bus. Loss is aggregate per Add-on. */
 static void observe(char slot, bool loopback, const canview_wire_can_batch_t *batch)
 {
-    static uint32_t frames, losses, reported_losses;
-    static int64_t next;
-    frames += batch->count;
-    losses += batch->dropped_since_last;
+    typedef struct {
+        uint32_t frames[3], losses;
+        int64_t next[3], loss_report_at;
+        uint32_t reported_losses;
+    } counters_t;
+    static counters_t counts[2];
+    counters_t *s = &counts[slot == 'A' ? 0 : 1];
     int64_t now = esp_timer_get_time();
-    if (batch->count && now >= next) {
-        const canview_wire_can_record_t *r = &batch->records[0];
-        hexcan_diag_info("slot", "%c HS1 %s n=%" PRIu32 " lost>=%" PRIu32
-                         " id=%" PRIx32 " dlc=%u data0=%02x", slot,
-                         loopback ? "loopback" : "monitor", frames, losses,
+    s->losses += batch->dropped_since_last;
+    for (size_t i = 0; i < batch->count; i++) {
+        const canview_wire_can_record_t *r = &batch->records[i];
+        uint8_t bus = r->bus_id;
+        if (bus >= 3) { continue; }
+        ++s->frames[bus];
+        if (now < s->next[bus]) { continue; }
+        hexcan_diag_info("slot", "%c bus=%u %s n=%" PRIu32 " id=%" PRIx32 " dlc=%u data0=%02x",
+                         slot, (unsigned)bus, loopback ? "loopback" : "rx", s->frames[bus],
                          r->can_id, (unsigned)r->dlc, (unsigned)r->data[0]);
-        next = now + 1000000;
-        reported_losses = losses;
-    } else if (!batch->count && now >= next && losses != reported_losses) {
-        hexcan_diag_info("slot", "%c HS1 %s empty n=%" PRIu32 " lost>=%" PRIu32, slot,
-                         loopback ? "loopback" : "monitor", frames, losses);
-        next = now + 1000000;
-        reported_losses = losses;
+        s->next[bus] = now + 1000000;
+    }
+    if (s->losses != s->reported_losses && now >= s->loss_report_at) {
+        hexcan_diag_info("slot", "%c lost>=%" PRIu32, slot, s->losses);
+        s->reported_losses = s->losses;
+        s->loss_report_at = now + 1000000;
     }
 }
 
 void app_main(void)
 {
+    hexcan_ota_set_stage_hook(slot_uart_inhibit);
     if (!hexcan_ota_boot()) {
-        bool ready = hexcan_ota_receiver_start();
+        bool ready = hexcan_ota_receiver_start_with_console(hexcan_can_console);
         if (ready && pair_radio_local_role() == PAIR_ROLE_CONTROLLER) {
             /* Establish the Display session. Only real donor records supplied
              * by an ingress adapter can populate the default telemetry queue. */

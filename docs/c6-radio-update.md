@@ -6,6 +6,8 @@
 | **HexCAN Display** | Waveshare ESP32-C6-Touch-AMOLED-1.8, 16 MiB | TPMS 화면, Controller 텔레메트리 수신 | 서명 프로필로 기동하면 표시 중에도 Debug의 OTA 요청을 수신한다. 화면 터치나 부팅 시 USB 명령이 필요하지 않다. |
 | **HexCAN Debug** | **Seeed Studio XIAO ESP32C6**, 4 MiB | Controller와 Display의 진단 로그를 USB-C로 출력하고 선택한 한 대에 패키지를 전달 | 기본 세라믹 안테나 사용. BSP가 무선 시작 전 GPIO14를 Low로 선택하고 GPIO3을 Low로 설정해 RF 스위치를 켠다. PC가 패키지를 보관하므로 SD 카드·쉴드·외부 안테나가 필요하지 않다. [Seeed 보드 핀맵](https://wiki.seeedstudio.com/xiao_esp32c6_getting_started/) |
 
+두 Add-on의 여섯 CAN 채널을 동시에 쓰는 DUAL 프로필은 UART0을 슬롯 B에 배정한다. 이 문서에서 J105로 설명한 실행 중 유선 콘솔과 OTA는 이 프로필에서 **J104 USB Serial/JTAG**로 이동한다. [듀얼 슬롯 빌드](../firmware/stm32-addon/README.md)
+
 ### 서비스 경로
 
 ```mermaid
