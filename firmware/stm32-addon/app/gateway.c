@@ -65,21 +65,21 @@ bool addon_gateway_stop(void)
 static bool recheck(uint32_t now)
 {
     if (!gateway.recheck) { return !gateway.fault; }
-    if ((uint32_t)(now-gateway.stopped)>=RECHECK_MS) { return addon_gateway_legacy(); }
     for (uint8_t i=0;i<PORTS;++i) {
         uint8_t bit=(uint8_t)(1U<<i);
-        if (!(gateway.recheck&bit)) { continue; }
+        /* Legacy capture is suspended during recheck, so drain every port for ID observation. */
         uint32_t loss=0; bool error=false; hexcan_gw_frame_t f;
         bool received=addon_io_gateway_receive(i,&f,&loss,&error);
         gateway.stats[i].rx_lost+=loss;
         if (received) { ++gateway.stats[i].rx_count; ++gateway.stats[i].rx_lost; }
         if (error || loss) { gateway.recheck&=(uint8_t)~bit; }
-        else if (received && f.origin==HEXCAN_GW_RAW && (!gateway.detector[i].data || (f.flags&HEXCAN_GW_BRS))) {
+        else if ((gateway.recheck&bit) && received && f.origin==HEXCAN_GW_RAW &&
+                 (!gateway.detector[i].data || (f.flags&HEXCAN_GW_BRS))) {
             if (gateway.samples[i]<3) { ++gateway.samples[i]; }
             addon_detect_observe(&gateway.detector[i],f.flags,now);
         }
     }
-    return gateway.recheck || addon_gateway_legacy();
+    return (gateway.recheck && (uint32_t)(now-gateway.stopped)<RECHECK_MS) || addon_gateway_legacy();
 }
 static bool same_timing(const hexcan_gw_port_t *a,const hexcan_gw_port_t *b)
 { return a->nominal_bps==b->nominal_bps && a->data_bps==b->data_bps && a->format==b->format; }

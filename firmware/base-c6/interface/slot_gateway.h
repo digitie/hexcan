@@ -1,5 +1,6 @@
 #pragma once
 #include "hexcan_gateway.h"
+#include "hexcan_ids.h"
 
 typedef struct {
     bool active, online, supported;
@@ -14,6 +15,8 @@ void slot_uart_gateway_listen(slot_gateway_frame_fn receive);
 bool slot_uart_gateway_apply(char slot, uint32_t generation, const hexcan_gw_config_t *config,
                              slot_gateway_status_t *out);
 bool slot_uart_gateway_status(char slot, slot_gateway_status_t *out);
+/** Local task only. Requests one live, read-only page by physical port. */
+bool slot_uart_gateway_ids(uint8_t port, uint16_t cursor, hexcan_ids_page_t *out);
 /** Nonblocking. Source remains the original global port. Destination is also global. */
 bool slot_uart_gateway_forward(char source, char destination, uint8_t dest_global_port,
                                uint32_t generation, const hexcan_gw_frame_t *original);

@@ -53,7 +53,8 @@ static struct {
     uint32_t generation, routed, direct, polls;
     uint8_t batch, dest;
     hexcan_gw_frame_t sample, last_tx;
-    bool emit, refuse, suppress_result, stall;
+    bool emit, refuse, suppress_result, stall, ids_silent;
+    hexcan_ids_port_t ids[HEXCAN_IDS_PORTS];
     size_t size;
     uint8_t bytes[2048]; /* mock response scratch */
 } peers[2];
@@ -95,6 +96,17 @@ static void model_request(int port,const uint8_t *bytes,size_t len)
     hexcan_slot_queue_t empty = {0};
     for (size_t i = 0; i < len; ++i) {
         if (canview_uart_stream_feed(&peers[port].stream, (uint8_t)bytes[i], &view) != CANVIEW_OK) { continue; }
+        if (view.header.message_type == HEXCAN_IDS_REQUEST) {
+            if (!peers[port].ids_silent) {
+                uint8_t bytes[HEXCAN_IDS_PACKET];
+                size_t n = hexcan_ids_reply(&view, peers[port].cache.token, peers[port].cache.sequence,
+                                            401U + port, peers[port].ids, bytes);
+                assert(n && n <= sizeof(peers[port].bytes) - peers[port].size);
+                memcpy(peers[port].bytes + peers[port].size, bytes, n);
+                peers[port].size += n;
+            }
+            continue;
+        }
         if (view.header.message_type==HEXCAN_GW_REQUEST) {
             uint8_t encoded[HEXCAN_GW_PACKET];
             size_t n=hexcan_gw_reply(&peers[port].gw_cache,peers[port].cache.token,
@@ -198,6 +210,17 @@ static void check_gateway(void)
     cfg.port[0].data_bps=cfg.port[3].data_bps=2000000;
     cfg.port[3].mode=HEXCAN_GW_RW; cfg.routes[0]=1U<<3;
     slot_gateway_status_t s;
+    hexcan_ids_page_t page;
+    hexcan_ids_port_t *catalog = &peers[B].ids[1];
+    for (uint32_t id = 0; id < HEXCAN_IDS_STD_COUNT; ++id) { hexcan_ids_record(catalog, id, false, false); }
+    hexcan_ids_record(catalog, 0x593, false, true);
+    hexcan_ids_record(catalog, 0x593, false, true);
+    for (uint32_t id = 0; id <= HEXCAN_IDS_EXT_COUNT; ++id) { hexcan_ids_record(catalog, id, true, true); }
+    assert(slot_uart_gateway_ids(4, 0x593, &page));
+    assert(page.boot == 402 && page.port == 1 && page.overflow && page.count == HEXCAN_IDS_PAGE_SIZE);
+    assert(page.entries[0] == (HEXCAN_IDS_RX | HEXCAN_IDS_TX | 0x593));
+    assert(page.revision == HEXCAN_IDS_STD_COUNT + HEXCAN_IDS_EXT_COUNT + 2U);
+    assert(slot_uart_gateway_ids(0, 0, &page) && page.boot == 401 && !page.count && page.next == HEXCAN_IDS_END);
     trial_readonly=true;
     assert(!slot_uart_gateway_apply('A',22,&cfg,&s));
     trial_readonly=false;
@@ -205,6 +228,13 @@ static void check_gateway(void)
     hexcan_gw_config_t wrong=cfg; wrong.routes[0]=0;
     assert(!slot_uart_gateway_apply('B',22,&wrong,&s));
     assert(slot_uart_gateway_apply('B',22,&cfg,&s) && s.port[0].mode==HEXCAN_GW_RW);
+    peers[B].ids_silent = true;
+    assert(!slot_uart_gateway_ids(4, 0, &page));
+    assert(slot_uart_gateway_status('B',&s) && s.active && s.generation==22);
+    peers[B].ids_silent = false;
+    assert(slot_uart_gateway_ids(4, HEXCAN_IDS_END - 1, &page));
+    assert(page.count == 1 && page.next == HEXCAN_IDS_END &&
+           page.entries[0] == (HEXCAN_IDS_EXT | HEXCAN_IDS_TX | (HEXCAN_IDS_EXT_COUNT - 1U)));
     slot_uart_status_t legacy;
     slot_uart_request_t req={.op=SLOT_UART_MODE,.rw_mask=1};
     slot_uart_control('A',&req,&legacy);

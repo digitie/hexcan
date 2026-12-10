@@ -43,6 +43,8 @@ bool slot_uart_hold_at_boot(void)
 #define PRESENCE_TIMEOUT_US 1000000
 #define GATEWAY_QUEUE_SIZE 8U
 #define GATEWAY_QUIET_US 400000
+#define IDS_RESPONSE_US 20000
+#define IDS_INTERVAL_US 50000
 
 typedef struct {
     hexcan_gw_frame_t frame;
@@ -63,12 +65,24 @@ typedef struct {
 } gateway_link_t;
 
 typedef struct {
+    hexcan_ids_page_t page;
+    int64_t deadline, next_allowed;
+    uint32_t request, sent;
+    uint16_t cursor;
+    uint8_t port;
+    bool claimed, pending, done, ok;
+    uint8_t output[HEXCAN_IDS_PACKET];
+    size_t size;
+} slot_ids_link_t;
+
+typedef struct {
     char name;
     uint8_t port;
     gpio_num_t reset_n;
     /* Owned by the SPI task after startup. */
     canview_uart_stream_t parser;
-    enum { IDLE, SNAPSHOT, CONTROL_SENDING, RESULT, GATEWAY_SENDING, GATEWAY_WAITING } waiting;
+    enum { IDLE, SNAPSHOT, CONTROL_SENDING, RESULT, GATEWAY_SENDING, GATEWAY_WAITING,
+           IDS_SENDING, IDS_WAITING } waiting;
     uint32_t sequence, snapshot_seq, command_id;
     uint8_t expected_op;
     int64_t wire_deadline, next_poll, next_check;
@@ -85,6 +99,7 @@ typedef struct {
     hexcan_slot_command_t command;
     int64_t command_deadline, mask_observed, serviced_at;
     gateway_link_t gw;
+    slot_ids_link_t ids;
 } endpoint_t;
 
 static endpoint_t endpoints[] = {
@@ -205,6 +220,40 @@ bool slot_uart_gateway_status(char slot, slot_gateway_status_t *out)
     if (!out->active) { out->generation=0; memset(out->port,0,sizeof(out->port)); }
     portEXIT_CRITICAL(&lock);
     return true;
+}
+
+bool slot_uart_gateway_ids(uint8_t port, uint16_t cursor, hexcan_ids_page_t *out)
+{
+    if (!out || port >= HEXCAN_GW_PORTS || cursor >= HEXCAN_IDS_END) { return false; }
+    endpoint_t *ep = find_slot(port < HEXCAN_IDS_PORTS ? 'A' : 'B');
+    if (!ep) { return false; }
+    slot_ids_link_t *ids = &ep->ids;
+    portENTER_CRITICAL(&lock);
+    int64_t now = esp_timer_get_time();
+    bool ready = !ids->claimed && !ep->claimed && !inhibited && !ep->borrowed && !ep->quarantine &&
+                 ep->status.online && now - ep->last_reply < REQUEST_US;
+    if (ready) {
+        ids->claimed = ids->pending = true;
+        ids->done = false;
+        ids->port = port % HEXCAN_IDS_PORTS;
+        ids->cursor = cursor;
+        ids->deadline = now + REQUEST_US;
+        ++ids->request;
+    }
+    portEXIT_CRITICAL(&lock);
+    if (!ready) { return false; }
+    for (;;) {
+        vTaskDelay(1);
+        portENTER_CRITICAL(&lock);
+        bool ok = ids->done && ids->ok;
+        bool finished = ids->done || inhibited || esp_timer_get_time() >= ids->deadline;
+        if (finished) {
+            if (ok) { *out = ids->page; }
+            ids->claimed = ids->pending = false;
+        }
+        portEXIT_CRITICAL(&lock);
+        if (finished) { return ok; }
+    }
 }
 
 bool slot_uart_gateway_apply(char slot, uint32_t generation, const hexcan_gw_config_t *config,
@@ -341,7 +390,7 @@ bool slot_maintenance_acquire(char slot, slot_maintenance_t *out)
     endpoint_t *ep = find_slot(slot);
     if (!ep || !out || slot_recovery_trial_readonly()) { return false; }
     portENTER_CRITICAL(&lock);
-    bool available = polling_started && !inhibited && !ep->borrowed && !ep->claimed && !ep->owned_mask &&
+    bool available = polling_started && !inhibited && !ep->borrowed && !ep->claimed && !ep->ids.claimed && !ep->owned_mask &&
                      !gateway_busy(ep,esp_timer_get_time());
     if (available) {
         ep->borrowed = true;
@@ -531,6 +580,11 @@ static void link_error(endpoint_t *ep, slot_uart_state_t error)
     gateway_lost(ep,esp_timer_get_time());
     ep->gw.op=0;
     ep->gw.status.supported=false;
+    if (ep->ids.claimed) {
+        ep->ids.pending = false;
+        ep->ids.done = true;
+        ep->ids.ok = false;
+    }
     ep->status.online = false;
     ep->status.mask_known = false;
     ep->owned_mask = 0;
@@ -625,6 +679,44 @@ static void gateway_dispatch(endpoint_t *ep,int64_t now)
     if (current) { gateway_pump(ep); }
 }
 
+/* Scheduled after the ordinary slot operation and limited to one short extra exchange. */
+static void ids_dispatch(endpoint_t *ep)
+{
+    slot_ids_link_t *ids = &ep->ids;
+    int64_t now = esp_timer_get_time();
+    portENTER_CRITICAL(&lock);
+    bool ready = ids->pending && !inhibited && !ep->claimed && !ep->borrowed && !ep->quarantine &&
+                 !ep->gw.stop_pending && now >= ids->next_allowed && now < ids->deadline;
+    uint8_t port = ids->port;
+    uint16_t cursor = ids->cursor;
+    if (ready) {
+        ids->pending = false;
+        ids->sent = ids->request;
+        ids->next_allowed = now + IDS_INTERVAL_US;
+        int64_t until = now + IDS_RESPONSE_US;
+        ep->wire_deadline = until < ids->deadline ? until : ids->deadline;
+    }
+    portEXIT_CRITICAL(&lock);
+    if (ready) {
+        ids->size = hexcan_ids_request(ep->sequence, ep->snapshot_seq, port, cursor, ids->output);
+        ep->waiting = ids->size ? IDS_SENDING : IDLE;
+    }
+}
+
+static void ids_finish(endpoint_t *ep, const hexcan_ids_page_t *page)
+{
+    slot_ids_link_t *ids = &ep->ids;
+    portENTER_CRITICAL(&lock);
+    if (ids->claimed && ids->sent == ids->request) {
+        ids->done = true;
+        ids->ok = page && !inhibited && !ep->borrowed && !ep->quarantine &&
+                   esp_timer_get_time() < ids->deadline;
+        if (ids->ok) { ids->page = *page; }
+    }
+    portEXIT_CRITICAL(&lock);
+    ep->waiting = IDLE;
+}
+
 static bool gateway_modes_match(endpoint_t *ep,const hexcan_gw_result_t *reply)
 {
     size_t base=reply->slot*3U;
@@ -676,6 +768,7 @@ static void gateway_result(endpoint_t *ep,const canview_wire_view_t *view)
             receive(ep->name,reply.generation,frame);
         }
     }
+    if (ok) { ids_dispatch(ep); }
 }
 
 static void on_snapshot(endpoint_t *ep, const canview_wire_view_t *view)
@@ -717,7 +810,10 @@ static void on_snapshot(endpoint_t *ep, const canview_wire_view_t *view)
         if (ep->control_size) { ep->waiting=CONTROL_SENDING; }
         else { link_error(ep,SLOT_UART_IO_ERROR); }
     }
-    if (!dispatch) { gateway_dispatch(ep,now); }
+    if (!dispatch) {
+        gateway_dispatch(ep,now);
+        if (ep->waiting == IDLE) { ids_dispatch(ep); }
+    }
     consumer(ep->name, loopback, &batch);
 }
 
@@ -761,7 +857,17 @@ static void service_slot(endpoint_t *ep)
     portENTER_CRITICAL(&lock);
     bool stale = ep->status.online && now - ep->last_reply >= REQUEST_US;
     portEXIT_CRITICAL(&lock);
+    if ((ep->waiting == IDS_SENDING || ep->waiting == IDS_WAITING) && now >= ep->wire_deadline) {
+        ids_finish(ep, NULL);
+    }
     if (stale || (ep->waiting != IDLE && now >= ep->wire_deadline)) { link_error(ep, SLOT_UART_TIMEOUT); }
+    if (ep->waiting == IDS_SENDING) {
+        size_t ignored;
+        slot_spi_result_t tx = transfer(ep, ep->ids.output, ep->ids.size, NULL, 0, &ignored);
+        if (tx == SLOT_SPI_ERROR) { link_error(ep, SLOT_UART_IO_ERROR); }
+        else if (tx == SLOT_SPI_DONE) { ep->waiting = IDS_WAITING; }
+        return;
+    }
     if (ep->waiting==GATEWAY_SENDING) { gateway_pump(ep); }
     if (ep->waiting==CONTROL_SENDING) {
         portENTER_CRITICAL(&lock);
@@ -777,7 +883,8 @@ static void service_slot(endpoint_t *ep)
         return;
     }
     if (ep->waiting==IDLE && now>=ep->next_poll) { (void)poll_slot(ep,now); return; }
-    if (ep->waiting!=SNAPSHOT && ep->waiting!=RESULT && ep->waiting!=GATEWAY_WAITING) { return; }
+    if (ep->waiting!=SNAPSHOT && ep->waiting!=RESULT && ep->waiting!=GATEWAY_WAITING &&
+        ep->waiting!=IDS_WAITING) { return; }
     uint8_t input[HEXCAN_SPI_PAYLOAD];
     size_t count=0;
     slot_spi_result_t tx=transfer(ep,NULL,0,input,sizeof(input),&count);
@@ -792,6 +899,14 @@ static void service_slot(endpoint_t *ep)
         if (ep->waiting == SNAPSHOT) { on_snapshot(ep, &view); }
         else if (ep->waiting == RESULT) { on_result(ep, &view); }
         else if (ep->waiting == GATEWAY_WAITING) { gateway_result(ep,&view); }
+        else if (ep->waiting == IDS_WAITING) {
+            hexcan_ids_page_t page;
+            portENTER_CRITICAL(&lock);
+            uint8_t port = ep->ids.port;
+            uint16_t cursor = ep->ids.cursor;
+            portEXIT_CRITICAL(&lock);
+            if (hexcan_ids_accept(&view,ep->sequence,ep->snapshot_seq,port,cursor,&page)) { ids_finish(ep,&page); }
+        }
     }
 }
 
@@ -889,6 +1004,8 @@ fail:
 void slot_uart_gateway_listen(slot_gateway_frame_fn fn) { (void)fn; }
 bool slot_uart_gateway_status(char slot,slot_gateway_status_t *out)
 { (void)slot; if (out) { *out=(slot_gateway_status_t){0}; } return false; }
+bool slot_uart_gateway_ids(uint8_t port,uint16_t cursor,hexcan_ids_page_t *out)
+{ (void)port; (void)cursor; (void)out; return false; }
 bool slot_uart_gateway_apply(char slot,uint32_t gen,const hexcan_gw_config_t *cfg,slot_gateway_status_t *out)
 { (void)gen; (void)cfg; return slot_uart_gateway_status(slot,out); }
 bool slot_uart_gateway_forward(char s,char d,uint8_t p,uint32_t g,const hexcan_gw_frame_t *f)

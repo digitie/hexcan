@@ -2,6 +2,7 @@
 #include "addon_io.h"
 #ifdef HEXCAN_GATEWAY
 #include "gateway.h"
+#include "addon_gateway_io.h"
 #endif
 #ifdef HEXCAN_STM_RELEASE
 #include "identity.h"
@@ -141,6 +142,9 @@ void addon_runtime_run(void)
                         }
                     }
 #ifdef HEXCAN_GATEWAY
+                } else if (view.header.message_type == HEXCAN_IDS_REQUEST) {
+                    size = live ? hexcan_ids_reply(&view, reply.token, reply.sequence, seed, addon_io_ids(), gw_out) : 0;
+                    out = gw_out;
                 } else if (view.header.message_type==HEXCAN_GW_REQUEST) {
                     size=live && !reply.request_size ? hexcan_gw_reply(&gw_cache,reply.token,reply.sequence,
                         &view,addon_gateway_command,NULL,gw_out) : 0;

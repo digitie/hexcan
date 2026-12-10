@@ -35,7 +35,7 @@ target_compile_options(identity_test PRIVATE -Wall -Wextra -Werror -UNDEBUG)
 add_test(NAME stm32_healthy_inventory COMMAND identity_test)
 set(gateway ../../components/hexcan_gateway)
 add_executable(gateway_test test_gateway.c ../app/gateway.c ../app/runtime.c ../module/detect.c
-    ${gateway}/gateway.c ${gateway}/wire.c ${slot}/slot.c ${wire}/protocol/src/canview_wire.c)
+    ${gateway}/gateway.c ${gateway}/wire.c ${gateway}/id_wire.c ${gateway}/id_inventory.c ${slot}/slot.c ${wire}/protocol/src/canview_wire.c)
 target_compile_definitions(gateway_test PRIVATE HEXCAN_GATEWAY=1)
 target_include_directories(gateway_test PRIVATE ../app ../module ../interface ${gateway}/include
     ${slot}/include ${wire}/interface ${wire}/protocol/include)

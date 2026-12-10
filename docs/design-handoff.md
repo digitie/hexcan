@@ -8,9 +8,13 @@
 
 6채널의 포트별 RO/RW, 단·양방향 게이트웨이, HS CAN FD, 속도 감지, 자유 포트 매핑과 기록 도구는 [Controller 6채널 사용법·인수 기준](controller-capabilities.md)에 있다. Add-on 두 장과 독립 분석기로 처리량·무송신·FD 타이밍을 검증한다.
 
-### 2W200 설치 프로필의 적용 순서
+STM32가 SPI 필터와 독립적으로 포트별 CAN ID를 RAM에 누적하고 C6가 필요할 때 조회하는 경로를 구현했다. [포트별 CAN ID 목록](controller-capabilities.md#포트별-can-id-목록)
 
-아래 1~5번은 캐스퍼 EV와 2W200을 사용하는 첫 설치 프로필의 작업이다. COM3·COM4 시험은 Display와 무선 경로의 벤치 근거다. [COM3·COM4 시험 기록](2w200-pdf-design.md)
+공통 펌웨어의 다음 설계는 포트·ID별 SPI 수신 필터다. Add-on에서 큐에 넣기 전에 선별하고, 활성 교차 슬롯 전달과 전체 캡처 요구를 함께 처리한다. [공통 필터 설계와 검증 조건](controller-capabilities.md#spi로-내보낼-can-프레임-선별-설계)
+
+### 2W200 설치 프로필
+
+TPMS 전용 기능의 추가 구현은 별도 지시가 있을 때 재개한다. 기존 TPMS 경로는 공통 필터를 검증하는 예제로 사용한다. 아래 1~5번은 캐스퍼 EV와 2W200을 사용하는 첫 설치 프로필의 기록과 후속 과제다. COM3·COM4 시험은 Display와 무선 경로의 벤치 근거다. [COM3·COM4 시험 기록](2w200-pdf-design.md)
 
 | 순서 | 추가 구현과 담당 | 완료 판정 |
 | --- | --- | --- |

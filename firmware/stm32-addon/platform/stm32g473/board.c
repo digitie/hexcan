@@ -30,6 +30,8 @@ static addon_timing_t timing[CHANNELS]={{500000,0,HEXCAN_GW_FORMAT_CLASSIC},
     {500000,0,HEXCAN_GW_FORMAT_CLASSIC},{125000,0,HEXCAN_GW_FORMAT_CLASSIC}};
 static uint32_t reconfigure_lost[CHANNELS], gateway_tx_start[CHANNELS], gateway_tx_lost[CHANNELS];
 static uint8_t gateway_pending;
+static hexcan_ids_port_t id_inventory[CHANNELS];
+static uint32_t id_pending_tx[CHANNELS];
 static const uint8_t dlc_length[]={0,1,2,3,4,5,6,7,8,12,16,20,24,32,48,64};
 #endif
 static bool pending_tx(void);
@@ -172,6 +174,26 @@ static bool setup_can(unsigned i, bool writable)
            HAL_FDCAN_Start(h) == HAL_OK;
 }
 
+#ifdef HEXCAN_GATEWAY
+const hexcan_ids_port_t *addon_io_ids(void) { return id_inventory; }
+
+static void observe_rx(unsigned bus, const FDCAN_RxHeaderTypeDef *header)
+{
+    if (!addon_io_loopback()) {
+        hexcan_ids_record(&id_inventory[bus], header->Identifier, header->IdType == FDCAN_EXTENDED_ID, false);
+    }
+}
+
+static void observe_tx(unsigned bus)
+{
+    uint32_t key = id_pending_tx[bus];
+    if (key && (channel[bus].instance->TXBTO & can[bus].LatestTxFifoQRequest)) {
+        hexcan_ids_record(&id_inventory[bus], key & HEXCAN_IDS_ID_MASK, (key & HEXCAN_IDS_EXT) != 0, true);
+        id_pending_tx[bus] = 0;
+    }
+}
+#endif
+
 static bool configure(uint8_t mask)
 {
     uint8_t physical = addon_io_loopback() ? 0 : mask;
@@ -183,6 +205,8 @@ static bool configure(uint8_t mask)
             uint32_t n = HAL_FDCAN_GetRxFifoFillLevel(&can[i], FDCAN_RX_FIFO0);
             if (__HAL_FDCAN_GET_FLAG(&can[i], FDCAN_FLAG_RX_FIFO0_MESSAGE_LOST)) { ++n; }
 #ifdef HEXCAN_GATEWAY
+            observe_tx(i);
+            id_pending_tx[i] = 0;
             reconfigure_lost[i]+=n;
             if ((gateway_pending&(1U<<i)) && !(can[i].Instance->TXBTO & can[i].LatestTxFifoQRequest)) {
                 ++gateway_tx_lost[i];
@@ -437,8 +461,11 @@ static void capture_one(unsigned i, hexcan_slot_queue_t *queue)
     if (!HAL_FDCAN_GetRxFifoFillLevel(h, FDCAN_RX_FIFO0)) { return; }
     FDCAN_RxHeaderTypeDef header;
     uint8_t raw[64];
-    if (HAL_FDCAN_GetRxMessage(h, FDCAN_RX_FIFO0, &header, raw) != HAL_OK ||
-        header.FDFormat != FDCAN_CLASSIC_CAN || header.DataLength > 8U) {
+    HAL_StatusTypeDef received = HAL_FDCAN_GetRxMessage(h, FDCAN_RX_FIFO0, &header, raw);
+#ifdef HEXCAN_GATEWAY
+    if (received == HAL_OK) { observe_rx(i, &header); }
+#endif
+    if (received != HAL_OK || header.FDFormat != FDCAN_CLASSIC_CAN || header.DataLength > 8U) {
         hexcan_slot_lost(queue);
         return;
     }
@@ -482,6 +509,7 @@ static bool tx_healthy(void)
 #ifdef HEXCAN_GATEWAY
         if ((active&(1U<<i)) && ((status&FDCAN_PSR_EP) ||
             (channel[i].instance->IR&(FDCAN_FLAG_ARB_PROTOCOL_ERROR|FDCAN_FLAG_DATA_PROTOCOL_ERROR)))) { return false; }
+        observe_tx(i);
         if (gateway_pending&(1U<<i)) {
             uint32_t buffer=can[i].LatestTxFifoQRequest;
             if (channel[i].instance->TXBTO & buffer) { gateway_pending &= (uint8_t)~(1U<<i); }
@@ -524,7 +552,17 @@ bool addon_io_send(const canview_wire_can_record_t *r)
         return false;
     }
     if (pending_tx()) { return false; }
-    if (submit(r)) { return true; }
+#ifdef HEXCAN_GATEWAY
+    observe_tx(r->bus_id);
+#endif
+    if (submit(r)) {
+#ifdef HEXCAN_GATEWAY
+        if (!addon_io_loopback()) {
+            id_pending_tx[r->bus_id] = r->can_id | HEXCAN_IDS_TX | ((r->flags & 1U) ? HEXCAN_IDS_EXT : 0U);
+        }
+#endif
+        return true;
+    }
     (void)restore_monitor();
     return false;
 }
@@ -608,7 +646,9 @@ bool addon_io_gateway_receive(uint8_t bus,hexcan_gw_frame_t *f,uint32_t *lost,bo
     FDCAN_RxHeaderTypeDef header;
     *f=(hexcan_gw_frame_t){.port=bus,.time_us=elapsed_us,
         .origin=addon_io_loopback() ? HEXCAN_GW_ECHO : HEXCAN_GW_RAW};
-    if (HAL_FDCAN_GetRxMessage(h,FDCAN_RX_FIFO0,&header,f->data)!=HAL_OK || header.DataLength>15) {
+    HAL_StatusTypeDef received = HAL_FDCAN_GetRxMessage(h,FDCAN_RX_FIFO0,&header,f->data);
+    if (received == HAL_OK) { observe_rx(bus, &header); }
+    if (received != HAL_OK || header.DataLength>15) {
         ++*lost; return false;
     }
     f->id=header.Identifier;
@@ -643,6 +683,9 @@ uint8_t addon_io_gateway_send(uint8_t bus,const hexcan_gw_frame_t *f)
     gateway_tx_start[bus]=HAL_GetTick();
     if (HAL_FDCAN_AddMessageToTxFifoQ(&can[bus],&h,f->data)==HAL_OK) {
         gateway_pending|=(uint8_t)(1U<<bus);
+        if (!addon_io_loopback()) {
+            id_pending_tx[bus] = f->id | HEXCAN_IDS_TX | ((f->flags & HEXCAN_GW_IDE) ? HEXCAN_IDS_EXT : 0U);
+        }
         return HEXCAN_GW_QUEUED;
     }
     (void)restore_monitor(); return HEXCAN_GW_FAILED;

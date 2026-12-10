@@ -352,6 +352,25 @@ void gateway_console_run(const char *line)
     int p = count >= 3 ? gateway_profile_port(&draft, arg[2]) : -1;
     bool ok = false;
     if (count == 2 && !strcmp(cmd, "STATUS")) { status(); return; }
+    if ((count == 3 || count == 4) && !strcmp(cmd, "IDS")) {
+        uint32_t cursor = 0;
+        hexcan_ids_page_t page;
+        if (p < 0 || (count == 4 && (arg[3][0] < '0' || arg[3][0] > '9' || !decimal(arg[3], &cursor))) ||
+            cursor >= HEXCAN_IDS_END || !slot_uart_gateway_ids((uint8_t)p, (uint16_t)cursor, &page)) {
+            puts("HXGW IDS UNAVAILABLE");
+            return;
+        }
+        printf("HXGW IDS %s boot=%08" PRIx32 " revision=%" PRIu32 " cursor=%u next=%u count=%u overflow=%u\n",
+               gateway_port_names[p], page.boot, page.revision, (unsigned)page.cursor, (unsigned)page.next,
+               (unsigned)page.count, (unsigned)page.overflow);
+        for (uint8_t i = 0; i < page.count; ++i) {
+            uint32_t entry = page.entries[i];
+            printf("HXGW ID %s %s %08" PRIx32 " rx=%u tx=%u\n", gateway_port_names[p],
+                   (entry & HEXCAN_IDS_EXT) ? "EXT" : "STD", entry & HEXCAN_IDS_ID_MASK,
+                   (unsigned)((entry & HEXCAN_IDS_RX) != 0), (unsigned)((entry & HEXCAN_IDS_TX) != 0));
+        }
+        return;
+    }
     if (count == 7 && !strcmp(cmd, "SEND")) {
         printf("HXGW SEND %s\n", send_frame(p, arg + 3) ? "QUEUED" : "REFUSED");
         return;

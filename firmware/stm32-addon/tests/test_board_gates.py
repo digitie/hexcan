@@ -173,14 +173,24 @@ static struct {uint32_t LatestTxFifoQRequest;} can[3];
 static uint8_t active=1,gateway_pending=1;
 static uint32_t gateway_tx_start[3],tx_started,tick;
 static uint32_t HAL_GetTick(void){return tick;}
+#define HEXCAN_IDS_ID_MASK UINT32_C(0x1fffffff)
+#define HEXCAN_IDS_EXT UINT32_C(0x20000000)
+#define HEXCAN_IDS_TX UINT32_C(0x80000000)
+static uint32_t id_pending_tx[3], id_inventory[3];
+static void hexcan_ids_record(uint32_t *port,uint32_t id,bool ext,bool tx)
+{ assert(tx && ext); *port=id; }
 """
         checks = r"""
 int main(void){
     can[0].LatestTxFifoQRequest=4;
-    assert(tx_healthy() && gateway_pending==1); /* TXBAR written; hardware TXBRP not visible */
+    id_pending_tx[0]=HEXCAN_IDS_TX|HEXCAN_IDS_EXT|0x12345U;
+    assert(tx_healthy() && gateway_pending==1 && !id_inventory[0]); /* TXBAR written; hardware TXBRP not visible */
     regs[0].TXBRP=4; tick=5; assert(tx_healthy() && gateway_pending==1);
     regs[0].TXBRP=0; regs[0].TXBTO=4; assert(tx_healthy() && !gateway_pending);
+    assert(id_inventory[0]==0x12345U && !id_pending_tx[0]);
+    id_pending_tx[0]=HEXCAN_IDS_TX|HEXCAN_IDS_EXT|0x12346U;
     regs[0].TXBTO=0; regs[0].TXBCF=4; gateway_pending=1; assert(!tx_healthy());
+    assert(id_inventory[0]==0x12345U);
     regs[0].TXBCF=0; tick=29; assert(tx_healthy()); tick=30; assert(!tx_healthy());
     gateway_pending=0; regs[0].IR=1; assert(!tx_healthy()); regs[0].IR=0;
     regs[0].PSR=FDCAN_PSR_EP; assert(!tx_healthy()); active=0; assert(tx_healthy());
@@ -190,7 +200,7 @@ int main(void){
         with tempfile.TemporaryDirectory() as tmp:
             exe = Path(tmp) / ("pending.exe" if os.name == "nt" else "pending")
             subprocess.run([os.environ.get("CC", "cc"), "-std=c11", "-Wall", "-Werror", "-x", "c", "-",
-                            "-o", str(exe)], input=model + target_functions(("tx_healthy",)) + checks,
+                            "-o", str(exe)], input=model + target_functions(("observe_tx", "tx_healthy")) + checks,
                            text=True, check=True)
             subprocess.run([str(exe)], check=True)
 

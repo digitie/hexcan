@@ -34,6 +34,7 @@ def main():
                             "-Werror", "-Wno-unused-parameter", "-DCONFIG_HEXCAN_SLOT_" + profile,
                             *["-I" + str(path) for path in include], str(tests / "test_inventory.c"),
                             str(slot / "slot.c"), str(gateway / "wire.c"), str(gateway / "gateway.c"),
+                            str(gateway / "id_wire.c"), str(gateway / "id_inventory.c"),
                             str(common / "protocol/src/canview_wire.c"),
                             "-o", str(exe)], check=True)
             subprocess.run([str(exe)], check=True)
