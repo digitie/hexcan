@@ -18,7 +18,7 @@ from envelope import assemble
 from esptool.bin_image import ESP32C6FirmwareImage
 
 LAYOUT = "c6-16m-ab4m-v1"
-BASE = "hexcan-base-c6-h4"
+BASE = "hexcan-base-c6-h4-spi"
 DEBUG = "hexcan-debug-xiao-esp32c6"
 BOARDS = {"viewer": "ws-c6-tpms-viewer-v2", "mock": "ws-c6-tpms-mock-v2", "base": BASE,
           "controller": BASE, "display": "ws-c6-tpms-viewer-v2", "debug": DEBUG}

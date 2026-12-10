@@ -1,5 +1,2 @@
-# Overlay sdkconfig.defaults for a Controller with both Add-ons and the J104 USB console.
-CONFIG_ESP_CONSOLE_UART_DEFAULT=n
-CONFIG_ESP_CONSOLE_USB_SERIAL_JTAG=y
-CONFIG_ESP_CONSOLE_SECONDARY_NONE=y
+# Overlay for both independent SPI sockets; J105 remains the UART0 service console.
 CONFIG_HEXCAN_SLOT_DUAL=y

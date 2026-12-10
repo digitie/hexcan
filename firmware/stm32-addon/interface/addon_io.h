@@ -11,7 +11,7 @@ bool addon_io_healthy_uid(uint8_t uid[12]);
 #endif
 /** Park with CAN hardware inhibited until a new external reset or power cycle. */
 void addon_io_quarantine(void);
-/** Set application clocks, TX inhibits, USART2 and all three FDCAN controllers. */
+/** Set application clocks, TX inhibits, SPI1 slave and all three FDCAN controllers. */
 bool addon_io_start(void);
 /** Called on fatal errors. Disconnects all CAN transmitters. */
 void addon_io_stop(void);
@@ -29,7 +29,7 @@ bool addon_io_seed(uint32_t *seed);
 void addon_io_capture(hexcan_slot_queue_t *queue);
 /** Return one byte or -1 when idle, -2 when stream continuity was lost. */
 int32_t addon_io_read(void);
-/** Write only when TX FIFO has space. */
+/** Append one byte to the response for the current SPI mailbox. */
 bool addon_io_write(uint8_t byte);
 /** Poll the internal self-test transmitter. Returns false on a hardware fault. */
 bool addon_io_service(void);

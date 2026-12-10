@@ -7,8 +7,14 @@
 #define STM_ROM_PAGE 2048U
 typedef struct {
     void *ctx;
-    bool (*send)(void *,const uint8_t *,size_t);
-    bool (*receive)(void *,uint8_t *,size_t,uint32_t timeout_ms);
+    /* One slot NSS stays asserted across one command or sync. On failed
+     * assertion the adapter must leave the bus released. */
+    bool (*select)(void *ctx, bool active);
+    /* AN4286: full-duplex, MSB first, >=15 us between ALL bytes, including
+     * across calls. NULL tx clocks zeros; NULL rx discards simultaneous MISO. */
+    bool (*exchange)(void *ctx, const uint8_t *tx, uint8_t *rx, size_t size);
+    uint32_t (*now_ms)(void *ctx);
+    bool (*wait_ms)(void *ctx, uint32_t minimum_ms);
 } stm_rom_link_t;
 
 bool stm_rom_identify(const stm_rom_link_t *io,const uint8_t uid[12],uint32_t body_size);

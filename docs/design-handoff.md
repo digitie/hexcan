@@ -4,7 +4,7 @@
 
 ### HexCAN Controller 범용 펌웨어
 
-**6번 버튼 없는 STM32 업데이트**는 C6가 서명과 슬롯·UID를 확인하고 STM 내장 ROM을 통해 일반 앱을 직접 기록하는 구조다. BOOT0 배선 확정과 실물 검증이 남아 있다. 최초 출고 준비, 운영 명령과 실물 인수 항목은 [STM32 설치·복구](stm32-uart-ota-design.md)에 있다.
+**6번 버튼 없는 STM32 업데이트**는 C6가 서명과 슬롯·UID를 확인하고 STM 내장 ROM을 통해 일반 앱을 직접 기록하는 구조다. 최신 Base의 A/B BOOT0와 SPI 회로에 맞췄으며 실물 검증이 남아 있다. 최초 출고 준비, 운영 명령과 실물 인수 항목은 [STM32 설치·복구](stm32-spi-ota.md)에 있다.
 
 6채널의 포트별 RO/RW, 단·양방향 게이트웨이, HS CAN FD, 속도 감지, 자유 포트 매핑과 기록 도구는 [Controller 6채널 사용법·인수 기준](controller-capabilities.md)에 있다. Add-on 두 장과 독립 분석기로 처리량·무송신·FD 타이밍을 검증한다.
 
@@ -26,13 +26,13 @@
 
 ### 보드별 실물 인수와 후속 작업
 
-STM32G473 Add-on 입고 시 [여섯 CAN 채널의 실물 인수 절차](../firmware/stm32-addon/README.md)를 따른다. 기본 점퍼 OPEN에서 무송신과 RW 거절을 확인한 후, 격리 벤치에서 슬롯별·채널별 RW와 ACK, 두 슬롯 동시 부하·손실 및 전원 복귀를 확인한다. 도너용 메시지 규칙과 차량 DBC 연동은 별도 작업이다. [CAN·UART 설계](stm32-can-uart.md)
+STM32G473 Add-on 입고 시 [여섯 CAN 채널의 실물 인수 절차](../firmware/stm32-addon/README.md)를 따른다. 기본 점퍼 OPEN에서 무송신과 RW 거절을 확인한 후, 격리 벤치에서 슬롯별·채널별 RW와 ACK, 두 슬롯 동시 부하·손실 및 전원 복귀를 확인한다. 도너용 메시지 규칙과 차량 DBC 연동은 별도 작업이다. [CAN·SPI 설계](stm32-can-spi.md)
 
 같은 지그에서 `CAN SLOTS`의 0장·A만·B만·2장 판정과 워치독 재기동 전후의 NRST·송신 허가 래치·오류 프레임을 대조한다. 호스트 시험으로 확인한 범위와 실물 측정 항목은 [워치독과 CAN 복구](watchdog-recovery.md)에 기록했다.
 
 HexCAN Debug는 순정 Seeed Studio XIAO ESP32C6를 사용한다. XIAO·Controller·Waveshare Display 실물이 모이면 세 보드를 등록하고, Debug 연결·분리와 대상별 OTA 중 양쪽 로그 및 TPMS 갱신 간격을 측정한다. Controller 실물에서는 J105 유선 업데이트도 확인한다. [무선 인수 조건](c6-radio-topology.md) · [펌웨어 설치·시험 기록](c6-radio-update.md)
 
-Add-on 실물에서 BOOT0·NRST로 진입하는 ROM 복구, A/B 슬롯 독립성, 차량 CAN 송신 차단 파형을 확인한다. [STM32 UART 업데이트 설계](stm32-uart-ota-design.md)
+Add-on 실물에서 BOOT0·NRST로 진입하는 ROM 복구, A/B 슬롯 독립성, 차량 CAN 송신 차단 파형을 확인한다. [STM32 SPI 업데이트 설계](stm32-spi-ota.md)
 
 2W200 도너 입고 시 [압력·온도 검증 순서 및 로그 판독](2w200-pdf-design.md)을 사용한다.
 

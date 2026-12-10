@@ -40,7 +40,7 @@ MODEL = r"""
 #include <string.h>
 
 enum { CHANNELS=3, ALL_CHANNELS=7, TX_PENDING_MS=30 };
-enum { GPIO_PIN_4=1<<4, GPIO_PIN_5=1<<5, GPIO_PIN_6=1<<6, GPIO_PIN_8=1<<8,
+enum { GPIO_PIN_0=1, GPIO_PIN_1=2, GPIO_PIN_10=1024, GPIO_PIN_4=1<<4, GPIO_PIN_5=1<<5, GPIO_PIN_6=1<<6, GPIO_PIN_8=1<<8,
        GPIO_PIN_11=1<<11, GPIO_PIN_12=1<<12, GPIO_PIN_13=1<<13, GPIO_PIN_15=1<<15 };
 enum { GPIO_PIN_SET=1, GPIO_PIN_RESET=0, FDCAN_PSR_BO=128, FDCAN_RX_FIFO0=0 };
 typedef struct { unsigned IDR, BSRR, TXBRP, PSR; } registers_t;
@@ -59,6 +59,7 @@ static uint8_t active, dropped;
 static unsigned tx_started, last_gate_check, tick=1, jumpers, supervisor;
 static unsigned connected, normal_modes;
 static bool setup_fault;
+static void addon_spi_service(void) {}
 static unsigned HAL_GetTick(void) { return tick; }
 static bool addon_io_loopback(void) { return HEXCAN_INTERNAL_LOOPBACK; }
 static void tx_pads(unsigned mask) {
@@ -78,16 +79,16 @@ static void peripheral_reset(void) {
 #define __HAL_FDCAN_GET_FLAG(h,f) 0U
 
 static void HAL_GPIO_WritePin(registers_t *port, unsigned pins, unsigned set) {
-    if (port == GPIOA) {
+    if (port == GPIOA || (port == GPIOB && pins == GPIO_PIN_10)) {
         if (set) { port->IDR |= pins; } else { port->IDR &= ~pins; }
         /* No TJA1055 go-to-sleep (STB=0, EN=1) transient in the requested order. */
-        assert((port->IDR & (GPIO_PIN_6|GPIO_PIN_8)) != GPIO_PIN_8);
+        assert(!(GPIOA->IDR & GPIO_PIN_8) || (GPIOB->IDR & GPIO_PIN_10));
         return;
     }
     assert(port == GPIOC && pins == GPIO_PIN_6);
     if (!set) { return; }
     unsigned q = supervisor ? (GPIOB->BSRR & jumpers & 7U) : 0;
-    GPIOB->IDR = (supervisor<<12) | ((q&1U)<<13) | ((q&2U)<<10) | ((q&4U)<<13);
+    GPIOB->IDR = (GPIOB->IDR & GPIO_PIN_10) | (supervisor<<12) | ((q&1U)<<13) | ((q&2U)<<10) | ((q&4U)<<13);
 }
 static bool setup_can(unsigned bus, bool writable) {
     static const unsigned feedback[] = {GPIO_PIN_13, GPIO_PIN_11, GPIO_PIN_15};
@@ -122,8 +123,9 @@ int main(void) {
                 assert(addon_io_modes() == result);
                 assert(connected == (HEXCAN_INTERNAL_LOOPBACK ? 0 : result));
                 assert(normal_modes == connected);
-                unsigned phy = GPIOA->IDR & (GPIO_PIN_4|GPIO_PIN_5|GPIO_PIN_6|GPIO_PIN_8);
-                assert(phy == (HEXCAN_INTERNAL_LOOPBACK ? (GPIO_PIN_4|GPIO_PIN_5) : (GPIO_PIN_6|GPIO_PIN_8)));
+                unsigned phy = GPIOA->IDR & (GPIO_PIN_0|GPIO_PIN_1|GPIO_PIN_8);
+                assert(phy == (HEXCAN_INTERNAL_LOOPBACK ? (GPIO_PIN_0|GPIO_PIN_1) : GPIO_PIN_8));
+                assert(!!(GPIOB->IDR & GPIO_PIN_10) == !HEXCAN_INTERNAL_LOOPBACK);
                 for (unsigned i=0; i<3; ++i) {
                     canview_wire_can_record_t r = {.bus_id=i, .can_id=0x42, .dlc=4};
                     bool allowed = (result & (1U<<i)) != 0;
@@ -142,11 +144,11 @@ int main(void) {
     assert(addon_io_set_modes(7)); r.bus_id=1; assert(addon_io_send(&r));
     assert(addon_io_set_modes(0)); assert(!pending_tx() && !connected);
     if (!HEXCAN_INTERNAL_LOOPBACK) {
-        assert(addon_io_set_modes(7)); GPIOB->IDR=GPIO_PIN_12; /* cleared Q, rail restored */
+        assert(addon_io_set_modes(7)); GPIOB->IDR=GPIO_PIN_12 | (GPIOB->IDR & GPIO_PIN_10); /* cleared Q, rail restored */
         assert(!addon_io_send(&r)); assert(!active && !connected);
         assert(addon_io_set_modes(7)); jumpers=3; ++tick; assert(addon_io_service());
         assert(!active && !connected); jumpers=7;
-        assert(addon_io_set_modes(7)); GPIOB->IDR=GPIO_PIN_12; assert(!addon_io_modes());
+        assert(addon_io_set_modes(7)); GPIOB->IDR=GPIO_PIN_12 | (GPIOB->IDR & GPIO_PIN_10); assert(!addon_io_modes());
         assert(!connected);
     }
     setup_fault=true; assert(!addon_io_set_modes(1)); assert(!initialized && !connected);

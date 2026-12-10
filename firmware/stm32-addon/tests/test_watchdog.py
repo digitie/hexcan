@@ -20,7 +20,7 @@ static uint8_t healthy_feeds, uid_data[12];
 enum { RCC_CSR_IWDGRSTF=1, RCC_CSR_BORRSTF=2, RCC_CSR_PINRSTF=4,
        RCC_CSR_SFTRSTF=8, RCC_CSR_WWDGRSTF=16, RCC_CSR_LPWRRSTF=32,
        RCC_CSR_OBLRSTF=64, RCC_APB1RSTR1_FDCANRST=8 };
-enum { GPIO_PIN_4=16, GPIO_PIN_5=32, GPIO_PIN_6=64, GPIO_PIN_8=256 };
+enum { GPIO_PIN_0=1, GPIO_PIN_1=2, GPIO_PIN_8=256, GPIO_PIN_10=1024 };
 enum { BOOT_FRESH=0x57444730, BOOT_RETRY, BOOT_LOCKED };
 static struct { uint32_t state, complement; } retained;
 static struct { volatile uint32_t KR, PR, RLR, SR; } watchdog;
@@ -93,8 +93,9 @@ int main(void) {
     initialized=false; assert(!addon_io_healthy_uid(uid)); initialized=true;
     rcc.APB1RSTR1=RCC_APB1RSTR1_FDCANRST;
     pins[0].MODER=3UL<<24; pins[1].MODER=(3UL<<8)|(3UL<<12);
-    pins[0].IDR=GPIO_PIN_4|GPIO_PIN_5;
+    pins[0].IDR=GPIO_PIN_0|GPIO_PIN_1;
     assert(quarantine_contained());
+    pins[1].IDR|=GPIO_PIN_10; assert(!quarantine_contained()); pins[1].IDR&=~GPIO_PIN_10;
     pins[0].IDR|=GPIO_PIN_8; assert(!quarantine_contained()); pins[0].IDR&=~GPIO_PIN_8;
     pins[1].MODER^=1UL<<8; assert(!quarantine_contained()); pins[1].MODER^=1UL<<8;
     rcc.APB1RSTR1=0; assert(!quarantine_contained());

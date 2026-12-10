@@ -21,7 +21,7 @@ typedef struct {
     slot_uart_state_t state;
 } slot_uart_status_t;
 
-/** Called serially on the UART worker. Batch storage is borrowed until return. */
+/** Called serially on the SPI worker. Batch storage is borrowed until return. */
 typedef void (*slot_batch_fn)(char slot, bool loopback, const canview_wire_can_batch_t *batch);
 bool slot_uart_hold_at_boot(void);
 bool slot_uart_start(slot_batch_fn consume);

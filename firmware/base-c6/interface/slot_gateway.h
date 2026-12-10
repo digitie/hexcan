@@ -8,7 +8,7 @@ typedef struct {
 } slot_gateway_status_t;
 
 typedef void (*slot_gateway_frame_fn)(char slot, uint32_t generation, const hexcan_gw_frame_t *frame);
-/** Register before startup. Callback borrows a frame for this call on the UART worker. */
+/** Register before startup. Callback borrows a frame for this call on the SPI worker. */
 void slot_uart_gateway_listen(slot_gateway_frame_fn receive);
 /** Local task only. Bounded wait for the actual applied generation and modes. */
 bool slot_uart_gateway_apply(char slot, uint32_t generation, const hexcan_gw_config_t *config,

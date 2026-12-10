@@ -20,14 +20,15 @@ bool slot_uart_hold_at_boot(void)
     }
     for (char slot='A';slot<='B';++slot) {
         int pin=slot_boot_gpio(slot);
-        if (pin>=0 && (gpio_set_level(pin,0)!=ESP_OK ||
-                       gpio_set_direction(pin,GPIO_MODE_OUTPUT)!=ESP_OK)) { ok=false; }
+        if (pin>=0 && (gpio_set_level(pin,1)!=ESP_OK ||
+                       gpio_set_direction(pin,GPIO_MODE_OUTPUT_OD)!=ESP_OK)) { ok=false; }
     }
     return ok;
 }
 
 #if defined(CONFIG_HEXCAN_SLOT_A) || defined(CONFIG_HEXCAN_SLOT_B) || defined(CONFIG_HEXCAN_SLOT_DUAL)
-#include "driver/uart.h"
+#include "slot_spi_bus.h"
+#include "hexcan_spi_mailbox.h"
 #include "esp_random.h"
 #include "esp_timer.h"
 #include "freertos/FreeRTOS.h"
@@ -57,25 +58,22 @@ typedef struct {
     bool applying, caller, stop_pending, pumping;
     uint32_t desired, last_attempt, epoch, sent_epoch, sent_gen;
     int64_t quiet_until, last_result;
-    uint8_t output[HEXCAN_GW_PACKET+1];
-    size_t size, sent;
+    uint8_t output[HEXCAN_GW_PACKET];
+    size_t size;
 } gateway_link_t;
-
-#if defined(CONFIG_HEXCAN_SLOT_DUAL) && (!defined(CONFIG_ESP_CONSOLE_USB_SERIAL_JTAG) || !defined(CONFIG_ESP_CONSOLE_SECONDARY_NONE))
-#error Dual slot mode requires J104 USB Serial/JTAG as the sole runtime console
-#endif
 
 typedef struct {
     char name;
-    uart_port_t port;
-    gpio_num_t tx, rx, rts, cts, reset_n;
-    /* Owned by the UART task after startup. */
+    uint8_t port;
+    gpio_num_t reset_n;
+    /* Owned by the SPI task after startup. */
     canview_uart_stream_t parser;
-    enum { IDLE, SNAPSHOT, RESULT, GATEWAY_SENDING, GATEWAY_WAITING } waiting;
+    enum { IDLE, SNAPSHOT, CONTROL_SENDING, RESULT, GATEWAY_SENDING, GATEWAY_WAITING } waiting;
     uint32_t sequence, snapshot_seq, command_id;
     uint8_t expected_op;
     int64_t wire_deadline, next_poll, next_check;
-    bool installed;
+    uint8_t control[HEXCAN_SLOT_PACKET];
+    size_t control_size;
     /* Shared with local command callers under lock. */
     int64_t last_reply;
     bool seen;
@@ -91,12 +89,10 @@ typedef struct {
 
 static endpoint_t endpoints[] = {
 #if defined(CONFIG_HEXCAN_SLOT_A) || defined(CONFIG_HEXCAN_SLOT_DUAL)
-    {.name='A', .port=UART_NUM_1, .tx=6, .rx=7, .rts=18, .cts=19, .reset_n=GPIO_NUM_3},
+    {.name='A', .port=0, .reset_n=GPIO_NUM_3},
 #endif
-#if defined(CONFIG_HEXCAN_SLOT_B)
-    {.name='B', .port=UART_NUM_1, .tx=20, .rx=21, .rts=22, .cts=23, .reset_n=GPIO_NUM_14},
-#elif defined(CONFIG_HEXCAN_SLOT_DUAL)
-    {.name='B', .port=UART_NUM_0, .tx=20, .rx=21, .rts=22, .cts=23, .reset_n=GPIO_NUM_14},
+#if defined(CONFIG_HEXCAN_SLOT_B) || defined(CONFIG_HEXCAN_SLOT_DUAL)
+    {.name='B', .port=1, .reset_n=GPIO_NUM_14},
 #endif
 };
 #define ENDPOINTS (sizeof(endpoints) / sizeof(endpoints[0]))
@@ -104,12 +100,12 @@ static slot_batch_fn consumer;
 static slot_gateway_frame_fn gateway_consumer;
 static portMUX_TYPE lock = portMUX_INITIALIZER_UNLOCKED;
 static bool inhibited;
-/* Shared startup diagnostics. A missing STM reply is independent of local UART I/O. */
+/* Shared startup diagnostics. A missing STM reply is independent of local SPI I/O. */
 static uint8_t checked_ports;
 static bool initial_io_failed;
 static bool polling_started;
 
-/* The physical UART identifies the slot. Keep a separate observation window
+/* The physical SPI socket identifies the slot. Keep a separate observation window
  * from the shorter TX lease, so one missed poll doesn't flap the inventory. */
 slot_inventory_t slot_uart_inventory(void)
 {
@@ -395,7 +391,7 @@ bool slot_maintenance_boot0(const slot_maintenance_t *lease, bool high)
     if (pin<0) { return false; }
     portENTER_CRITICAL(&lock);
     bool ok=!inhibited && ep->borrowed && ep->parked && ep->borrow_id==lease->id &&
-            gpio_set_level(pin,high ? 1 : 0)==ESP_OK;
+            gpio_set_level(pin,high ? 0 : 1)==ESP_OK;
     portEXIT_CRITICAL(&lock);
     return ok;
 }
@@ -515,17 +511,18 @@ void slot_uart_control(char slot, const slot_uart_request_t *request, slot_uart_
     } while (out->state == SLOT_UART_PENDING);
 }
 
-static bool write_packet(endpoint_t *ep, uint8_t *packet, size_t size)
+static slot_spi_result_t transfer(endpoint_t *ep,const uint8_t *packet,size_t size,
+                                  uint8_t *rx,size_t capacity,size_t *received)
 {
-    /* packet[0] is the resynchronization delimiter after any partial FIFO write. */
-    if (!size) { return false; }
-    int written = uart_tx_chars(ep->port, (const char *)packet, size + 1);
-    if (written < 0) {
-        portENTER_CRITICAL(&lock);
-        initial_io_failed = true;
-        portEXIT_CRITICAL(&lock);
+    slot_spi_result_t result=slot_spi_frame(ep->name,packet,size,rx,capacity,received);
+    portENTER_CRITICAL(&lock);
+    if (result==SLOT_SPI_ERROR) { initial_io_failed=true; }
+    if (result==SLOT_SPI_DONE) {
+        checked_ports|=(uint8_t)(1U<<ep->port);
+        ep->serviced_at=esp_timer_get_time();
     }
-    return written == (int)(size + 1);
+    portEXIT_CRITICAL(&lock);
+    return result;
 }
 
 static void link_error(endpoint_t *ep, slot_uart_state_t error)
@@ -545,66 +542,44 @@ static void link_error(endpoint_t *ep, slot_uart_state_t error)
 
 static bool poll_slot(endpoint_t *ep, int64_t now)
 {
-    uint8_t packet[HEXCAN_SLOT_PACKET + 1] = {0};
+    uint8_t packet[HEXCAN_SLOT_PACKET];
     if (!++ep->sequence) { ++ep->sequence; }
     portENTER_CRITICAL(&lock);
     ep->command_id = ep->status.state == SLOT_UART_PENDING ? ep->status.request_id : 0;
     portEXIT_CRITICAL(&lock);
-    size_t size = hexcan_slot_poll(ep->sequence, packet + 1);
-    bool sent = write_packet(ep, packet, size);
-    if (sent) {
+    size_t size = hexcan_slot_poll(ep->sequence, packet);
+    size_t ignored;
+    slot_spi_result_t sent = transfer(ep,packet,size,NULL,0,&ignored);
+    if (sent==SLOT_SPI_BUSY) { return false; }
+    if (sent==SLOT_SPI_DONE) {
         ep->waiting = SNAPSHOT;
         ep->wire_deadline = now + RESPONSE_US;
     } else {
         link_error(ep, SLOT_UART_IO_ERROR);
     }
     ep->next_poll = now + POLL_US;
-    return sent;
+    return sent==SLOT_SPI_DONE;
 }
 
-/* UART driver has no software TX ring. An FD command may span FIFO loads.
- * Pump it from the owner task without blocking the other physical UART. */
 static void gateway_pump(endpoint_t *ep)
 {
     gateway_link_t *g=&ep->gw;
     portENTER_CRITICAL(&lock);
-    if (inhibited || ep->borrowed || ep->quarantine || g->sent_epoch!=g->epoch) {
-        ep->waiting=IDLE;
-        portEXIT_CRITICAL(&lock);
-        return;
-    }
-    g->pumping=true;
+    bool live=!inhibited && !ep->borrowed && !ep->quarantine && g->sent_epoch==g->epoch &&
+              esp_timer_get_time()<ep->wire_deadline;
+    if (live) { g->pumping=true; }
     portEXIT_CRITICAL(&lock);
-    /* IDF takes its UART mutex here. The poll worker owns this port until
-     * its park handshake completes; never call an RTOS mutex under a spinlock. */
-    /* Drain immediately available FIFO room; a positive partial write need
-     * not cost a whole 10 ms scheduler tick. Cap work per physical port.
-     * A zero write means CTS/FIFO backpressure, yield to the other socket. */
-    size_t added=0;
-    bool error=false;
-    for (unsigned part=0;part<3 && g->sent+added<g->size;++part) {
-        portENTER_CRITICAL(&lock);
-        bool live=!inhibited && !ep->borrowed && g->sent_epoch==g->epoch &&
-                  esp_timer_get_time()<ep->wire_deadline;
-        portEXIT_CRITICAL(&lock);
-        if (!live) { break; }
-        size_t remaining=g->size-g->sent-added;
-        int wrote=uart_tx_chars(ep->port,(const char *)g->output+g->sent+added,remaining);
-        if (wrote<0 || (size_t)wrote>remaining) { error=true; break; }
-        if (!wrote) { break; }
-        added+=(size_t)wrote;
-    }
+    if (!live) { ep->waiting=IDLE; return; }
+    size_t ignored;
+    slot_spi_result_t result=transfer(ep,g->output,g->size,NULL,0,&ignored);
     portENTER_CRITICAL(&lock);
     g->pumping=false;
     if (g->sent_epoch!=g->epoch || inhibited) {
-        if (added) { g->quiet_until=esp_timer_get_time()+GATEWAY_QUIET_US; }
+        if (result==SLOT_SPI_DONE) { g->quiet_until=esp_timer_get_time()+GATEWAY_QUIET_US; }
         ep->waiting=IDLE;
-    } else if (!error) {
-        g->sent+=added;
-        if (g->sent==g->size) { ep->waiting=GATEWAY_WAITING; }
-    }
+    } else if (result==SLOT_SPI_DONE) { ep->waiting=GATEWAY_WAITING; }
     portEXIT_CRITICAL(&lock);
-    if (error) { link_error(ep,SLOT_UART_IO_ERROR); }
+    if (result==SLOT_SPI_ERROR) { link_error(ep,SLOT_UART_IO_ERROR); }
 }
 
 static void gateway_dispatch(endpoint_t *ep,int64_t now)
@@ -637,14 +612,13 @@ static void gateway_dispatch(endpoint_t *ep,int64_t now)
     }
     portEXIT_CRITICAL(&lock);
     if (!req.op) { return; }
-    g->output[0]=0;
-    size_t n=hexcan_gw_encode(ep->sequence,ep->snapshot_seq,&req,g->output+1);
+    size_t n=hexcan_gw_encode(ep->sequence,ep->snapshot_seq,&req,g->output);
     if (!n) { link_error(ep,SLOT_UART_IO_ERROR); return; }
     portENTER_CRITICAL(&lock);
     bool current=g->epoch==epoch && !inhibited && !ep->borrowed;
     if (current) {
         g->sent_epoch=epoch; g->sent_gen=req.generation; g->op=req.op;
-        g->sent=0; g->size=n+1;
+        g->size=n;
         ep->waiting=GATEWAY_SENDING; ep->wire_deadline=deadline;
     }
     portEXIT_CRITICAL(&lock);
@@ -737,15 +711,11 @@ static void on_snapshot(endpoint_t *ep, const canview_wire_view_t *view)
     }
     portEXIT_CRITICAL(&lock);
     if (dispatch) {
-        uint8_t packet[HEXCAN_SLOT_PACKET + 1] = {0};
-        ep->expected_op = command.op;
-        size_t size = hexcan_slot_command_encode(ep->sequence, ep->snapshot_seq, &command, packet + 1);
-        if (esp_timer_get_time() < deadline && write_packet(ep, packet, size)) {
-            ep->waiting = RESULT;
-            ep->wire_deadline = now + RESPONSE_US < deadline ? now + RESPONSE_US : deadline;
-        } else {
-            link_error(ep, SLOT_UART_IO_ERROR);
-        }
+        ep->expected_op=command.op;
+        ep->control_size=hexcan_slot_command_encode(ep->sequence,ep->snapshot_seq,&command,ep->control);
+        ep->wire_deadline=now+RESPONSE_US<deadline ? now+RESPONSE_US : deadline;
+        if (ep->control_size) { ep->waiting=CONTROL_SENDING; }
+        else { link_error(ep,SLOT_UART_IO_ERROR); }
     }
     if (!dispatch) { gateway_dispatch(ep,now); }
     consumer(ep->name, loopback, &batch);
@@ -793,19 +763,29 @@ static void service_slot(endpoint_t *ep)
     portEXIT_CRITICAL(&lock);
     if (stale || (ep->waiting != IDLE && now >= ep->wire_deadline)) { link_error(ep, SLOT_UART_TIMEOUT); }
     if (ep->waiting==GATEWAY_SENDING) { gateway_pump(ep); }
-    bool polled = ep->waiting == IDLE && now >= ep->next_poll;
-    bool sent = polled && poll_slot(ep, now);
-    uint8_t input[256];
-    int count = uart_read_bytes(ep->port, input, sizeof(input), 0);
-    if (polled || count < 0) {
-        uint8_t bit = (uint8_t)(1U << ep->port);
+    if (ep->waiting==CONTROL_SENDING) {
         portENTER_CRITICAL(&lock);
-        if (count < 0 || (!sent && !(checked_ports & bit))) { initial_io_failed = true; }
-        else if (sent) { checked_ports |= bit; }
+        bool live=!inhibited && !ep->borrowed && !ep->quarantine && now<ep->wire_deadline &&
+            (ep->command_id ? ep->status.state==SLOT_UART_PENDING && ep->status.request_id==ep->command_id :
+                              ep->owned_mask!=0);
         portEXIT_CRITICAL(&lock);
+        if (!live) { ep->waiting=IDLE; return; }
+        size_t ignored;
+        slot_spi_result_t tx=transfer(ep,ep->control,ep->control_size,NULL,0,&ignored);
+        if (tx==SLOT_SPI_ERROR) { link_error(ep,SLOT_UART_IO_ERROR); }
+        else if (tx==SLOT_SPI_DONE) { ep->waiting=RESULT; }
+        return;
     }
-    if (count < 0) { link_error(ep, SLOT_UART_IO_ERROR); return; }
-    for (int i = 0; i < count; i++) {
+    if (ep->waiting==IDLE && now>=ep->next_poll) { (void)poll_slot(ep,now); return; }
+    if (ep->waiting!=SNAPSHOT && ep->waiting!=RESULT && ep->waiting!=GATEWAY_WAITING) { return; }
+    uint8_t input[HEXCAN_SPI_PAYLOAD];
+    size_t count=0;
+    slot_spi_result_t tx=transfer(ep,NULL,0,input,sizeof(input),&count);
+    if (tx==SLOT_SPI_ERROR) { link_error(ep,SLOT_UART_IO_ERROR); return; }
+    if (!count) { return; }
+    /* A DMA block has exactly one whole COBS packet. Never join separate blocks. */
+    (void)canview_uart_stream_reset(&ep->parser);
+    for (size_t i=0;i<count;++i) {
         canview_wire_view_t view;
         if (canview_uart_stream_feed(&ep->parser, input[i], &view) != CANVIEW_OK ||
             esp_timer_get_time() >= ep->wire_deadline) { continue; }
@@ -813,16 +793,6 @@ static void service_slot(endpoint_t *ep)
         else if (ep->waiting == RESULT) { on_result(ep, &view); }
         else if (ep->waiting == GATEWAY_WAITING) { gateway_result(ep,&view); }
     }
-    /* After a complete gateway reply the STM can accept a fresh POLL. Start
-     * it now when due, instead of leaving an otherwise idle UART for one tick. */
-    now=esp_timer_get_time();
-    portENTER_CRITICAL(&lock);
-    bool continue_gateway=!inhibited && !ep->borrowed && ep->gw.status.active;
-    portEXIT_CRITICAL(&lock);
-    if (continue_gateway && ep->waiting==IDLE && now>=ep->next_poll) { (void)poll_slot(ep,now); }
-    portENTER_CRITICAL(&lock);
-    ep->serviced_at = esp_timer_get_time();
-    portEXIT_CRITICAL(&lock);
 }
 
 static void poll_worker(void *unused)
@@ -886,24 +856,18 @@ bool slot_uart_inhibit(void)
         ep->status.state = SLOT_UART_INHIBITED;
     }
     portEXIT_CRITICAL(&lock);
-    /* Also hold the inactive slot, including updates entered before UART startup. */
+    /* Also hold the inactive slot, including updates entered before SPI startup. */
     return slot_uart_hold_at_boot() && ok;
 }
 
 bool slot_uart_start(slot_batch_fn consume)
 {
-    const uart_config_t config = {.baud_rate=1000000, .data_bits=UART_DATA_8_BITS,
-        .parity=UART_PARITY_DISABLE, .stop_bits=UART_STOP_BITS_1, .flow_ctrl=UART_HW_FLOWCTRL_CTS_RTS,
-        .rx_flow_ctrl_thresh=64, .source_clk=UART_SCLK_DEFAULT};
     if (!consume) { return false; }
-    consumer = consume;
-    for (size_t i = 0; i < ENDPOINTS; i++) {
-        endpoint_t *ep = &endpoints[i];
-        if (gpio_set_level(ep->reset_n, 0) != ESP_OK || gpio_set_direction(ep->reset_n, GPIO_MODE_OUTPUT) != ESP_OK ||
-            uart_param_config(ep->port, &config) != ESP_OK ||
-            uart_set_pin(ep->port, ep->tx, ep->rx, ep->rts, ep->cts) != ESP_OK ||
-            uart_driver_install(ep->port, 2048, 0, 0, NULL, 0) != ESP_OK) { goto fail; }
-        ep->installed = true;
+    consumer=consume;
+    if (!slot_spi_bus_start()) { goto fail; }
+    hexcan_diag_info("slot-spi","SPI2 mode=0 app=20000kHz rom=8000kHz");
+    for (size_t i=0;i<ENDPOINTS;++i) {
+        endpoint_t *ep=&endpoints[i];
         ep->sequence = esp_random();
         if (canview_uart_stream_reset(&ep->parser) != CANVIEW_OK) { goto fail; }
     }
@@ -915,12 +879,10 @@ bool slot_uart_start(slot_batch_fn consume)
     }
     polling_started = ready;
     portEXIT_CRITICAL(&lock);
-    if (ready && xTaskCreate(poll_worker, "slot-uart", 6144, NULL, 4, NULL) == pdPASS) { return true; }
+    if (ready && xTaskCreate(poll_worker, "slot-spi", 7168, NULL, 4, NULL) == pdPASS) { return true; }
 fail:
     (void)slot_uart_inhibit();
-    for (size_t i = 0; i < ENDPOINTS; i++) {
-        if (endpoints[i].installed) { (void)uart_driver_delete(endpoints[i].port); }
-    }
+    slot_spi_bus_close();
     return false;
 }
 #else

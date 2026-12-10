@@ -13,6 +13,8 @@ target_compile_options(runtime_test PRIVATE -Wall -Wextra -Werror)
 add_test(NAME stm32_three_bus_runtime COMMAND runtime_test)
 find_package(Python3 QUIET COMPONENTS Interpreter)
 if(Python3_Interpreter_FOUND AND CMAKE_C_COMPILER_ID MATCHES "GNU|Clang")
+    add_test(NAME stm32_spi1_dma_mailbox COMMAND ${CMAKE_COMMAND} -E env
+        "CC=${CMAKE_C_COMPILER}" ${Python3_EXECUTABLE} -B ${CMAKE_CURRENT_SOURCE_DIR}/test_slot_spi.py)
     add_test(NAME stm32_watchdog_recovery COMMAND ${CMAKE_COMMAND} -E env
         "CC=${CMAKE_C_COMPILER}" ${Python3_EXECUTABLE} -B ${CMAKE_CURRENT_SOURCE_DIR}/test_watchdog.py)
     add_test(NAME controller_slot_inventory COMMAND ${CMAKE_COMMAND} -E env

@@ -18,7 +18,7 @@ from envelope import assemble, prefix_length
 from native import _mcuboot_checkout, check_native_container
 
 BOARD = "hexcan-addon-stm32g473ce"
-LAYOUT = "g473-512k-rom-v1"
+LAYOUT = "g473-512k-spi-v1"
 IDENTITY = (1, BOARD, LAYOUT, 1, 1)
 VECTOR = 0x08000000
 DESCRIPTOR_OFFSET = 0x200
@@ -73,7 +73,7 @@ def check_body(body, sequence):
     sp, reset = struct.unpack_from("<II", body)
     if sp != 0x20004000 or not reset & 1 or not VECTOR + CODE_MIN <= reset - 1 <= VECTOR + len(body) - 2:
         raise ValueError("expected G473 application vectors at 0x08000000 and the 16 KiB SRAM layout")
-    expected = (b"HXG4APP2", 0x473, 2, sequence, sequence ^ 0xffffffff, VECTOR, DESCRIPTOR.size)
+    expected = (b"HXG4APP3", 0x473, 3, sequence, sequence ^ 0xffffffff, VECTOR, DESCRIPTOR.size)
     if DESCRIPTOR.unpack_from(body, DESCRIPTOR_OFFSET) != expected:
         raise ValueError("embedded ROM application identity or release does not match the package")
 

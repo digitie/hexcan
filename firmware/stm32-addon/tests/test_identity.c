@@ -30,7 +30,7 @@ int main(void)
     hexcan_stm_info_t info;
     assert(!hexcan_stm_info_accept(&reply,0x12345677U,&info));
     assert(hexcan_stm_info_accept(&reply,0x12345678U,&info));
-    assert(info.release==HEXCAN_STM_RELEASE && info.board==0x473U && info.layout==2);
+    assert(info.release==HEXCAN_STM_RELEASE && info.board==0x473U && info.layout==3);
     assert(!memcmp(hardware_uid,info.uid,sizeof(hardware_uid)));
     request.header.correlation_id=1; assert(!addon_identity_reply(&request,bytes));
     request.header.correlation_id=0; request.header.flags=1; assert(!addon_identity_reply(&request,bytes));

@@ -1,4 +1,5 @@
 #include "addon_io.h"
+#include "slot_spi.h"
 #ifdef HEXCAN_GATEWAY
 #include "addon_gateway_io.h"
 #endif
@@ -77,18 +78,18 @@ static bool gate_matches(uint8_t mask)
 
 static void phy_standby(void)
 {
-    HAL_GPIO_WritePin(GPIOA, GPIO_PIN_4 | GPIO_PIN_5, GPIO_PIN_SET);
+    HAL_GPIO_WritePin(GPIOA, GPIO_PIN_0 | GPIO_PIN_1, GPIO_PIN_SET);
     /* TJA1055 EN first, then STB: 11 -> 10 -> 00, avoiding go-to-sleep 01. */
     HAL_GPIO_WritePin(GPIOA, GPIO_PIN_8, GPIO_PIN_RESET);
-    HAL_GPIO_WritePin(GPIOA, GPIO_PIN_6, GPIO_PIN_RESET);
+    HAL_GPIO_WritePin(GPIOB, GPIO_PIN_10, GPIO_PIN_RESET);
 }
 
 static void phy_receive(void)
 {
     /* TCAN1044A needs STB low for full-speed RX. TJA1055 needs STB=EN=1. */
-    HAL_GPIO_WritePin(GPIOA, GPIO_PIN_6, GPIO_PIN_SET);
+    HAL_GPIO_WritePin(GPIOB, GPIO_PIN_10, GPIO_PIN_SET);
     HAL_GPIO_WritePin(GPIOA, GPIO_PIN_8, GPIO_PIN_SET);
-    HAL_GPIO_WritePin(GPIOA, GPIO_PIN_4 | GPIO_PIN_5, GPIO_PIN_RESET);
+    HAL_GPIO_WritePin(GPIOA, GPIO_PIN_0 | GPIO_PIN_1, GPIO_PIN_RESET);
 }
 
 void addon_io_stop(void)
@@ -110,19 +111,23 @@ void addon_io_stop(void)
 static bool setup_clocks(void)
 {
     RCC_OscInitTypeDef osc = {.OscillatorType = RCC_OSCILLATORTYPE_HSE,
-                              .HSEState = RCC_HSE_ON, .PLL.PLLState = RCC_PLL_NONE};
+                              .HSEState = RCC_HSE_ON,
+                              .PLL = {.PLLState = RCC_PLL_ON, .PLLSource = RCC_PLLSOURCE_HSE,
+                                      .PLLM = RCC_PLLM_DIV2, .PLLN = 24, .PLLP = RCC_PLLP_DIV2,
+                                      .PLLQ = RCC_PLLQ_DIV2, .PLLR = RCC_PLLR_DIV2}};
     RCC_ClkInitTypeDef clocks = {.ClockType = RCC_CLOCKTYPE_SYSCLK | RCC_CLOCKTYPE_HCLK |
                                     RCC_CLOCKTYPE_PCLK1 | RCC_CLOCKTYPE_PCLK2,
-                                 .SYSCLKSource = RCC_SYSCLKSOURCE_HSE,
+                                 .SYSCLKSource = RCC_SYSCLKSOURCE_PLLCLK,
                                  .AHBCLKDivider = RCC_SYSCLK_DIV1,
                                  .APB1CLKDivider = RCC_HCLK_DIV1, .APB2CLKDivider = RCC_HCLK_DIV1};
-    RCC_PeriphCLKInitTypeDef peripheral = {.PeriphClockSelection = RCC_PERIPHCLK_FDCAN |
-                                             RCC_PERIPHCLK_USART2,
-                                           .FdcanClockSelection = RCC_FDCANCLKSOURCE_HSE,
-                                           .Usart2ClockSelection = RCC_USART2CLKSOURCE_PCLK1};
-    return HAL_RCC_OscConfig(&osc) == HAL_OK &&
-           HAL_RCC_ClockConfig(&clocks, FLASH_LATENCY_0) == HAL_OK &&
-           HAL_RCCEx_PeriphCLKConfig(&peripheral) == HAL_OK;
+    RCC_PeriphCLKInitTypeDef peripheral = {.PeriphClockSelection = RCC_PERIPHCLK_FDCAN,
+                                           .FdcanClockSelection = RCC_FDCANCLKSOURCE_HSE};
+    __HAL_RCC_PWR_CLK_ENABLE();
+    return HAL_PWREx_ControlVoltageScaling(PWR_REGULATOR_VOLTAGE_SCALE1) == HAL_OK &&
+           HAL_RCC_OscConfig(&osc) == HAL_OK &&
+           HAL_RCC_ClockConfig(&clocks, FLASH_LATENCY_4) == HAL_OK &&
+           HAL_RCCEx_PeriphCLKConfig(&peripheral) == HAL_OK &&
+           HAL_RCC_GetPCLK1Freq() == 96000000U && HAL_RCC_GetPCLK2Freq() == 96000000U;
 }
 
 bool addon_io_loopback(void)
@@ -292,7 +297,9 @@ static void isolate_at_boot(void)
     __HAL_RCC_GPIOB_CLK_ENABLE();
     __HAL_RCC_GPIOC_CLK_ENABLE();
     phy_standby();
-    gpio(GPIOA, GPIO_PIN_4 | GPIO_PIN_5 | GPIO_PIN_6 | GPIO_PIN_8, GPIO_MODE_OUTPUT_PP, 0);
+    gpio(GPIOA, GPIO_PIN_0 | GPIO_PIN_1 | GPIO_PIN_8, GPIO_MODE_OUTPUT_PP, 0);
+    gpio(GPIOB, GPIO_PIN_10, GPIO_MODE_OUTPUT_PP, 0);
+    gpio(GPIOB, GPIO_PIN_7, GPIO_MODE_INPUT, 0);
     HAL_GPIO_WritePin(GPIOB, GPIO_PIN_0 | GPIO_PIN_1 | GPIO_PIN_2, GPIO_PIN_RESET);
     gpio(GPIOB, GPIO_PIN_0 | GPIO_PIN_1 | GPIO_PIN_2, GPIO_MODE_OUTPUT_PP, 0);
     HAL_GPIO_WritePin(GPIOC, GPIO_PIN_6, GPIO_PIN_RESET);
@@ -383,10 +390,10 @@ static bool quarantine_contained(void)
 {
     const uint32_t analog_a = 3UL << (2U * 12U);
     const uint32_t analog_b = (3UL << (2U * 4U)) | (3UL << (2U * 6U));
-    const uint32_t phy = GPIO_PIN_4 | GPIO_PIN_5 | GPIO_PIN_6 | GPIO_PIN_8;
+    const uint32_t phy = GPIO_PIN_0 | GPIO_PIN_1 | GPIO_PIN_8;
     return (RCC->APB1RSTR1 & RCC_APB1RSTR1_FDCANRST) &&
            (GPIOA->MODER & analog_a) == analog_a && (GPIOB->MODER & analog_b) == analog_b &&
-           (GPIOA->IDR & phy) == (GPIO_PIN_4 | GPIO_PIN_5);
+           (GPIOA->IDR & phy) == (GPIO_PIN_0 | GPIO_PIN_1) && !(GPIOB->IDR & GPIO_PIN_10);
 }
 
 void addon_io_quarantine(void)
@@ -412,17 +419,12 @@ bool addon_io_start(void)
     }
     peripherals_ready = true;
     if (!restore_monitor()) { return false; }
-    __HAL_RCC_USART2_CLK_ENABLE();
-    gpio(GPIOA, GPIO_PIN_0 | GPIO_PIN_1 | GPIO_PIN_2 | GPIO_PIN_3, GPIO_MODE_AF_PP, GPIO_AF7_USART2);
-    USART2->BRR = 16U; /* 16 MHz PCLK1, oversampling 16, 1 Mbaud. */
-    USART2->CR3 = USART_CR3_RTSE | USART_CR3_CTSE;
-    USART2->CR1 = USART_CR1_FIFOEN | USART_CR1_RE | USART_CR1_TE | USART_CR1_UE;
     __HAL_RCC_TIM2_CLK_ENABLE();
-    TIM2->PSC = 15U;
+    TIM2->PSC = 95U;
     TIM2->ARR = UINT32_MAX;
     TIM2->EGR = TIM_EGR_UG;
     TIM2->CR1 = TIM_CR1_CEN;
-    return true;
+    return addon_spi_start();
 }
 
 static void capture_one(unsigned i, hexcan_slot_queue_t *queue)
@@ -530,6 +532,7 @@ bool addon_io_send(const canview_wire_can_record_t *r)
 bool addon_io_service(void)
 {
     if (!initialized) { return false; }
+    addon_spi_service();
     uint32_t now = HAL_GetTick();
     uint8_t physical = addon_io_loopback() ? 0 : active;
     bool allowed = gate_matches(physical) && tx_healthy();
@@ -551,23 +554,7 @@ bool addon_io_service(void)
     return true;
 }
 
-int32_t addon_io_read(void)
-{
-    uint32_t flags = USART2->ISR;
-    if (flags & (USART_ISR_ORE | USART_ISR_NE | USART_ISR_FE | USART_ISR_PE)) {
-        USART2->ICR = USART_ICR_ORECF | USART_ICR_NECF | USART_ICR_FECF | USART_ICR_PECF;
-        USART2->RQR = USART_RQR_RXFRQ;
-        return -2;
-    }
-    return flags & USART_ISR_RXNE_RXFNE ? (int32_t)(USART2->RDR & 0xffU) : -1;
-}
 
-bool addon_io_write(uint8_t byte)
-{
-    if ((USART2->ISR & USART_ISR_TXE_TXFNF) == 0U) { return false; }
-    USART2->TDR = byte;
-    return true;
-}
 
 #ifdef HEXCAN_GATEWAY
 uint32_t addon_io_gateway_tx_lost(uint8_t bus)

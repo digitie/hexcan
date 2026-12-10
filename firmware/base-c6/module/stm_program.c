@@ -13,7 +13,7 @@ bool stm_program_source(const hexcan_stm_install_t *img,uint32_t off,uint8_t *p,
 }
 static bool same_target(const hexcan_stm_info_t *i,const hexcan_stm_install_t *img)
 {
-    return i->board==0x473 && i->layout==2 && !memcmp(i->uid,img->uid,12);
+    return i->board==0x473 && i->layout==3 && !memcmp(i->uid,img->uid,12);
 }
 static uint32_t little32(const uint8_t *p)
 {
@@ -22,7 +22,7 @@ static uint32_t little32(const uint8_t *p)
 static uint32_t descriptor_release(const uint8_t p[32])
 {
     uint32_t release=little32(p+16);
-    return !memcmp(p,"HXG4APP2",8) && little32(p+8)==0x473 && little32(p+12)==2 &&
+    return !memcmp(p,"HXG4APP3",8) && little32(p+8)==0x473 && little32(p+12)==3 &&
            little32(p+20)==~release && little32(p+24)==STM_ROM_BASE && little32(p+28)==32 ? release : 0;
 }
 static bool rewrite(const hexcan_stm_install_t *img,const stm_program_io_t *io)
@@ -49,7 +49,7 @@ static bool rewrite(const hexcan_stm_install_t *img,const stm_program_io_t *io)
 }
 slot_update_phase_t stm_program(const hexcan_stm_install_t *img,const stm_program_io_t *io)
 {
-    if (!img || !io || !img->sequence || img->sequence>UINT32_MAX ||
+    if (!img || !io || !img->sequence || img->sequence>INT32_MAX ||
         img->length<=0x220 || img->length>STM_ROM_LIMIT || !img->read ||
         (img->slot!='A' && img->slot!='B')) { return SLOT_UPDATE_FAILED; }
     void *ctx=io->wire.ctx;
@@ -61,7 +61,7 @@ slot_update_phase_t stm_program(const hexcan_stm_install_t *img,const stm_progra
         !stm_program_source(img,0,vector,sizeof(vector))) { return SLOT_UPDATE_FAILED; }
     uint32_t entry=little32(vector+4), code=entry & ~UINT32_C(1);
     if (little32(vector)!=0x20004000U || !(entry&1U) || code<STM_ROM_BASE+0x220U ||
-        code>=STM_ROM_BASE+img->length) { return SLOT_UPDATE_FAILED; }
+        code>STM_ROM_BASE+img->length-2U) { return SLOT_UPDATE_FAILED; }
     if (io->hash(ctx,img,false)!=STM_DIGEST_MATCH) { return SLOT_UPDATE_FAILED; }
     hexcan_stm_info_t ident;
     io->progress(ctx,SLOT_UPDATE_PROBE,0);

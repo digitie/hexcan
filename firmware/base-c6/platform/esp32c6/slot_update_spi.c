@@ -1,6 +1,7 @@
 #include "stm_program.h"
 #include "slot_maintenance.h"
-#include "driver/uart.h"
+#include "slot_spi_bus.h"
+#include "hexcan_spi_mailbox.h"
 #include "esp_random.h"
 #include "esp_timer.h"
 #include "esp_task_wdt.h"
@@ -15,11 +16,12 @@ typedef struct {
     slot_maintenance_t lease;
     canview_uart_stream_t parser;
     uint32_t sequence;
-    bool watched, restarted;
+    int64_t command_deadline;
+    bool watched, restarted, selected;
 } updater_t;
 static portMUX_TYPE lock=portMUX_INITIALIZER_UNLOCKED;
 static struct { slot_update_status_t status; uint8_t uid[12]; bool cancel; } jobs[2];
-/* Accessed only with the selected UART exclusively borrowed. These are value
+/* Accessed only with the selected SPI slot exclusively borrowed. These are value
  * copies, never readers or pointers into a released staging flash mapping. */
 static hexcan_stm_install_t failed_boot[2];
 static int index_of(char slot) { return slot=='A' ? 0 : slot=='B' ? 1 : -1; }
@@ -68,50 +70,76 @@ static bool usable(updater_t *u)
     portEXIT_CRITICAL(&lock);
     return !cancelled && slot_maintenance_active(&u->lease);
 }
-static bool send(void *ctx,const uint8_t *p,size_t n)
+static bool select_rom(void *ctx,bool active)
 {
     updater_t *u=ctx;
-    int64_t deadline=esp_timer_get_time()+300000;
-    while (n && esp_timer_get_time()<deadline && usable(u)) {
-        int got=uart_tx_chars(u->lease.port,(const char *)p,n);
-        if (got<0 || (size_t)got>n) { return false; }
-        n-=(size_t)got; p+=got;
-        if (n) { vTaskDelay(1); }
+    if (active && (!usable(u) || u->selected)) { return false; }
+    if (!active && !u->selected) { return true; }
+    bool ok=slot_spi_rom_select(u->lease.slot,active);
+    u->selected=active && ok;
+    if (u->selected) { u->command_deadline=esp_timer_get_time()+80000; }
+    if (!active) {
+        /* Give the sibling a complete POLL, snapshot, request and result service
+         * window between commands, including long sequences of page erases. */
+        vTaskDelay(pdMS_TO_TICKS(6)+1);
     }
-    return !n;
+    return ok;
 }
-static bool receive(void *ctx,uint8_t *p,size_t n,uint32_t timeout)
+static bool exchange_rom(void *ctx,const uint8_t *tx,uint8_t *rx,size_t n)
 {
     updater_t *u=ctx;
-    int64_t deadline=esp_timer_get_time()+(int64_t)timeout*1000;
-    while (n && esp_timer_get_time()<deadline && usable(u)) {
-        int got=uart_read_bytes(u->lease.port,p,n,1);
-        if (got<0 || (size_t)got>n) { return false; }
-        n-=(size_t)got; p+=got;
+    if (!u->selected || n>258 || !usable(u) || esp_timer_get_time()>=u->command_deadline) { return false; }
+    for (size_t i=0;i<n;++i) {
+        if (esp_timer_get_time()>=u->command_deadline || !slot_spi_rom_byte(u->lease.slot,tx?tx[i]:0,rx?rx+i:NULL)) { return false; }
     }
-    return !n;
+    return true;
 }
+static uint32_t now_ms(void *ctx)
+{
+    (void)ctx;
+    return (uint32_t)(esp_timer_get_time()/1000);
+}
+static bool wait_ms(void *ctx,uint32_t ms)
+{
+    updater_t *u=ctx;
+    TickType_t ticks=pdMS_TO_TICKS(ms)+1;
+    int64_t maximum_us=(int64_t)ticks*portTICK_PERIOD_MS*1000;
+    if (!usable(u) || esp_timer_get_time()+maximum_us>=u->command_deadline) { return false; }
+    vTaskDelay(ticks);
+    return usable(u) && esp_timer_get_time()<u->command_deadline;
+}
+static stm_rom_link_t rom_link(updater_t *u)
+{
+    return (stm_rom_link_t){.ctx=u,.select=select_rom,.exchange=exchange_rom,.now_ms=now_ms,.wait_ms=wait_ms};
+}
+
 static bool app_info(void *ctx,hexcan_stm_info_t *out,uint32_t timeout)
 {
     updater_t *u=ctx;
     int64_t end=esp_timer_get_time()+(int64_t)timeout*1000;
-    do {
-        if (!++u->sequence) { ++u->sequence; }
-        uint8_t p[1+HEXCAN_STM_INFO_PACKET]={0};
-        size_t n=hexcan_stm_info_request(u->sequence,p+1);
-        if (!n || canview_uart_stream_reset(&u->parser)!=CANVIEW_OK || !send(u,p,n+1)) { return false; }
-        int64_t until=esp_timer_get_time()+90000;
-        while (esp_timer_get_time()<until && usable(u)) {
-            uint8_t rx[96];
-            int got=uart_read_bytes(u->lease.port,rx,sizeof(rx),1);
-            if (got<0) { return false; }
-            for (int j=0;j<got;++j) {
+    int64_t next_request=0;
+    while (esp_timer_get_time()<end && usable(u)) {
+        uint8_t packet[HEXCAN_STM_INFO_PACKET],rx[HEXCAN_STM_INFO_PACKET];
+        size_t n=0,got=0;
+        int64_t now=esp_timer_get_time();
+        if (now>=next_request) {
+            if (!++u->sequence) { ++u->sequence; }
+            n=hexcan_stm_info_request(u->sequence,packet);
+            if (!n) { return false; }
+        }
+        slot_spi_result_t result=slot_spi_frame(u->lease.slot,n?packet:NULL,n,rx,sizeof(rx),&got);
+        if (result==SLOT_SPI_ERROR) { return false; }
+        if (result==SLOT_SPI_DONE && n) { next_request=now+90000; }
+        if (!n && got) {
+            (void)canview_uart_stream_reset(&u->parser);
+            for (size_t j=0;j<got;++j) {
                 canview_wire_view_t view;
                 if (canview_uart_stream_feed(&u->parser,rx[j],&view)==CANVIEW_OK &&
                     hexcan_stm_info_accept(&view,u->sequence,out)) { return true; }
             }
         }
-    } while (esp_timer_get_time()<end && usable(u));
+        vTaskDelay(1);
+    }
     return false;
 }
 static updater_t *acquire(char slot)
@@ -124,6 +152,7 @@ static updater_t *acquire(char slot)
 }
 static void release(updater_t *u)
 {
+    (void)select_rom(u,false);
     slot_maintenance_release(&u->lease,u->restarted);
     free(u);
 }
@@ -140,19 +169,9 @@ bool slot_update_probe(char slot,hexcan_stm_info_t *out)
 static bool set_mode(void *ctx,bool rom,bool hold)
 {
     updater_t *u=ctx;
-    int port=u->lease.port;
-    if (!slot_maintenance_reset(&u->lease,true)) { return false; }
+    if (!select_rom(u,false) || !slot_maintenance_reset(&u->lease,true)) { return false; }
     u->restarted=true;
-    /* Set BOOT0 while NRST is asserted. Switch off CTS to drain any last
-     * normal POLL even when a blank STM has never driven its RTS. */
-    if (!slot_maintenance_boot0(&u->lease,rom) ||
-        uart_set_hw_flow_ctrl(port,UART_HW_FLOWCTRL_DISABLE,0)!=ESP_OK ||
-        uart_wait_tx_done(port,pdMS_TO_TICKS(100))!=ESP_OK) { return false; }
-    uart_config_t c={.baud_rate=rom ? 115200 : 1000000,.data_bits=UART_DATA_8_BITS,
-        .parity=rom ? UART_PARITY_EVEN : UART_PARITY_DISABLE,.stop_bits=UART_STOP_BITS_1,
-        .flow_ctrl=rom ? UART_HW_FLOWCTRL_DISABLE : UART_HW_FLOWCTRL_CTS_RTS,
-        .rx_flow_ctrl_thresh=64,.source_clk=UART_SCLK_DEFAULT};
-    if (uart_param_config(port,&c)!=ESP_OK || uart_flush_input(port)!=ESP_OK) { return false; }
+    if (!slot_maintenance_boot0(&u->lease,rom)) { return false; }
     vTaskDelay(pdMS_TO_TICKS(25)+1);
     if (hold) { return true; }
     if (!slot_maintenance_reset(&u->lease,false)) { return false; }
@@ -162,7 +181,7 @@ static bool set_mode(void *ctx,bool rom,bool hold)
 static stm_digest_t digest(void *ctx,const hexcan_stm_install_t *img,bool flash)
 {
     updater_t *u=ctx;
-    stm_rom_link_t wire={u,send,receive};
+    stm_rom_link_t wire=rom_link(u);
     psa_hash_operation_t hash=PSA_HASH_OPERATION_INIT;
     bool ok=psa_crypto_init()==PSA_SUCCESS && psa_hash_setup(&hash,PSA_ALG_SHA_256)==PSA_SUCCESS;
     uint8_t block[256],value[32];
@@ -201,7 +220,7 @@ bool slot_update_install(const hexcan_stm_install_t *img)
     memcpy(jobs[i].uid,img->uid,12);
     jobs[i].cancel=false;
     portEXIT_CRITICAL(&lock);
-    stm_program_io_t io={.wire={u,send,receive},.hash=digest,.mode=set_mode,.info=app_info,
+    stm_program_io_t io={.wire=rom_link(u),.hash=digest,.mode=set_mode,.info=app_info,
                          .progress=progress,.initially_held=u->lease.was_held,.failed_boot=&failed_boot[i],
                          .remember_failed_boot=remember_failed_boot};
     slot_update_phase_t result=stm_program(img,&io);

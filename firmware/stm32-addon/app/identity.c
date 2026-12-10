@@ -13,7 +13,7 @@ _Static_assert(sizeof(struct app_descriptor)==32 && offsetof(struct app_descript
 
 /* Volatile const makes inventory read the same flash words the packager inspected. */
 static const struct app_descriptor identity __attribute__((used,section(".hexcan_identity"))) = {
-    {'H','X','G','4','A','P','P','2'}, 0x0473, 2, HEXCAN_STM_RELEASE, ~(uint32_t)HEXCAN_STM_RELEASE, 0x08000000, 32
+    {'H','X','G','4','A','P','P','3'}, 0x0473, 3, HEXCAN_STM_RELEASE, ~(uint32_t)HEXCAN_STM_RELEASE, 0x08000000, 32
 };
 
 size_t addon_identity_reply(const canview_wire_view_t *view,uint8_t out[HEXCAN_STM_INFO_PACKET])

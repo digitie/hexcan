@@ -96,7 +96,7 @@ bool hexcan_stm_image_verify(const uint8_t *native, size_t length, const uint8_t
     if (!release || release > INT32_MAX || body < STM_BODY_MIN || body > length - CANVIEW_OTA_STM_HEADER_BYTES ||
         sp != UINT32_C(0x20004000) || !(reset & 1U) || (reset & ~1U) < HEXCAN_STM_VECTOR_ADDR + STM_CODE_MIN ||
         (reset & ~1U) > HEXCAN_STM_VECTOR_ADDR + body - 2U ||
-        memcmp(d, "HXG4APP2", 8) || le32(d + 8) != 0x473U || le32(d + 12) != 2U ||
+        memcmp(d, "HXG4APP3", 8) || le32(d + 8) != 0x473U || le32(d + 12) != 3U ||
         le32(d + 16) != release || le32(d + 20) != ~release || le32(d + 24) != HEXCAN_STM_VECTOR_ADDR ||
         le32(d + 28) != STM_DESCRIPTOR_SIZE) { return false; }
     canview_ota_image_t img = {

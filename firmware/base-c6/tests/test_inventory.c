@@ -1,17 +1,16 @@
-/* Host-side UART/RTOS test doubles. Run with test_inventory.py. */
+/* Host-side SPI/RTOS test doubles. Run with test_inventory.py. */
 #include <assert.h>
 #include <stdint.h>
 #include <stdio.h>
 #include <string.h>
 #include "slot_uart.h"
+#include "slot_spi_bus.h"
+#include "hexcan_spi_mailbox.h"
 #include "slot_gateway.h"
 
 typedef int portMUX_TYPE;
-typedef int uart_port_t;
 typedef int gpio_num_t;
-typedef struct { int baud_rate, data_bits, parity, stop_bits, flow_ctrl, rx_flow_ctrl_thresh, source_clk; } uart_config_t;
-enum { ESP_OK, UART_NUM_0 = 0, UART_NUM_1, UART_DATA_8_BITS, UART_PARITY_DISABLE,
-       UART_STOP_BITS_1, UART_HW_FLOWCTRL_CTS_RTS, UART_SCLK_DEFAULT, GPIO_MODE_OUTPUT, pdPASS };
+enum {ESP_OK=0,GPIO_MODE_OUTPUT=1,GPIO_MODE_OUTPUT_OD=2,pdPASS=1};
 enum { GPIO_NUM_3 = 3, GPIO_NUM_14 = 14 };
 #define portMUX_INITIALIZER_UNLOCKED 0
 #define portENTER_CRITICAL(lock) ((void)(lock))
@@ -21,25 +20,23 @@ static int64_t now;
 static void (*while_waiting)(void);
 static bool trial_readonly;
 bool slot_recovery_trial_readonly(void) { return trial_readonly; }
-static int levels[15];
+static int levels[16];
 static unsigned reset_writes;
 static bool read_error, short_write;
 int64_t esp_timer_get_time(void) { return now; }
 uint32_t esp_random(void) { return 42; }
 int gpio_set_level(int pin, int level)
 {
-    assert(pin == GPIO_NUM_3 || pin == GPIO_NUM_14);
+    assert(pin==3 || pin==14 || pin==8 || pin==15);
     levels[pin] = level;
-    ++reset_writes;
+    if (pin==3 || pin==14) { ++reset_writes; }
     return ESP_OK;
 }
 int gpio_set_direction(int pin, int dir) { return ESP_OK; }
-int uart_param_config(int port, const uart_config_t *cfg) { return ESP_OK; }
-int uart_set_pin(int port, int tx, int rx, int rts, int cts) { return ESP_OK; }
-int uart_driver_install(int port, int rx, int tx, int n, void *queue, int flags) { return ESP_OK; }
-int uart_driver_delete(int port) { return ESP_OK; }
+bool slot_spi_bus_start(void) { return true; }
+void slot_spi_bus_close(void) {}
 int xTaskCreate(void (*fn)(void *), const char *name, int stack, void *arg, int prio, void *handle) { return pdPASS; }
-void vTaskDelay(int ticks) { now += 10000 * ticks; if (while_waiting) { while_waiting(); } }
+void vTaskDelay(int ticks) { now += 1000 * ticks; if (while_waiting) { while_waiting(); } }
 void vTaskDelete(void *task) {}
 void hexcan_diag_info(const char *tag, const char *fmt, ...) {}
 void hexcan_watchdog_subscribe(void) {}
@@ -56,11 +53,11 @@ static struct {
     uint32_t generation, routed, direct, polls;
     uint8_t batch, dest;
     hexcan_gw_frame_t sample, last_tx;
-    bool emit, refuse, suppress_result, fragmenting, stall;
+    bool emit, refuse, suppress_result, stall;
     size_t size;
-    uint8_t bytes[2048]; /* same RX ring capacity as the production IDF port */
+    uint8_t bytes[2048]; /* mock response scratch */
 } peers[2];
-static bool split_gateway;
+static int64_t last_nss[2];
 
 static void model_gateway(void *ctx,const hexcan_gw_request_t *q,hexcan_gw_result_t *reply)
 {
@@ -92,14 +89,8 @@ static void model_gateway(void *ctx,const hexcan_gw_request_t *q,hexcan_gw_resul
     }
 }
 
-int uart_tx_chars(int port, const char *bytes, size_t len)
+static void model_request(int port,const uint8_t *bytes,size_t len)
 {
-    if (short_write) { return (int)len - 1; }
-    if (peers[port].stall && peers[port].fragmenting) { return 0; }
-    if (split_gateway && (peers[port].fragmenting || len>80)) {
-        peers[port].fragmenting=len>48;
-        if (len>48) { len=48; }
-    }
     canview_wire_view_t view;
     hexcan_slot_queue_t empty = {0};
     for (size_t i = 0; i < len; ++i) {
@@ -125,18 +116,28 @@ int uart_tx_chars(int port, const char *bytes, size_t len)
         if (peers[port].mode == CORRUPT) { peers[port].bytes[peers[port].size+n/2] ^= 0x40; }
         peers[port].size+=n;
     }
-    return (int)len;
 }
-
-int uart_read_bytes(int port, void *buffer, size_t cap, int wait)
+slot_spi_result_t slot_spi_frame(char slot,const uint8_t *tx,size_t len,uint8_t *rx,size_t cap,size_t *got)
 {
-    if (read_error) { return -1; }
-    size_t n = peers[port].size;
-    if (n>cap) { n=cap; }
-    memcpy(buffer, peers[port].bytes, n);
-    peers[port].size-=n;
-    memmove(peers[port].bytes,peers[port].bytes+n,peers[port].size);
-    return (int)n;
+    int port=slot=='A'?0:1;
+    *got=0;
+    if (last_nss[port] && now-last_nss[port]<1000) { return SLOT_SPI_BUSY; }
+    if (peers[port].stall) { return SLOT_SPI_BUSY; }
+    if (short_write || read_error) { return SLOT_SPI_ERROR; }
+    uint8_t block[HEXCAN_SPI_BLOCK];
+    assert(hexcan_spi_pack(block,tx,len));
+    last_nss[port]=now;
+    if (peers[port].size) {
+        /* SPI returns the PREVIOUS transaction's reply, even while sending
+         * a new request; a new response cannot be read during this transfer. */
+        if (rx && peers[port].size<=cap) {
+            memcpy(rx,peers[port].bytes,peers[port].size);
+            *got=peers[port].size;
+        }
+        peers[port].size=0;
+    }
+    if (len) { model_request(port,tx,len); }
+    return SLOT_SPI_DONE;
 }
 
 #include "slot_uart.c"
@@ -160,8 +161,8 @@ static void worker_pass(void)
 
 static void advance(unsigned ticks)
 {
-    for (unsigned t = 0; t < ticks; ++t) {
-        now += 10000;
+    for (unsigned t = 0; t < ticks*10; ++t) {
+        now += 1000;
         for (size_t i = 0; i < ENDPOINTS; ++i) { service_slot(&endpoints[i]); }
     }
 }
@@ -184,8 +185,8 @@ static void observe_gw(char src,uint32_t generation,const hexcan_gw_frame_t *f)
 
 static void check_gateway(void)
 {
+    enum { A=0,B=1 };
     while_waiting=worker_pass;
-    split_gateway=true;
     for(unsigned p=0;p<2;++p) {
         peers[p].mode=VALID; hexcan_slot_control_init(&peers[p].cache,401+p);
     }
@@ -214,36 +215,36 @@ static void check_gateway(void)
                           .flags=HEXCAN_GW_FD|HEXCAN_GW_BRS,.time_us=12345};
     for(unsigned i=0;i<64;++i) {f.data[i]=(uint8_t)(i+17);}
     for(unsigned copy=0;copy<2;++copy) {
-        peers[1].sample=f; peers[1].emit=true; advance(10);
+        peers[A].sample=f; peers[A].emit=true; advance(10);
     }
-    assert(seen_raw==2 && forwarded==2 && peers[0].routed==2 &&
-           !memcmp(peers[0].last_tx.data,f.data,64) && peers[0].last_tx.time_us==f.time_us);
-    peers[1].sample.origin=HEXCAN_GW_ECHO; peers[1].emit=true; advance(8);
-    assert(seen_raw==3 && forwarded==2 && peers[0].routed==2);
+    assert(seen_raw==2 && forwarded==2 && peers[B].routed==2 &&
+           !memcmp(peers[B].last_tx.data,f.data,64) && peers[B].last_tx.time_us==f.time_us);
+    peers[A].sample.origin=HEXCAN_GW_ECHO; peers[A].emit=true; advance(8);
+    assert(seen_raw==3 && forwarded==2 && peers[B].routed==2);
     assert(!slot_uart_gateway_forward('A','B',5,22,&f));
     f.port=3; f.time_us=0;
     assert(!slot_uart_gateway_send(21,&f));
-    peers[0].refuse=true;
+    peers[B].refuse=true;
     assert(slot_uart_gateway_send(22,&f)); advance(12);
-    assert(peers[0].direct==1 && slot_uart_gateway_status('B',&s) && s.refused==1 && s.accepted==2);
-    peers[0].refuse=false;
+    assert(peers[B].direct==1 && slot_uart_gateway_status('B',&s) && s.refused==1 && s.accepted==2);
+    peers[B].refuse=false;
     for(unsigned i=0;i<GATEWAY_QUEUE_SIZE;++i) { assert(slot_uart_gateway_send(22,&f)); }
     assert(!slot_uart_gateway_send(22,&f));
     int64_t start=now;
     slot_uart_gateway_stop();
-    assert(now-start>=GATEWAY_QUIET_US && !peers[0].generation && !peers[1].generation);
-    assert(!slot_uart_gateway_send(22,&f) && peers[0].direct==1);
+    assert(now-start>=GATEWAY_QUIET_US && !peers[B].generation && !peers[A].generation);
+    assert(!slot_uart_gateway_send(22,&f) && peers[B].direct==1);
     assert(!slot_uart_gateway_apply('A',22,&cfg,&s));
     assert(slot_uart_gateway_apply('A',23,&cfg,&s) && slot_uart_gateway_apply('B',23,&cfg,&s));
-    peers[1].suppress_result=true;
+    peers[A].suppress_result=true;
     advance(15);
     assert(slot_uart_gateway_status('A',&s) && !s.active);
     assert(slot_uart_gateway_status('B',&s) && !s.active && !slot_uart_gateway_send(23,&f));
-    peers[1].suppress_result=false;
+    peers[A].suppress_result=false;
     slot_uart_gateway_stop();
     cfg.routes[0]=0;
     assert(slot_uart_gateway_apply('A',24,&cfg,&s) && slot_uart_gateway_apply('B',24,&cfg,&s));
-    peers[1].suppress_result=true;
+    peers[A].suppress_result=true;
     advance(15);
     assert(slot_uart_gateway_status('A',&s) && !s.active);
     assert(slot_uart_gateway_status('B',&s) && s.active && s.supported);
@@ -252,10 +253,10 @@ static void check_gateway(void)
     assert(!slot_uart_gateway_send(24,&f));
     f.flags&=(uint8_t)~HEXCAN_GW_ESI;
     assert(slot_uart_gateway_send(24,&f)); advance(12);
-    assert(peers[0].direct==2 && slot_uart_gateway_status('B',&s) && s.active);
+    assert(peers[B].direct==2 && slot_uart_gateway_status('B',&s) && s.active);
     slot_uart_gateway_stop_slot('B');
-    assert(!peers[0].generation && !slot_uart_gateway_send(24,&f));
-    peers[1].suppress_result=false;
+    assert(!peers[B].generation && !slot_uart_gateway_send(24,&f));
+    peers[A].suppress_result=false;
     uint32_t generation=30;
     for (uint8_t src=0;src<6;++src) {
         for (uint8_t dst=0;dst<6;++dst) {
@@ -270,8 +271,8 @@ static void check_gateway(void)
             }
             assert(slot_uart_gateway_apply('A',generation,&cfg,&s));
             assert(slot_uart_gateway_apply('B',generation,&cfg,&s));
-            int from=src<3 ? UART_NUM_1 : UART_NUM_0;
-            int to=dst<3 ? UART_NUM_1 : UART_NUM_0;
+            int from=src<3 ? A : B;
+            int to=dst<3 ? A : B;
             uint32_t prior=peers[to].routed;
             f.port=src; f.len=fd?64:8; f.flags=fd?(HEXCAN_GW_FD|HEXCAN_GW_BRS):0;
             matrix_destination=dst;
@@ -289,7 +290,7 @@ static void check_gateway(void)
             ++generation;
         }
     }
-    /* CTS stalls after the first fragment. The expired TX cannot complete
+    /* The bus is unavailable before dispatch. The expired TX cannot complete
      * after flow resumes, and an independent peer retains its RW/RO choice. */
     hexcan_gw_defaults(&cfg);
     cfg.port[3]=(hexcan_gw_port_t){.nominal_bps=500000,.data_bps=2000000,
@@ -297,20 +298,19 @@ static void check_gateway(void)
     assert(slot_uart_gateway_apply('A',generation,&cfg,&s));
     assert(slot_uart_gateway_apply('B',generation,&cfg,&s));
     f.port=3; f.len=64; f.flags=HEXCAN_GW_FD|HEXCAN_GW_BRS; f.time_us=0;
-    uint32_t prior=peers[0].direct;
-    peers[0].stall=true;
+    uint32_t prior=peers[B].direct;
+    peers[B].stall=true;
     assert(slot_uart_gateway_send(generation,&f));
-    advance(20); peers[0].stall=false; advance(50);
-    assert(peers[0].direct==prior && slot_uart_gateway_status('B',&s) && !s.active);
+    advance(20); peers[B].stall=false; advance(50);
+    assert(peers[B].direct==prior && slot_uart_gateway_status('B',&s) && !s.active);
     assert(slot_uart_gateway_status('A',&s) && s.active);
-    puts("18 cross-slot mappings, 64-byte FD FIFO fragments and dual-link loss isolation OK");
+    puts("18 cross-slot mappings, 64-byte FD SPI mailboxes and dual-link loss isolation OK");
 }
 #endif
 
 int main(int argc, char **argv)
 {
-    /* Refuse configuration-only reassignment of active NRST pins to BOOT0. */
-    assert(!slot_maintenance_has_boot0('A') && !slot_maintenance_has_boot0('B'));
+    assert(slot_maintenance_has_boot0('A') && slot_maintenance_has_boot0('B') && !slot_maintenance_has_boot0('C'));
     levels[GPIO_NUM_3] = levels[GPIO_NUM_14] = 1;
     assert(slot_uart_hold_at_boot());
     assert(levels[GPIO_NUM_3] == 0 && levels[GPIO_NUM_14] == 0);
@@ -389,7 +389,10 @@ int main(int argc, char **argv)
     assert(!slot_maintenance_acquire(selected->name,&stale));
     assert(slot_maintenance_active(&lease));
     unsigned writes_before_boot0=reset_writes;
-    assert(!slot_maintenance_boot0(&lease,true) && reset_writes==writes_before_boot0);
+    int boot=slot_boot_gpio(lease.slot);
+    assert(slot_maintenance_boot0(&lease,true) && levels[boot]==0 && reset_writes==writes_before_boot0);
+    assert(levels[boot==8?15:8]==1);
+    assert(slot_maintenance_boot0(&lease,false) && levels[boot]==1);
     assert((a ? slot_uart_inventory().a : slot_uart_inventory().b)==SLOT_MAINTENANCE);
     assert(slot_maintenance_reset(&lease,true) && !levels[selected->reset_n]);
     if (ENDPOINTS==2) {

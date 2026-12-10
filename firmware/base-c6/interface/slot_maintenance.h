@@ -3,7 +3,7 @@
 #include <stdbool.h>
 #include <stdint.h>
 
-/* Private handoff of one physical UART to a synchronous maintenance operation.
+/* Private handoff of one physical SPI socket to a synchronous maintenance operation.
  * Only an RO socket without pending controls can be borrowed. */
 typedef struct { char slot; int port; uint32_t id; bool was_held; } slot_maintenance_t;
 bool slot_maintenance_acquire(char slot, slot_maintenance_t *out);

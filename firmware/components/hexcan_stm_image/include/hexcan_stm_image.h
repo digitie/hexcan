@@ -4,7 +4,7 @@
 #include <stdint.h>
 
 #define HEXCAN_STM_BOARD "hexcan-addon-stm32g473ce"
-#define HEXCAN_STM_LAYOUT "g473-512k-rom-v1"
+#define HEXCAN_STM_LAYOUT "g473-512k-spi-v1"
 #define HEXCAN_STM_VECTOR_ADDR UINT32_C(0x08000000)
 #define HEXCAN_STM_NATIVE_HEADER_BYTES 512U
 #define HEXCAN_STM_IMAGE_MAX UINT32_C(122880)

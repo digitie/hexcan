@@ -1,6 +1,6 @@
 # Controller의 STM32 ROM 업데이트 이미지 검증
 
-Controller는 ESP-IDF PSA Crypto와 CANView 파서로 두 개의 독립된 ECDSA P-256 서명을 검증한다. 공개키는 Controller의 `stm.defaults`에만 들어간다. STM32 시스템 ROM에 기록할 데이터는 MCUboot 컨테이너 안의 raw 앱 본문이다. 빌드·실제 슬롯 선택·배포 절차는 [STM 업데이트 문서](../../../docs/stm32-uart-ota-design.md)에 있다.
+Controller는 ESP-IDF PSA Crypto와 CANView 파서로 두 개의 독립된 ECDSA P-256 서명을 검증한다. 공개키는 Controller의 `stm.defaults`에만 들어간다. STM32 시스템 ROM에 기록할 데이터는 MCUboot 컨테이너 안의 raw 앱 본문이다. 빌드·실제 슬롯 선택·배포 절차는 [STM 업데이트 문서](../../../docs/stm32-spi-ota.md)에 있다.
 
 | API | 검증 범위 |
 | --- | --- |
@@ -13,12 +13,12 @@ CVOTA 오프셋 65,536 전까지의 정렬 패딩은 0이다. MCUboot 헤더 512
 
 ## raw 앱 식별자
 
-레이아웃 이름은 `g473-512k-rom-v1`이다. STM32G473 벡터의 초기 MSP는 0x20004000이고 Thumb 리셋 주소는 0x08000220부터 본문 마지막의 완전한 하프워드까지 허용한다. raw 본문 오프셋 0x200에 다음 32바이트 구조가 있다.
+레이아웃 이름은 `g473-512k-spi-v1`이다. STM32G473 벡터의 초기 MSP는 0x20004000이고 Thumb 리셋 주소는 0x08000220부터 본문 마지막의 완전한 하프워드까지 허용한다. raw 본문 오프셋 0x200에 다음 32바이트 구조가 있다.
 
 | 오프셋 | 형식 | 값 |
 | --- | --- | --- |
-| 0 | ASCII 8바이트 | `HXG4APP2` |
-| 8, 12 | 각각 little-endian u32 | 보드 0x473, 레이아웃 2 |
+| 0 | ASCII 8바이트 | `HXG4APP3` |
+| 8, 12 | 각각 little-endian u32 | 보드 0x473, 레이아웃 3 |
 | 16, 20 | 각각 little-endian u32 | 릴리스 N(1~2,147,483,647), N의 비트 반전 |
 | 24, 28 | 각각 little-endian u32 | 실행 기준 주소 0x08000000, 구조 크기 32 |
 
