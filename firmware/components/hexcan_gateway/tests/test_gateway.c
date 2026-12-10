@@ -1,0 +1,130 @@
+#ifdef NDEBUG
+#undef NDEBUG
+#endif
+#include "hexcan_gateway.h"
+#include <assert.h>
+#include <stdio.h>
+#include <string.h>
+
+static void policy(void)
+{
+    hexcan_gw_config_t c;
+    hexcan_gw_defaults(&c);
+    assert(hexcan_gw_config_valid(&c));
+    /* All 30 directed pairs and all 15 reciprocal pairs on compatible Classic buses. */
+    for (unsigned i = 0; i < 6; ++i) {
+        for (unsigned j = 0; j < 6; ++j) {
+            hexcan_gw_defaults(&c);
+            c.routes[i] = (uint8_t)(1U << j); c.port[j].mode = HEXCAN_GW_RW;
+            assert(hexcan_gw_config_valid(&c) == (i != j));
+            c.routes[j] = (uint8_t)(1U << i); c.port[i].mode = HEXCAN_GW_RW;
+            assert(hexcan_gw_config_valid(&c) == (i != j));
+        }
+    }
+    hexcan_gw_defaults(&c);
+    for (unsigned i = 0; i < 6; ++i) { c.port[i].mode = HEXCAN_GW_RW; }
+    c.routes[0] = 2|8; c.routes[1] = 1; c.routes[3] = 16;
+    assert(hexcan_gw_config_valid(&c)); /* reciprocal with one-way fan-out */
+    c.routes[4] = 1; assert(!hexcan_gw_config_valid(&c)); /* non-adjacent loop */
+    c.routes[4] = 0; c.routes[3] |= 1; assert(!hexcan_gw_config_valid(&c)); /* two overlapping pairs */
+    c.routes[3] = 16; c.port[4].mode = HEXCAN_GW_RO; assert(!hexcan_gw_config_valid(&c));
+    c.port[4].mode = HEXCAN_GW_RW; c.port[0].format = HEXCAN_GW_FORMAT_BRS;
+    assert(!hexcan_gw_config_valid(&c));
+    c.port[1].format = c.port[3].format = c.port[4].format = HEXCAN_GW_FORMAT_BRS;
+    c.port[0].data_bps = 4000000; assert(hexcan_gw_config_valid(&c));
+    c.port[0].data_bps = 5000000; assert(!hexcan_gw_config_valid(&c));
+    c.port[0].data_bps = 0; c.port[0].nominal_bps = 0; assert(hexcan_gw_config_valid(&c));
+    c.port[2].format = HEXCAN_GW_FORMAT_AUTO; assert(!hexcan_gw_config_valid(&c));
+    c.port[2].format = HEXCAN_GW_FORMAT_CLASSIC; c.routes[0] |= 4;
+    assert(!hexcan_gw_config_valid(&c)); /* FD to FT */
+    c.routes[0] &= (uint8_t)~4U;
+    hexcan_gw_frame_t f = {.flags=HEXCAN_GW_FD|HEXCAN_GW_BRS, .len=64, .id=0x7ff};
+    assert(hexcan_gw_destinations(&c,&f) == (2|8));
+    f.origin=HEXCAN_GW_ECHO; assert(!hexcan_gw_destinations(&c,&f));
+    f.origin=HEXCAN_GW_RAW; f.id=0x800; assert(!hexcan_gw_frame_valid(&f));
+    f.flags |= HEXCAN_GW_IDE | HEXCAN_GW_ESI; f.id=0x1fffffff;
+    for (unsigned n=0;n<=65;++n) {
+        f.len=(uint8_t)n;
+        assert(hexcan_gw_frame_valid(&f) == (n<=8 || n==12 || n==16 || n==20 || n==24 || n==32 || n==48 || n==64));
+    }
+    f.len=8; f.flags |= HEXCAN_GW_RTR; assert(!hexcan_gw_frame_valid(&f));
+    f.flags=HEXCAN_GW_IDE|HEXCAN_GW_RTR; assert(hexcan_gw_frame_valid(&f));
+    f.flags|=HEXCAN_GW_BRS; assert(!hexcan_gw_frame_valid(&f));
+    f.flags=HEXCAN_GW_IDE|HEXCAN_GW_FD; f.port=2; assert(!hexcan_gw_frame_valid(&f));
+}
+
+static canview_wire_view_t decode(canview_uart_stream_t *s, const uint8_t *packet, size_t n)
+{
+    canview_wire_view_t view;
+    assert(n && canview_uart_stream_reset(s)==CANVIEW_OK);
+    for (size_t i=0;i<n;++i) {
+        canview_status_t st=canview_uart_stream_feed(s,packet[i],&view);
+        assert(st == (i+1==n ? CANVIEW_OK : CANVIEW_INCOMPLETE));
+    }
+    return view;
+}
+typedef struct { unsigned called; hexcan_gw_request_t got; bool bad_result; } mock_t;
+static void handler(void *ctx, const hexcan_gw_request_t *req, hexcan_gw_result_t *res)
+{
+    mock_t *m=ctx;
+    ++m->called; m->got=*req;
+    res->status = req->op==HEXCAN_GW_TX || req->op==HEXCAN_GW_SEND ? HEXCAN_GW_QUEUED : HEXCAN_GW_OK;
+    res->generation=req->generation;
+    res->port[0]=(hexcan_gw_status_t){.nominal_bps=500000,.data_bps=4000000,.rx_count=101,.tx_count=23,
+        .rx_lost=0xfedcedba,.tx_lost=0x98765432,.mode=1,.format=2,.state=2,.observed=7};
+    res->port[1].state=HEXCAN_GW_AMBIGUOUS;
+    res->count=m->bad_result ? 4 : 3;
+    for (unsigned i=0;i<3;++i) {
+        res->frames[i]=(hexcan_gw_frame_t){.port=(uint8_t)(req->slot*3),.flags=HEXCAN_GW_IDE|HEXCAN_GW_FD|HEXCAN_GW_BRS,
+             .id=UINT32_C(0x1fffffff)-i,.len=64,.origin=(uint8_t)(i%2),.time_us=UINT64_C(0x1867abcdef012345)+i};
+        for (unsigned j=0;j<64;++j) { res->frames[i].data[j]=(uint8_t)(i+j); }
+    }
+}
+
+static void wire(void)
+{
+    uint8_t command[HEXCAN_GW_PACKET], answer[HEXCAN_GW_PACKET], retry[HEXCAN_GW_PACKET];
+    hexcan_gw_cache_t cache={0};
+    hexcan_gw_request_t req={.op=HEXCAN_GW_APPLY,.generation=4,.slot=1};
+    hexcan_gw_defaults(&req.config); req.config.port[0].mode=HEXCAN_GW_RW; req.config.routes[1]=1;
+    canview_uart_stream_t rx,tx;
+    mock_t m={0};
+    size_t sent=hexcan_gw_encode(13,27,&req,command);
+    canview_wire_view_t v=decode(&rx,command,sent);
+    assert(!hexcan_gw_reply(&cache,12,27,&v,handler,&m,answer));
+    assert(!hexcan_gw_reply(&cache,13,28,&v,handler,&m,answer));
+    size_t n=hexcan_gw_reply(&cache,13,27,&v,handler,&m,answer);
+    assert(n && m.called==1 && cache.fresh && m.got.config.routes[1]==1);
+    assert(hexcan_gw_reply(&cache,13,27,&v,handler,&m,retry)==n && !cache.fresh && m.called==1 && !memcmp(retry,answer,n));
+    canview_wire_view_t response=decode(&tx,answer,n);
+    hexcan_gw_result_t got;
+    assert(!hexcan_gw_accept(&response,13,28,HEXCAN_GW_APPLY,&got));
+    assert(!hexcan_gw_accept(&response,13,27,HEXCAN_GW_POLL,&got));
+    assert(hexcan_gw_accept(&response,13,27,HEXCAN_GW_APPLY,&got) && got.count==3 && got.slot==1);
+    assert(got.port[0].rx_lost==0xfedcedba && got.port[0].tx_lost==0x98765432 && got.frames[1].origin==HEXCAN_GW_ECHO);
+    assert(got.port[1].state==HEXCAN_GW_AMBIGUOUS);
+    assert(got.frames[2].time_us==UINT64_C(0x1867abcdef012347) && got.frames[2].data[63]==65);
+    response.payload_size--; assert(!hexcan_gw_accept(&response,13,27,HEXCAN_GW_APPLY,&got));
+    assert(!got.count && !got.generation);
+    req.op=HEXCAN_GW_STOP; v=decode(&rx,command,hexcan_gw_encode(13,27,&req,command));
+    assert(!hexcan_gw_reply(&cache,13,27,&v,handler,&m,retry) && m.called==1);
+    req.op=HEXCAN_GW_TX; req.dest=3; req.frame=(hexcan_gw_frame_t){.flags=HEXCAN_GW_FD|HEXCAN_GW_BRS,.len=64,.port=0};
+    v=decode(&rx,command,hexcan_gw_encode(14,28,&req,command));
+    canview_wire_view_t truncated=v; truncated.payload_size--;
+    assert(!hexcan_gw_reply(&cache,14,28,&truncated,handler,&m,answer));
+    assert(hexcan_gw_reply(&cache,14,28,&v,handler,&m,cache.result) && m.called==2);
+    assert(m.got.frame.port==0 && m.got.dest==3 && m.got.frame.len==64);
+    req.dest=5; assert(!hexcan_gw_encode(14,28,&req,command)); /* cannot deliver FD to FT */
+    req.dest=3; req.frame.port=3; assert(!hexcan_gw_encode(14,28,&req,command)); /* host only routes cross-slot */
+    req.op=HEXCAN_GW_SEND; req.frame.flags=HEXCAN_GW_RTR; req.frame.len=8; memset(req.frame.data,0xab,64);
+    v=decode(&rx,command,hexcan_gw_encode(15,29,&req,command));
+    assert(v.payload_size==24 && hexcan_gw_reply(&cache,15,29,&v,handler,&m,answer) && m.got.frame.data[0]==0);
+    req.op=HEXCAN_GW_POLL; req.dest=0; m.bad_result=true;
+    v=decode(&rx,command,hexcan_gw_encode(16,30,&req,command));
+    assert(!hexcan_gw_reply(&cache,16,30,&v,handler,&m,answer) && cache.fresh && m.called==4);
+    assert(!hexcan_gw_reply(&cache,16,30,&v,handler,&m,answer) && !cache.fresh && m.called==4);
+}
+int main(void)
+{
+    policy(); wire(); puts("six-port policy, CAN FD/RTR, provenance, replay and accounting OK"); return 0;
+}

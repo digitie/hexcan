@@ -31,3 +31,11 @@ target_include_directories(identity_test PRIVATE ../app ../interface ${slot}/inc
 target_compile_definitions(identity_test PRIVATE HEXCAN_STM_RELEASE=6U)
 target_compile_options(identity_test PRIVATE -Wall -Wextra -Werror -UNDEBUG)
 add_test(NAME stm32_healthy_inventory COMMAND identity_test)
+set(gateway ../../components/hexcan_gateway)
+add_executable(gateway_test test_gateway.c ../app/gateway.c ../app/runtime.c ../module/detect.c
+    ${gateway}/gateway.c ${gateway}/wire.c ${slot}/slot.c ${wire}/protocol/src/canview_wire.c)
+target_compile_definitions(gateway_test PRIVATE HEXCAN_GATEWAY=1)
+target_include_directories(gateway_test PRIVATE ../app ../module ../interface ${gateway}/include
+    ${slot}/include ${wire}/interface ${wire}/protocol/include)
+target_compile_options(gateway_test PRIVATE -Wall -Wextra -Werror -UNDEBUG)
+add_test(NAME stm32_passive_detection_and_local_forwarding COMMAND gateway_test)

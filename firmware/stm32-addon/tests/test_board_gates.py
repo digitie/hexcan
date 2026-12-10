@@ -157,6 +157,41 @@ int main(void) {
 
 
 class BoardGateTest(unittest.TestCase):
+    def test_delayed_gateway_tx_request(self):
+        model = r"""
+#include <assert.h>
+#include <stdbool.h>
+#include <stdint.h>
+#define HEXCAN_GATEWAY 1
+enum { CHANNELS=3, TX_PENDING_MS=30, FDCAN_PSR_BO=128, FDCAN_PSR_EP=32,
+       FDCAN_FLAG_ARB_PROTOCOL_ERROR=1, FDCAN_FLAG_DATA_PROTOCOL_ERROR=2 };
+static struct regs {uint32_t PSR,IR,TXBRP,TXBTO,TXBCF;} regs[3];
+static struct {struct regs *instance;} channel[]={{regs},{regs+1},{regs+2}};
+static struct {uint32_t LatestTxFifoQRequest;} can[3];
+static uint8_t active=1,gateway_pending=1;
+static uint32_t gateway_tx_start[3],tx_started,tick;
+static uint32_t HAL_GetTick(void){return tick;}
+"""
+        checks = r"""
+int main(void){
+    can[0].LatestTxFifoQRequest=4;
+    assert(tx_healthy() && gateway_pending==1); /* TXBAR written; hardware TXBRP not visible */
+    regs[0].TXBRP=4; tick=5; assert(tx_healthy() && gateway_pending==1);
+    regs[0].TXBRP=0; regs[0].TXBTO=4; assert(tx_healthy() && !gateway_pending);
+    regs[0].TXBTO=0; regs[0].TXBCF=4; gateway_pending=1; assert(!tx_healthy());
+    regs[0].TXBCF=0; tick=29; assert(tx_healthy()); tick=30; assert(!tx_healthy());
+    gateway_pending=0; regs[0].IR=1; assert(!tx_healthy()); regs[0].IR=0;
+    regs[0].PSR=FDCAN_PSR_EP; assert(!tx_healthy()); active=0; assert(tx_healthy());
+    regs[0].PSR=FDCAN_PSR_BO; assert(!tx_healthy());
+}
+"""
+        with tempfile.TemporaryDirectory() as tmp:
+            exe = Path(tmp) / ("pending.exe" if os.name == "nt" else "pending")
+            subprocess.run([os.environ.get("CC", "cc"), "-std=c11", "-Wall", "-Werror", "-x", "c", "-",
+                            "-o", str(exe)], input=model + target_functions(("tx_healthy",)) + checks,
+                           text=True, check=True)
+            subprocess.run([str(exe)], check=True)
+
     def test_mode_and_fault_matrix(self):
         code = MODEL + target_functions() + CASES
         with tempfile.TemporaryDirectory() as tmp:

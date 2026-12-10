@@ -39,3 +39,11 @@ add_test(NAME controller-stm-stage-power-loss COMMAND test_stm_stage)
 add_executable(test_stm_floor stm_stage/test_floor.c ../../components/hexcan_ota/stm_floor.c)
 target_include_directories(test_stm_floor PRIVATE stm_stage ../../components/hexcan_ota)
 add_test(NAME controller-stm-floor-by-uid COMMAND test_stm_floor)
+
+add_subdirectory(../../components/hexcan_gateway/tests gateway-tests)
+
+add_executable(test_gateway_profile ../../base-c6/tests/test_gateway_profile.c
+    ../../base-c6/module/gateway_profile.c ../../components/hexcan_gateway/gateway.c)
+target_include_directories(test_gateway_profile PRIVATE ../../base-c6/module ../../components/hexcan_gateway/include)
+target_link_libraries(test_gateway_profile PRIVATE canview_espnow)
+add_test(NAME controller-gateway-profile COMMAND test_gateway_profile)

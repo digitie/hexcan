@@ -1,0 +1,208 @@
+#include "addon_io.h"
+#include "addon_gateway_io.h"
+#include "detect.h"
+#include "gateway.h"
+#include "runtime.h"
+#include <assert.h>
+#include <string.h>
+
+static uint32_t now, queued[3], received[3];
+static uint8_t modes, allowed=7, busy, faults;
+static addon_timing_t programmed[3];
+static bool incoming[3];
+static hexcan_gw_frame_t frames[3], last[3];
+uint32_t addon_io_now_ms(void) { return now; }
+uint8_t addon_io_modes(void) { return modes; }
+bool addon_io_set_modes(uint8_t mask) { modes=(mask&~allowed) ? 0 : mask; return modes==mask; }
+uint32_t addon_io_gateway_tx_lost(uint8_t i) { (void)i; return 0; }
+bool addon_io_gateway_barrier(uint32_t lost[3])
+{
+    for (unsigned i=0;i<3;i++) { lost[i]=incoming[i]; incoming[i]=false; }
+    modes=0; busy=0; return true;
+}
+bool addon_io_retime(uint8_t i,const addon_timing_t *t)
+{ assert(i<3 && !(modes&(1U<<i))); programmed[i]=*t; return true; }
+bool addon_io_gateway_receive(uint8_t i,hexcan_gw_frame_t *f,uint32_t *lost,bool *error)
+{
+    *lost=0; *error=(faults&(1U<<i))!=0;
+    if (!incoming[i]) { return false; }
+    *f=frames[i]; incoming[i]=false; ++received[i]; return true;
+}
+uint8_t addon_io_gateway_send(uint8_t i,const hexcan_gw_frame_t *f)
+{
+    assert(i<3 && (modes&(1U<<i))); if (busy&(1U<<i)) { return HEXCAN_GW_BUSY; }
+    ++queued[i]; last[i]=*f; return HEXCAN_GW_QUEUED;
+}
+static hexcan_gw_request_t profile;
+static hexcan_gw_result_t request(hexcan_gw_request_t r)
+{
+    hexcan_gw_result_t out={.op=r.op,.slot=r.slot,.status=HEXCAN_GW_REFUSED};
+    addon_gateway_command(NULL,&r,&out); return out;
+}
+static hexcan_gw_result_t operation(uint8_t op,uint32_t gen)
+{ return request((hexcan_gw_request_t){.op=op,.generation=gen}); }
+static void input(unsigned i,uint8_t flags,uint8_t len,bool echo)
+{
+    incoming[i]=true;
+    frames[i]=(hexcan_gw_frame_t){.id=0x1abcde,.flags=flags|HEXCAN_GW_IDE,.len=len,.origin=echo,.time_us=now*1000U,.port=i};
+    for(unsigned j=0;j<len;++j) {frames[i].data[j]=(uint8_t)j;}
+}
+static void tick(uint32_t ms) { now+=ms; assert(addon_gateway_service(now)); }
+static void policies(void)
+{
+    hexcan_gw_defaults(&profile.config); profile.op=HEXCAN_GW_APPLY; profile.generation=1;
+    for(unsigned i=0;i<2;i++) {
+        profile.config.port[i]=(hexcan_gw_port_t){.nominal_bps=500000,.data_bps=2000000,.mode=HEXCAN_GW_RW,.format=HEXCAN_GW_FORMAT_BRS};
+    }
+    profile.config.routes[0]=2; profile.config.routes[1]=1;
+    profile.config.routes[3]=1;
+    assert(request(profile).status==HEXCAN_GW_OK && modes==3);
+    input(0,HEXCAN_GW_FD|HEXCAN_GW_BRS,64,false); tick(1);
+    assert(queued[1]==1 && last[1].len==64 && last[1].data[63]==63 && last[1].port==0);
+    input(1,HEXCAN_GW_FD,12,true); tick(1); assert(!queued[0]);
+    hexcan_gw_result_t snapshot=operation(HEXCAN_GW_POLL,1);
+    assert(snapshot.count==2 && snapshot.frames[0].port==0 && snapshot.frames[1].origin==HEXCAN_GW_ECHO);
+    hexcan_gw_request_t cross={.op=HEXCAN_GW_TX,.dest=0,.generation=1,.frame={.port=3,.id=0x221,.len=8}};
+    assert(request(cross).status==HEXCAN_GW_QUEUED && queued[0]==1);
+    cross.frame.origin=HEXCAN_GW_ECHO; assert(request(cross).status==HEXCAN_GW_REFUSED);
+    cross.frame.origin=HEXCAN_GW_RAW; cross.frame.port=1; assert(request(cross).status==HEXCAN_GW_REFUSED);
+    cross.op=HEXCAN_GW_SEND; cross.frame.port=0; cross.frame.flags=HEXCAN_GW_FD|HEXCAN_GW_BRS; cross.frame.len=64;
+    assert(request(cross).status==HEXCAN_GW_QUEUED); cross.frame.flags|=HEXCAN_GW_ESI;
+    assert(request(cross).status==HEXCAN_GW_REFUSED); cross.generation=2; assert(request(cross).status==HEXCAN_GW_REFUSED);
+    busy=2; input(0,0,8,false); tick(1); tick(32); busy=0; tick(1); assert(queued[1]==1);
+    assert(operation(HEXCAN_GW_POLL,1).port[1].tx_lost==1);
+    input(0,0,8,false); busy=2; tick(1); assert(operation(HEXCAN_GW_STOP,0).status==HEXCAN_GW_OK);
+    assert(!modes && !addon_gateway_active()); assert(request(profile).status==HEXCAN_GW_REFUSED);
+    profile.generation=2; assert(request(profile).status==HEXCAN_GW_OK); assert(queued[1]==1);
+    tick(299); assert(modes==3); assert(operation(HEXCAN_GW_POLL,0).status==HEXCAN_GW_OK); tick(1); assert(!modes);
+    profile.generation=3; allowed=1; assert(request(profile).status==HEXCAN_GW_REFUSED && !modes); allowed=7;
+}
+static void automatic(void)
+{
+    hexcan_gw_defaults(&profile.config); profile.generation=4;
+    profile.config.port[0]=(hexcan_gw_port_t){.format=HEXCAN_GW_FORMAT_AUTO};
+    assert(request(profile).status==HEXCAN_GW_OK);
+    for (unsigned i=0;i<500 && operation(HEXCAN_GW_POLL,4).port[0].data_bps!=2000000;i++) {
+        if(programmed[0].nominal==500000 && programmed[0].data==2000000) { input(0,HEXCAN_GW_FD|HEXCAN_GW_BRS,12,false); }
+        tick(25);
+    }
+    hexcan_gw_status_t s=operation(HEXCAN_GW_POLL,4).port[0];
+    assert(s.state==HEXCAN_GW_LOCKED && s.nominal_bps==500000 && s.data_bps==2000000 && s.mode==HEXCAN_GW_RO);
+    input(0,HEXCAN_GW_FD|HEXCAN_GW_BRS,12,false); /* queued before STOP: barrier must discard */
+    assert(operation(HEXCAN_GW_STOP,0).status==HEXCAN_GW_OK);
+    profile.generation=5; profile.config.port[0].mode=HEXCAN_GW_RW;
+    tick(10); assert(request(profile).status==HEXCAN_GW_REFUSED && !modes);
+    for(unsigned i=0;i<3;++i) { input(0,HEXCAN_GW_FD|HEXCAN_GW_BRS,12,true);tick(10); }
+    assert(request(profile).status==HEXCAN_GW_REFUSED);
+    for(unsigned i=0;i<2;++i) { input(0,HEXCAN_GW_FD|HEXCAN_GW_BRS,12,false);tick(10); }
+    assert(request(profile).status==HEXCAN_GW_REFUSED);
+    input(0,HEXCAN_GW_FD|HEXCAN_GW_BRS,12,false);tick(10);
+    assert(request(profile).status==HEXCAN_GW_OK && modes==1);
+    assert(operation(HEXCAN_GW_STOP,0).status==HEXCAN_GW_OK); tick(1501);
+    profile.generation=6; assert(request(profile).status==HEXCAN_GW_REFUSED && !modes);
+}
+static void detector_evidence(void)
+{
+    addon_detect_t d; hexcan_gw_status_t s={0};
+    hexcan_gw_port_t req={.format=HEXCAN_GW_FORMAT_AUTO};
+    uint32_t t=UINT32_MAX-1000U;
+    addon_detect_start(&d,0,&req,t);
+    for(unsigned i=0;i<12;++i) { t+=180; (void)addon_detect_step(&d,t); }
+    addon_detect_status(&d,&s); assert(s.state==HEXCAN_GW_SCANNING && !s.nominal_bps && !s.observed);
+    for(unsigned i=0;i<12;++i) {
+        bool seen=d.programmed.nominal==500000 || d.programmed.nominal==250000;
+        if (seen) { for(unsigned j=0;j<3;++j) {addon_detect_observe(&d,0,t);} }
+        t+=180; (void)addon_detect_step(&d,t);
+    }
+    addon_detect_status(&d,&s); assert(s.state==HEXCAN_GW_AMBIGUOUS && !addon_detect_armable(&d));
+    for(unsigned i=0;i<12;++i) {
+        if(d.programmed.nominal==250000) {for(unsigned j=0;j<3;++j) {addon_detect_observe(&d,0,t);} }
+        t+=180; (void)addon_detect_step(&d,t);
+    }
+    addon_detect_status(&d,&s); assert(s.state==HEXCAN_GW_LOCKED && s.nominal_bps==250000 && !s.data_bps);
+    assert(s.format==HEXCAN_GW_FORMAT_CLASSIC && !addon_detect_armable(&d));
+    for(unsigned i=0;i<3;++i) {
+        for(unsigned j=0;j<3;++j) {addon_detect_observe(&d,HEXCAN_GW_FD,t);}
+        t+=180; (void)addon_detect_step(&d,t);
+    }
+    addon_detect_status(&d,&s); assert(!s.data_bps && s.format==HEXCAN_GW_FORMAT_FD);
+    for(unsigned i=0;i<3;++i) {
+        for(unsigned j=0;j<3;++j) {addon_detect_observe(&d,HEXCAN_GW_FD|HEXCAN_GW_BRS,t);}
+        t+=180; (void)addon_detect_step(&d,t);
+    }
+    addon_detect_status(&d,&s); assert(s.state==HEXCAN_GW_AMBIGUOUS && !s.data_bps);
+    t+=3000; (void)addon_detect_step(&d,t); addon_detect_status(&d,&s);
+    assert(s.state==HEXCAN_GW_SCANNING && !s.nominal_bps);
+    req=(hexcan_gw_port_t){.format=HEXCAN_GW_FORMAT_CLASSIC}; addon_detect_start(&d,2,&req,t);
+    for(unsigned i=0;i<3;++i) {
+        if(d.programmed.nominal==50000) {for(unsigned j=0;j<3;++j) {addon_detect_observe(&d,0,t);} }
+        t+=180; (void)addon_detect_step(&d,t);
+    }
+    addon_detect_status(&d,&s); assert(s.state==HEXCAN_GW_LOCKED && s.nominal_bps==50000 && addon_detect_armable(&d));
+    addon_detect_error(&d); assert(addon_detect_step(&d,++t)); assert(!addon_detect_armable(&d));
+}
+/* Run the real UART foreground loop and both challenge-bound codecs. */
+static canview_uart_stream_t controller;
+static uint8_t serial[HEXCAN_GW_PACKET];
+static size_t serial_size, serial_pos;
+static unsigned phase, loops, legacy_submissions;
+static uint32_t token=0x12345600U, seq, started_wait;
+static bool done;
+static void poll(void) { serial_size=hexcan_slot_poll(++token,serial); serial_pos=0; assert(serial_size); }
+static void gw_request(const hexcan_gw_request_t *r)
+{ serial_size=hexcan_gw_encode(token,seq,r,serial); serial_pos=0; assert(serial_size); }
+bool addon_io_start(void) { poll(); return true; }
+void addon_io_watchdog_progress(void) {}
+void addon_io_stop(void) { modes=0; }
+bool addon_io_loopback(void) { return false; }
+bool addon_io_seed(uint32_t *seed) { *seed=0x6819; return true; }
+void addon_io_capture(hexcan_slot_queue_t *q) { (void)q; }
+bool addon_io_send(const canview_wire_can_record_t *r) { (void)r; ++legacy_submissions; return true; }
+int32_t addon_io_read(void) { return serial_pos<serial_size ? serial[serial_pos++] : -1; }
+bool addon_io_service(void)
+{
+    if(++loops%20==0) { ++now; }
+    assert(loops<100000);
+    if(phase==4 && (uint32_t)(now-started_wait)>=60) { phase=5; poll(); }
+    return !done;
+}
+bool addon_io_write(uint8_t b)
+{
+    canview_wire_view_t v;
+    if (canview_uart_stream_feed(&controller,b,&v)!=CANVIEW_OK) { return true; }
+    if (v.header.message_type==HEXCAN_SLOT_SNAPSHOT) {
+        assert(v.header.correlation_id==token); seq=v.header.sequence;
+        if (phase==0) { phase=1; gw_request(&profile); }
+        else if (phase==3) {
+            hexcan_gw_request_t manual={.op=HEXCAN_GW_SEND,.generation=profile.generation,.dest=1,
+                .frame={.port=1,.flags=HEXCAN_GW_FD|HEXCAN_GW_BRS,.len=64,.id=0x456}};
+            gw_request(&manual);
+        } else if(phase==5) {
+            if((uint32_t)(now-started_wait)<340) { poll(); }
+            else { phase=6; hexcan_gw_request_t q={.op=HEXCAN_GW_POLL}; gw_request(&q); }
+        } else { assert(0); }
+    } else {
+        hexcan_gw_result_t out;
+        if(phase==1 || phase==2) {
+            assert(hexcan_gw_accept(&v,token,seq,HEXCAN_GW_APPLY,&out) && out.status==HEXCAN_GW_OK && modes==2);
+            if(phase==1) { phase=2; gw_request(&profile); } /* duplicate APPLY must replay */
+            else { phase=3; poll(); }
+        } else if(phase==3) {
+            assert(hexcan_gw_accept(&v,token,seq,HEXCAN_GW_SEND,&out) && out.status==HEXCAN_GW_QUEUED);
+            hexcan_slot_command_t command={.op=HEXCAN_SLOT_SET_MODE,.rw_mask=7};
+            serial_size=hexcan_slot_command_encode(token,seq,&command,serial); serial_pos=0;
+            started_wait=now; phase=4;
+        } else if(phase==6) {
+            assert(hexcan_gw_accept(&v,token,seq,HEXCAN_GW_POLL,&out) && !out.generation && !modes);
+            done=true;
+        } else { assert(0); } /* legacy mutation on consumed GW ticket must not reply */
+    }
+    return true;
+}
+static void serial_runtime(void)
+{
+    profile=(hexcan_gw_request_t){.op=HEXCAN_GW_APPLY,.generation=32}; hexcan_gw_defaults(&profile.config);
+    profile.config.port[1]=(hexcan_gw_port_t){.mode=HEXCAN_GW_RW,.format=HEXCAN_GW_FORMAT_BRS,.nominal_bps=500000,.data_bps=2000000};
+    addon_runtime_run(); assert(done && !legacy_submissions && !modes);
+}
+int main(void) { policies(); automatic(); detector_evidence(); serial_runtime(); return 0; }

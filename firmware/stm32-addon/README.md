@@ -23,6 +23,10 @@ ctest --test-dir "$out/native" --output-on-failure
 
 각 타깃은 `addon.elf`와 `addon.bin`을 생성한다. 일반 앱은 0x08000000에 링크하고 SRAM1의 첫 16 KiB를 사용한다. ROM 업데이트용 빌드는 같은 시작 주소를 사용하며 이미지 안에 릴리스 식별자를 넣는다. 실물 최초 설치 대상은 독립 벤치 Add-on이며, 송신 점퍼 JP201·JP202·JP203을 개방하고 외부 CAN을 분리한 상태에서 J202의 SWD로 ELF를 기록·검증한다. 정상 부팅 시 BOOT0 스트랩은 개방한다. [J202 및 슬롯 리셋 배선](../../docs/stm32-uart-ota-design.md)
 
+## 6채널 게이트웨이
+
+기본 Add-on 빌드에 양쪽 HS의 CAN FD, 세 물리 채널의 비트 타이밍, 로컬 전달과 캡처가 포함된다. Base가 새 세대의 프로필을 보내기 전에는 기존 Classic RO 런타임으로 기동한다. DUAL에서 같은 슬롯 전달은 STM이 처리하고 슬롯 간 프레임은 C6로 전달한다. [포트 설정·자동 감지·캡처](../../docs/controller-capabilities.md) · [슬롯 UART 프로토콜](../components/hexcan_gateway/README.md)
+
 ## 두 슬롯 C6 빌드
 
 ESP-IDF v6.1.1 PowerShell에서 아래 명령을 실행한다. 시험용 새 빌드 디렉터리를 사용한다. DUAL은 UART1=A, UART0=B로 연결하고 콘솔과 유선 OTA를 J104 USB로 보낸다. 기존 서비스 전용이나 단일 슬롯 프로필은 J105를 계속 사용할 수 있다. 서명 릴리스는 아래 defaults 뒤에 해당 키 프로필을 추가한다. [Controller 서명 및 최초 설치](../../docs/c6-radio-update.md)
@@ -91,3 +95,22 @@ cmake --build "$out/rom-release-6"
 | `0x218`, `0x21c` | 각 4 | 벡터 주소 `0x08000000`, 식별자 길이 `32` |
 
 정상 앱은 USART2에서 CANView/COBS `0xf4`의 버전 2 조회에 동일 시퀀스 `0xf5`로 응답한다. 이 응답에는 STM32 UID96 레지스터의 12바이트, 보드, 레이아웃, 실행 중인 릴리스가 들어간다. 세 CAN 채널의 RO 초기화, 하드웨어 RNG 초기화와 SysTick·TIM2가 함께 전진한 정상 워치독 갱신 40회(최소 1초)를 거친 뒤 응답한다. 이 검사는 CAN 트래픽을 요구하지 않는다. 응답이 없으면 Controller는 설치 후 정상 동작 확인을 완료할 수 없다. 이미지 인증, 설치·전원 복구, ROM readback 및 인수시험은 [STM32 UART OTA 설계](../../docs/stm32-uart-ota-design.md)를 따른다.
+
+## 슬롯 내부 프레임 전달과 비트율 감지
+
+Controller가 활성 프로필을 적용하면 STM이 같은 슬롯의 세 포트 사이에서 직접 프레임을 전달한다. 원시 기록과 슬롯 간 전달은 Controller가 수집한다. HS1·HS2에서 Classic, FD, FD+BRS 프레임을 처리하고, FT는 Classic으로 동작한다. 물리 포트, 양방향 페어, RW 허용과 수동 송신 명령은 [Controller 게이트웨이 안내](../../docs/controller-capabilities.md)를 따른다.
+
+| 항목 | 구현 값 |
+| --- | --- |
+| HS nominal | 125, 250, 500 kbit/s 및 1 Mbit/s |
+| HS FD data | 1, 2, 4 Mbit/s. HSE 16 MHz 기준 비트당 16, 8, 4 tq와 송신 지연 보상을 사용한다. |
+| FT nominal | 50, 100, 125 kbit/s |
+| 감지 기준 | listen-only 후보별 180 ms. 1∼2개의 정상 프레임을 본 후보는 최대 3.2초 관측한다. 프로토콜 오류가 없는 구간에서 정상 프레임 3개를 요구하며 BRS 속도는 해당 후보의 BRS 프레임 3개를 별도로 요구한다. |
+| 감지 결과 | `SCANNING`은 후보 검사 중, `AMBIGUOUS`는 복수 후보가 근거를 충족한 상태다. Classic/FD-no-BRS만 관측하면 nominal과 관측 형식을 보고하고 data 값은 0이다. 수동 설정의 `LOCKED`는 지정한 타이밍을 뜻한다. 자동 HS에서 BRS 근거가 없는 경우 RW를 요청하려면 알려진 형식·속도를 수동 지정한다. |
+| 큐 | 원본 모니터 FIFO는 슬롯당 12프레임, 같은 슬롯 전달 대기는 목적 포트당 3프레임·30 ms 한도다. FD payload는 64바이트까지 유지한다. `tx_count`는 FDCAN에 제출한 횟수다. 마감·하드웨어 취소·즉시 거절·프로필 전환으로 소실된 송신과 원시 수집 소실을 각각 `tx_lost`, `rx_lost`로 보고한다. |
+
+프레임의 유효 출처는 물리 FDCAN 수신이다. 내부 루프백 수신은 `ECHO`로 기록하며 전달·속도 추정에서 제외한다. 서로 다른 포트를 외부에서 같은 실버스에 다시 연결하면 다른 포트로 들어온 프레임에서 첫 송신자를 식별할 수 없으므로 양방향 페어 인수시험은 분리된 두 실버스에서 한다. RO 물리 포트는 정상 동작 중 ACK를 내지 않으므로 송신기 외에 기존 ACK 참여 노드가 있는 버스에서 수신 시험을 한다.
+
+활성 세대의 새로운 v2 요청만 300 ms 송신 임대를 갱신한다. 관측·서비스 오류, 버스오프·error-passive, 프로토콜 오류 또는 게이트 이탈로 송신 상태를 잃으면 새 명령으로 재승인한다. STOP은 모든 TX를 끊고 FDCAN 세 개의 RX/TX FIFO를 비운다. 직전 자동 락이 있고 STOP 직후 1.5초 안에 동일 타이밍의 새 유효 프레임 3개를 RO로 확인하면 새 세대에서 RW 신청이 가능하다. 자동 BRS 포트는 새 BRS 프레임 3개가 필요하다. 2.5초 이상 근거가 끊기거나 타이밍이 달라지면 재탐색한다.
+
+네이티브 테스트는 `ctest --test-dir "$out/native" -R stm32_passive --output-on-failure`로 실행한다. 시험에는 실제 UART 코덱, STM 메인 루프, 설정 세대·재전송·임대 만료·자동 재확인과 64바이트 프레임 전달이 포함된다. 물리 FDCAN 타이밍·ACK, 4 Mbit/s BRS의 파형·배선 여유, 동시 버스 부하에서 처리량·손실·지연은 독립 분석기 인수시험으로 확인한다.

@@ -1,4 +1,7 @@
 #include "addon_io.h"
+#ifdef HEXCAN_GATEWAY
+#include "addon_gateway_io.h"
+#endif
 #include "stm32g4xx_hal.h"
 #include <string.h>
 
@@ -21,6 +24,13 @@ static uint8_t active, dropped;
 static uint32_t tx_started, last_gate_check;
 static uint32_t last_tick;
 static uint64_t elapsed_us;
+#ifdef HEXCAN_GATEWAY
+static addon_timing_t timing[CHANNELS]={{500000,0,HEXCAN_GW_FORMAT_CLASSIC},
+    {500000,0,HEXCAN_GW_FORMAT_CLASSIC},{125000,0,HEXCAN_GW_FORMAT_CLASSIC}};
+static uint32_t reconfigure_lost[CHANNELS], gateway_tx_start[CHANNELS], gateway_tx_lost[CHANNELS];
+static uint8_t gateway_pending;
+static const uint8_t dlc_length[]={0,1,2,3,4,5,6,7,8,12,16,20,24,32,48,64};
+#endif
 static bool pending_tx(void);
 static bool tx_healthy(void);
 
@@ -134,7 +144,24 @@ static bool setup_can(unsigned i, bool writable)
         .NominalTimeSeg1 = 13, .NominalTimeSeg2 = 2, .DataPrescaler = ch->prescaler,
         .DataSyncJumpWidth = 1, .DataTimeSeg1 = 13, .DataTimeSeg2 = 2,
         .StdFiltersNbr = 0, .ExtFiltersNbr = 0, .TxFifoQueueMode = FDCAN_TX_FIFO_OPERATION};
+#ifdef HEXCAN_GATEWAY
+    const addon_timing_t *t=&timing[i];
+    h->Init.NominalPrescaler=1000000U/t->nominal; /* 16 MHz / 16 nominal time quanta */
+    h->Init.FrameFormat=t->format==HEXCAN_GW_FORMAT_BRS ? FDCAN_FRAME_FD_BRS :
+                        t->format==HEXCAN_GW_FORMAT_FD ? FDCAN_FRAME_FD_NO_BRS : FDCAN_FRAME_CLASSIC;
+    if(t->data) {
+        const uint32_t tq=16000000U/t->data;
+        h->Init.DataPrescaler=1;
+        h->Init.DataTimeSeg2=tq/4U;
+        h->Init.DataTimeSeg1=tq-h->Init.DataTimeSeg2-1U;
+        h->Init.DataSyncJumpWidth=1;
+    }
+#endif
     return HAL_FDCAN_Init(h) == HAL_OK &&
+#ifdef HEXCAN_GATEWAY
+           (!timing[i].data || (HAL_FDCAN_ConfigTxDelayCompensation(h,h->Init.DataTimeSeg1+1U,0)==HAL_OK &&
+                                 HAL_FDCAN_EnableTxDelayCompensation(h)==HAL_OK)) &&
+#endif
            HAL_FDCAN_ConfigGlobalFilter(h, FDCAN_ACCEPT_IN_RX_FIFO0, FDCAN_ACCEPT_IN_RX_FIFO0,
                                         FDCAN_FILTER_REMOTE, FDCAN_FILTER_REMOTE) == HAL_OK &&
            HAL_FDCAN_Start(h) == HAL_OK;
@@ -150,6 +177,13 @@ static bool configure(uint8_t mask)
         for (unsigned i = 0; i < CHANNELS; ++i) {
             uint32_t n = HAL_FDCAN_GetRxFifoFillLevel(&can[i], FDCAN_RX_FIFO0);
             if (__HAL_FDCAN_GET_FLAG(&can[i], FDCAN_FLAG_RX_FIFO0_MESSAGE_LOST)) { ++n; }
+#ifdef HEXCAN_GATEWAY
+            reconfigure_lost[i]+=n;
+            if ((gateway_pending&(1U<<i)) && !(can[i].Instance->TXBTO & can[i].LatestTxFifoQRequest)) {
+                ++gateway_tx_lost[i];
+            }
+            gateway_pending&=(uint8_t)~(1U<<i);
+#endif
             dropped = n > (uint32_t)(UINT8_MAX - dropped) ? UINT8_MAX : (uint8_t)(dropped + n);
         }
     }
@@ -441,9 +475,28 @@ static bool pending_tx(void)
 static bool tx_healthy(void)
 {
     for (unsigned i = 0; i < CHANNELS; ++i) {
-        if (channel[i].instance->PSR & FDCAN_PSR_BO) { return false; }
+        uint32_t status=channel[i].instance->PSR;
+        if (status & FDCAN_PSR_BO) { return false; }
+#ifdef HEXCAN_GATEWAY
+        if ((active&(1U<<i)) && ((status&FDCAN_PSR_EP) ||
+            (channel[i].instance->IR&(FDCAN_FLAG_ARB_PROTOCOL_ERROR|FDCAN_FLAG_DATA_PROTOCOL_ERROR)))) { return false; }
+        if (gateway_pending&(1U<<i)) {
+            uint32_t buffer=can[i].LatestTxFifoQRequest;
+            if (channel[i].instance->TXBTO & buffer) { gateway_pending &= (uint8_t)~(1U<<i); }
+            else if ((channel[i].instance->TXBCF & buffer) ||
+                     (uint32_t)(HAL_GetTick()-gateway_tx_start[i])>=TX_PENDING_MS) { return false; }
+            /* RM0440 44.4.27: TXBRP may lag TXBAR during a running Tx scan.
+             * Until completion, cancellation or deadline the software slot stays occupied. */
+        } else if (channel[i].instance->TXBRP && (uint32_t)(HAL_GetTick()-tx_started)>=TX_PENDING_MS) {
+            return false;
+        }
+#endif
     }
+#ifdef HEXCAN_GATEWAY
+    return true;
+#else
     return !pending_tx() || (uint32_t)(HAL_GetTick() - tx_started) < TX_PENDING_MS;
+#endif
 }
 
 static bool submit(const canview_wire_can_record_t *r)
@@ -515,3 +568,96 @@ bool addon_io_write(uint8_t byte)
     USART2->TDR = byte;
     return true;
 }
+
+#ifdef HEXCAN_GATEWAY
+uint32_t addon_io_gateway_tx_lost(uint8_t bus)
+{
+    uint32_t n=gateway_tx_lost[bus]; gateway_tx_lost[bus]=0; return n;
+}
+bool addon_io_gateway_barrier(uint32_t lost[3])
+{
+    /* Even an already RO port may have queued pre-STOP evidence. The shared
+     * peripheral reset empties all three RX and TX FIFOs before rechecking. */
+    bool ok=restore_monitor();
+    for(unsigned i=0;i<CHANNELS;++i) { lost[i]=reconfigure_lost[i]; reconfigure_lost[i]=0; }
+    return ok;
+}
+bool addon_io_retime(uint8_t bus,const addon_timing_t *t)
+{
+    if (!initialized || bus>=CHANNELS || !t || (active&(1U<<bus))) { return false; }
+    bool rate=bus==2 ? (t->nominal==50000 || t->nominal==100000 || t->nominal==125000) :
+                       (t->nominal==125000 || t->nominal==250000 || t->nominal==500000 || t->nominal==1000000);
+    if (!rate || t->format>HEXCAN_GW_FORMAT_BRS || (bus==2 && t->format!=HEXCAN_GW_FORMAT_CLASSIC) ||
+        (t->format==HEXCAN_GW_FORMAT_BRS ?
+         (t->data!=1000000 && t->data!=2000000 && t->data!=4000000) : t->data!=0)) { return false; }
+    if (timing[bus].nominal==t->nominal && timing[bus].data==t->data && timing[bus].format==t->format) { return true; }
+    FDCAN_HandleTypeDef *h=&can[bus];
+    if (HAL_FDCAN_Stop(h)!=HAL_OK) { return false; }
+    /* The G4 FIFOs contain three 72-byte elements per controller. HAL GetRxMessage
+     * requires BUSY, so clear any remaining hardware get indices directly in INIT. */
+    for (unsigned i=0;i<3 && (h->Instance->RXF0S&FDCAN_RXF0S_F0FL);++i) {
+        h->Instance->RXF0A=(h->Instance->RXF0S&FDCAN_RXF0S_F0GI)>>FDCAN_RXF0S_F0GI_Pos;
+        ++reconfigure_lost[bus];
+    }
+    if (h->Instance->RXF0S&FDCAN_RXF0S_F0FL) { return false; }
+    timing[bus]=*t;
+    __HAL_FDCAN_CLEAR_FLAG(h,FDCAN_FLAG_ARB_PROTOCOL_ERROR|FDCAN_FLAG_DATA_PROTOCOL_ERROR);
+    return setup_can(bus,false);
+}
+
+bool addon_io_gateway_receive(uint8_t bus,hexcan_gw_frame_t *f,uint32_t *lost,bool *error)
+{
+    if (!initialized || bus>=CHANNELS || !f || !lost || !error) { return false; }
+    uint32_t tick=TIM2->CNT;
+    elapsed_us+=(uint32_t)(tick-last_tick); last_tick=tick;
+    FDCAN_HandleTypeDef *h=&can[bus];
+    *lost=reconfigure_lost[bus]; reconfigure_lost[bus]=0;
+    uint32_t ir=h->Instance->IR;
+    const uint32_t errors=FDCAN_FLAG_ARB_PROTOCOL_ERROR|FDCAN_FLAG_DATA_PROTOCOL_ERROR;
+    *error=(ir&errors)!=0;
+    if(ir&FDCAN_FLAG_RX_FIFO0_MESSAGE_LOST) { ++*lost; }
+    __HAL_FDCAN_CLEAR_FLAG(h,ir&(errors|FDCAN_FLAG_RX_FIFO0_MESSAGE_LOST));
+    if (!HAL_FDCAN_GetRxFifoFillLevel(h,FDCAN_RX_FIFO0)) { return false; }
+    FDCAN_RxHeaderTypeDef header;
+    *f=(hexcan_gw_frame_t){.port=bus,.time_us=elapsed_us,
+        .origin=addon_io_loopback() ? HEXCAN_GW_ECHO : HEXCAN_GW_RAW};
+    if (HAL_FDCAN_GetRxMessage(h,FDCAN_RX_FIFO0,&header,f->data)!=HAL_OK || header.DataLength>15) {
+        ++*lost; return false;
+    }
+    f->id=header.Identifier;
+    f->flags=(header.IdType==FDCAN_EXTENDED_ID ? HEXCAN_GW_IDE : 0U) |
+             (header.RxFrameType==FDCAN_REMOTE_FRAME ? HEXCAN_GW_RTR : 0U) |
+             (header.FDFormat==FDCAN_FD_CAN ? HEXCAN_GW_FD : 0U) |
+             (header.BitRateSwitch==FDCAN_BRS_ON ? HEXCAN_GW_BRS : 0U) |
+             (header.FDFormat==FDCAN_FD_CAN && header.ErrorStateIndicator==FDCAN_ESI_PASSIVE ? HEXCAN_GW_ESI : 0U);
+    f->len=dlc_length[header.DataLength];
+    if (header.RxFrameType==FDCAN_REMOTE_FRAME) { memset(f->data,0,sizeof(f->data)); }
+    if (!hexcan_gw_frame_valid(f)) { ++*lost; return false; }
+    return true;
+}
+
+uint8_t addon_io_gateway_send(uint8_t bus,const hexcan_gw_frame_t *f)
+{
+    if (!initialized || bus>=CHANNELS || !hexcan_gw_frame_valid(f) || !(active&(1U<<bus)) ||
+        ((f->flags&HEXCAN_GW_FD) && timing[bus].format==HEXCAN_GW_FORMAT_CLASSIC) ||
+        ((f->flags&HEXCAN_GW_BRS) && !timing[bus].data)) { return HEXCAN_GW_REFUSED; }
+    uint8_t physical=addon_io_loopback() ? 0 : active;
+    if (!gate_matches(physical) || !tx_healthy()) { (void)restore_monitor(); return HEXCAN_GW_FAILED; }
+    latch(physical);
+    if (!gate_matches(physical)) { (void)restore_monitor(); return HEXCAN_GW_FAILED; }
+    if ((gateway_pending&(1U<<bus)) || can[bus].Instance->TXBRP) { return HEXCAN_GW_BUSY; }
+    uint8_t dlc=0;
+    while(dlc<15 && dlc_length[dlc]<f->len) { ++dlc; }
+    FDCAN_TxHeaderTypeDef h={.Identifier=f->id,.IdType=f->flags&HEXCAN_GW_IDE ? FDCAN_EXTENDED_ID : FDCAN_STANDARD_ID,
+        .TxFrameType=f->flags&HEXCAN_GW_RTR ? FDCAN_REMOTE_FRAME : FDCAN_DATA_FRAME,
+        .FDFormat=f->flags&HEXCAN_GW_FD ? FDCAN_FD_CAN : FDCAN_CLASSIC_CAN,
+        .BitRateSwitch=f->flags&HEXCAN_GW_BRS ? FDCAN_BRS_ON : FDCAN_BRS_OFF,
+        .ErrorStateIndicator=f->flags&HEXCAN_GW_ESI ? FDCAN_ESI_PASSIVE : FDCAN_ESI_ACTIVE,.DataLength=dlc};
+    gateway_tx_start[bus]=HAL_GetTick();
+    if (HAL_FDCAN_AddMessageToTxFifoQ(&can[bus],&h,f->data)==HAL_OK) {
+        gateway_pending|=(uint8_t)(1U<<bus);
+        return HEXCAN_GW_QUEUED;
+    }
+    (void)restore_monitor(); return HEXCAN_GW_FAILED;
+}
+#endif

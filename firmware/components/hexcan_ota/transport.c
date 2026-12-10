@@ -263,7 +263,7 @@ static void wired_console(void *unused)
 {
     (void)unused;
     hexcan_watchdog_subscribe();
-    char command[80];
+    char command[224]; /* A wired CAN FD send can include 128 payload hex digits. */
     size_t count = 0;
     bool discard = false;
     int64_t expires = 0;

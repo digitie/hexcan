@@ -6,7 +6,7 @@
 
 [HexCAN Controller · Display · Debug의 ESP-NOW OTA, 로그 및 J105 서비스](../docs/c6-radio-update.md)에서 세 제품의 빌드·페어링·업데이트 방법을 확인할 수 있다.
 
-[Controller 범용 기능 점검](../docs/controller-capabilities.md)과 [슬롯별 STM32 서명 업데이트](../docs/stm32-uart-ota-design.md)에서 포트별 개발 순서, 출고 준비, 유선·무선 설치 절차를 확인할 수 있다.
+[Controller 6채널 게이트웨이·모니터 설정](../docs/controller-capabilities.md)과 [슬롯별 STM32 서명 업데이트](../docs/stm32-uart-ota-design.md)에서 포트별 라우팅·속도·캡처, 출고 준비, 유선·무선 설치 절차를 확인할 수 있다.
 
 ## Waveshare 개발 환경
 

@@ -1,0 +1,366 @@
+#include "gateway_console.h"
+#include "gateway_profile.h"
+#include "slot_gateway.h"
+#include "slot_uart.h"
+#include "esp_timer.h"
+#include "freertos/FreeRTOS.h"
+#include "freertos/queue.h"
+#include "freertos/task.h"
+#include "nvs_flash.h"
+#include <inttypes.h>
+#include <stdatomic.h>
+#include <stdio.h>
+#include <string.h>
+
+enum { CAPTURE_DEPTH = 128, ALL_PORTS = 0x3f };
+typedef struct {
+    hexcan_gw_frame_t frame;
+    uint64_t received_us;
+    uint32_t generation, serial, session;
+} capture_item_t;
+
+static gateway_profile_t draft;
+static portMUX_TYPE state_lock = portMUX_INITIALIZER_UNLOCKED;
+static hexcan_gw_config_t active;
+static uint32_t generation;
+static bool running;
+static atomic_bool ready;
+static atomic_uint capture_session, capture_mask, capture_serial, capture_lost;
+static QueueHandle_t capture_queue;
+
+static const char *const formats[] = {"CLASSIC", "FD", "BRS", "AUTO"};
+static const char *const states[] = {"OFFLINE", "SCANNING", "LOCKED", "FAULT", "AMBIGUOUS"};
+
+static void display_frame(const capture_item_t *item)
+{
+    const hexcan_gw_frame_t *f = &item->frame;
+    static const char hex[] = "0123456789ABCDEF";
+    char payload[129] = "-";
+    if (!(f->flags & HEXCAN_GW_RTR) && f->len) {
+        for (unsigned j = 0; j < f->len; ++j) {
+            payload[j * 2] = hex[f->data[j] >> 4];
+            payload[j * 2 + 1] = hex[f->data[j] & 15U];
+        }
+        payload[f->len * 2] = 0;
+    }
+    printf("HXFRAME %" PRIu32 " %" PRIu32 " %" PRIu32 " %" PRIu64 " %" PRIu64
+           " %s %02x %02x %08" PRIx32 " %u %s\n", item->session, item->serial,
+           item->generation, item->received_us, f->time_us, gateway_port_names[f->port],
+           (unsigned)f->flags, (unsigned)f->origin, f->id, (unsigned)f->len, payload);
+}
+
+static void report_losses(uint32_t session)
+{
+    for (char slot = 'A'; slot <= 'B'; ++slot) {
+        slot_gateway_status_t s;
+        if (!slot_uart_gateway_status(slot, &s) || !s.active) { continue; }
+        for (unsigned i = 0; i < 3; ++i) {
+            printf("HXLOSS %" PRIu32 " %" PRIu32 " %s %" PRIu32 " %" PRIu32
+                   " %" PRIu32 " %" PRIu32 " %" PRIu32 "\n",
+                   session, s.generation, gateway_port_names[(unsigned)(slot - 'A') * 3 + i],
+                   (uint32_t)atomic_load(&capture_lost), s.port[i].rx_lost, s.port[i].tx_lost,
+                   s.dropped, s.refused);
+        }
+    }
+}
+
+static void capture_worker(void *ignored)
+{
+    (void)ignored;
+    int64_t report_at = 0;
+    capture_item_t item;
+    for (;;) {
+        bool received = xQueueReceive(capture_queue, &item, pdMS_TO_TICKS(100)) == pdPASS;
+        uint32_t session = atomic_load(&capture_session);
+        unsigned mask = atomic_load(&capture_mask);
+        if (received && mask && item.session == session) { display_frame(&item); }
+        int64_t now = esp_timer_get_time();
+        if (mask && now >= report_at) {
+            report_losses(session);
+            report_at = now + 1000000;
+        }
+    }
+}
+
+static void observe_gateway(char slot, uint32_t peer_generation, const hexcan_gw_frame_t *f)
+{
+    if ((slot != 'A' && slot != 'B') || !hexcan_gw_frame_valid(f) ||
+        f->port / 3U != (unsigned)(slot - 'A')) { return; }
+    uint8_t destinations = 0;
+    portENTER_CRITICAL(&state_lock);
+    if (running && generation == peer_generation && f->origin == HEXCAN_GW_RAW) {
+        destinations = hexcan_gw_destinations(&active, f);
+    }
+    portEXIT_CRITICAL(&state_lock);
+    /* STM handles same-slot routes before publishing raw RX. */
+    unsigned first = slot == 'A' ? 3 : 0;
+    for (unsigned p = first; p < first + 3; ++p) {
+        if (destinations & (1U << p)) {
+            (void)slot_uart_gateway_forward(slot, slot == 'A' ? 'B' : 'A', p, peer_generation, f);
+        }
+    }
+    uint32_t session = atomic_load(&capture_session);
+    if (atomic_load(&capture_mask) & (1U << f->port)) {
+        capture_item_t item = {.frame=*f, .received_us=(uint64_t)esp_timer_get_time(),
+                               .generation=peer_generation, .serial=atomic_fetch_add(&capture_serial,1) + 1,
+                               .session=session};
+        if (xQueueSend(capture_queue, &item, 0) != pdPASS) { atomic_fetch_add(&capture_lost, 1); }
+    }
+}
+
+static bool profile_nvs(bool write)
+{
+    uint8_t data[GATEWAY_PROFILE_BYTES];
+    size_t size = sizeof(data);
+    if (nvs_flash_init() != ESP_OK || (write && !gateway_profile_pack(&draft, data))) { return false; }
+    nvs_handle_t h;
+    if (nvs_open("hexcan_gw", write ? NVS_READWRITE : NVS_READONLY, &h) != ESP_OK) { return false; }
+    esp_err_t error;
+    if (write) {
+        error = nvs_set_blob(h, "profile", data, size);
+        if (error == ESP_OK) { error = nvs_commit(h); }
+    } else {
+        error = nvs_get_blob(h, "profile", data, &size);
+    }
+    nvs_close(h);
+    return error == ESP_OK && (write || (size == sizeof(data) && gateway_profile_unpack(&draft, data)));
+}
+
+static void stop(void)
+{
+    portENTER_CRITICAL(&state_lock);
+    running = false;
+    portEXIT_CRITICAL(&state_lock);
+    slot_uart_gateway_stop();
+}
+
+static bool apply(bool arm)
+{
+    if (!hexcan_gw_config_valid(&draft.config)) { return false; }
+    hexcan_gw_config_t candidate = draft.config;
+    unsigned required = 0;
+    for (unsigned i = 0; i < GATEWAY_PORTS; ++i) {
+        if (!arm) {
+            candidate.port[i].mode = 0;
+            candidate.routes[i] = 0;
+        }
+        if (candidate.port[i].mode || candidate.routes[i]) {
+            required |= (1U << i) | candidate.routes[i];
+        }
+    }
+    stop();
+    slot_inventory_t inventory = slot_uart_inventory();
+    unsigned online = (inventory.a == SLOT_ONLINE ? 0x07 : 0) |
+                      (inventory.b == SLOT_ONLINE ? 0x38 : 0);
+    if (!online || (required & ~online) || generation == UINT32_MAX) { return false; }
+    portENTER_CRITICAL(&state_lock);
+    uint32_t next = ++generation;
+    portEXIT_CRITICAL(&state_lock);
+    for (unsigned i = 0; i < 2; ++i) {
+        if (!(online & (0x07U << (i * 3)))) { continue; }
+        slot_gateway_status_t result;
+        if (!slot_uart_gateway_apply((char)('A' + i), next, &candidate, &result)) {
+            stop();
+            return false;
+        }
+    }
+    portENTER_CRITICAL(&state_lock);
+    active = candidate;
+    running = true;
+    portEXIT_CRITICAL(&state_lock);
+    return true;
+}
+
+bool gateway_console_start(void)
+{
+    gateway_profile_default(&draft);
+    capture_queue = xQueueCreate(CAPTURE_DEPTH, sizeof(capture_item_t));
+    if (!capture_queue) { return false; }
+    if (xTaskCreate(capture_worker, "can-capture", 4096, NULL, 2, NULL) != pdPASS) {
+        vQueueDelete(capture_queue);
+        return false;
+    }
+    slot_uart_gateway_listen(observe_gateway);
+    return true;
+}
+
+void gateway_console_restore(void)
+{
+    if (profile_nvs(false)) {
+        /* Allow a freshly reset Add-on to answer its first legacy inventory poll. */
+        TickType_t wait = pdMS_TO_TICKS(300);
+        vTaskDelay(wait ? wait : 1);
+        printf("HXGW BOOT %s\n", apply(false) ? "RO" : "PENDING");
+    }
+    atomic_store(&ready, true);
+}
+
+static bool decimal(const char *s, uint32_t *value)
+{
+    *value = 0;
+    if (!strcmp(s, "AUTO") || !strcmp(s, "-")) { return true; }
+    if (!*s) { return false; }
+    for (; *s; ++s) {
+        if (*s < '0' || *s > '9' || *value > (UINT32_MAX - (unsigned)(*s - '0')) / 10U) { return false; }
+        *value = *value * 10U + (unsigned)(*s - '0');
+    }
+    return true;
+}
+
+static bool set_port(int port, char **args)
+{
+    hexcan_gw_port_t p = {0};
+    if (port < 0 || !decimal(args[1], &p.nominal_bps) || !decimal(args[2], &p.data_bps)) { return false; }
+    if (!strcmp(args[0], "RW")) { p.mode = 1; }
+    else if (strcmp(args[0], "RO")) { return false; }
+    while (p.format < sizeof(formats)/sizeof(formats[0]) && strcmp(args[3], formats[p.format])) { ++p.format; }
+    hexcan_gw_config_t test = draft.config;
+    test.port[port] = p;
+    if (!hexcan_gw_config_valid(&test)) { return false; }
+    draft.config = test;
+    return true;
+}
+
+static bool link_ports(int from, int to, const char *direction)
+{
+    if (from < 0 || to < 0 || from == to) { return false; }
+    hexcan_gw_config_t test = draft.config;
+    if (!strcmp(direction, "OFF")) {
+        test.routes[from] &= (uint8_t)~(1U << to);
+        test.routes[to] &= (uint8_t)~(1U << from);
+    } else if (!strcmp(direction, "UNI") || !strcmp(direction, "BI")) {
+        test.routes[from] |= (uint8_t)(1U << to);
+        if (!strcmp(direction, "BI")) { test.routes[to] |= (uint8_t)(1U << from); }
+        else { test.routes[to] &= (uint8_t)~(1U << from); }
+    } else {
+        return false;
+    }
+    if (!hexcan_gw_config_valid(&test)) { return false; }
+    draft.config = test;
+    return true;
+}
+
+static int hex_digit(char c)
+{
+    if (c >= '0' && c <= '9') { return c - '0'; }
+    if (c >= 'a' && c <= 'f') { return c - 'a' + 10; }
+    if (c >= 'A' && c <= 'F') { return c - 'A' + 10; }
+    return -1;
+}
+
+static bool send_frame(int port, char **args)
+{
+    if (port < 0) { return false; }
+    hexcan_gw_frame_t frame = {.port=(uint8_t)port};
+    if (!strcmp(args[0], "EXT")) { frame.flags = HEXCAN_GW_IDE; }
+    else if (strcmp(args[0], "STD")) { return false; }
+    if (!strcmp(args[1], "FD")) { frame.flags |= HEXCAN_GW_FD; }
+    else if (!strcmp(args[1], "BRS")) { frame.flags |= HEXCAN_GW_FD | HEXCAN_GW_BRS; }
+    else if (!strcmp(args[1], "RTR")) { frame.flags |= HEXCAN_GW_RTR; }
+    else if (strcmp(args[1], "CLASSIC")) { return false; }
+    size_t digits = strlen(args[2]);
+    if (!digits || digits > 8) { return false; }
+    for (size_t i = 0; i < digits; ++i) {
+        int v = hex_digit(args[2][i]);
+        if (v < 0) { return false; }
+        frame.id = (frame.id << 4) | (uint32_t)v;
+    }
+    if (frame.flags & HEXCAN_GW_RTR) {
+        if (args[3][0] < '0' || args[3][0] > '8' || args[3][1]) { return false; }
+        frame.len = (uint8_t)(args[3][0] - '0');
+    } else if (strcmp(args[3], "-")) {
+        digits = strlen(args[3]);
+        if ((digits & 1U) || digits > 2 * sizeof(frame.data)) { return false; }
+        frame.len = (uint8_t)(digits / 2);
+        for (unsigned i = 0; i < frame.len; ++i) {
+            int hi = hex_digit(args[3][2 * i]), lo = hex_digit(args[3][2 * i + 1]);
+            if (hi < 0 || lo < 0) { return false; }
+            frame.data[i] = (uint8_t)(hi * 16 + lo);
+        }
+    }
+    portENTER_CRITICAL(&state_lock);
+    uint32_t current = running && active.port[port].mode ? generation : 0;
+    portEXIT_CRITICAL(&state_lock);
+    return current && hexcan_gw_frame_valid(&frame) && slot_uart_gateway_send(current, &frame);
+}
+
+static void status(void)
+{
+    for (unsigned i = 0; i < 2; ++i) {
+        slot_gateway_status_t s = {0};
+        (void)slot_uart_gateway_status((char)('A' + i), &s);
+        printf("HXGW SLOT %c online=%u supported=%u active=%u generation=%" PRIu32 " accepted=%" PRIu32
+               " dropped=%" PRIu32 " refused=%" PRIu32 "\n", (char)('A' + i),
+               (unsigned)s.online, (unsigned)s.supported, (unsigned)s.active, s.generation, s.accepted, s.dropped, s.refused);
+        for (unsigned j = 0; j < 3; ++j) {
+            unsigned p = i * 3 + j;
+            const hexcan_gw_port_t *d = &draft.config.port[p];
+            const hexcan_gw_status_t *v = &s.port[j];
+            printf("HXGW PORT %s name=%s wanted=%s/%s/%" PRIu32 "/%" PRIu32 " route_mask=%02x"
+                   " actual=%s/%s/%s/%" PRIu32 "/%" PRIu32 " observed=%02x rx=%" PRIu32 " tx=%" PRIu32
+                   " rx_lost=%" PRIu32 " tx_lost=%" PRIu32 "\n", gateway_port_names[p],
+                   draft.alias[p][0] ? draft.alias[p] : "-", d->mode ? "RW" : "RO", formats[d->format],
+                   d->nominal_bps, d->data_bps, (unsigned)draft.config.routes[p],
+                   s.active && v->state < sizeof(states)/sizeof(states[0]) ? states[v->state] : "OFFLINE",
+                   v->mode ? "RW" : "RO", v->format < 4 ? formats[v->format] : "?",
+                   v->nominal_bps, v->data_bps, (unsigned)v->observed, v->rx_count, v->tx_count, v->rx_lost, v->tx_lost);
+        }
+    }
+}
+
+void gateway_console_run(const char *line)
+{
+    if (!atomic_load(&ready)) { puts("HXGW NOT_READY"); return; }
+    char buffer[224], *arg[8], *next = NULL;
+    if (!line || strlen(line) >= sizeof(buffer)) { puts("HXGW INVALID"); return; }
+    strcpy(buffer, line);
+    size_t count = 0;
+    for (char *t = strtok_r(buffer, " ", &next); t; t = strtok_r(NULL, " ", &next)) {
+        if (count == 8) { puts("HXGW INVALID"); return; }
+        arg[count++] = t;
+    }
+    if (count < 2) { puts("HXGW INVALID"); return; }
+    const char *cmd = arg[1];
+    int p = count >= 3 ? gateway_profile_port(&draft, arg[2]) : -1;
+    bool ok = false;
+    if (count == 2 && !strcmp(cmd, "STATUS")) { status(); return; }
+    if (count == 7 && !strcmp(cmd, "SEND")) {
+        printf("HXGW SEND %s\n", send_frame(p, arg + 3) ? "QUEUED" : "REFUSED");
+        return;
+    }
+    if (count == 2 && !strcmp(cmd, "STOP")) { stop(); ok = true; }
+    else if (count == 3 && !strcmp(cmd, "STOP") && (!strcmp(arg[2], "A") || !strcmp(arg[2], "B"))) {
+        slot_uart_gateway_stop_slot(arg[2][0]);
+        ok = true;
+    }
+    else if (count == 2 && !strcmp(cmd, "APPLY")) { ok = apply(false); }
+    else if (count == 2 && !strcmp(cmd, "ARM")) { ok = apply(true); }
+    else if (count == 2 && !strcmp(cmd, "SAVE")) { ok = profile_nvs(true); }
+    else if (count == 2 && !strcmp(cmd, "LOAD")) { ok = profile_nvs(false); }
+    else if (count == 2 && !strcmp(cmd, "DEFAULTS")) { gateway_profile_default(&draft); ok = true; }
+    else if (count == 7 && !strcmp(cmd, "PORT")) { ok = set_port(p, arg + 3); }
+    else if (count == 4 && p >= 0 && !strcmp(cmd, "NAME")) {
+        ok = gateway_profile_alias(&draft, p, strcmp(arg[3], "-") ? arg[3] : "");
+    } else if (count == 5 && !strcmp(cmd, "LINK")) {
+        ok = link_ports(p, gateway_profile_port(&draft, arg[3]), arg[4]);
+    } else if (count >= 3 && !strcmp(cmd, "MON")) {
+        unsigned mask = 0;
+        bool monitor_ok = true;
+        if (count == 3 && !strcmp(arg[2], "ALL")) { mask = ALL_PORTS; }
+        else if (count != 3 || strcmp(arg[2], "OFF")) {
+            for (size_t i = 2; i < count; ++i) {
+                int selected = gateway_profile_port(&draft, arg[i]);
+                if (selected < 0) { monitor_ok = false; break; }
+                mask |= 1U << selected;
+            }
+        }
+        if (monitor_ok) {
+            atomic_store(&capture_mask, 0);
+            uint32_t session = atomic_fetch_add(&capture_session, 1) + 1;
+            printf("HXGW MON %" PRIu32 " %02x\n", session, mask);
+            atomic_store(&capture_mask, mask);
+            return;
+        }
+    }
+    printf("HXGW %s %s\n", cmd, ok ? "OK" : "REFUSED");
+}

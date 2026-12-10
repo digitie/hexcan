@@ -14,17 +14,19 @@ set(hal "${STM32_CUBE_G4}/Drivers/STM32G4xx_HAL_Driver")
 set(wire "../third_party/canview/shared")
 set(slot "../components/hexcan_slot")
 set(board platform/stm32g473)
-add_executable(addon.elf app/main.c app/runtime.c ${board}/board.c ${slot}/slot.c
+set(gateway ../components/hexcan_gateway)
+add_executable(addon.elf app/main.c app/runtime.c app/gateway.c module/detect.c
+    ${gateway}/gateway.c ${gateway}/wire.c ${board}/board.c ${slot}/slot.c
     ${wire}/protocol/src/canview_wire.c
     ${dev}/Source/Templates/gcc/startup_stm32g473xx.s ${dev}/Source/Templates/system_stm32g4xx.c
     ${hal}/Src/stm32g4xx_hal.c ${hal}/Src/stm32g4xx_hal_rcc.c ${hal}/Src/stm32g4xx_hal_rcc_ex.c
     ${hal}/Src/stm32g4xx_hal_gpio.c ${hal}/Src/stm32g4xx_hal_fdcan.c ${hal}/Src/stm32g4xx_hal_cortex.c
     ${hal}/Src/stm32g4xx_hal_pwr.c)
-target_include_directories(addon.elf PRIVATE interface ${board} ${slot}/include
+target_include_directories(addon.elf PRIVATE interface module ${gateway}/include ${board} ${slot}/include
     ${wire}/protocol/include ${wire}/interface ${dev}/Include ${hal}/Inc
     "${STM32_CUBE_G4}/Drivers/CMSIS/Include")
 target_compile_definitions(addon.elf PRIVATE STM32G473xx USE_HAL_DRIVER HSE_VALUE=16000000U
-    HEXCAN_TX_RULES_FILE="${HEXCAN_TX_RULES_FILE}" HEXCAN_INTERNAL_LOOPBACK=$<BOOL:${HEXCAN_INTERNAL_LOOPBACK}>)
+    HEXCAN_GATEWAY=1 HEXCAN_TX_RULES_FILE="${HEXCAN_TX_RULES_FILE}" HEXCAN_INTERNAL_LOOPBACK=$<BOOL:${HEXCAN_INTERNAL_LOOPBACK}>)
 target_compile_options(addon.elf PRIVATE -mcpu=cortex-m4 -mthumb -mfloat-abi=soft -Os
     -Wall -Wextra -Werror=implicit-function-declaration -ffunction-sections -fdata-sections)
 set(script "${CMAKE_CURRENT_SOURCE_DIR}/${board}/bench.ld")

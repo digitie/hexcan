@@ -1,5 +1,8 @@
 #include "runtime.h"
 #include "addon_io.h"
+#ifdef HEXCAN_GATEWAY
+#include "gateway.h"
+#endif
 #ifdef HEXCAN_STM_RELEASE
 #include "identity.h"
 #endif
@@ -59,6 +62,10 @@ static uint8_t queue_tx(void *unused, const canview_wire_can_record_t *r)
 
 void addon_runtime_run(void)
 {
+#ifdef HEXCAN_GATEWAY
+    static hexcan_gw_cache_t gw_cache;
+    static uint8_t gw_out[HEXCAN_GW_PACKET];
+#endif
     static hexcan_slot_queue_t queue;
     static canview_uart_stream_t parser;
     static hexcan_slot_response_t reply;
@@ -81,9 +88,20 @@ void addon_runtime_run(void)
             live = false;
             leased = false;
             hexcan_slot_control_expire(&reply);
+#ifdef HEXCAN_GATEWAY
+            if (addon_gateway_active() && !addon_gateway_stop()) { break; }
+#endif
             if (!addon_io_set_modes(0)) { break; }
         }
-        addon_io_capture(&queue);
+#ifdef HEXCAN_GATEWAY
+        bool gateway_was_active=addon_gateway_active();
+        if (!addon_gateway_service(now)) { break; }
+        if (gateway_was_active && !addon_gateway_active()) {
+            live=leased=false; hexcan_slot_control_expire(&reply);
+        }
+        if (!addon_gateway_observing())
+#endif
+        { addon_io_capture(&queue); }
         for (uint8_t i = 0; i < 16; ++i) {
             int32_t byte = addon_io_read();
             if (byte == -1) { break; }
@@ -93,6 +111,9 @@ void addon_runtime_run(void)
                 live = false;
                 leased = false;
                 hexcan_slot_control_expire(&reply);
+#ifdef HEXCAN_GATEWAY
+                if (addon_gateway_active() && !addon_gateway_stop()) { addon_io_stop(); return; }
+#endif
                 if (!addon_io_set_modes(0)) { addon_io_stop(); return; }
             } else if (discard) {
                 if (!byte) { discard = false; }
@@ -119,7 +140,20 @@ void addon_runtime_run(void)
                             if (!addon_io_set_modes(0)) { addon_io_stop(); return; }
                         }
                     }
+#ifdef HEXCAN_GATEWAY
+                } else if (view.header.message_type==HEXCAN_GW_REQUEST) {
+                    size=live && !reply.request_size ? hexcan_gw_reply(&gw_cache,reply.token,reply.sequence,
+                        &view,addon_gateway_command,NULL,gw_out) : 0;
+                    if (size && addon_gateway_active()) { leased=false; }
+                    out=gw_out;
+                } else if (addon_gateway_active() || (gw_cache.token==reply.token && gw_cache.sequence==reply.sequence)) {
+                    size=0; /* A legacy command cannot share a consumed v2 ticket. */
+#endif
                 } else {
+#ifdef HEXCAN_GATEWAY
+                    if (view.header.message_type==HEXCAN_SLOT_CONTROL && addon_gateway_observing() &&
+                        !addon_gateway_legacy()) { addon_io_stop(); return; }
+#endif
                     bool fresh = reply.request_size == 0;
                     size = live ? hexcan_slot_control_reply(&reply, &view, &ops, result) : 0;
                     out = result;
