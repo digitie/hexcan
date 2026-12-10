@@ -1,7 +1,9 @@
 #include "hexcan_ota.h"
+#include "hexcan_watchdog.h"
 #include "pair_radio.h"
 #include "tpms_bench.h"
 #include "slot_uart.h"
+#include "slot_recovery.h"
 #include "can_console.h"
 #include "esp_timer.h"
 #include <inttypes.h>
@@ -39,15 +41,35 @@ static void observe(char slot, bool loopback, const canview_wire_can_batch_t *ba
 
 void app_main(void)
 {
+    bool held = slot_uart_hold_at_boot();
+    hexcan_watchdog_start();
+    hexcan_watchdog_subscribe();
+    slot_boot_policy_t policy = slot_recovery_boot();
+    bool allow_slots = held && policy != SLOT_BOOT_HOLD;
+    if (!allow_slots) {
+        bool isolated = slot_uart_inhibit();
+        hexcan_diag_info("slot", "INHIBITED boot_gpio=%u reset_asserted=%u", (unsigned)held, (unsigned)isolated);
+    }
     hexcan_ota_set_stage_hook(slot_uart_inhibit);
     if (!hexcan_ota_boot()) {
+        hexcan_watchdog_feed();
         bool ready = hexcan_ota_receiver_start_with_console(hexcan_can_console);
         if (ready && pair_radio_local_role() == PAIR_ROLE_CONTROLLER) {
             /* Establish the Display session. Only real donor records supplied
              * by an ingress adapter can populate the default telemetry queue. */
             ready = tpms_bench_start(true) == ESP_OK;
         }
-        bool slot_ready = slot_uart_start(observe);
-        hexcan_ota_health(ready && slot_ready);
+        hexcan_watchdog_feed();
+        bool trial = slot_recovery_trial_readonly();
+        bool slot_ready = allow_slots && (ready || !trial) && slot_uart_start(observe);
+        if (trial) { slot_ready = slot_ready && slot_uart_local_ready(); }
+        if (trial && !slot_ready) { (void)slot_uart_inhibit(); }
+        hexcan_ota_health_checked(ready && slot_ready, slot_uart_local_ready);
+        if (trial && (!ready || !slot_ready || !slot_uart_local_ready() ||
+                      !slot_recovery_confirm(policy == SLOT_BOOT_TRIAL))) {
+            (void)slot_uart_inhibit();
+            hexcan_diag_info("slot", "INHIBITED recovery candidate not confirmed or guard not cleared");
+        }
     }
+    hexcan_watchdog_unsubscribe();
 }

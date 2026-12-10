@@ -1,6 +1,12 @@
 #pragma once
 #include "hexcan_slot.h"
 
+/** Isolate CAN first, classify the reset and start the independent watchdog. */
+bool addon_io_boot_watchdog(void);
+/** Call only after one complete healthy foreground iteration, including lease checks. */
+void addon_io_watchdog_progress(void);
+/** Park with CAN hardware inhibited until a new external reset or power cycle. */
+void addon_io_quarantine(void);
 /** Set application clocks, TX inhibits, USART2 and all three FDCAN controllers. */
 bool addon_io_start(void);
 /** Called on fatal errors. Disconnects all CAN transmitters. */

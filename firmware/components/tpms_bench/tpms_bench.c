@@ -1,4 +1,5 @@
 #include "tpms_bench.h"
+#include "hexcan_watchdog.h"
 #include "donor_sample.h"
 #include "pair_radio.h"
 #include "esp_log.h"
@@ -359,6 +360,7 @@ static void receive_frame(const pair_frame_t *frame, int64_t now)
 static void run(void *unused)
 {
     (void)unused;
+    hexcan_watchdog_subscribe();
     esp_fill_random(&link.boot, sizeof(link.boot));
     reset_link(esp_timer_get_time());
     for (;;) {
@@ -391,6 +393,7 @@ static void run(void *unused)
         if (link.sender && link.sid && link.session.state == CANVIEW_LINK_ONLINE) {
             send_data(now);
         }
+        hexcan_watchdog_feed();
     }
 }
 

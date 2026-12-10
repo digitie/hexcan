@@ -1,5 +1,6 @@
 #include "donor_gateway.h"
 #include "hexcan_ota.h"
+#include "hexcan_watchdog.h"
 #include "tpms_bench.h"
 #include "esp_log.h"
 #include "freertos/FreeRTOS.h"
@@ -122,11 +123,18 @@ static void line_received(const char *line)
 
 void app_main(void)
 {
-    if (hexcan_ota_boot()) return;
+    hexcan_watchdog_start();
+    hexcan_watchdog_subscribe();
+    if (hexcan_ota_boot()) {
+        hexcan_watchdog_unsubscribe();
+        return;
+    }
     esp_err_t result = tpms_bench_start(true);
     hexcan_ota_health(result == ESP_OK);
     if (result != ESP_OK) {
         ESP_LOGE("ingress","Radio initialization failed: %s",esp_err_to_name(result));
+        if (result == ESP_ERR_NO_MEM) { hexcan_watchdog_wait_for_reset(); }
+        hexcan_watchdog_unsubscribe();
         return;
     }
     ESP_LOGI("ingress","USB ready; source DONOR");
@@ -152,6 +160,8 @@ void app_main(void)
                 line[used++]=buf[i];
             }
         }
+        /* The default USB Serial/JTAG VFS polls the FIFO and returns when no host is present. */
+        hexcan_watchdog_feed();
         vTaskDelay(pdMS_TO_TICKS(10));
     }
 }

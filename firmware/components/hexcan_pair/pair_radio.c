@@ -1,4 +1,5 @@
 #include "pair_radio.h"
+#include "hexcan_watchdog.h"
 #include "binding.h"
 #include "policy.h"
 #include "esp_check.h"
@@ -187,8 +188,10 @@ static void receive_worker(void *arg)
 {
     (void)arg;
     incoming_t item;
+    hexcan_watchdog_subscribe();
     for (;;) {
-        if (xQueueReceive(input, &item, portMAX_DELAY) == pdTRUE) { authenticate(&item); }
+        if (xQueueReceive(input, &item, pdMS_TO_TICKS(250)) == pdTRUE) { authenticate(&item); }
+        hexcan_watchdog_feed();
     }
 }
 

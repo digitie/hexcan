@@ -23,11 +23,24 @@ typedef struct {
 
 /** Called serially on the UART worker. Batch storage is borrowed until return. */
 typedef void (*slot_batch_fn)(char slot, bool loopback, const canview_wire_can_batch_t *batch);
+bool slot_uart_hold_at_boot(void);
 bool slot_uart_start(slot_batch_fn consume);
-/** Snapshot of the latest local request and last observed STM mode; false for an absent slot. */
+/** Verify a local POLL FIFO write and an RX driver pass per selected port within 200 ms. */
+bool slot_uart_local_ready(void);
+typedef enum {
+    SLOT_DISABLED, SLOT_PROBING, SLOT_ONLINE, SLOT_NO_REPLY, SLOT_INHIBITED
+} slot_presence_t;
+typedef struct {
+    slot_presence_t a, b;
+    unsigned count;
+} slot_inventory_t;
+/** One passive snapshot of both physical UARTs, including profiles that disable a slot. */
+slot_inventory_t slot_uart_inventory(void);
+const char *slot_presence_name(slot_presence_t state);
+/** Snapshot of the latest local request and last observed STM mode; false for an unconfigured slot. */
 bool slot_uart_status(char slot, slot_uart_status_t *out);
 /** Bounded local task call. One operation per slot at a time. TIMEOUT means unknown outcome.
  * Only REPLIED has a wire_status. QUEUED acknowledges submission to the STM CAN peripheral. */
 void slot_uart_control(char slot, const slot_uart_request_t *request, slot_uart_status_t *out);
-/** Permanently inhibit both configured slots until reset, including concurrent startup. */
+/** Hold both physical reset lines and inhibit configured slots until the next boot. */
 bool slot_uart_inhibit(void);

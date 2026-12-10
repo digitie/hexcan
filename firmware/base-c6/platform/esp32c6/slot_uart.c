@@ -1,19 +1,34 @@
 #include "slot_uart.h"
+#include "slot_recovery.h"
 #include "sdkconfig.h"
-#if defined(CONFIG_HEXCAN_SLOT_A) || defined(CONFIG_HEXCAN_SLOT_B) || defined(CONFIG_HEXCAN_SLOT_DUAL)
 #include "driver/gpio.h"
+
+bool slot_uart_hold_at_boot(void)
+{
+    /* A CPU-only reset can retain GPIO outputs from a different slot profile. */
+    static const gpio_num_t reset_pins[] = {GPIO_NUM_3, GPIO_NUM_14};
+    bool ok = true;
+    for (size_t i = 0; i < sizeof(reset_pins) / sizeof(reset_pins[0]); i++) {
+        if (gpio_set_level(reset_pins[i], 0) != ESP_OK ||
+            gpio_set_direction(reset_pins[i], GPIO_MODE_OUTPUT) != ESP_OK) { ok = false; }
+    }
+    return ok;
+}
+
+#if defined(CONFIG_HEXCAN_SLOT_A) || defined(CONFIG_HEXCAN_SLOT_B) || defined(CONFIG_HEXCAN_SLOT_DUAL)
 #include "driver/uart.h"
 #include "esp_random.h"
 #include "esp_timer.h"
 #include "freertos/FreeRTOS.h"
 #include "freertos/task.h"
 #include "hexcan_ota.h"
+#include "hexcan_watchdog.h"
 
 #define RESPONSE_US 50000
 #define REQUEST_US 100000
 #define POLL_US 10000
 #define RW_CHECK_US 60000
-#define LOSS_REPORT_US 1000000
+#define PRESENCE_TIMEOUT_US 1000000
 
 #if defined(CONFIG_HEXCAN_SLOT_DUAL) && (!defined(CONFIG_ESP_CONSOLE_USB_SERIAL_JTAG) || !defined(CONFIG_ESP_CONSOLE_SECONDARY_NONE))
 #error Dual slot mode requires J104 USB Serial/JTAG as the sole runtime console
@@ -28,31 +43,56 @@ typedef struct {
     enum { IDLE, SNAPSHOT, RESULT } waiting;
     uint32_t sequence, snapshot_seq, command_id;
     uint8_t expected_op;
-    int64_t wire_deadline, next_poll, next_check, last_reply;
-    enum { UNSEEN, ONLINE, OFFLINE } reported;
+    int64_t wire_deadline, next_poll, next_check;
     bool installed;
     /* Shared with local command callers under lock. */
+    int64_t last_reply;
+    bool seen;
     bool claimed;
     uint8_t owned_mask;
     slot_uart_status_t status;
     hexcan_slot_command_t command;
-    int64_t command_deadline, mask_observed;
+    int64_t command_deadline, mask_observed, serviced_at;
 } endpoint_t;
 
 static endpoint_t endpoints[] = {
 #if defined(CONFIG_HEXCAN_SLOT_A) || defined(CONFIG_HEXCAN_SLOT_DUAL)
-    {.name='A', .port=UART_NUM_1, .tx=6, .rx=7, .rts=18, .cts=19, .reset_n=3},
+    {.name='A', .port=UART_NUM_1, .tx=6, .rx=7, .rts=18, .cts=19, .reset_n=GPIO_NUM_3},
 #endif
 #if defined(CONFIG_HEXCAN_SLOT_B)
-    {.name='B', .port=UART_NUM_1, .tx=20, .rx=21, .rts=22, .cts=23, .reset_n=14},
+    {.name='B', .port=UART_NUM_1, .tx=20, .rx=21, .rts=22, .cts=23, .reset_n=GPIO_NUM_14},
 #elif defined(CONFIG_HEXCAN_SLOT_DUAL)
-    {.name='B', .port=UART_NUM_0, .tx=20, .rx=21, .rts=22, .cts=23, .reset_n=14},
+    {.name='B', .port=UART_NUM_0, .tx=20, .rx=21, .rts=22, .cts=23, .reset_n=GPIO_NUM_14},
 #endif
 };
 #define ENDPOINTS (sizeof(endpoints) / sizeof(endpoints[0]))
 static slot_batch_fn consumer;
 static portMUX_TYPE lock = portMUX_INITIALIZER_UNLOCKED;
 static bool inhibited;
+/* Shared startup diagnostics. A missing STM reply is independent of local UART I/O. */
+static uint8_t checked_ports;
+static bool initial_io_failed;
+static bool polling_started;
+
+/* The physical UART identifies the slot. Keep a separate observation window
+ * from the shorter TX lease, so one missed poll doesn't flap the inventory. */
+slot_inventory_t slot_uart_inventory(void)
+{
+    slot_inventory_t result = {0};
+    portENTER_CRITICAL(&lock);
+    int64_t now = esp_timer_get_time();
+    for (size_t i = 0; i < ENDPOINTS; ++i) {
+        endpoint_t *ep = &endpoints[i];
+        slot_presence_t presence = SLOT_PROBING;
+        if (inhibited) { presence = SLOT_INHIBITED; }
+        else if (polling_started && now - ep->last_reply >= PRESENCE_TIMEOUT_US) { presence = SLOT_NO_REPLY; }
+        else if (ep->seen) { presence = SLOT_ONLINE; ++result.count; }
+        if (ep->name == 'A') { result.a = presence; }
+        else { result.b = presence; }
+    }
+    portEXIT_CRITICAL(&lock);
+    return result;
+}
 
 static endpoint_t *find_slot(char slot)
 {
@@ -107,6 +147,11 @@ void slot_uart_control(char slot, const slot_uart_request_t *request, slot_uart_
     *out = (slot_uart_status_t){.state=SLOT_UART_INVALID};
     if (!make_command(request, &cmd)) { return; }
     if (!ep) { out->state = SLOT_UART_OFFLINE; return; }
+    if (slot_recovery_trial_readonly() && (cmd.op == HEXCAN_SLOT_TX ||
+        (cmd.op == HEXCAN_SLOT_SET_MODE && cmd.rw_mask))) {
+        out->state = SLOT_UART_INHIBITED;
+        return;
+    }
     portENTER_CRITICAL(&lock);
     int64_t now = esp_timer_get_time();
     if (inhibited) { out->state = SLOT_UART_INHIBITED; }
@@ -144,7 +189,14 @@ void slot_uart_control(char slot, const slot_uart_request_t *request, slot_uart_
 static bool write_packet(endpoint_t *ep, uint8_t *packet, size_t size)
 {
     /* packet[0] is the resynchronization delimiter after any partial FIFO write. */
-    return size && uart_tx_chars(ep->port, (const char *)packet, size + 1) == (int)(size + 1);
+    if (!size) { return false; }
+    int written = uart_tx_chars(ep->port, (const char *)packet, size + 1);
+    if (written < 0) {
+        portENTER_CRITICAL(&lock);
+        initial_io_failed = true;
+        portEXIT_CRITICAL(&lock);
+    }
+    return written == (int)(size + 1);
 }
 
 static void link_error(endpoint_t *ep, slot_uart_state_t error)
@@ -159,7 +211,7 @@ static void link_error(endpoint_t *ep, slot_uart_state_t error)
     ep->snapshot_seq = 0;
 }
 
-static void poll_slot(endpoint_t *ep, int64_t now)
+static bool poll_slot(endpoint_t *ep, int64_t now)
 {
     uint8_t packet[HEXCAN_SLOT_PACKET + 1] = {0};
     if (!++ep->sequence) { ++ep->sequence; }
@@ -167,13 +219,15 @@ static void poll_slot(endpoint_t *ep, int64_t now)
     ep->command_id = ep->status.state == SLOT_UART_PENDING ? ep->status.request_id : 0;
     portEXIT_CRITICAL(&lock);
     size_t size = hexcan_slot_poll(ep->sequence, packet + 1);
-    if (write_packet(ep, packet, size)) {
+    bool sent = write_packet(ep, packet, size);
+    if (sent) {
         ep->waiting = SNAPSHOT;
         ep->wire_deadline = now + RESPONSE_US;
     } else {
         link_error(ep, SLOT_UART_IO_ERROR);
     }
     ep->next_poll = now + POLL_US;
+    return sent;
 }
 
 static void on_snapshot(endpoint_t *ep, const canview_wire_view_t *view)
@@ -191,6 +245,7 @@ static void on_snapshot(endpoint_t *ep, const canview_wire_view_t *view)
     portENTER_CRITICAL(&lock);
     int64_t now = esp_timer_get_time();
     ep->last_reply = now;
+    ep->seen = true;
     ep->status.online = !inhibited;
     bool dispatch = !inhibited && ep->status.state == SLOT_UART_PENDING &&
                     ep->status.request_id == ep->command_id && now < ep->command_deadline;
@@ -218,8 +273,6 @@ static void on_snapshot(endpoint_t *ep, const canview_wire_view_t *view)
             link_error(ep, SLOT_UART_IO_ERROR);
         }
     }
-    if (ep->reported != ONLINE) { hexcan_diag_info("slot", "%c online", ep->name); }
-    ep->reported = ONLINE;
     consumer(ep->name, loopback, &batch);
 }
 
@@ -258,13 +311,18 @@ static void service_slot(endpoint_t *ep)
     bool stale = ep->status.online && now - ep->last_reply >= REQUEST_US;
     portEXIT_CRITICAL(&lock);
     if (stale || (ep->waiting != IDLE && now >= ep->wire_deadline)) { link_error(ep, SLOT_UART_TIMEOUT); }
-    if (ep->reported != OFFLINE && now - ep->last_reply >= LOSS_REPORT_US) {
-        hexcan_diag_info("slot", "%c %s", ep->name, ep->reported == UNSEEN ? "no initial reply" : "offline");
-        ep->reported = OFFLINE;
-    }
-    if (ep->waiting == IDLE && now >= ep->next_poll) { poll_slot(ep, now); }
+    bool polled = ep->waiting == IDLE && now >= ep->next_poll;
+    bool sent = polled && poll_slot(ep, now);
     uint8_t input[256];
     int count = uart_read_bytes(ep->port, input, sizeof(input), 0);
+    if (polled || count < 0) {
+        uint8_t bit = (uint8_t)(1U << ep->port);
+        portENTER_CRITICAL(&lock);
+        if (count < 0 || (!sent && !(checked_ports & bit))) { initial_io_failed = true; }
+        else if (sent) { checked_ports |= bit; }
+        portEXIT_CRITICAL(&lock);
+    }
+    if (count < 0) { link_error(ep, SLOT_UART_IO_ERROR); return; }
     for (int i = 0; i < count; i++) {
         canview_wire_view_t view;
         if (canview_uart_stream_feed(&ep->parser, input[i], &view) != CANVIEW_OK ||
@@ -272,19 +330,55 @@ static void service_slot(endpoint_t *ep)
         if (ep->waiting == SNAPSHOT) { on_snapshot(ep, &view); }
         else if (ep->waiting == RESULT) { on_result(ep, &view); }
     }
+    portENTER_CRITICAL(&lock);
+    ep->serviced_at = esp_timer_get_time();
+    portEXIT_CRITICAL(&lock);
 }
 
 static void poll_worker(void *unused)
 {
     (void)unused;
+    slot_inventory_t previous = {0};
+    hexcan_watchdog_subscribe();
     for (;;) {
         portENTER_CRITICAL(&lock);
         bool stop = inhibited;
         portEXIT_CRITICAL(&lock);
-        if (stop) { vTaskDelete(NULL); return; }
+        if (stop) {
+            hexcan_watchdog_unsubscribe();
+            vTaskDelete(NULL);
+            return;
+        }
         for (size_t i = 0; i < ENDPOINTS; i++) { service_slot(&endpoints[i]); }
+        slot_inventory_t inventory = slot_uart_inventory();
+        if (inventory.a != previous.a || inventory.b != previous.b) {
+            hexcan_diag_info("slot", "addons=%u A=%s B=%s", inventory.count,
+                             slot_presence_name(inventory.a), slot_presence_name(inventory.b));
+            previous = inventory;
+        }
+        hexcan_watchdog_feed();
         vTaskDelay(1);
     }
+}
+
+bool slot_uart_local_ready(void)
+{
+    uint8_t required = 0;
+    for (size_t i = 0; i < ENDPOINTS; i++) { required |= (uint8_t)(1U << endpoints[i].port); }
+    int64_t deadline = esp_timer_get_time() + 200000;
+    do {
+        portENTER_CRITICAL(&lock);
+        bool failed = initial_io_failed || inhibited;
+        bool ready = checked_ports == required;
+        int64_t now = esp_timer_get_time();
+        for (size_t i = 0; ready && i < ENDPOINTS; i++) {
+            ready = endpoints[i].serviced_at > 0 && now - endpoints[i].serviced_at < REQUEST_US;
+        }
+        portEXIT_CRITICAL(&lock);
+        if (failed || ready) { return ready && !failed; }
+        vTaskDelay(1);
+    } while (esp_timer_get_time() < deadline);
+    return false;
 }
 
 bool slot_uart_inhibit(void)
@@ -301,11 +395,8 @@ bool slot_uart_inhibit(void)
         ep->status.state = SLOT_UART_INHIBITED;
     }
     portEXIT_CRITICAL(&lock);
-    /* Also assert NRST if OTA was selected before the UARTs were initialized. */
-    for (size_t i = 0; i < ENDPOINTS; i++) {
-        if (gpio_set_direction(endpoints[i].reset_n, GPIO_MODE_OUTPUT) != ESP_OK) { ok = false; }
-    }
-    return ok;
+    /* Also hold the inactive slot, including updates entered before UART startup. */
+    return slot_uart_hold_at_boot() && ok;
 }
 
 bool slot_uart_start(slot_batch_fn consume)
@@ -323,14 +414,15 @@ bool slot_uart_start(slot_batch_fn consume)
             uart_driver_install(ep->port, 2048, 0, 0, NULL, 0) != ESP_OK) { goto fail; }
         ep->installed = true;
         ep->sequence = esp_random();
-        ep->last_reply = esp_timer_get_time();
         if (canview_uart_stream_reset(&ep->parser) != CANVIEW_OK) { goto fail; }
     }
     portENTER_CRITICAL(&lock);
     bool ready = !inhibited;
     for (size_t i = 0; ready && i < ENDPOINTS; i++) {
+        endpoints[i].last_reply = esp_timer_get_time();
         ready = gpio_set_level(endpoints[i].reset_n, 1) == ESP_OK;
     }
+    polling_started = ready;
     portEXIT_CRITICAL(&lock);
     if (ready && xTaskCreate(poll_worker, "slot-uart", 6144, NULL, 4, NULL) == pdPASS) { return true; }
 fail:
@@ -341,8 +433,10 @@ fail:
     return false;
 }
 #else
+slot_inventory_t slot_uart_inventory(void) { return (slot_inventory_t){0}; }
 bool slot_uart_start(slot_batch_fn consume) { (void)consume; return true; }
-bool slot_uart_inhibit(void) { return true; }
+bool slot_uart_local_ready(void) { return true; }
+bool slot_uart_inhibit(void) { return slot_uart_hold_at_boot(); }
 bool slot_uart_status(char slot, slot_uart_status_t *out)
 {
     (void)slot;
@@ -355,3 +449,15 @@ void slot_uart_control(char slot, const slot_uart_request_t *request, slot_uart_
     (void)slot_uart_status(slot, out);
 }
 #endif
+
+const char *slot_presence_name(slot_presence_t state)
+{
+    switch (state) {
+    case SLOT_DISABLED: return "DISABLED";
+    case SLOT_PROBING: return "PROBING";
+    case SLOT_ONLINE: return "ONLINE";
+    case SLOT_NO_REPLY: return "NO_REPLY";
+    case SLOT_INHIBITED: return "INHIBITED";
+    }
+    return "UNKNOWN";
+}

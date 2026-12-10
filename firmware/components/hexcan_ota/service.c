@@ -171,9 +171,15 @@ static esp_err_t release_floor(bool advance)
 
 void hexcan_ota_health(bool passed)
 {
+    hexcan_ota_health_checked(passed, NULL);
+}
+
+void hexcan_ota_health_checked(bool passed, bool (*preconfirm)(void))
+{
     if (trial_timer != NULL && !hexcan_ota_trust_ready()) { passed = false; }
     if (passed && trial_timer != NULL) {
         vTaskDelay(pdMS_TO_TICKS(2000)); // Keep reset/watchdog rollback armed during peripheral startup.
+        if (preconfirm) { passed = preconfirm(); }
     }
     if (passed && trial_timer != NULL) {
         esp_err_t err = release_floor(false);

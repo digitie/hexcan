@@ -1,5 +1,6 @@
 #include "profile.h"
 #include "hexcan_ota.h"
+#include "hexcan_watchdog.h"
 #include "body.h"
 #include "native_metadata.h"
 #include "ota_crypto.h"
@@ -104,6 +105,7 @@ static bool receive_prefix(upload_t *u, uint32_t length, hexcan_ota_reader_t rea
         size_t consumed = 0;
         status = canview_ota_prefix_feed(&u->prefix, u->prefix.received, u->chunk, got, &consumed);
         if (consumed != (size_t)got) { return false; }
+        hexcan_watchdog_feed();
     } while (status == CANVIEW_INCOMPLETE);
     return status == CANVIEW_OK;
 }
@@ -135,6 +137,7 @@ static bool stage_image(upload_t *u, const esp_partition_t *target, uint32_t len
             return false;
         }
         offset += (uint32_t)got;
+        hexcan_watchdog_feed();
     }
     if (canview_ota_body_finish(&u->body) != CANVIEW_OK) { return false; }
     esp_err_t error = esp_ota_end(u->writer);
@@ -162,7 +165,10 @@ esp_err_t hexcan_ota_upload(httpd_req_t *request)
         strcmp(header, "application/octet-stream") != 0) {
         return httpd_resp_send_err(request, HTTPD_400_BAD_REQUEST, "Expected a CVOTA002 file");
     }
-    if (!hexcan_ota_install(request->content_len, http_read, request)) {
+    hexcan_watchdog_subscribe();
+    bool installed = hexcan_ota_install(request->content_len, http_read, request);
+    hexcan_watchdog_unsubscribe();
+    if (!installed) {
         httpd_resp_send_err(request, HTTPD_400_BAD_REQUEST, "Update rejected; current boot slot retained");
         return ESP_FAIL;
     }

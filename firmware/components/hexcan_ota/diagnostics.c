@@ -1,4 +1,5 @@
 #include "hexcan_ota.h"
+#include "hexcan_watchdog.h"
 #include "profile.h"
 #include "pair_radio.h"
 #include "esp_log.h"
@@ -34,6 +35,7 @@ static void log_worker(void *unused)
 {
     (void)unused;
     int64_t next = 0;
+    hexcan_watchdog_subscribe();
     for (;;) {
         diag_line_t message;
         if (xQueueReceive(messages, &message, pdMS_TO_TICKS(250)) == pdTRUE) {
@@ -50,6 +52,7 @@ static void log_worker(void *unused)
             }
             next = now + 5000000;
         }
+        hexcan_watchdog_feed();
     }
 }
 

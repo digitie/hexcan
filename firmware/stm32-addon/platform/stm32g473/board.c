@@ -252,7 +252,7 @@ bool addon_io_seed(uint32_t *seed)
     return *seed != 0;
 }
 
-bool addon_io_start(void)
+static void isolate_at_boot(void)
 {
     __HAL_RCC_GPIOA_CLK_ENABLE();
     __HAL_RCC_GPIOB_CLK_ENABLE();
@@ -265,6 +265,96 @@ bool addon_io_start(void)
     gpio(GPIOC, GPIO_PIN_6, GPIO_MODE_OUTPUT_PP, 0);
     gpio(GPIOB, GPIO_PIN_11 | GPIO_PIN_12 | GPIO_PIN_13 | GPIO_PIN_15, GPIO_MODE_INPUT, 0);
     addon_io_stop();
+    __HAL_RCC_FDCAN_FORCE_RESET();
+}
+
+/* SRAM1 survives a system reset. The linker keeps only this diagnostic outside
+ * .bss. No TX permissions, queue contents, or session tokens survive startup. */
+static volatile struct { uint32_t state, complement; } retained
+    __attribute__((section(".noinit.watchdog")));
+enum { BOOT_FRESH = 0x57444730, BOOT_RETRY, BOOT_LOCKED };
+static bool watchdog_started;
+static uint32_t last_feed_ms, last_feed_us;
+
+static bool allow_boot(uint32_t flags)
+{
+    uint32_t state = retained.state;
+    bool valid = (state ^ retained.complement) == UINT32_MAX &&
+                 state >= BOOT_FRESH && state <= BOOT_LOCKED;
+    if (flags & RCC_CSR_IWDGRSTF) {
+        state = valid && state == BOOT_FRESH ? BOOT_RETRY : BOOT_LOCKED;
+    } else if ((flags & RCC_CSR_BORRSTF) || ((flags & RCC_CSR_PINRSTF) &&
+               !(flags & (RCC_CSR_SFTRSTF | RCC_CSR_WWDGRSTF | RCC_CSR_LPWRRSTF | RCC_CSR_OBLRSTF)))) {
+        state = BOOT_FRESH;
+    } else if (!valid) {
+        state = BOOT_LOCKED;
+    }
+    retained.state = state;
+    retained.complement = ~state;
+    __DSB();
+    return state != BOOT_LOCKED;
+}
+
+bool addon_io_boot_watchdog(void)
+{
+    isolate_at_boot();
+    bool allowed = allow_boot(RCC->CSR);
+    __HAL_RCC_CLEAR_RESET_FLAGS();
+    if (!allowed) { return false; }
+    /* RM0440 IWDG; DS12712 table 45 gives 29.5..34 kHz over the full range.
+     * 500 ticks at LSI/16 give 235.3..271.2 ms. The reset-default maximum
+     * window permits a refresh at any count. Startup does not depend on HSE. */
+    IWDG->KR = 0xCCCCU;
+    watchdog_started = true;
+    IWDG->KR = 0x5555U;
+    IWDG->PR = 2U;
+    IWDG->RLR = 499U;
+    for (uint32_t tries = 0; tries < 200000U; ++tries) {
+        if (!IWDG->SR && IWDG->PR == 2U && IWDG->RLR == 499U) {
+            IWDG->KR = 0xAAAAU;
+            return true;
+        }
+    }
+    return false;
+}
+
+void addon_io_watchdog_progress(void)
+{
+    uint32_t ms = HAL_GetTick(), us = TIM2->CNT;
+    if (initialized && watchdog_started &&
+        (uint32_t)(ms - last_feed_ms) >= 25U && (uint32_t)(us - last_feed_us) >= 25000U) {
+        last_feed_ms = ms;
+        last_feed_us = us;
+        IWDG->KR = 0xAAAAU;
+    }
+}
+
+static bool quarantine_contained(void)
+{
+    const uint32_t analog_a = 3UL << (2U * 12U);
+    const uint32_t analog_b = (3UL << (2U * 4U)) | (3UL << (2U * 6U));
+    const uint32_t phy = GPIO_PIN_4 | GPIO_PIN_5 | GPIO_PIN_6 | GPIO_PIN_8;
+    return (RCC->APB1RSTR1 & RCC_APB1RSTR1_FDCANRST) &&
+           (GPIOA->MODER & analog_a) == analog_a && (GPIOB->MODER & analog_b) == analog_b &&
+           (GPIOA->IDR & phy) == (GPIO_PIN_4 | GPIO_PIN_5);
+}
+
+void addon_io_quarantine(void)
+{
+    /* External TXD pullups provide recessive levels with the alternate
+     * functions disconnected, independently of a stuck Q or jumper. */
+    __HAL_RCC_FDCAN_FORCE_RESET();
+    for (;;) {
+        /* With the normal software option, a locked boot leaves the watchdog
+         * off. If it is already running, supervise this isolated state only. */
+        if (quarantine_contained() && (watchdog_started || !(FLASH->OPTR & FLASH_OPTR_IWDG_SW))) {
+            IWDG->KR = 0xAAAAU;
+        }
+    }
+}
+
+bool addon_io_start(void)
+{
     if (HAL_Init() != HAL_OK || !setup_clocks()) { return false; }
     __HAL_RCC_FDCAN_CLK_ENABLE();
     for (unsigned i = 0; i < CHANNELS; ++i) {

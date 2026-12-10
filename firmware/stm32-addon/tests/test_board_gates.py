@@ -19,10 +19,10 @@ FUNCTIONS = ("latch", "gate_matches", "phy_standby", "phy_receive", "addon_io_st
              "pending_tx", "tx_healthy", "addon_io_send", "addon_io_service")
 
 
-def target_functions():
+def target_functions(names=FUNCTIONS):
     source = BOARD.read_text(encoding="utf-8")
     code = []
-    for name in FUNCTIONS:
+    for name in names:
         # Definitions in this driver put their outer braces on separate lines.
         definition = re.search(r"^(?:static )?(?:bool|void|uint8_t) " + name
                                + r"\([^\n;]*\)\n\{.*?^\}", source, re.MULTILINE | re.DOTALL)

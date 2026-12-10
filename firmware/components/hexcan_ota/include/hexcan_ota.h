@@ -6,8 +6,12 @@
 bool hexcan_ota_boot(void);
 /** Keep trial rollback and wired recovery available if RF board setup failed. */
 bool hexcan_ota_boot_with_radio(bool radio_available);
+/** Check native signed-update policy and availability of the configured manifest verification key. */
+bool hexcan_ota_trust_ready(void);
 /* Report the outcome of local equipment and radio initialization on every boot. */
 void hexcan_ota_health(bool passed);
+/** Recheck local equipment after the trial observation delay, before marking the image valid. */
+void hexcan_ota_health_checked(bool passed, bool (*preconfirm)(void));
 /** Start Base maintenance. An uncommissioned Base supports wired updates only. */
 bool hexcan_ota_receiver_start(void);
 /** Base startup only. Hand complete local non-OTA lines to the application on the console task. */

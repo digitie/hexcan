@@ -4,6 +4,8 @@
 
 STM32G473 Add-on 입고 시 [여섯 CAN 채널의 실물 인수 절차](../firmware/stm32-addon/README.md)를 따른다. 기본 점퍼 OPEN에서 무송신과 RW 거절을 확인한 후, 격리 벤치에서 슬롯별·채널별 RW와 ACK, 두 슬롯 동시 부하·손실 및 전원 복귀를 확인한다. 도너용 메시지 규칙과 차량 DBC 연동은 별도 작업이다. [CAN·UART 설계](stm32-can-uart.md)
 
+같은 지그에서 `CAN SLOTS`의 0장·A만·B만·2장 판정과 워치독 재기동 전후의 NRST·송신 허가 래치·오류 프레임을 대조한다. 호스트 시험으로 확인한 범위와 실물 측정 항목은 [워치독과 CAN 복구](watchdog-recovery.md)에 기록했다.
+
 HexCAN Debug는 순정 Seeed Studio XIAO ESP32C6를 사용한다. XIAO·Controller·Waveshare Display 실물이 모이면 세 보드를 등록하고, Debug 연결·분리와 대상별 OTA 중 양쪽 로그 및 TPMS 갱신 간격을 측정한다. Controller 실물에서는 J105 유선 업데이트도 확인한다. [무선 인수 조건](c6-radio-topology.md) · [펌웨어 설치·시험 기록](c6-radio-update.md)
 
 Add-on STM32 원격 업데이트에는 슬롯별 상주 부트매니저와 차량 CAN 송신 차단 검증이 남아 있다. [STM32 UART 업데이트 설계](stm32-uart-ota-design.md)

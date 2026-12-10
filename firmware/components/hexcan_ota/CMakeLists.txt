@@ -1,7 +1,7 @@
 set(adapters "${CMAKE_CURRENT_LIST_DIR}/../../third_party/canview/firmware/platform/esp32s3")
 idf_component_register(SRCS "service.c" "transport.c" "diagnostics.c" "upload.c" "metadata.c" "${adapters}/ota_crypto.c" "${adapters}/ota_image.c"
     INCLUDE_DIRS "include" PRIV_INCLUDE_DIRS "." "${adapters}"
-    PRIV_REQUIRES app_update bootloader_support esp_http_server esp_wifi esp_netif esp_event
+    PRIV_REQUIRES hexcan_watchdog app_update bootloader_support esp_http_server esp_wifi esp_netif esp_event
                   esp_timer nvs_flash mbedtls canview_ota hexcan_pair esp_app_format spi_flash efuse esp_hw_support)
 idf_build_get_property(app_name PROJECT_NAME)
 set(layout "c6-16m-ab4m-v1")

@@ -1,4 +1,5 @@
 #include "hexcan_ota.h"
+#include "hexcan_watchdog.h"
 #include "display.h"
 #include "mock_input.h"
 #include "esp_log.h"
@@ -11,13 +12,31 @@
 /** ESP-IDF entry point and single consumer of the mock receiver queue. */
 void app_main(void)
 {
-    if (hexcan_ota_boot()) { return; }
-    if (!display_start() || !mock_input_start()) {
-        hexcan_ota_health(false);
-        ESP_LOGE("tpms", "Display or radio startup failed");
+    hexcan_watchdog_start();
+    hexcan_watchdog_subscribe();
+    if (hexcan_ota_boot()) {
+        hexcan_watchdog_unsubscribe();
         return;
     }
-    hexcan_ota_health(hexcan_ota_display_start());
+    if (!display_start()) {
+        ESP_LOGE("tpms", "Display initialization failed; waiting for watchdog recovery");
+        hexcan_ota_health(false);
+        hexcan_watchdog_wait_for_reset();
+    }
+    mock_input_status_t input = mock_input_start();
+    if (input != MOCK_INPUT_READY) {
+        ESP_LOGE("tpms", "Radio initialization failed");
+        hexcan_ota_health(false);
+        if (input == MOCK_INPUT_NO_MEMORY) { hexcan_watchdog_wait_for_reset(); }
+        hexcan_watchdog_unsubscribe();
+        return;
+    }
+    bool services = hexcan_ota_display_start();
+    hexcan_ota_health(services);
+    if (!services) {
+        ESP_LOGE("tpms", "Display service task creation failed; waiting for watchdog recovery");
+        hexcan_watchdog_wait_for_reset();
+    }
     mock_input_event_t last = {0};
     mock_input_event_t raw = {0};
     bool have_raw = false;
@@ -25,6 +44,9 @@ void app_main(void)
     bool pending = false;
     uint8_t placard_low = 0U;
     for (;;) {
+        /* Both the receiver loop and LVGL must advance, even on the waiting screen.
+         * A pending update that continually fails to acquire the lock must time out. */
+        if (!pending && display_take_progress()) { hexcan_watchdog_feed(); }
         mock_input_event_t event;
         /* The raw and decoded queues can deliver captures out of time order.
          * At the same millisecond prefer the decoded measurement. */

@@ -4,7 +4,12 @@
 #include <string.h>
 
 int64_t mock_input_now_ms(void) { return esp_timer_get_time() / 1000; }
-bool mock_input_start(void) { return tpms_bench_start(false) == ESP_OK; }
+mock_input_status_t mock_input_start(void)
+{
+    esp_err_t status = tpms_bench_start(false);
+    if (status == ESP_OK) { return MOCK_INPUT_READY; }
+    return status == ESP_ERR_NO_MEM ? MOCK_INPUT_NO_MEMORY : MOCK_INPUT_UNAVAILABLE;
+}
 
 bool mock_input_next(mock_input_event_t *event)
 {

@@ -72,6 +72,13 @@ void hexcan_can_console(const char *line)
         if (n == 7) { goto usage; }
         parts[n++] = s;
     }
+    if (n == 2 && !strcmp(parts[1], "SLOTS")) {
+        slot_inventory_t inventory = slot_uart_inventory();
+        printf("HXCAN addons=%u A=%s B=%s\n", inventory.count,
+               slot_presence_name(inventory.a), slot_presence_name(inventory.b));
+        fflush(stdout);
+        return;
+    }
     if (n < 3 || (strcmp(parts[2], "A") && strcmp(parts[2], "B"))) { goto usage; }
     slot_uart_request_t req = {0};
     if (n == 3 && !strcmp(parts[1], "STATUS")) { req.op = SLOT_UART_QUERY; }
@@ -95,5 +102,5 @@ void hexcan_can_console(const char *line)
     fflush(stdout);
     return;
 usage:
-    puts("HXCAN usage: CAN STATUS A|B / CAN MODE A|B <RO|RW HS1> <RO|RW HS2> <RO|RW FT> / CAN TX A|B HS1|HS2|FT STD|EXT <hex-id> <hex-data|->");
+    puts("HXCAN usage: CAN SLOTS / CAN STATUS A|B / CAN MODE A|B <RO|RW HS1> <RO|RW HS2> <RO|RW FT> / CAN TX A|B HS1|HS2|FT STD|EXT <hex-id> <hex-data|->");
 }

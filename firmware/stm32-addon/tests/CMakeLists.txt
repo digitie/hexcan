@@ -11,7 +11,18 @@ add_executable(runtime_test test_runtime.c ../app/runtime.c ${slot}/slot.c ${wir
 target_include_directories(runtime_test PRIVATE ../app ../interface ${slot}/include ${wire}/interface ${wire}/protocol/include)
 target_compile_options(runtime_test PRIVATE -Wall -Wextra -Werror)
 add_test(NAME stm32_three_bus_runtime COMMAND runtime_test)
+find_package(Python3 QUIET COMPONENTS Interpreter)
+if(Python3_Interpreter_FOUND AND CMAKE_C_COMPILER_ID MATCHES "GNU|Clang")
+    add_test(NAME stm32_watchdog_recovery COMMAND ${CMAKE_COMMAND} -E env
+        "CC=${CMAKE_C_COMPILER}" ${Python3_EXECUTABLE} -B ${CMAKE_CURRENT_SOURCE_DIR}/test_watchdog.py)
+    add_test(NAME controller_slot_inventory COMMAND ${CMAKE_COMMAND} -E env
+        "CC=${CMAKE_C_COMPILER}" ${Python3_EXECUTABLE} -B ${CMAKE_CURRENT_SOURCE_DIR}/../../base-c6/tests/test_inventory.py)
+endif()
 add_executable(console_test test_console.c ../../base-c6/main/can_console.c)
 target_include_directories(console_test PRIVATE ../../base-c6/interface ${slot}/include ${wire}/interface ${wire}/protocol/include)
 target_compile_options(console_test PRIVATE -Wall -Wextra -Werror)
 add_test(NAME controller_local_can_commands COMMAND console_test)
+add_executable(guard_test ../../base-c6/tests/test_slot_guard.c ../../base-c6/module/slot_guard.c)
+target_include_directories(guard_test PRIVATE ../../base-c6/interface ../../base-c6/module)
+target_compile_options(guard_test PRIVATE -Wall -Wextra -Werror)
+add_test(NAME controller_reset_guard COMMAND guard_test)

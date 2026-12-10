@@ -7,6 +7,16 @@
 #include <string.h>
 
 static unsigned calls;
+static unsigned scans;
+slot_inventory_t slot_uart_inventory(void)
+{
+    ++scans;
+    return (slot_inventory_t){.a=SLOT_DISABLED, .b=SLOT_ONLINE, .count=1};
+}
+const char *slot_presence_name(slot_presence_t state)
+{
+    return state == SLOT_ONLINE ? "ONLINE" : "DISABLED";
+}
 static char selected;
 static slot_uart_request_t request;
 void slot_uart_control(char slot, const slot_uart_request_t *req, slot_uart_status_t *out)
@@ -18,6 +28,9 @@ void slot_uart_control(char slot, const slot_uart_request_t *req, slot_uart_stat
 }
 int main(void)
 {
+    hexcan_can_console("CAN SLOTS");
+    hexcan_can_console("CAN SLOTS A");
+    assert(scans == 1 && calls == 0);
     hexcan_can_console("CAN STATUS B");
     assert(calls == 1 && selected == 'B' && request.op == SLOT_UART_QUERY);
     hexcan_can_console("CAN MODE A RW RO RW");

@@ -2,6 +2,8 @@
 
 [STM32G473 Add-on 빌드·설치](stm32-addon/README.md)와 [CAN·슬롯 UART 설계](../docs/stm32-can-uart.md)는 Controller에 연결하는 6채널 RO/RW와 내부 루프백 타깃을 설명한다.
 
+두 슬롯의 Add-on 개수와 위치는 Controller에서 `CAN SLOTS`로 조회한다. 각 C6와 STM32의 정지 감지, 재부팅 후 CAN 상태, 벤치 시험 절차는 [워치독과 CAN 복구](../docs/watchdog-recovery.md)에 있다.
+
 [HexCAN Controller · Display · Debug의 ESP-NOW OTA, 로그 및 J105 서비스](../docs/c6-radio-update.md)에서 세 제품의 빌드·페어링·업데이트 방법을 확인할 수 있다.
 
 ## Waveshare 개발 환경

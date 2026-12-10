@@ -36,6 +36,7 @@ static uint8_t input[HEXCAN_SLOT_PACKET], actual;
 static canview_uart_stream_t controller;
 static bool observed[3], stopped;
 static uint32_t lease_wait_start;
+static uint32_t completed_iterations;
 
 static void send_poll(void)
 {
@@ -44,6 +45,7 @@ static void send_poll(void)
     assert(used);
 }
 bool addon_io_start(void) { send_poll(); return true; }
+void addon_io_watchdog_progress(void) { assert(!stopped); ++completed_iterations; }
 void addon_io_stop(void) { actual = 0; stopped = true; }
 bool addon_io_loopback(void) { return false; }
 bool addon_io_seed(uint32_t *seed) { *seed = 12345; return true; }
@@ -119,6 +121,7 @@ int main(void)
     assert(canview_uart_stream_reset(&controller) == CANVIEW_OK);
     addon_runtime_run();
     assert(stopped && !actual && observed[0] && observed[1] && observed[2]);
+    assert(completed_iterations == cycles - 1U);
     assert(submissions[0] == 1 && submissions[1] == 1 && submissions[2] == 1);
     puts("three-channel RX, RO/RW, open gates, policy, TX and half-link expiry passed");
     return 0;

@@ -122,6 +122,7 @@ void addon_runtime_run(void)
             }
         }
         if (sent < size && addon_io_write(out[sent])) { ++sent; }
+        addon_io_watchdog_progress();
     }
     addon_io_stop();
 }

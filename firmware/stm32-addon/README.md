@@ -38,6 +38,7 @@ idf.py -B $out -D "SDKCONFIG=$out/sdkconfig" -D "SDKCONFIG_DEFAULTS=sdkconfig.de
 한 줄에 명령 하나를 입력한다. MODE의 세 인자는 항상 **HS1 HS2 FT 순서**이며, 한 슬롯의 원하는 전체 상태를 지정한다. 아래 예는 A의 HS2만 RW로 사용한 뒤 다시 RO로 되돌린다. 같은 형식으로 슬롯 B를 선택할 수 있다.
 
 ```text
+CAN SLOTS
 CAN STATUS A
 CAN STATUS B
 CAN MODE A RO RW RO
@@ -61,6 +62,8 @@ CAN MODE A RO RO RO
 4. 응답선 단선·CTS 차단·버스오프·전원 복귀·OTA 진입을 시험한다. 모드 재설정 뒤 오래된 TX가 나타나지 않아야 한다. 수신 공백과 누락 계수는 세 채널 동시 부하에서 측정한다. TJA1055의 INH·전원 유지·주차 소비전류도 실측한다.
 
 ## 검증 범위
+
+워치독과 슬롯 감지는 저장소 루트에서 `python3 -B firmware/stm32-addon/tests/test_watchdog.py`와 `python3 -B firmware/base-c6/tests/test_inventory.py`로 재현한다. 두 번째 시험은 실제 UART 처리 코드와 STM wire 코덱을 연결해 네 가지 Controller 프로필의 슬롯 수, 위치, 소실·복귀, 손상·요청 불일치 응답 거절을 확인한다. 전기적 리셋과 CAN 오류 프레임은 [독립 분석기 시험](../../docs/watchdog-recovery.md)에서 확인한다.
 
 저장소 루트에서 `python3 -B firmware/stm32-addon/tests/test_board_gates.py`를 실행하면 호스트 C 컴파일러로 실제 보드 드라이버를 검사한다. 일반·루프백 프로필에서 각각 점퍼, 전압 감독, 모드 요청 조합 144개와 송신 대기 시간 초과·복구를 시험한다.
 

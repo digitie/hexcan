@@ -1,5 +1,6 @@
 #include "profile.h"
 #include "hexcan_ota.h"
+#include "hexcan_watchdog.h"
 #include "envelope.h"
 #include "pair_radio.h"
 #include "esp_random.h"
@@ -52,6 +53,7 @@ static bool send_packet(hx_session_t session, uint32_t kind, uint32_t offset,
 static bool receive_packet(hx_packet_t *p)
 {
     pair_frame_t f;
+    hexcan_watchdog_feed();
     if (!pair_radio_next_update(&f) || f.length < sizeof(p->h) ||
         f.length > sizeof(*p) || memcmp(f.bytes, "HXU1", 4)) { return false; }
     memcpy(p, f.bytes, f.length);
@@ -82,6 +84,7 @@ static int radio_read(void *ctx, uint32_t offset, uint8_t *data, size_t size)
 
 static void receive_worker(void *temporary)
 {
+    hexcan_watchdog_subscribe();
     printf("HXREADY RX\n");
     int64_t idle_limit = esp_timer_get_time() + 600000000;
     for (;;) {
@@ -155,6 +158,7 @@ static bool read_line(char *line, size_t capacity)
     int64_t deadline = esp_timer_get_time() + HX_IDLE_US;
     while (esp_timer_get_time() < deadline) {
         char c;
+        hexcan_watchdog_feed();
         if (read(STDIN_FILENO, &c, 1) != 1) { vTaskDelay(1); continue; }
         if (c == '\r' || c == '\n') {
             if (used == 0) { continue; }
@@ -249,6 +253,7 @@ static bool serve_file(bool wireless)
 static void wired_console(void *unused)
 {
     (void)unused;
+    hexcan_watchdog_subscribe();
     char command[80];
     size_t count = 0;
     bool discard = false;
@@ -257,6 +262,7 @@ static void wired_console(void *unused)
     fflush(stdout);
     for (;;) {
         char c;
+        hexcan_watchdog_feed();
         if (count && esp_timer_get_time() >= expires) { discard = true; }
         if (read(STDIN_FILENO, &c, 1) != 1) { vTaskDelay(1); continue; }
         if (c != '\n' && c != '\r') {
@@ -284,8 +290,10 @@ static void wired_console(void *unused)
 static void debug_logs(void *unused)
 {
     (void)unused;
+    hexcan_watchdog_subscribe();
     for (;;) {
         pair_log_t message;
+        hexcan_watchdog_feed();
         if (!pair_radio_log_next(&message)) { vTaskDelay(1); continue; }
         for (size_t i = 0; i < sizeof(message.text); ++i) {
             unsigned char c = (unsigned char)message.text[i];
@@ -301,6 +309,7 @@ static void debug_logs(void *unused)
 static void debug_console(void *unused)
 {
     (void)unused;
+    hexcan_watchdog_subscribe();
     char command[32];
     puts("HXLIVE DEBUG");
     fflush(stdout);
@@ -324,6 +333,7 @@ bool hexcan_ota_debug_start(void)
 
 static void host_service(void *arg)
 {
+    hexcan_watchdog_subscribe();
     (void)serve_file(arg != NULL);
     vTaskDelay(pdMS_TO_TICKS(250));
     esp_restart();
