@@ -1,5 +1,7 @@
 #include "gateway_console.h"
 #include "gateway_profile.h"
+#include "donor_ingress.h"
+#include "tpms_bench.h"
 #include "slot_gateway.h"
 #include "slot_uart.h"
 #include "esp_timer.h"
@@ -24,6 +26,7 @@ static portMUX_TYPE state_lock = portMUX_INITIALIZER_UNLOCKED;
 static hexcan_gw_config_t active;
 static uint32_t generation;
 static bool running;
+static donor_ingress_t donor;
 static atomic_bool ready;
 static atomic_uint capture_session, capture_mask, capture_serial, capture_lost;
 static QueueHandle_t capture_queue;
@@ -86,6 +89,19 @@ static void observe_gateway(char slot, uint32_t peer_generation, const hexcan_gw
 {
     if ((slot != 'A' && slot != 'B') || !hexcan_gw_frame_valid(f) ||
         f->port / 3U != (unsigned)(slot - 'A')) { return; }
+    if (f->origin == HEXCAN_GW_RAW && !f->flags && (f->id == 0x593U || f->id == 0x7deU)) {
+        slot_gateway_status_t status;
+        if (slot_uart_gateway_status(slot, &status) && status.active && status.generation == peer_generation &&
+            status.port[f->port % 3U].state == HEXCAN_GW_LOCKED) {
+            canview_wire_can_batch_t batch;
+            uint64_t now = (uint64_t)esp_timer_get_time();
+            portENTER_CRITICAL(&state_lock);
+            bool complete = donor_ingress_receive(&donor, peer_generation, status.port[f->port % 3U].rx_lost,
+                                                   f, now, &batch);
+            portEXIT_CRITICAL(&state_lock);
+            if (complete) { (void)tpms_bench_donor_publish(&batch, peer_generation); }
+        }
+    }
     uint8_t destinations = 0;
     portENTER_CRITICAL(&state_lock);
     if (running && generation == peer_generation && f->origin == HEXCAN_GW_RAW) {
@@ -123,13 +139,15 @@ static bool profile_nvs(bool write)
         error = nvs_get_blob(h, "profile", data, &size);
     }
     nvs_close(h);
-    return error == ESP_OK && (write || (size == sizeof(data) && gateway_profile_unpack(&draft, data)));
+    return error == ESP_OK && (write || gateway_profile_unpack(&draft, data, size));
 }
 
 static void stop(void)
 {
     portENTER_CRITICAL(&state_lock);
     running = false;
+    donor_ingress_select(&donor, DONOR_INGRESS_OFF, 0);
+    tpms_bench_donor_epoch(0);
     portEXIT_CRITICAL(&state_lock);
     slot_uart_gateway_stop();
 }
@@ -167,6 +185,10 @@ static bool apply(bool arm)
     portENTER_CRITICAL(&state_lock);
     active = candidate;
     running = true;
+    uint8_t selected = draft.donor ? (uint8_t)(draft.donor - 1U) : DONOR_INGRESS_OFF;
+    bool enabled = selected < GATEWAY_PORTS && (online & (1U << selected));
+    donor_ingress_select(&donor, enabled ? selected : DONOR_INGRESS_OFF, enabled ? next : 0);
+    tpms_bench_donor_epoch(enabled ? next : 0);
     portEXIT_CRITICAL(&state_lock);
     return true;
 }
@@ -286,6 +308,12 @@ static bool send_frame(int port, char **args)
 
 static void status(void)
 {
+    portENTER_CRITICAL(&state_lock);
+    uint8_t source = donor.generation ? donor.port : DONOR_INGRESS_OFF;
+    portEXIT_CRITICAL(&state_lock);
+    printf("HXGW DONOR wanted=%s applied=%s\n",
+           draft.donor ? gateway_port_names[draft.donor - 1U] : "OFF",
+           source < GATEWAY_PORTS ? gateway_port_names[source] : "OFF");
     for (unsigned i = 0; i < 2; ++i) {
         slot_gateway_status_t s = {0};
         (void)slot_uart_gateway_status((char)('A' + i), &s);
@@ -331,6 +359,17 @@ void gateway_console_run(const char *line)
     if (count == 2 && !strcmp(cmd, "STOP")) { stop(); ok = true; }
     else if (count == 3 && !strcmp(cmd, "STOP") && (!strcmp(arg[2], "A") || !strcmp(arg[2], "B"))) {
         slot_uart_gateway_stop_slot(arg[2][0]);
+        portENTER_CRITICAL(&state_lock);
+        uint8_t source = donor.generation ? donor.port : DONOR_INGRESS_OFF;
+        portEXIT_CRITICAL(&state_lock);
+        slot_gateway_status_t live;
+        if (source < GATEWAY_PORTS && (!slot_uart_gateway_status((char)('A' + source / 3U), &live) ||
+                                      !live.active)) {
+            portENTER_CRITICAL(&state_lock);
+            donor_ingress_select(&donor, DONOR_INGRESS_OFF, 0);
+            tpms_bench_donor_epoch(0);
+            portEXIT_CRITICAL(&state_lock);
+        }
         ok = true;
     }
     else if (count == 2 && !strcmp(cmd, "APPLY")) { ok = apply(false); }
@@ -338,6 +377,10 @@ void gateway_console_run(const char *line)
     else if (count == 2 && !strcmp(cmd, "SAVE")) { ok = profile_nvs(true); }
     else if (count == 2 && !strcmp(cmd, "LOAD")) { ok = profile_nvs(false); }
     else if (count == 2 && !strcmp(cmd, "DEFAULTS")) { gateway_profile_default(&draft); ok = true; }
+    else if (count == 3 && !strcmp(cmd, "DONOR") && (p >= 0 || !strcmp(arg[2], "OFF"))) {
+        draft.donor = p >= 0 ? (uint8_t)(p + 1) : 0;
+        ok = true;
+    }
     else if (count == 7 && !strcmp(cmd, "PORT")) { ok = set_port(p, arg + 3); }
     else if (count == 4 && p >= 0 && !strcmp(cmd, "NAME")) {
         ok = gateway_profile_alias(&draft, p, strcmp(arg[3], "-") ? arg[3] : "");

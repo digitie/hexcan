@@ -71,6 +71,13 @@ static void policies(void)
     assert(request(cross).status==HEXCAN_GW_REFUSED); cross.generation=2; assert(request(cross).status==HEXCAN_GW_REFUSED);
     busy=2; input(0,0,8,false); tick(1); tick(32); busy=0; tick(1); assert(queued[1]==1);
     assert(operation(HEXCAN_GW_POLL,1).port[1].tx_lost==1);
+    uint32_t lost_before = operation(HEXCAN_GW_POLL,1).port[1].rx_lost;
+    input(1,0,8,false); tick(1);
+    tick(99);
+    input(1,0,8,false); tick(1);
+    snapshot = operation(HEXCAN_GW_POLL,1);
+    assert(snapshot.count==1 && snapshot.frames[0].port==1 && snapshot.frames[0].time_us==(now-1)*1000U);
+    assert(snapshot.port[1].rx_lost==lost_before+1 && !snapshot.port[0].rx_lost);
     input(0,0,8,false); busy=2; tick(1); assert(operation(HEXCAN_GW_STOP,0).status==HEXCAN_GW_OK);
     assert(!modes && !addon_gateway_active()); assert(request(profile).status==HEXCAN_GW_REFUSED);
     profile.generation=2; assert(request(profile).status==HEXCAN_GW_OK); assert(queued[1]==1);

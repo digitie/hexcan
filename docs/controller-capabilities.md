@@ -18,11 +18,12 @@ DUAL에서도 J105 UART0을 쓸 수 있다. J104 USB 콘솔은 별도 빌드 설
 | --- | --- |
 | `GW PORT <port> <RO\|RW> <nominal\|AUTO> <data\|AUTO\|-> <CLASSIC\|FD\|BRS\|AUTO>` | 편집 중 프로필의 포트를 바꾼다. 숫자 단위는 bit/s다. CLASSIC·FD는 data에 `-`를 사용한다. |
 | `GW NAME <port> <alias\|->` | 최대 12자의 영문·숫자·밑줄·하이픈 별칭을 지정하거나 제거한다. |
+| `GW DONOR <port\|OFF>` | TPMS Display에 사용하는 물리 수신 포트 하나를 편집한다. 별칭을 입력하면 해당 물리 포트를 저장한다. 기본은 OFF다. |
 | `GW LINK <source> <destination> <UNI\|BI\|OFF>` | 두 포트 간 전달 방향을 설정한다. 목적 포트를 먼저 RW로 설정한다. 해당 포트를 다시 RO로 편집할 때는 먼저 그 포트로 향하는 경로를 제거한다. 입력이 허용하는 최대 프레임 형식을 출력에서도 지원해야 한다. HS→FT는 양쪽을 CLASSIC으로 설정한다. |
 | `GW APPLY` / `GW ARM` | APPLY는 편집 중인 타이밍을 RO로 적용한다. ARM은 해당 설정의 RW와 전달 경로를 요청한다. 필요한 포트가 없거나 적용에 실패하면 송신 권한을 해제한다. |
 | `GW STOP` / `GW STOP <A\|B>` | 전체 또는 슬롯의 게이트웨이를 중지한다. 교차 슬롯 전달 관계가 있으면 두 슬롯을 중지한다. |
 | `GW SAVE` / `GW LOAD` / `GW DEFAULTS` | 편집 중인 프로필을 NVS에 저장하거나, 저장본 또는 기본값을 편집 상태로 가져온다. 저장된 타이밍은 부팅 시 RO로 복원한다. 기본 프로필은 HS의 공칭 속도·형식과 FT의 공칭 속도를 자동 감지한다. |
-| `GW STATUS` | 포트별 편집 설정과 실제 모드·타이밍·감지 상태, 관측한 Classic(0x01)·FD(0x02)·BRS(0x04), 수신·송신·손실을 조회한다. |
+| `GW STATUS` | 포트별 편집 설정과 실제 모드·타이밍·감지 상태, 관측한 Classic(0x01)·FD(0x02)·BRS(0x04), 수신·송신·손실과 TPMS 수신 `wanted`·`applied`를 조회한다. |
 | `GW MON ALL` / `GW MON <port> [port ...]` / `GW MON OFF` | 전체 또는 선택한 포트의 호스트 캡처 출력을 시작하거나 중지한다. |
 | `GW SEND <port> <STD\|EXT> <CLASSIC\|FD\|BRS\|RTR> <hex-id> <hex-data\|->` | 로컬 콘솔에서 프레임 한 건을 요청한다. RTR이면 마지막 인수는 요청 길이 0~8이다. `QUEUED`는 Base 큐 접수이며, 원격 ECU 수신 성공은 독립 분석기로 확인한다. |
 
@@ -47,6 +48,20 @@ GW ARM
 
 각 출력 포트는 물리 점퍼·래치 상태와 감지 결과가 유효해야 RW가 된다. 자동 속도로 송신할 포트는 APPLY 후 STATUS를 통해 감지 상태를 확인하고 트래픽이 이어질 때 ARM한다. 두 슬롯의 적용 응답은 순서대로 확인하며, 일부 슬롯이 거절하면 이미 적용된 슬롯도 중지한다. 워치독, 슬롯 재기동·SPI 단절, 게이트웨이 중단 후에는 실제 RW와 전달 권한을 새로 확인한다. STM에서 송신 오류나 래치 불일치를 검출하면 해당 슬롯을 RO로 돌린다. 독립된 반대 슬롯은 유지되며 교차 슬롯 경로로 묶인 경우 함께 중지한다. `GW ARM`으로 명시적으로 다시 허가한다. OTA로 슬롯을 점유하려면 해당 슬롯의 송신 권한을 해제한다.
 
+## TPMS 수신 포트
+
+Controller의 HCP2 페어링에 HexCAN Display를 등록하고, Controller C6와 도너 측 Add-on에 이번 변경이 포함된 펌웨어를 함께 올린다. 예시는 도너를 A.HS2에 연결한 경우다. 실제 접속점의 비트율을 알면 `AUTO` 대신 해당 값을 입력한다.
+
+```text
+GW PORT A.HS2 RO AUTO - CLASSIC
+GW DONOR A.HS2
+GW APPLY
+GW STATUS
+GW SAVE
+```
+
+`GW APPLY`는 전체 포트를 RO로 적용한다. `GW STATUS`의 `wanted`는 편집한 포트이고 `applied`는 적용 당시 할당한 포트다. 수신 가능 여부는 해당 슬롯의 `active`와 포트의 `LOCKED`로 확인한다. 도너 슬롯이 빠져 있으면 적용 결과가 `OFF`일 수 있으며, 연결 후 `GW APPLY`를 다시 실행한다. `GW DONOR OFF`와 `GW APPLY`로 수신 출처를 해제한다. 이전 프로필을 읽으면 도너 선택은 OFF이며, 다시 저장할 때 도너 필드를 포함한다. 이 새 저장 형식은 이전 Controller 펌웨어에서 자동 복원할 수 없다. 이전 버전으로 돌아갈 계획이면 갱신 전 `GW STATUS`로 설정을 기록한다. [TPMS 수신 처리](2w200-pdf-design.md#controller의-수동-수신)
+
 ## 원본 기록과 처리량
 
 ```powershell
@@ -54,7 +69,7 @@ python -B firmware/tools/gateway_capture.py --port COM7 --activate-ro --seconds 
 python -B firmware/tools/gateway_capture.py --port COM7 --channel A.HS1 --format candump --output hs1.log
 ```
 
-`COM7`은 예시다. `--activate-ro`는 캡처를 시작하기 전에 편집 프로필을 RO로 적용하고 운영 중인 전달을 해제한다. 활성 게이트웨이와 함께 기록하려면 이 옵션을 생략한다. JSON Lines는 물리 포트·세션·순번·프로필 세대·C6 수신 시각·STM 시각·표준/확장 ID·RTR·FD/BRS/ESI·전체 데이터와 손실을 담는다. 두 슬롯의 STM 시간은 각각 부팅 기준이다. 슬롯 간 비교에는 공통 C6 수신 시간과 별도 지연 측정치를 사용한다. candump 형식의 시간은 Controller 부팅 후 경과 시간이다. SPI/STM/호스트 처리량 한계를 넘는 경우 큐 손실 또는 호스트 순번 누락을 확인한다. 속도 탐지 중 잠금 전 수신한 프레임도 모니터의 누락 통계에 들어간다.
+`COM7`은 예시다. `--activate-ro`는 캡처를 시작하기 전에 편집 프로필을 RO로 적용하고 운영 중인 전달을 해제한다. 활성 게이트웨이와 함께 기록하려면 이 옵션을 생략한다. JSON Lines는 물리 포트·세션·순번·프로필 세대·C6 수신 시각·STM 시각·표준/확장 ID·RTR·FD/BRS/ESI·전체 데이터와 손실을 담는다. 두 슬롯의 STM 시간은 각각 부팅 기준이다. 슬롯 간 비교에는 공통 C6 수신 시간과 별도 지연 측정치를 사용한다. candump 형식의 시간은 Controller 부팅 후 경과 시간이다. SPI/STM/호스트 처리량 한계를 넘는 경우 큐 손실 또는 호스트 순번 누락을 확인한다. 속도 탐지 중 잠금 전 수신한 프레임도 모니터의 누락 통계에 들어간다. 새 Add-on은 STM 모니터 큐에서 100 ms 이상 기다린 프레임을 모든 CAN ID에서 폐기하고 포트의 `rx_lost`를 올린다. CAN 포트 간 동일 슬롯 전달은 이 모니터 큐를 통하지 않는다.
 
 정상 슬롯 SPI의 실제 20 MHz는 방향당 원시 2.5 MB/s다. 하나의 SPI2를 두 소켓이 교대로 사용하고, 고정 크기 블록과 상태 조회가 처리량에 반영된다. 같은 슬롯의 직접 전달은 슬롯 SPI 왕복을 사용하지 않는다. [슬롯 SPI 설계](slot-spi.md) 슬롯을 넘는 전달과 호스트 캡처는 제한 큐를 쓰며, 실물 부하 시험에서 보장 가능한 지연·손실 범위를 정한다.
 

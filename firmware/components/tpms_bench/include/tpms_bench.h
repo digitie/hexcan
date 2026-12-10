@@ -16,4 +16,8 @@ typedef struct {
 esp_err_t tpms_bench_start(bool sender);
 bool tpms_bench_receive(tpms_bench_event_t *event);
 void tpms_bench_source(bool donor);
+/* Epoch zero is reserved for standalone mock input. Changing the epoch
+ * retires queued batches with the previous epoch. */
+void tpms_bench_donor_epoch(uint32_t epoch);
+bool tpms_bench_donor_publish(const canview_wire_can_batch_t *batch, uint32_t epoch);
 bool tpms_bench_donor_records(const uint8_t *bytes, size_t length);

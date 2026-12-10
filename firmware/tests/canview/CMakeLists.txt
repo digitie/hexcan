@@ -48,6 +48,13 @@ target_include_directories(test_gateway_profile PRIVATE ../../base-c6/module ../
 target_link_libraries(test_gateway_profile PRIVATE canview_espnow)
 add_test(NAME controller-gateway-profile COMMAND test_gateway_profile)
 
+add_executable(test_donor_ingress ../../base-c6/tests/test_donor_ingress.c
+    ../../base-c6/module/donor_ingress.c "${bench}/donor_sample.c")
+target_include_directories(test_donor_ingress PRIVATE ../../base-c6/module
+    ../../components/hexcan_gateway/include "${bench}/include")
+target_link_libraries(test_donor_ingress PRIVATE canview_espnow)
+add_test(NAME controller-donor-ingress COMMAND test_donor_ingress)
+
 add_executable(test_spi_mailbox test_spi_mailbox.c)
 target_include_directories(test_spi_mailbox PRIVATE ../../components/hexcan_slot/include)
 add_test(NAME controller-spi-mailbox COMMAND test_spi_mailbox)

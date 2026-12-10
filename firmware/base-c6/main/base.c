@@ -19,7 +19,7 @@ static void local_console(const char *line)
     else { hexcan_can_console(line); }
 }
 
-/* The UART worker serializes callbacks from both ports. Throttle samples independently
+/* The SPI worker serializes callbacks from both ports. Throttle samples independently
  * so traffic on a busy HS1 cannot hide another bus. Loss is aggregate per Add-on. */
 static void observe(char slot, bool loopback, const canview_wire_can_batch_t *batch)
 {
@@ -67,8 +67,7 @@ void app_main(void)
         bool gateway_ready = gateway_console_start();
         bool ready = hexcan_ota_receiver_start_with_console(local_console);
         if (ready && pair_radio_local_role() == PAIR_ROLE_CONTROLLER) {
-            /* Establish the Display session. Only real donor records supplied
-             * by an ingress adapter can populate the default telemetry queue. */
+            /* The applied gateway profile supplies live CAN to the Display session. */
             ready = tpms_bench_start(true) == ESP_OK;
         }
         hexcan_watchdog_feed();
