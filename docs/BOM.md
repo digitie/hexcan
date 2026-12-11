@@ -180,4 +180,4 @@ Base와 Add-on의 `HexCAN_KiCad9`는 표에 적힌 원본 KiCad 풋프린트를 
 
 | 참조번호 | 수량 | 값·품번 | KiCad 풋프린트 | LCSC | 실장 메모 |
 | --- | ---: | --- | --- | --- | --- |
-| JP201, JP202, JP203 | 3 | TX ARM - OPEN | Gateway:SolderJumper_1mm_Open | — | Default physically open. Bridge only with power removed for an authorized bench channel. |
+| JP201, JP202, JP203 | 3 | TX ARM - OPEN | Gateway:SolderJumper_1mm_Open | — | A·B 각 1장. 초기 검사 후 전원을 분리하고 세 곳 모두 수작업 납 브리지. [조립 절차](../hardware/fabrication/README.md) |
