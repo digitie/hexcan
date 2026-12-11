@@ -1,0 +1,26 @@
+{
+  "Base": {
+    "board_sha256": "1339aa51ebe066f753c0c7ece678b0873a9e3cf909eb4fd551f2df4f7032ab05",
+    "zip_sha256": "efdb7717d189816dd61fb1ec5f03aaee97b315d8b471ba8fc94b23cd1c08122c",
+    "zip_files": 14,
+    "cpl_parts": 139,
+    "rx_only_parts": null,
+    "ipc_d356_pads_and_vias": 1011,
+    "opens": 0,
+    "shorts": 0,
+    "pads_without_copper": 0,
+    "undrilled": 0
+  },
+  "Addon": {
+    "board_sha256": "ecea37b1d97221cfef36be519658c6287653cd96bd1d6164199d051089deefd4",
+    "zip_sha256": "72afefad689913b0b0c5173a132758b3d4c571dcd335f0e87cf3abb099aa48c6",
+    "zip_files": 14,
+    "cpl_parts": 105,
+    "rx_only_parts": 102,
+    "ipc_d356_pads_and_vias": 678,
+    "opens": 0,
+    "shorts": 0,
+    "pads_without_copper": 0,
+    "undrilled": 0
+  }
+}

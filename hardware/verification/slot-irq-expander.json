@@ -3,7 +3,7 @@
     "unconnected_items": 0,
     "violations": 0,
     "schematic_parity": 0,
-    "pcb_sha256": "63ad6bca49ddc8eef33c8d28fe92e13f050c24ddb368387faadc780da630a3c0",
+    "pcb_sha256": "1339aa51ebe066f753c0c7ece678b0873a9e3cf909eb4fd551f2df4f7032ab05",
     "spi": {
       "A_SPI_SCK": {
         "mm": 27.461,
@@ -212,7 +212,7 @@
     "unconnected_items": 0,
     "violations": 0,
     "schematic_parity": 0,
-    "pcb_sha256": "3c5a2f1f5ac44845101e418fb0293955a0b32797f8666156337cc19b548a9ec0",
+    "pcb_sha256": "ecea37b1d97221cfef36be519658c6287653cd96bd1d6164199d051089deefd4",
     "spi": {
       "SPI_NSS": {
         "mm": 36.671,
