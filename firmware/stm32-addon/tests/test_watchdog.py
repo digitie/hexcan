@@ -103,6 +103,50 @@ int main(void) {
 }
 """
 
+IDLE_MODEL = r"""
+#include <assert.h>
+#include <stdbool.h>
+#include <stdint.h>
+enum { CHANNELS=3, FDCAN_IR_RF0N=1, FDCAN_IE_RF0NE=1, FDCAN_RXF0S_F0FL=7 };
+typedef struct { uint32_t IR, IE, RXF0S; } can_t;
+static can_t can[CHANNELS];
+#define FDCAN1 (&can[0])
+#define FDCAN2 (&can[1])
+#define FDCAN3 (&can[2])
+static const struct { can_t *instance; } channel[]={{FDCAN1},{FDCAN2},{FDCAN3}};
+static bool initialized, pending, spi_idle, race;
+static unsigned active, mask, slept;
+static bool pending_tx(void) { return pending; }
+static bool addon_spi_can_idle(void) { assert(mask); return spi_idle; }
+static unsigned __get_PRIMASK(void) { return mask; }
+static void __disable_irq(void) { mask=1; }
+static void __set_PRIMASK(unsigned saved) { mask=saved; }
+static void __DSB(void) {
+    if (race && (FDCAN1->IE & FDCAN_IE_RF0NE)) { FDCAN3->RXF0S=1; }
+}
+static void __WFI(void) {
+    assert(mask && FDCAN1->IE==1 && FDCAN2->IE==1 && FDCAN3->IE==1);
+    ++slept;
+    FDCAN2->RXF0S=1; /* Message arrives across the sleep instruction. */
+}
+"""
+
+IDLE_CASES = r"""
+int main(void) {
+    addon_io_idle(); assert(!slept && !mask); /* Uninitialized. */
+    initialized=true; spi_idle=true;
+    active=1; addon_io_idle(); assert(!slept && !mask);
+    active=0; pending=true; addon_io_idle(); assert(!slept && !mask);
+    pending=false; spi_idle=false; addon_io_idle(); assert(!slept && !mask);
+    spi_idle=true; FDCAN1->RXF0S=3; addon_io_idle(); assert(!slept && !mask);
+    FDCAN1->RXF0S=0; race=true; addon_io_idle(); assert(!slept && !mask);
+    assert(!FDCAN1->IE && !FDCAN2->IE && !FDCAN3->IE && FDCAN3->RXF0S==1);
+    FDCAN3->RXF0S=0; race=false; addon_io_idle(); assert(slept==1 && !mask);
+    assert(!FDCAN1->IE && !FDCAN2->IE && !FDCAN3->IE && FDCAN2->RXF0S==1);
+    addon_io_idle(); assert(slept==1); /* Do not sleep again while FIFO data remains. */
+}
+"""
+
 
 class WatchdogTests(unittest.TestCase):
     def test_recovery_and_feed(self):
@@ -110,6 +154,14 @@ class WatchdogTests(unittest.TestCase):
                                            "addon_io_watchdog_progress", "addon_io_healthy_uid", "quarantine_contained")) + CASES
         with tempfile.TemporaryDirectory() as tmp:
             binary = Path(tmp) / ("watchdog.exe" if os.name == "nt" else "watchdog")
+            subprocess.run([os.environ.get("CC", "cc"), "-std=c11", "-Wall", "-Werror", "-x", "c",
+                            "-", "-o", str(binary)], input=source, text=True, check=True)
+            subprocess.run([str(binary)], check=True)
+
+    def test_readonly_idle(self):
+        source = IDLE_MODEL + target_functions(("can_rx_pending", "addon_io_idle")) + IDLE_CASES
+        with tempfile.TemporaryDirectory() as tmp:
+            binary = Path(tmp) / ("idle.exe" if os.name == "nt" else "idle")
             subprocess.run([os.environ.get("CC", "cc"), "-std=c11", "-Wall", "-Werror", "-x", "c",
                             "-", "-o", str(binary)], input=source, text=True, check=True)
             subprocess.run([str(binary)], check=True)

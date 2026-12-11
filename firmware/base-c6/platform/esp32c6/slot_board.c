@@ -10,7 +10,7 @@ enum { SLOT_CONTROL_TIMEOUT_MS = 150 };
 static const gpio_num_t irq_pins[] = {GPIO_NUM_3, GPIO_NUM_14};
 static SemaphoreHandle_t control;
 static bool startup_attempted, control_fault;
-static unsigned irq_installed;
+static unsigned irq_installed, irq_watched;
 
 bool slot_board_init(void)
 {
@@ -81,6 +81,8 @@ bool slot_board_irq_start(unsigned slots)
             return false;
         }
         irq_installed |= 1U << i;
+        irq_watched |= 1U << i;
+        slot_board_irq_watch((char)('A'+i), false);
     }
     return true;
 }
@@ -93,6 +95,17 @@ void slot_board_irq_stop(void)
         (void)gpio_isr_handler_remove(irq_pins[i]);
     }
     irq_installed = 0;
+    irq_watched = 0;
+}
+
+void slot_board_irq_watch(char slot, bool waiting)
+{
+    if (slot != 'A' && slot != 'B') { return; }
+    unsigned index = (unsigned)(slot - 'A');
+    unsigned bit = 1U << index;
+    if (!(irq_installed & bit) || waiting == ((irq_watched & bit) != 0)) { return; }
+    esp_err_t result = waiting ? gpio_intr_enable(irq_pins[index]) : gpio_intr_disable(irq_pins[index]);
+    if (result == ESP_OK) { irq_watched ^= bit; }
 }
 
 bool slot_board_irq_asserted(char slot)

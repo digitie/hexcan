@@ -42,6 +42,12 @@ void SysTick_Handler(void)
     HAL_IncTick();
 }
 
+/* The wake IRQ acknowledges arrival only. The foreground owns all FIFO reads
+ * and the independent FIFO-lost/error flags. */
+void FDCAN1_IT0_IRQHandler(void) { FDCAN1->IR = FDCAN_IR_RF0N; }
+void FDCAN2_IT0_IRQHandler(void) { FDCAN2->IR = FDCAN_IR_RF0N; }
+void FDCAN3_IT0_IRQHandler(void) { FDCAN3->IR = FDCAN_IR_RF0N; }
+
 static void gpio(GPIO_TypeDef *port, uint32_t pins, uint32_t mode, uint32_t alternate)
 {
     GPIO_InitTypeDef init = {.Pin = pins, .Mode = mode, .Pull = GPIO_NOPULL,
@@ -164,7 +170,7 @@ static bool setup_can(unsigned i, bool writable)
         h->Init.DataSyncJumpWidth=1;
     }
 #endif
-    return HAL_FDCAN_Init(h) == HAL_OK &&
+    bool ready = HAL_FDCAN_Init(h) == HAL_OK &&
 #ifdef HEXCAN_GATEWAY
            (!timing[i].data || (HAL_FDCAN_ConfigTxDelayCompensation(h,h->Init.DataTimeSeg1+1U,0)==HAL_OK &&
                                  HAL_FDCAN_EnableTxDelayCompensation(h)==HAL_OK)) &&
@@ -172,6 +178,9 @@ static bool setup_can(unsigned i, bool writable)
            HAL_FDCAN_ConfigGlobalFilter(h, FDCAN_ACCEPT_IN_RX_FIFO0, FDCAN_ACCEPT_IN_RX_FIFO0,
                                         FDCAN_FILTER_REMOTE, FDCAN_FILTER_REMOTE) == HAL_OK &&
            HAL_FDCAN_Start(h) == HAL_OK;
+    /* HAL defaults RX FIFO0 to line 0. Restore its line enable after a reset. */
+    if (ready) { h->Instance->ILE |= FDCAN_ILE_EINT0; }
+    return ready;
 }
 
 #ifdef HEXCAN_GATEWAY
@@ -448,7 +457,52 @@ bool addon_io_start(void)
     TIM2->ARR = UINT32_MAX;
     TIM2->EGR = TIM_EGR_UG;
     TIM2->CR1 = TIM_CR1_CEN;
+    /* Shallow Sleep gates the core only. Keep the active mailbox and CAN
+     * receive paths clocked while the core is asleep. */
+    __HAL_RCC_DMA1_CLK_SLEEP_ENABLE();
+    __HAL_RCC_DMAMUX1_CLK_SLEEP_ENABLE();
+    __HAL_RCC_SRAM1_CLK_SLEEP_ENABLE();
+    __HAL_RCC_SPI1_CLK_SLEEP_ENABLE();
+    __HAL_RCC_TIM2_CLK_SLEEP_ENABLE();
+    __HAL_RCC_FDCAN_CLK_SLEEP_ENABLE();
+    SCB->SCR &= ~(SCB_SCR_SLEEPDEEP_Msk | SCB_SCR_SLEEPONEXIT_Msk);
+    NVIC_SetPriority(FDCAN1_IT0_IRQn, 2U);
+    NVIC_SetPriority(FDCAN2_IT0_IRQn, 2U);
+    NVIC_SetPriority(FDCAN3_IT0_IRQn, 2U);
+    NVIC_EnableIRQ(FDCAN1_IT0_IRQn);
+    NVIC_EnableIRQ(FDCAN2_IT0_IRQn);
+    NVIC_EnableIRQ(FDCAN3_IT0_IRQn);
     return addon_spi_start();
+}
+
+static bool can_rx_pending(void)
+{
+    return ((FDCAN1->RXF0S | FDCAN2->RXF0S | FDCAN3->RXF0S) & FDCAN_RXF0S_F0FL) != 0U;
+}
+
+void addon_io_idle(void)
+{
+    if (!initialized || active || pending_tx() || can_rx_pending()) { return; }
+
+    uint32_t primask = __get_PRIMASK();
+    __disable_irq();
+    if (addon_spi_can_idle()) {
+        /* Enable arrival IRQs only across idle. First clear old arrival flags,
+         * then recheck FIFO levels to cover a frame received before that clear. */
+        for (unsigned i = 0; i < CHANNELS; ++i) {
+            channel[i].instance->IR = FDCAN_IR_RF0N;
+            channel[i].instance->IE |= FDCAN_IE_RF0NE;
+        }
+        __DSB();
+        if (!can_rx_pending()) { __WFI(); }
+        for (unsigned i = 0; i < CHANNELS; ++i) {
+            channel[i].instance->IE &= ~FDCAN_IE_RF0NE;
+        }
+        __DSB();
+    }
+    /* Pending NVIC IRQs wake WFI even with PRIMASK set. Run their handlers
+     * after removing the wake-only CAN interrupt enables. */
+    __set_PRIMASK(primask);
 }
 
 static void capture_one(unsigned i, hexcan_slot_queue_t *queue)

@@ -9,6 +9,8 @@
 #include "slot_gateway.h"
 
 typedef int portMUX_TYPE;
+typedef unsigned TickType_t;
+#define configTICK_RATE_HZ 1000
 enum {pdFALSE=0,pdTRUE=1,pdPASS=1};
 #define portMUX_INITIALIZER_UNLOCKED 0
 #define portENTER_CRITICAL(lock) ((void)(lock))
@@ -20,7 +22,7 @@ static bool trial_readonly;
 bool slot_recovery_trial_readonly(void) { return trial_readonly; }
 static bool reset_released[2], rom_selected[2], board_locked, pin_fault;
 static unsigned reset_writes, read_transfers;
-static bool irq_level[2];
+static bool irq_level[2], irq_watched[2];
 static bool read_error, short_write;
 int64_t esp_timer_get_time(void) { return now; }
 uint32_t esp_random(void) { return 42; }
@@ -54,6 +56,7 @@ bool slot_board_boot0(char slot, bool high)
 }
 bool slot_board_irq_start(unsigned slots) { return slots != 0; }
 void slot_board_irq_stop(void) {}
+void slot_board_irq_watch(char slot, bool waiting) { irq_watched[slot-'A']=waiting; }
 bool slot_board_irq_asserted(char slot) { return irq_level[slot-'A']; }
 unsigned ulTaskNotifyTake(int clear, int ticks) { return 0; }
 bool slot_spi_bus_start(void) { return true; }
@@ -403,18 +406,44 @@ int main(int argc, char **argv)
             now = 1000;
             service_slot(ep);
             assert(ep->waiting == SNAPSHOT && !read_transfers);
+            assert(slot_wake_at(ep) == now+IRQ_FALLBACK_US && irq_watched[ep->port]);
+            irq_level[ep->port] = true;
+            assert(slot_wake_at(ep) == now+SPI_RETRY_US);
+            service_slot(ep);
+            assert(!read_transfers); /* An early IRQ must respect the NSS gap. */
+            irq_level[ep->port] = false;
             now += 1000;
             service_slot(ep);
             assert(!read_transfers);  /* High IRQ defers until fallback. */
             irq_level[ep->port] = true;
             service_slot(ep);
             assert(read_transfers == 1 && ep->status.online);
+            assert(slot_wake_at(ep) == ep->next_poll && !irq_watched[ep->port]);
             irq_level[ep->port] = false;
             now = ep->next_poll;
             service_slot(ep);
             now += IRQ_FALLBACK_US;
             service_slot(ep);
             assert(read_transfers == 2 && ep->status.online);
+            for (size_t i=1; i<ENDPOINTS; ++i) { endpoints[i].quarantine=true; }
+            assert(worker_wait_ticks()==7);
+#ifdef CONFIG_HEXCAN_SLOT_DUAL
+            endpoint_t *other=&endpoints[1];
+            other->quarantine=false;
+            other->next_poll=now+2000;
+            assert(worker_wait_ticks()==2); /* The earlier sibling always wins. */
+            other->quarantine=true;
+#endif
+            peers[ep->port].mode=SILENT;
+            irq_level[ep->port]=true; /* Stuck Low cannot keep a timed-out link online. */
+            now=ep->next_poll;
+            service_slot(ep);
+            assert(slot_wake_at(ep)==now+SPI_RETRY_US);
+            now=ep->wire_deadline;
+            service_slot(ep);
+            assert(!ep->status.online);
+            ep->borrowed=true;
+            assert(worker_wait_ticks()==20 && !irq_watched[ep->port]);
             return 0;
         }
         short_write = !strcmp(argv[1], "short-write");

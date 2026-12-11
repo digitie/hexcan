@@ -174,6 +174,7 @@ bool addon_io_start(void)
     return true;
 }
 void addon_io_watchdog_progress(void) {}
+void addon_io_idle(void) {}
 void addon_io_stop(void) { modes=0; }
 bool addon_io_loopback(void) { return false; }
 bool addon_io_seed(uint32_t *seed) { *seed=0x6819; return true; }

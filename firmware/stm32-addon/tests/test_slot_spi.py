@@ -64,6 +64,7 @@ static void transfer(unsigned remaining, unsigned sr, unsigned flags, bool secon
     exti.PR1=EXTI_PR1_PIF4; EXTI4_IRQHandler();
     assert(!((tx.CCR|rx.CCR)&DMA_CCR_EN));
     assert(irq_gpio.BSRR == GPIO_PIN_4);
+    assert(!addon_spi_can_idle()); /* Foreground still has a completed transaction. */
     if(second_edge) {exti.PR1=EXTI_PR1_PIF4;}
     addon_spi_service();
 }
@@ -73,19 +74,24 @@ static void accept_fault(void) {
 }
 int main(void) {
     assert(addon_spi_start() && !armed); /* selected during startup */
+    assert(!addon_spi_can_idle());
     gpio.IDR=GPIO_PIN_4;
     addon_spi_service(); assert(armed && mux[0].CCR==10 && mux[1].CCR==11);
+    assert(addon_spi_can_idle());
     assert(rx.CNDTR==520 && tx.CNDTR==520 && spi.CR1==SPI_CR1_SPE);
     const uint8_t *out; size_t n;
     assert(hexcan_spi_unpack(tx_block,&out,&n) && n==0);
     assert(hexcan_spi_pack(rx_block,packet,sizeof(packet)));
     transfer(0,0,0,false); assert(!armed);
+    assert(!addon_spi_can_idle()); /* Unread mailbox input. */
     assert(addon_io_read()==2); addon_spi_service(); assert(!armed);
     assert(addon_io_read()==0x5a && addon_io_read()==0 && addon_io_read()==-1);
     for(size_t i=0;i<sizeof(packet);++i) {assert(addon_io_write(packet[i]));}
+    assert(!addon_spi_can_idle()); /* Response still needs to be armed. */
     addon_spi_service(); assert(armed);
     assert(hexcan_spi_unpack(tx_block,&out,&n) && n==sizeof(packet) && !memcmp(out,packet,n));
     assert(irq_gpio.BSRR == (GPIO_PIN_4 << 16U));
+    assert(addon_spi_can_idle()); /* Armed response can be clocked during WFI. */
     assert(hexcan_spi_pack(rx_block,NULL,0)); transfer(0,0,0,false);
     assert(armed && hexcan_spi_unpack(tx_block,&out,&n) && !n);
     assert(hexcan_spi_pack(rx_block,packet,sizeof(packet)));
@@ -103,6 +109,11 @@ int main(void) {
     assert(!armed && irq_gpio.BSRR == GPIO_PIN_4 && addon_io_read()==-2 && addon_io_read()==0);
     addon_spi_service(); assert(!armed);
     gpio.IDR=GPIO_PIN_4; addon_spi_service(); assert(armed);
+    timer.CNT=20000;
+    assert(addon_spi_can_idle());
+    gpio.IDR=0; timer.CNT+=900; addon_spi_service(); /* Low first noticed after sleep. */
+    timer.CNT+=4100; addon_spi_service();
+    assert(!armed && addon_io_read()==-2 && addon_io_read()==0);
     puts("SPI1 NSS/DMA request/reply pipeline, short/extra/lost edges, faults and held NSS passed");
 }
 """

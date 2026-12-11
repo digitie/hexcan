@@ -37,9 +37,29 @@ ESP32-C6 SPI2는 PLL 80 MHz, XTAL 40 MHz, RC_FAST를 선택하고 정수로 분�
 
 NSS가 한 번 내려가는 동안 양방향 각각 520바이트를 교환한다. 헤더는 `HXS1` 4바이트, 16비트 LE 길이, 같은 길이의 비트 반전값이다. 데이터는 최대 512바이트짜리 CANView COBS 패킷 한 개와 0 패딩이다. 길이 0은 빈 블록이다. STM은 96 MHz APB2와 양방향 SPI DMA로 다음 전송을 준비한다. CAN 커널은 기존 16 MHz HSE를 사용한다. 현재 요청의 답은 뒤이은 빈 SPI 교환에서 수신한다. C6는 같은 슬롯의 NSS High 재선택 간격을 1 ms 이상 둔다. 기존 CANView CRC와 요청 번호·상관번호·게이트웨이 세대가 일치한 답만 적용한다. 프레임·모드·버전 조회와 포트별 송신 인터록은 상위 프로토콜을 따른다. [블록 코덱](../firmware/components/hexcan_slot/include/hexcan_spi_mailbox.h) · [CAN 명령·슬롯 감지](stm32-can-spi.md) · [SPI ROM OTA](stm32-spi-ota.md)
 
-STM은 완성된 응답을 SPI DMA에 장착한 뒤 PC4를 Low로 내린다. NSS가 올라가거나 전송이 오류로 끝나면 IRQ를 해제한다. C6는 활성 슬롯의 하강 에지만 등록한다. GPIO ISR은 슬롯 작업자를 깨우기만 하며, 연속 알림이 들어와도 다른 작업에 실행 시간을 양보한다. 작업자는 응답 대기 중 핀의 현재 레벨도 확인하고, IRQ가 오지 않으면 3 ms 뒤부터 폴링한다. 기존 응답 제한, 슬롯별 1 ms NSS 간격, CRC 및 요청 번호 검증을 함께 적용한다. IRQ는 이미 만들어진 SPI 응답의 준비 표시다. 신규 CAN 프레임 수신 자체는 기존 주기적 요청에서 처리한다. 구형 Add-on, IRQ 단선, STM 시스템 ROM도 폴링 경로를 사용한다.
+STM은 완성된 응답을 SPI DMA에 장착한 뒤 PC4를 Low로 내린다. NSS가 올라가거나 전송이 오류로 끝나면 IRQ를 해제한다. C6는 활성 슬롯 중 앱 응답을 기다리는 슬롯만 하강 에지 인터럽트를 켠다. GPIO ISR은 SPI 작업자에게 알리고, 실제 SPI 전송과 패킷 검증은 작업자에서 수행한다. 작업자는 인터럽트를 켠 직후 레벨을 읽어 이미 Low인 응답도 확인한다. IRQ가 1 ms NSS 재선택 간격보다 일찍 와도 간격이 끝난 뒤에 읽는다. IRQ가 오지 않거나 GPIO 등록에 실패하면 요청 또는 직전 응답 조회에서 3 ms 뒤에 다시 조회한다. 연속 IRQ 알림은 두 번마다 한 RTOS 틱을 양보한다.
+
+작업자는 두 슬롯의 다음 교환 시각과 응답·연결 기한 중 가장 이른 시각까지 대기한다. 슬롯별 요청 주기 10 ms, 일반 응답 제한 50 ms, 연결 유효 시간 100 ms, STM 송신 임대 300 ms를 유지한다. 정비로 두 슬롯이 멈춰 있어도 최대 20 ms마다 정비 해제와 정지 요청을 확인하고 워치독을 갱신한다. 대기 시간의 분해능은 1 ms RTOS 틱이다. 신규 CAN 수신은 기존 10 ms 요청으로 가져오며 STM ROM은 8 MHz SPI 폴링을 사용한다.
 
 실물에서는 A/B 단독과 두 장 동시 상태에서 BOOT0·NRST·IRQ·NSS, ROM 8 MHz 바이트 간격, 운용 20 MHz SCK와 MISO 셋업·홀드, DMA 블록 무결성, CAN 한 슬롯 업데이트 중 다른 슬롯의 유지 및 부하 손실을 확인한다. 24 MHz는 요구 상한으로 관리한다.
+
+## 유휴 절전 및 주차 전원
+
+STM32는 읽기 전용으로 동작하며 RX FIFO와 대기 중인 CAN TX가 비어 있고 SPI DMA가 다음 교환을 준비한 경우에 Cortex-M4의 Sleep(`WFI`)에 들어간다. SPI 완료 EXTI, FDCAN 세 채널의 FIFO0 신규 수신 또는 1 ms SysTick이 CPU를 깨운다. CAN 수신 IRQ는 Sleep 진입 구간에만 활성화한다. 인터럽트 마스크 상태에서 기존 수신 플래그를 지운 뒤 FIFO 레벨을 다시 검사하므로 진입 직전 프레임도 메인 루프에서 처리한다. CAN 데이터·오류 플래그 처리, 임대 만료 및 워치독 갱신은 메인 루프가 맡는다. 앱 명령의 분할 수신, DMA에 아직 올리지 않은 SPI 응답, NSS 활성 또는 RW 포트가 있을 때는 메인 루프를 이어서 실행한다.
+
+Sleep 중에도 SPI1·DMA1·DMAMUX1, FDCAN, TIM2와 SysTick이 계속 동작하며 PHY 상태와 12 V 전원 경로가 유지된다. STM이 NSS가 Low인 상태로 깨어나면 직전 유휴 확인 시점을 사용해 5 ms 정지 검출 기한을 보수적으로 계산한다. STM의 300 ms 송신 임대와 IWDG용 독립 시간원도 계속 진행한다. [STM32G4 RM0440 전원·클럭](https://www.st.com/resource/en/reference_manual/rm0440-stm32g4-series-advanced-armbased-32bit-mcus-stmicroelectronics.pdf#page=238) · [Arm PRIMASK와 WFI](https://support.arm.com/documentation/ka001284/1-0/?lang=en)
+
+C6에서는 SPI 작업자의 불필요한 기상 횟수를 줄인다. ESP-NOW는 `WIFI_PS_NONE`으로 상시 수신하며 CPU 주파수 정책과 Light-sleep 설정은 기존과 같다. GPIO3·14의 런타임 IRQ에는 이미 켜진 C6와 STM이 필요하다. Base에는 별도로 GPIO5의 `IG1_SENSE_N`, GPIO2의 `PWR_HOLD`, Add-on `A_FT_INH`·`B_FT_INH`가 다이오드 OR를 거치는 `IGN_REQ` 경로가 있다. 주차 전원 차단과 자동 기상에는 이 전원 경로, FT PHY의 대기·기상 동작, 기상 후 읽기 전용 복귀를 함께 검증해야 한다. Light-sleep과 무선 수신 창은 ESP-NOW 수신 지연과 OTA 재전송 정책을 정한 뒤 별도 측정한다. [Base netlist](../hardware/verification/Base-netlist.xml) · [ESP-IDF 전원 관리](https://docs.espressif.com/projects/esp-idf/en/release-v6.1/esp32c6/api-reference/system/power_management.html) · [ESP-NOW 수신 창](https://docs.espressif.com/projects/esp-idf/en/release-v6.1/esp32c6/api-reference/network/esp_now.html)
+
+| 벤치 조건 | 확인할 항목 |
+| --- | --- |
+| 같은 보드·전압·RF 설정에서 구형과 새 펌웨어, 슬롯 없음·1장·2장 | USB 전원을 분리하고 12 V 입력 및 가능하면 3.3 V 전류의 평균과 피크를 비교한다. CAN 유휴·부하 중 값을 각각 기록한다. |
+| IRQ 정상·단선·Low 고정, 두 슬롯 동시 요청, 한 슬롯 ROM OTA | IRQ–NSS 시간, 1 ms 최소 간격, 3 ms 폴백, 응답 제한, 다른 슬롯 연속 동작을 확인한다. |
+| HS Classic 1 Mbit/s 짧은 프레임 버스트, HS FD BRS, FT, A/B 동시 RX | 읽기 전용에서 ACK·오류 송신이 없는지 확인하고 독립 분석기의 수신 수와 슬롯의 FIFO 손실 수를 비교한다. 서로 다른 프레임 부하에서 절전 이전보다 FIFO 손실이 늘지 않아야 한다. |
+| RW·바이패스, 의도적인 링크 끊김·워치독 리셋 | 승인된 송신과 로컬 바이패스를 확인한 뒤 임대 만료·리셋 시 TX 차단과 읽기 전용 복귀를 측정한다. |
+| 추후 주차 정책의 B+ 유지, IGN Off/On, FT 활동 | 12 V 대기 전류, 전원 레일과 IRQ 상태, 의도치 않은 차량 기상, 첫 유효 CAN·ESP-NOW 수신 시간을 기록한다. |
+
+호스트 시험은 IRQ가 이미 Low인 응답, 폴백·두 슬롯 기한·정비 대기, SPI 미처리 데이터와 Sleep 진입 전후 CAN 수신을 모사한다. 실제 12 V 절감량, 기상 지연, 장시간 CAN 부하 손실은 실물 측정 항목이다.
 
 ## 4층 PCB 배선 결과
 

@@ -33,5 +33,7 @@ int32_t addon_io_read(void);
 bool addon_io_write(uint8_t byte);
 /** Poll the internal self-test transmitter. Returns false on a hardware fault. */
 bool addon_io_service(void);
+/** May sleep the core until an IRQ when the CAN and SPI foreground have no immediate work. */
+void addon_io_idle(void);
 /** Report selected target build. */
 bool addon_io_loopback(void);
