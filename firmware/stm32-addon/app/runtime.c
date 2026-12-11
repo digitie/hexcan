@@ -173,6 +173,7 @@ void addon_runtime_run(void)
         }
         while (sent < size && addon_io_write(out[sent])) { ++sent; }
         addon_io_watchdog_progress();
+        if (sent == size) { addon_io_idle(); }
     }
     addon_io_stop();
 }

@@ -46,6 +46,7 @@ static void send_poll(void)
 }
 bool addon_io_start(void) { send_poll(); return true; }
 void addon_io_watchdog_progress(void) { assert(!stopped); ++completed_iterations; }
+void addon_io_idle(void) {}
 void addon_io_stop(void) { actual = 0; stopped = true; }
 bool addon_io_loopback(void) { return false; }
 bool addon_io_seed(uint32_t *seed) { *seed = 12345; return true; }

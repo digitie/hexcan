@@ -10,10 +10,10 @@ static uint8_t rx_block[HEXCAN_SPI_BLOCK], tx_block[HEXCAN_SPI_BLOCK];
 static uint8_t response[HEXCAN_SPI_PAYLOAD];
 static const uint8_t *request;
 static size_t unread, response_size;
-static bool armed, low_seen, interrupted, delimiter;
+static bool armed, low_seen, interrupted, delimiter, idle_checked;
 static volatile bool ended;
 static volatile uint32_t ended_at;
-static uint32_t low_since;
+static uint32_t low_since, idle_checked_at;
 
 static bool deselected(void)
 {
@@ -126,7 +126,12 @@ void addon_spi_service(void)
         if (!exact || !hexcan_spi_unpack(rx_block, &request, &unread)) { link_fault(); }
     }
     if (armed && !ended && !deselected()) {
-        if (!low_seen) { low_since = TIM2->CNT; low_seen = true; }
+        if (!low_seen) {
+            /* Bound NSS falling while asleep by the last idle check, so
+             * entering Sleep never extends the stalled transfer deadline. */
+            low_since = idle_checked ? idle_checked_at : TIM2->CNT;
+            low_seen = true;
+        }
         if (!interrupted && (uint32_t)(TIM2->CNT - low_since) >= 5000U) {
             /* A stalled transaction revokes TX promptly. Drop even a valid
              * suffix when the host eventually releases NSS. */
@@ -137,6 +142,7 @@ void addon_spi_service(void)
             link_fault();
         }
     }
+    idle_checked = false;
     if (!armed && !unread && !interrupted && !delimiter) { arm(); }
 }
 
@@ -156,4 +162,13 @@ bool addon_io_write(uint8_t byte)
     if (armed || response_size >= sizeof(response)) { return false; }
     response[response_size++] = byte;
     return true;
+}
+
+bool addon_spi_can_idle(void)
+{
+    uint32_t now = TIM2->CNT;
+    idle_checked = armed && !ended && !unread && !interrupted && !delimiter &&
+                   deselected() && !(EXTI->PR1 & EXTI_PR1_PIF4);
+    if (idle_checked) { idle_checked_at = now; }
+    return idle_checked;
 }

@@ -35,6 +35,8 @@ bool slot_uart_hold_at_boot(void)
 #define IRQ_FALLBACK_US 3000
 #define REQUEST_US 100000
 #define POLL_US 10000
+#define WORKER_IDLE_US 20000
+#define SPI_RETRY_US 1000
 #define RW_CHECK_US 60000
 #define PRESENCE_TIMEOUT_US 1000000
 #define GATEWAY_QUEUE_SIZE 8U
@@ -81,7 +83,7 @@ typedef struct {
            IDS_SENDING, IDS_WAITING } waiting;
     uint32_t sequence, snapshot_seq, command_id;
     uint8_t expected_op;
-    int64_t wire_deadline, next_poll, next_check, response_poll_at;
+    int64_t wire_deadline, next_poll, next_check, response_poll_at, next_transfer;
     uint8_t control[HEXCAN_SLOT_PACKET];
     size_t control_size;
     /* Shared with local command callers under lock. */
@@ -579,11 +581,13 @@ static slot_spi_result_t transfer(endpoint_t *ep,const uint8_t *packet,size_t si
                                   uint8_t *rx,size_t capacity,size_t *received)
 {
     slot_spi_result_t result=slot_spi_frame(ep->name,packet,size,rx,capacity,received);
+    int64_t now=esp_timer_get_time();
+    if (result!=SLOT_SPI_ERROR) { ep->next_transfer=now+SPI_RETRY_US; }
     portENTER_CRITICAL(&lock);
     if (result==SLOT_SPI_ERROR) { initial_io_failed=true; }
     if (result==SLOT_SPI_DONE) {
         checked_ports|=(uint8_t)(1U<<ep->port);
-        ep->serviced_at=esp_timer_get_time();
+        ep->serviced_at=now;
     }
     portEXIT_CRITICAL(&lock);
     return result;
@@ -868,6 +872,12 @@ static void on_result(endpoint_t *ep, const canview_wire_view_t *view)
     ep->waiting = IDLE;
 }
 
+static bool waiting_for_response(const endpoint_t *ep)
+{
+    return ep->waiting==SNAPSHOT || ep->waiting==RESULT || ep->waiting==GATEWAY_WAITING ||
+           ep->waiting==IDS_WAITING;
+}
+
 static void service_slot(endpoint_t *ep)
 {
     portENTER_CRITICAL(&lock);
@@ -884,6 +894,7 @@ static void service_slot(endpoint_t *ep)
         ids_finish(ep, NULL);
     }
     if (stale || (ep->waiting != IDLE && now >= ep->wire_deadline)) { link_error(ep, SLOT_UART_TIMEOUT); }
+    if (now<ep->next_transfer) { return; }
     if (ep->waiting == IDS_SENDING) {
         size_t ignored;
         slot_spi_result_t tx = transfer(ep, ep->ids.output, ep->ids.size, NULL, 0, &ignored);
@@ -912,17 +923,14 @@ static void service_slot(endpoint_t *ep)
         return;
     }
     if (ep->waiting==IDLE && now>=ep->next_poll) { (void)poll_slot(ep,now); return; }
-    if (ep->waiting!=SNAPSHOT && ep->waiting!=RESULT && ep->waiting!=GATEWAY_WAITING &&
-        ep->waiting!=IDS_WAITING) { return; }
+    if (!waiting_for_response(ep)) { return; }
     if (now < ep->response_poll_at && !slot_board_irq_asserted(ep->name)) { return; }
     uint8_t input[HEXCAN_SPI_PAYLOAD];
     size_t count=0;
     slot_spi_result_t tx=transfer(ep,NULL,0,input,sizeof(input),&count);
     if (tx==SLOT_SPI_ERROR) { link_error(ep,SLOT_UART_IO_ERROR); return; }
-    if (!count) {
-        if (tx == SLOT_SPI_DONE) { ep->response_poll_at = esp_timer_get_time() + IRQ_FALLBACK_US; }
-        return;
-    }
+    if (tx==SLOT_SPI_DONE) { ep->response_poll_at=esp_timer_get_time()+IRQ_FALLBACK_US; }
+    if (!count) { return; }
     /* A DMA block has exactly one whole COBS packet. Never join separate blocks. */
     (void)canview_uart_stream_reset(&ep->parser);
     for (size_t i=0;i<count;++i) {
@@ -941,6 +949,39 @@ static void service_slot(endpoint_t *ep)
             if (hexcan_ids_accept(&view,ep->sequence,ep->snapshot_seq,port,cursor,&page)) { ids_finish(ep,&page); }
         }
     }
+}
+
+/* Called after a service pass. Arm the edge before sampling the level so a
+ * reply already Low and an edge concurrent with entering the wait both work. */
+static int64_t slot_wake_at(endpoint_t *ep)
+{
+    portENTER_CRITICAL(&lock);
+    bool parked=ep->borrowed || ep->quarantine;
+    int64_t stale_at=ep->status.online ? ep->last_reply+REQUEST_US : INT64_MAX;
+    portEXIT_CRITICAL(&lock);
+    bool response=!parked && waiting_for_response(ep);
+    slot_board_irq_watch(ep->name,response);
+    if (parked) { return INT64_MAX; }
+
+    int64_t next=ep->next_transfer;
+    if (ep->waiting==IDLE && next<ep->next_poll) { next=ep->next_poll; }
+    if (response && !slot_board_irq_asserted(ep->name) && next<ep->response_poll_at) {
+        next=ep->response_poll_at;
+    }
+    if (ep->waiting!=IDLE && ep->wire_deadline<next) { next=ep->wire_deadline; }
+    return stale_at<next ? stale_at : next;
+}
+
+static TickType_t worker_wait_ticks(void)
+{
+    int64_t until=esp_timer_get_time()+WORKER_IDLE_US;
+    for (size_t i=0; i<ENDPOINTS; ++i) {
+        int64_t due=slot_wake_at(&endpoints[i]);
+        if (due<until) { until=due; }
+    }
+    int64_t us=until-esp_timer_get_time();
+    const int64_t tick_us=1000000/configTICK_RATE_HZ;
+    return us>0 ? (TickType_t)((us+tick_us-1)/tick_us) : 1;
 }
 
 static void poll_worker(void *unused)
@@ -969,7 +1010,7 @@ static void poll_worker(void *unused)
             previous = inventory;
         }
         hexcan_watchdog_feed();
-        if (!ulTaskNotifyTake(pdTRUE, 1)) { irq_streak = 0; }
+        if (!ulTaskNotifyTake(pdTRUE, worker_wait_ticks())) { irq_streak = 0; }
         else if (++irq_streak == 2U) {
             irq_streak = 0;
             /* A bouncing input cannot keep the worker runnable every tick. */
