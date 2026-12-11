@@ -55,6 +55,7 @@ typedef struct {
 typedef struct {
     slot_gateway_status_t status;
     hexcan_gw_config_t config;
+    hexcan_gw_filter_t filters[HEXCAN_GW_SLOT_PORTS];
     gateway_item_t queue[GATEWAY_QUEUE_SIZE];
     uint8_t head, count, op, tx_since_poll;
     bool applying, caller, stop_pending, pumping;
@@ -217,7 +218,12 @@ bool slot_uart_gateway_status(char slot, slot_gateway_status_t *out)
     out->online=ep->status.online && !ep->borrowed && !ep->quarantine && !inhibited &&
                 now-ep->last_reply<REQUEST_US;
     out->active=gateway_live(ep,out->generation,now);
-    if (!out->active) { out->generation=0; memset(out->port,0,sizeof(out->port)); }
+    if (!out->active) {
+        out->generation = 0;
+        out->filters_active = false;
+        memset(out->port, 0, sizeof(out->port));
+        memset(out->filtered, 0, sizeof(out->filtered));
+    }
     portEXIT_CRITICAL(&lock);
     return true;
 }
@@ -257,12 +263,15 @@ bool slot_uart_gateway_ids(uint8_t port, uint16_t cursor, hexcan_ids_page_t *out
 }
 
 bool slot_uart_gateway_apply(char slot, uint32_t generation, const hexcan_gw_config_t *config,
-                             slot_gateway_status_t *out)
+                             const hexcan_gw_filter_t filters[HEXCAN_GW_SLOT_PORTS], slot_gateway_status_t *out)
 {
     endpoint_t *ep=find_slot(slot);
     if (out) { *out=(slot_gateway_status_t){0}; }
     if (!ep || !generation || !config || !hexcan_gw_config_valid(config) || slot_recovery_trial_readonly()) {
         return false;
+    }
+    for (unsigned i = 0; filters && i < HEXCAN_GW_SLOT_PORTS; ++i) {
+        if (!hexcan_gw_filter_valid(&filters[i])) { return false; }
     }
     portENTER_CRITICAL(&lock);
     int64_t now=esp_timer_get_time();
@@ -281,6 +290,8 @@ bool slot_uart_gateway_apply(char slot, uint32_t generation, const hexcan_gw_con
     if (ok) {
         gateway_link_t *g=&ep->gw;
         g->config=*config;
+        if (filters) { memcpy(g->filters, filters, sizeof(g->filters)); }
+        else { memset(g->filters, 0, sizeof(g->filters)); }
         g->caller=g->applying=true;
         g->desired=generation;
         g->last_attempt=generation;
@@ -648,6 +659,7 @@ static void gateway_dispatch(endpoint_t *ep,int64_t now)
         if (g->stop_pending) { req.op=HEXCAN_GW_STOP; g->stop_pending=false; }
         else if (g->applying) {
             req.op=HEXCAN_GW_APPLY; req.generation=g->desired; req.config=g->config;
+            memcpy(req.filter, g->filters, sizeof(req.filter));
         } else if (g->status.active) {
             req.op=HEXCAN_GW_POLL; req.generation=g->desired;
             while (g->tx_since_poll<HEXCAN_GW_BATCH && g->count) {
@@ -719,6 +731,7 @@ static void ids_finish(endpoint_t *ep, const hexcan_ids_page_t *page)
 
 static bool gateway_modes_match(endpoint_t *ep,const hexcan_gw_result_t *reply)
 {
+    if (reply->filters_active != hexcan_gw_filters_enabled(ep->gw.filters)) { return false; }
     size_t base=reply->slot*3U;
     for (size_t i=0;i<3;++i) {
         const hexcan_gw_port_t *want=&ep->gw.config.port[base+i];
@@ -756,6 +769,8 @@ static void gateway_result(endpoint_t *ep,const canview_wire_view_t *view)
         g->status.active=true;
         g->status.generation=reply.generation;
         memcpy(g->status.port,reply.port,sizeof(reply.port));
+        g->status.filters_active = reply.filters_active;
+        memcpy(g->status.filtered, reply.filtered, sizeof(reply.filtered));
         g->last_result=now;
         g->applying=false;
     } else if (current) { gateway_lost(ep,now); }
@@ -1006,8 +1021,9 @@ bool slot_uart_gateway_status(char slot,slot_gateway_status_t *out)
 { (void)slot; if (out) { *out=(slot_gateway_status_t){0}; } return false; }
 bool slot_uart_gateway_ids(uint8_t port,uint16_t cursor,hexcan_ids_page_t *out)
 { (void)port; (void)cursor; (void)out; return false; }
-bool slot_uart_gateway_apply(char slot,uint32_t gen,const hexcan_gw_config_t *cfg,slot_gateway_status_t *out)
-{ (void)gen; (void)cfg; return slot_uart_gateway_status(slot,out); }
+bool slot_uart_gateway_apply(char slot,uint32_t gen,const hexcan_gw_config_t *cfg,
+                             const hexcan_gw_filter_t filters[HEXCAN_GW_SLOT_PORTS],slot_gateway_status_t *out)
+{ (void)gen; (void)cfg; (void)filters; return slot_uart_gateway_status(slot,out); }
 bool slot_uart_gateway_forward(char s,char d,uint8_t p,uint32_t g,const hexcan_gw_frame_t *f)
 { (void)s; (void)d; (void)p; (void)g; (void)f; return false; }
 bool slot_uart_gateway_send(uint32_t g,const hexcan_gw_frame_t *f) { (void)g; (void)f; return false; }

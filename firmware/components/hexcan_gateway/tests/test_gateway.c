@@ -73,6 +73,10 @@ static void handler(void *ctx, const hexcan_gw_request_t *req, hexcan_gw_result_
     res->port[0]=(hexcan_gw_status_t){.nominal_bps=500000,.data_bps=4000000,.rx_count=101,.tx_count=23,
         .rx_lost=0xfedcedba,.tx_lost=0x98765432,.mode=1,.format=2,.state=2,.observed=7};
     res->port[1].state=HEXCAN_GW_AMBIGUOUS;
+    if (req->op == HEXCAN_GW_APPLY && hexcan_gw_filters_enabled(req->filter)) {
+        res->filters_active = true;
+        res->filtered[1] = 702;
+    }
     res->count=m->bad_result ? 4 : 3;
     for (unsigned i=0;i<3;++i) {
         res->frames[i]=(hexcan_gw_frame_t){.port=(uint8_t)(req->slot*3),.flags=HEXCAN_GW_IDE|HEXCAN_GW_FD|HEXCAN_GW_BRS,
@@ -124,7 +128,53 @@ static void wire(void)
     assert(!hexcan_gw_reply(&cache,16,30,&v,handler,&m,answer) && cache.fresh && m.called==4);
     assert(!hexcan_gw_reply(&cache,16,30,&v,handler,&m,answer) && !cache.fresh && m.called==4);
 }
+static void filter_wire(void)
+{
+    hexcan_gw_request_t apply = {.op=HEXCAN_GW_APPLY, .generation=42, .slot=1};
+    hexcan_gw_defaults(&apply.config);
+    apply.filter[0] = (hexcan_gw_filter_t){.mode=HEXCAN_GW_FILTER_MATCH, .count=1,
+        .rule={{.id=0x590, .mask=0x7f0, .flag_mask=HEXCAN_GW_IDE | HEXCAN_GW_FD | HEXCAN_GW_RTR,
+                .origin=HEXCAN_GW_ORIGIN_RX}}};
+    apply.filter[1].mode = HEXCAN_GW_FILTER_OFF;
+    hexcan_gw_frame_t f = {.id=0x593, .port=3, .len=6};
+    assert(hexcan_gw_filter_matches(&apply.filter[0], &f));
+    assert(!hexcan_gw_filter_matches(&apply.filter[1], &f));
+    assert(hexcan_gw_filter_matches(&apply.filter[2], &f));
+    f.flags = HEXCAN_GW_IDE;
+    assert(!hexcan_gw_filter_matches(&apply.filter[0], &f));
+    f.flags = HEXCAN_GW_RTR;
+    assert(!hexcan_gw_filter_matches(&apply.filter[0], &f));
+    f.flags = HEXCAN_GW_FD;
+    assert(!hexcan_gw_filter_matches(&apply.filter[0], &f));
+    f.flags = 0; f.origin = HEXCAN_GW_ECHO;
+    assert(!hexcan_gw_filter_matches(&apply.filter[0], &f));
+    f.origin = HEXCAN_GW_RAW; f.id = 0x5a0;
+    assert(!hexcan_gw_filter_matches(&apply.filter[0], &f));
+
+    uint8_t command[HEXCAN_GW_PACKET], answer[HEXCAN_GW_PACKET];
+    canview_uart_stream_t rx, tx;
+    hexcan_gw_cache_t cache = {0};
+    mock_t mock = {0};
+    canview_wire_view_t view = decode(&rx, command, hexcan_gw_encode(7,8,&apply,command));
+    assert(view.payload_size == HEXCAN_GW_REQUEST_BYTES);
+    canview_wire_view_t invalid = view;
+    --invalid.payload_size;
+    assert(!hexcan_gw_reply(&cache,7,8,&invalid,handler,&mock,answer) && !mock.called);
+    size_t n = hexcan_gw_reply(&cache,7,8,&view,handler,&mock,answer);
+    assert(n && mock.called == 1 && mock.got.filter[0].rule[0].mask == 0x7f0);
+    assert(mock.got.filter[1].mode == HEXCAN_GW_FILTER_OFF);
+    hexcan_gw_result_t result;
+    view = decode(&tx,answer,n);
+    assert(hexcan_gw_accept(&view,7,8,HEXCAN_GW_APPLY,&result) && result.filters_active);
+    assert(result.filtered[1]==702 && result.port[0].rx_lost==0xfedcedba && result.frames[2].len==64);
+    --view.payload_size;
+    assert(!hexcan_gw_accept(&view,7,8,HEXCAN_GW_APPLY,&result));
+
+    apply.filter[0].rule[0].mask = 0x800;
+    assert(!hexcan_gw_encode(7,9,&apply,command));
+}
+
 int main(void)
 {
-    policy(); wire(); puts("six-port policy, CAN FD/RTR, provenance, replay and accounting OK"); return 0;
+    policy(); wire(); filter_wire(); puts("six-port policy, CAN FD/RTR, provenance, replay and accounting OK"); return 0;
 }

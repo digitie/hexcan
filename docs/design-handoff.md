@@ -10,7 +10,7 @@
 
 STM32가 SPI 필터와 독립적으로 포트별 CAN ID를 RAM에 누적하고 C6가 필요할 때 조회하는 경로를 구현했다. [포트별 CAN ID 목록](controller-capabilities.md#포트별-can-id-목록)
 
-공통 펌웨어의 다음 설계는 포트·ID별 SPI 수신 필터다. Add-on에서 큐에 넣기 전에 선별하고, 활성 교차 슬롯 전달과 전체 캡처 요구를 함께 처리한다. [공통 필터 설계와 검증 조건](controller-capabilities.md#spi로-내보낼-can-프레임-선별-설계)
+포트·ID별 SPI 필터를 구현했다. STM32가 모니터 큐에 넣기 전에 선별하며, 동일 STM32의 직접 전달과 활성 교차 슬롯 전달은 필터를 우회한다. 실물 혼합 부하 검증은 남아 있다. [필터 사용법과 검증 조건](controller-capabilities.md#spi로-내보낼-can-프레임-필터)
 
 ### 2W200 설치 프로필
 

@@ -4,10 +4,12 @@
 #define GATEWAY_PORTS 6U
 #define GATEWAY_ALIAS_BYTES 13U
 #define GATEWAY_PROFILE_V1_BYTES (2U + GATEWAY_PORTS * (11U + GATEWAY_ALIAS_BYTES))
-#define GATEWAY_PROFILE_BYTES (GATEWAY_PROFILE_V1_BYTES + 1U)
+#define GATEWAY_PROFILE_V2_BYTES (GATEWAY_PROFILE_V1_BYTES + 1U)
+#define GATEWAY_PROFILE_BYTES (GATEWAY_PROFILE_V2_BYTES + GATEWAY_PORTS * HEXCAN_GW_FILTER_BYTES)
 
 typedef struct {
     hexcan_gw_config_t config;
+    hexcan_gw_filter_t filter[GATEWAY_PORTS];
     char alias[GATEWAY_PORTS][GATEWAY_ALIAS_BYTES];
     uint8_t donor; /* 0 disabled, 1..6 selects a physical port. */
 } gateway_profile_t;

@@ -53,7 +53,7 @@ static struct {
     uint32_t generation, routed, direct, polls;
     uint8_t batch, dest;
     hexcan_gw_frame_t sample, last_tx;
-    bool emit, refuse, suppress_result, stall, ids_silent;
+    bool emit, refuse, suppress_result, stall, ids_silent, filters_active, omit_filter_ack;
     hexcan_ids_port_t ids[HEXCAN_IDS_PORTS];
     size_t size;
     uint8_t bytes[2048]; /* mock response scratch */
@@ -64,7 +64,11 @@ static void model_gateway(void *ctx,const hexcan_gw_request_t *q,hexcan_gw_resul
 {
     int p=*(int *)ctx;
     reply->status=HEXCAN_GW_OK;
-    if (q->op==HEXCAN_GW_APPLY) { peers[p].generation=q->generation; peers[p].config=q->config; }
+    if (q->op==HEXCAN_GW_APPLY) {
+        peers[p].generation=q->generation;
+        peers[p].config=q->config;
+        peers[p].filters_active=hexcan_gw_filters_enabled(q->filter);
+    }
     if (q->op==HEXCAN_GW_STOP) { peers[p].generation=0; }
     if (q->op==HEXCAN_GW_POLL) {
         ++peers[p].polls;
@@ -83,6 +87,8 @@ static void model_gateway(void *ctx,const hexcan_gw_request_t *q,hexcan_gw_resul
         reply->status=peers[p].refuse ? HEXCAN_GW_REFUSED : HEXCAN_GW_QUEUED;
     }
     reply->generation=peers[p].generation;
+    reply->filters_active=reply->generation && peers[p].filters_active && !peers[p].omit_filter_ack;
+    if (reply->filters_active) { reply->filtered[0]=12; }
     for(unsigned i=0;i<3;++i) {
         const hexcan_gw_port_t *c=&peers[p].config.port[q->slot*3+i];
         reply->port[i]=(hexcan_gw_status_t){.mode=c->mode,.state=HEXCAN_GW_LOCKED,.format=c->format,
@@ -222,12 +228,14 @@ static void check_gateway(void)
     assert(page.revision == HEXCAN_IDS_STD_COUNT + HEXCAN_IDS_EXT_COUNT + 2U);
     assert(slot_uart_gateway_ids(0, 0, &page) && page.boot == 401 && !page.count && page.next == HEXCAN_IDS_END);
     trial_readonly=true;
-    assert(!slot_uart_gateway_apply('A',22,&cfg,&s));
+    assert(!slot_uart_gateway_apply('A',22,&cfg,NULL,&s));
     trial_readonly=false;
-    assert(slot_uart_gateway_apply('A',22,&cfg,&s) && s.active && s.generation==22);
+    const hexcan_gw_filter_t filter[HEXCAN_GW_SLOT_PORTS]={{.mode=HEXCAN_GW_FILTER_OFF}};
+    assert(slot_uart_gateway_apply('A',22,&cfg,filter,&s) && s.active && s.generation==22);
+    assert(s.filters_active && s.filtered[0]==12);
     hexcan_gw_config_t wrong=cfg; wrong.routes[0]=0;
-    assert(!slot_uart_gateway_apply('B',22,&wrong,&s));
-    assert(slot_uart_gateway_apply('B',22,&cfg,&s) && s.port[0].mode==HEXCAN_GW_RW);
+    assert(!slot_uart_gateway_apply('B',22,&wrong,NULL,&s));
+    assert(slot_uart_gateway_apply('B',22,&cfg,NULL,&s) && s.port[0].mode==HEXCAN_GW_RW);
     peers[B].ids_silent = true;
     assert(!slot_uart_gateway_ids(4, 0, &page));
     assert(slot_uart_gateway_status('B',&s) && s.active && s.generation==22);
@@ -264,8 +272,8 @@ static void check_gateway(void)
     slot_uart_gateway_stop();
     assert(now-start>=GATEWAY_QUIET_US && !peers[B].generation && !peers[A].generation);
     assert(!slot_uart_gateway_send(22,&f) && peers[B].direct==1);
-    assert(!slot_uart_gateway_apply('A',22,&cfg,&s));
-    assert(slot_uart_gateway_apply('A',23,&cfg,&s) && slot_uart_gateway_apply('B',23,&cfg,&s));
+    assert(!slot_uart_gateway_apply('A',22,&cfg,NULL,&s));
+    assert(slot_uart_gateway_apply('A',23,&cfg,NULL,&s) && slot_uart_gateway_apply('B',23,&cfg,NULL,&s));
     peers[A].suppress_result=true;
     advance(15);
     assert(slot_uart_gateway_status('A',&s) && !s.active);
@@ -273,7 +281,7 @@ static void check_gateway(void)
     peers[A].suppress_result=false;
     slot_uart_gateway_stop();
     cfg.routes[0]=0;
-    assert(slot_uart_gateway_apply('A',24,&cfg,&s) && slot_uart_gateway_apply('B',24,&cfg,&s));
+    assert(slot_uart_gateway_apply('A',24,&cfg,NULL,&s) && slot_uart_gateway_apply('B',24,&cfg,NULL,&s));
     peers[A].suppress_result=true;
     advance(15);
     assert(slot_uart_gateway_status('A',&s) && !s.active);
@@ -299,8 +307,8 @@ static void check_gateway(void)
                 cfg.port[dst].format=cfg.port[src].format=HEXCAN_GW_FORMAT_BRS;
                 cfg.port[dst].data_bps=cfg.port[src].data_bps=2000000;
             }
-            assert(slot_uart_gateway_apply('A',generation,&cfg,&s));
-            assert(slot_uart_gateway_apply('B',generation,&cfg,&s));
+            assert(slot_uart_gateway_apply('A',generation,&cfg,NULL,&s));
+            assert(slot_uart_gateway_apply('B',generation,&cfg,NULL,&s));
             int from=src<3 ? A : B;
             int to=dst<3 ? A : B;
             uint32_t prior=peers[to].routed;
@@ -325,8 +333,8 @@ static void check_gateway(void)
     hexcan_gw_defaults(&cfg);
     cfg.port[3]=(hexcan_gw_port_t){.nominal_bps=500000,.data_bps=2000000,
                                   .mode=HEXCAN_GW_RW,.format=HEXCAN_GW_FORMAT_BRS};
-    assert(slot_uart_gateway_apply('A',generation,&cfg,&s));
-    assert(slot_uart_gateway_apply('B',generation,&cfg,&s));
+    assert(slot_uart_gateway_apply('A',generation,&cfg,NULL,&s));
+    assert(slot_uart_gateway_apply('B',generation,&cfg,NULL,&s));
     f.port=3; f.len=64; f.flags=HEXCAN_GW_FD|HEXCAN_GW_BRS; f.time_us=0;
     uint32_t prior=peers[B].direct;
     peers[B].stall=true;
@@ -334,6 +342,13 @@ static void check_gateway(void)
     advance(20); peers[B].stall=false; advance(50);
     assert(peers[B].direct==prior && slot_uart_gateway_status('B',&s) && !s.active);
     assert(slot_uart_gateway_status('A',&s) && s.active);
+    slot_uart_gateway_stop();
+    ++generation;
+    peers[A].omit_filter_ack = true;
+    assert(!slot_uart_gateway_apply('A',generation,&cfg,filter,&s));
+    assert(!s.active && !s.filters_active);
+    slot_uart_gateway_stop();
+    assert(slot_uart_gateway_apply('A',generation+1U,&cfg,NULL,&s) && s.active);
     puts("18 cross-slot mappings, 64-byte FD SPI mailboxes and dual-link loss isolation OK");
 }
 #endif

@@ -58,7 +58,7 @@ bool gateway_profile_pack(const gateway_profile_t *p, uint8_t out[GATEWAY_PROFIL
 {
     if (!p || !out || p->donor > GATEWAY_PORTS || !hexcan_gw_config_valid(&p->config)) { return false; }
     *out++ = 'G';
-    *out++ = 2;
+    *out++ = 3;
     for (unsigned i = 0; i < GATEWAY_PORTS; ++i) {
         const hexcan_gw_port_t *port = &p->config.port[i];
         put32(out, port->nominal_bps);
@@ -69,14 +69,22 @@ bool gateway_profile_pack(const gateway_profile_t *p, uint8_t out[GATEWAY_PROFIL
         memcpy(out + 11, p->alias[i], GATEWAY_ALIAS_BYTES);
         out += 11 + GATEWAY_ALIAS_BYTES;
     }
-    *out = p->donor;
+    *out++ = p->donor;
+    for (unsigned i = 0; i < GATEWAY_PORTS; ++i, out += HEXCAN_GW_FILTER_BYTES) {
+        if (!hexcan_gw_filter_pack(&p->filter[i], out)) { return false; }
+    }
     return true;
 }
 
 bool gateway_profile_unpack(gateway_profile_t *p, const uint8_t *in, size_t size)
 {
-    if (!p || !in || (size != GATEWAY_PROFILE_V1_BYTES && size != GATEWAY_PROFILE_BYTES) ||
-        in[0] != 'G' || in[1] != (size == GATEWAY_PROFILE_BYTES ? 2 : 1)) { return false; }
+    if (!p || !in) { return false; }
+    uint8_t version;
+    if (size == GATEWAY_PROFILE_BYTES) { version = 3; }
+    else if (size == GATEWAY_PROFILE_V2_BYTES) { version = 2; }
+    else if (size == GATEWAY_PROFILE_V1_BYTES) { version = 1; }
+    else { return false; }
+    if (in[0] != 'G' || in[1] != version) { return false; }
     in += 2;
     gateway_profile_t candidate = {0};
     for (unsigned i = 0; i < GATEWAY_PORTS; ++i) {
@@ -88,7 +96,12 @@ bool gateway_profile_unpack(gateway_profile_t *p, const uint8_t *in, size_t size
         if (!memchr(alias, 0, GATEWAY_ALIAS_BYTES) || !gateway_profile_alias(&candidate, i, alias)) { return false; }
         in += 11 + GATEWAY_ALIAS_BYTES;
     }
-    if (size == GATEWAY_PROFILE_BYTES) { candidate.donor = *in; }
+    if (version >= 2) { candidate.donor = *in++; }
+    if (version == 3) {
+        for (unsigned i = 0; i < GATEWAY_PORTS; ++i, in += HEXCAN_GW_FILTER_BYTES) {
+            if (!hexcan_gw_filter_unpack(&candidate.filter[i], in)) { return false; }
+        }
+    }
     if (candidate.donor > GATEWAY_PORTS || !hexcan_gw_config_valid(&candidate.config)) { return false; }
     *p = candidate;
     return true;

@@ -13,6 +13,9 @@ static struct {
     hexcan_gw_status_t stats[PORTS];
     pending_t rx[RX_DEPTH];
     pending_queue_t tx[PORTS];
+    hexcan_gw_filter_t filter[PORTS];
+    uint32_t filtered[PORTS];
+    bool filters_active;
     uint32_t generation, retired, renewed, stopped;
     uint8_t slot, mask, rx_head, rx_count, recheck, samples[PORTS];
     bool fault, reported_fault;
@@ -87,6 +90,9 @@ static bool apply(const hexcan_gw_request_t *r,uint32_t now)
 {
     if (!r->generation || r->generation==gateway.retired || r->generation==gateway.generation ||
         !hexcan_gw_config_valid(&r->config) || (gateway.generation && gateway.slot!=r->slot)) { return false; }
+    for (unsigned i = 0; i < PORTS; ++i) {
+        if (!hexcan_gw_filter_valid(&r->filter[i])) { return false; }
+    }
     addon_detect_t plans[PORTS];
     uint8_t mask=0;
     for(uint8_t i=0;i<PORTS;++i) {
@@ -110,12 +116,14 @@ static bool apply(const hexcan_gw_request_t *r,uint32_t now)
     if (gateway.generation) { gateway.retired=gateway.generation; }
     gateway.config=r->config; gateway.slot=r->slot; gateway.mask=mask;
     memcpy(gateway.detector,plans,sizeof(plans)); clear_queues();
+    memcpy(gateway.filter, r->filter, sizeof(gateway.filter));
+    memset(gateway.filtered, 0, sizeof(gateway.filtered));
+    gateway.filters_active = hexcan_gw_filters_enabled(gateway.filter);
     gateway.generation=r->generation; gateway.renewed=now; gateway.fault=gateway.reported_fault=false; gateway.recheck=0;
     return true;
 }
 static void monitor(const hexcan_gw_frame_t *f,uint8_t i,uint32_t now)
 {
-    ++gateway.stats[i].rx_count;
     if (gateway.rx_count==RX_DEPTH) { ++gateway.stats[i].rx_lost; return; }
     gateway.rx[(gateway.rx_head+gateway.rx_count)%RX_DEPTH]=(pending_t){.frame=*f,.queued=now};
     ++gateway.rx_count;
@@ -166,11 +174,21 @@ bool addon_gateway_service(uint32_t now)
             if(f.origin==HEXCAN_GW_RAW) { addon_detect_observe(d,f.flags,now); }
             const bool trusted=d->locked && !d->ambiguous && !error && (!d->automatic || !d->tainted) &&
                                (!(f.flags&HEXCAN_GW_BRS) || d->data);
-            if (trusted) { monitor(&f,i,now); }
-            else { ++gateway.stats[i].rx_count; ++gateway.stats[i].rx_lost; }
-            uint8_t targets=trusted ? hexcan_gw_destinations(&gateway.config,&f) : 0;
-            for(uint8_t target=0;target<PORTS;++target) {
-                if(targets&(1U<<(PORTS*gateway.slot+target))) { forward(target,&f,now); }
+            ++gateway.stats[i].rx_count;
+            if (trusted) {
+                uint8_t targets = hexcan_gw_destinations(&gateway.config, &f);
+                unsigned slot_base = PORTS * gateway.slot;
+                for (uint8_t target = 0; target < PORTS; ++target) {
+                    if (targets & (1U << (slot_base + target))) { forward(target, &f, now); }
+                }
+                const uint8_t other_slot = gateway.slot ? 0x07U : 0x38U;
+                if ((targets & other_slot) || hexcan_gw_filter_matches(&gateway.filter[i], &f)) {
+                    monitor(&f, i, now);
+                } else {
+                    ++gateway.filtered[i];
+                }
+            } else {
+                ++gateway.stats[i].rx_lost;
             }
         }
         if (addon_detect_step(d,now)) {
@@ -214,6 +232,8 @@ void addon_gateway_command(void *unused,const hexcan_gw_request_t *r,hexcan_gw_r
         }
     }
     out->generation=gateway.generation;
+    out->filters_active = gateway.generation && gateway.filters_active;
+    if (out->filters_active) { memcpy(out->filtered, gateway.filtered, sizeof(out->filtered)); }
     for(uint8_t i=0;i<PORTS;++i) {
         gateway.stats[i].tx_lost+=addon_io_gateway_tx_lost(i);
         out->port[i]=gateway.stats[i];

@@ -77,6 +77,41 @@ bool hexcan_gw_frame_fits(const hexcan_gw_port_t *p, const hexcan_gw_frame_t *f)
     return !(f->flags & HEXCAN_GW_FD) || capacity(p->format) >= HEXCAN_GW_FORMAT_FD;
 }
 
+bool hexcan_gw_filter_valid(const hexcan_gw_filter_t *filter)
+{
+    if (!filter || filter->mode > HEXCAN_GW_FILTER_OFF || filter->count > HEXCAN_GW_FILTER_RULES ||
+        (filter->mode == HEXCAN_GW_FILTER_MATCH) != (filter->count != 0)) { return false; }
+    for (unsigned i = 0; i < filter->count; ++i) {
+        const hexcan_gw_filter_rule_t *rule = &filter->rule[i];
+        uint32_t limit = (rule->flags & HEXCAN_GW_IDE) ? 0x1fffffffU : 0x7ffU;
+        const uint8_t supported = HEXCAN_GW_IDE | HEXCAN_GW_RTR | HEXCAN_GW_FD | HEXCAN_GW_BRS;
+        if (!(rule->flag_mask & HEXCAN_GW_IDE) || (rule->flag_mask & ~supported) ||
+            (rule->flags & ~rule->flag_mask) || rule->origin > HEXCAN_GW_ORIGIN_ECHO ||
+            rule->id > limit || rule->mask > limit) { return false; }
+    }
+    return true;
+}
+
+bool hexcan_gw_filter_matches(const hexcan_gw_filter_t *filter, const hexcan_gw_frame_t *frame)
+{
+    if (filter->mode == HEXCAN_GW_FILTER_ALL) { return true; }
+    for (unsigned i = 0; i < filter->count; ++i) {
+        const hexcan_gw_filter_rule_t *rule = &filter->rule[i];
+        if ((!rule->origin || rule->origin == frame->origin + 1U) &&
+            ((frame->flags ^ rule->flags) & rule->flag_mask) == 0 &&
+            ((frame->id ^ rule->id) & rule->mask) == 0) { return true; }
+    }
+    return false;
+}
+
+bool hexcan_gw_filters_enabled(const hexcan_gw_filter_t filters[HEXCAN_GW_SLOT_PORTS])
+{
+    for (unsigned i = 0; i < HEXCAN_GW_SLOT_PORTS; ++i) {
+        if (filters[i].mode != HEXCAN_GW_FILTER_ALL) { return true; }
+    }
+    return false;
+}
+
 uint8_t hexcan_gw_destinations(const hexcan_gw_config_t *c, const hexcan_gw_frame_t *f)
 {
     if (!c || !hexcan_gw_frame_valid(f) || f->origin != HEXCAN_GW_RAW ||

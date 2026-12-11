@@ -3,9 +3,10 @@
 #include "hexcan_ids.h"
 
 typedef struct {
-    bool active, online, supported;
+    bool active, online, supported, filters_active;
     uint32_t generation, accepted, dropped, refused;
     hexcan_gw_status_t port[3];
+    uint32_t filtered[HEXCAN_GW_SLOT_PORTS];
 } slot_gateway_status_t;
 
 typedef void (*slot_gateway_frame_fn)(char slot, uint32_t generation, const hexcan_gw_frame_t *frame);
@@ -13,6 +14,7 @@ typedef void (*slot_gateway_frame_fn)(char slot, uint32_t generation, const hexc
 void slot_uart_gateway_listen(slot_gateway_frame_fn receive);
 /** Local task only. Bounded wait for the actual applied generation and modes. */
 bool slot_uart_gateway_apply(char slot, uint32_t generation, const hexcan_gw_config_t *config,
+                             const hexcan_gw_filter_t filters[HEXCAN_GW_SLOT_PORTS],
                              slot_gateway_status_t *out);
 bool slot_uart_gateway_status(char slot, slot_gateway_status_t *out);
 /** Local task only. Requests one live, read-only page by physical port. */

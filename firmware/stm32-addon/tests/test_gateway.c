@@ -7,6 +7,7 @@
 #include <string.h>
 
 static uint32_t now, queued[3], received[3];
+static hexcan_ids_port_t inventory[HEXCAN_IDS_PORTS];
 static uint8_t modes, allowed=7, busy, faults;
 static addon_timing_t programmed[3];
 static bool incoming[3];
@@ -26,7 +27,11 @@ bool addon_io_gateway_receive(uint8_t i,hexcan_gw_frame_t *f,uint32_t *lost,bool
 {
     *lost=0; *error=(faults&(1U<<i))!=0;
     if (!incoming[i]) { return false; }
-    *f=frames[i]; incoming[i]=false; ++received[i]; return true;
+    *f=frames[i]; incoming[i]=false; ++received[i];
+    if (f->origin == HEXCAN_GW_RAW) {
+        hexcan_ids_record(&inventory[i], f->id, (f->flags & HEXCAN_GW_IDE) != 0, false);
+    }
+    return true;
 }
 uint8_t addon_io_gateway_send(uint8_t i,const hexcan_gw_frame_t *f)
 {
@@ -160,10 +165,10 @@ static bool done;
 static void poll(void) { serial_size=hexcan_slot_poll(++token,serial); serial_pos=0; assert(serial_size); }
 static void gw_request(const hexcan_gw_request_t *r)
 { serial_size=hexcan_gw_encode(token,seq,r,serial); serial_pos=0; assert(serial_size); }
-static hexcan_ids_port_t inventory[HEXCAN_IDS_PORTS];
 const hexcan_ids_port_t *addon_io_ids(void) { return inventory; }
 bool addon_io_start(void)
 {
+    memset(inventory, 0, sizeof(inventory));
     hexcan_ids_record(&inventory[1], 0x007, false, false);
     hexcan_ids_record(&inventory[1], 0x007, true, true);
     poll();
@@ -237,4 +242,63 @@ static void serial_runtime(void)
     profile.config.port[1]=(hexcan_gw_port_t){.mode=HEXCAN_GW_RW,.format=HEXCAN_GW_FORMAT_BRS,.nominal_bps=500000,.data_bps=2000000};
     addon_runtime_run(); assert(done && !legacy_submissions && !modes);
 }
-int main(void) { policies(); automatic(); detector_evidence(); serial_runtime(); return 0; }
+static void spi_filter(void)
+{
+    hexcan_gw_request_t apply = {.op=HEXCAN_GW_APPLY, .generation=28};
+    hexcan_gw_defaults(&apply.config);
+    apply.config.port[1].mode = HEXCAN_GW_RW;
+    apply.config.port[3].mode = HEXCAN_GW_RW;
+    apply.config.routes[0] = 1U << 1;
+    apply.config.routes[2] = 1U << 3;
+    apply.filter[0] = (hexcan_gw_filter_t){.mode=HEXCAN_GW_FILTER_MATCH, .count=2,
+        .rule={{.id=0x593, .mask=0x7ff, .flag_mask=HEXCAN_GW_IDE | HEXCAN_GW_FD | HEXCAN_GW_RTR,
+                .origin=HEXCAN_GW_ORIGIN_RX},
+               {.id=0x7de, .mask=0x7ff, .flag_mask=HEXCAN_GW_IDE | HEXCAN_GW_FD | HEXCAN_GW_RTR,
+                .origin=HEXCAN_GW_ORIGIN_RX}}};
+    apply.filter[2].mode = HEXCAN_GW_FILTER_OFF;
+    assert(request(apply).filters_active);
+    uint32_t before = queued[1];
+    hexcan_gw_result_t initial = operation(HEXCAN_GW_POLL, 28);
+
+    input(0,0,8,false); frames[0].flags=0; frames[0].id=0x123; tick(1);
+    assert(queued[1] == before + 1 && last[1].id == 0x123);
+    hexcan_gw_result_t result = operation(HEXCAN_GW_POLL,28);
+    assert(!result.count && result.filtered[0] == 1 && result.port[0].rx_lost == initial.port[0].rx_lost);
+    hexcan_ids_page_t ids;
+    assert(hexcan_ids_snapshot(inventory,0,0x123,1,&ids) && ids.count && ids.entries[0] == (HEXCAN_IDS_RX | 0x123));
+
+    input(0,0,6,false); frames[0].flags=0; frames[0].id=0x593;
+    input(2,0,8,false); frames[2].flags=0; frames[2].id=0x321; tick(1);
+    result = operation(HEXCAN_GW_POLL,28);
+    assert(result.count == 2 && result.frames[0].id == 0x593 && result.frames[1].id == 0x321);
+    assert(result.filtered[2] == 0 && queued[1] == before + 2);
+
+    input(0,0,8,false); frames[0].flags=0; frames[0].id=0x7de; tick(1);
+    assert(operation(HEXCAN_GW_POLL,28).count == 1);
+    input(0,0,6,true); frames[0].id=0x593; frames[0].flags=0; tick(1);
+    assert(operation(HEXCAN_GW_POLL,28).filtered[0] == 2 && queued[1] == before + 3);
+
+    /* Cross-slot backlog can fill the SPI queue without blocking local forwarding. */
+    for (unsigned i = 0; i < 14; ++i) {
+        input(2,0,8,false); frames[2].flags=0; frames[2].id=0x321; tick(1);
+    }
+    before = queued[1];
+    input(0,0,8,false); frames[0].flags=0; frames[0].id=0x124; tick(1);
+    assert(queued[1] == before + 1 && last[1].id == 0x124);
+    result = operation(HEXCAN_GW_POLL,28);
+    assert(result.count == HEXCAN_GW_BATCH && result.filtered[0] == 3 &&
+           result.port[2].rx_lost > initial.port[2].rx_lost);
+
+    apply.generation = 29;
+    apply.filter[2].mode = HEXCAN_GW_FILTER_ALL;
+    apply.filter[0] = (hexcan_gw_filter_t){.mode=HEXCAN_GW_FILTER_OFF};
+    assert(request(apply).status == HEXCAN_GW_OK);
+    result = operation(HEXCAN_GW_POLL,29);
+    assert(result.count == 0 && result.filtered[0] == 0);
+    input(2,0,8,false); frames[2].flags=0; frames[2].id=0x321; tick(1);
+    result = operation(HEXCAN_GW_POLL,29);
+    assert(result.count == 1 && result.frames[0].id == 0x321); /* capture and route overlap */
+    assert(operation(HEXCAN_GW_STOP,0).status == HEXCAN_GW_OK);
+}
+
+int main(void) { policies(); automatic(); detector_evidence(); spi_filter(); serial_runtime(); return 0; }

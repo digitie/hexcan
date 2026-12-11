@@ -2,8 +2,9 @@
 #include <string.h>
 
 enum { VERSION = 1, REQUEST_HEADER = 8, RESULT_HEADER = 9, STATUS_BYTES = 28, FRAME_HEADER = 16,
-       CONFIG_BYTES = 11 * HEXCAN_GW_PORTS, MAX_RESULT = RESULT_HEADER + 3*STATUS_BYTES +
-                                                       HEXCAN_GW_BATCH*(FRAME_HEADER + 64) };
+       CONFIG_BYTES = 11 * HEXCAN_GW_PORTS, FILTER_BYTES = HEXCAN_GW_SLOT_PORTS * HEXCAN_GW_FILTER_BYTES,
+       FILTER_COUNTER_BYTES = 4 * HEXCAN_GW_SLOT_PORTS,
+       MAX_RESULT = RESULT_HEADER + 3*STATUS_BYTES + HEXCAN_GW_BATCH*(FRAME_HEADER + 64) + FILTER_COUNTER_BYTES };
 _Static_assert(REQUEST_HEADER + FRAME_HEADER + 64 <= sizeof(((hexcan_gw_cache_t *)0)->request), "request capacity");
 _Static_assert(MAX_RESULT + 40 <= HEXCAN_GW_PACKET, "result envelope capacity");
 
@@ -14,6 +15,41 @@ static void put32(uint8_t *p, uint32_t value)
 static uint32_t get32(const uint8_t *p)
 {
     return (uint32_t)p[0] | ((uint32_t)p[1] << 8) | ((uint32_t)p[2] << 16) | ((uint32_t)p[3] << 24);
+}
+
+bool hexcan_gw_filter_pack(const hexcan_gw_filter_t *filter, uint8_t out[HEXCAN_GW_FILTER_BYTES])
+{
+    if (!out || !hexcan_gw_filter_valid(filter)) { return false; }
+    memset(out, 0, HEXCAN_GW_FILTER_BYTES);
+    out[0] = filter->mode;
+    out[1] = filter->count;
+    for (unsigned i = 0; i < filter->count; ++i) {
+        const hexcan_gw_filter_rule_t *rule = &filter->rule[i];
+        uint8_t *p = out + 2U + 11U * i;
+        put32(p, rule->id);
+        put32(p + 4, rule->mask);
+        p[8] = rule->flags;
+        p[9] = rule->flag_mask;
+        p[10] = rule->origin;
+    }
+    return true;
+}
+
+bool hexcan_gw_filter_unpack(hexcan_gw_filter_t *filter, const uint8_t in[HEXCAN_GW_FILTER_BYTES])
+{
+    if (!filter || !in || in[1] > HEXCAN_GW_FILTER_RULES) { return false; }
+    hexcan_gw_filter_t decoded = {.mode=in[0], .count=in[1]};
+    for (unsigned i = 0; i < decoded.count; ++i) {
+        const uint8_t *p = in + 2U + 11U * i;
+        decoded.rule[i] = (hexcan_gw_filter_rule_t){.id=get32(p), .mask=get32(p + 4),
+                                                   .flags=p[8], .flag_mask=p[9], .origin=p[10]};
+    }
+    if (!hexcan_gw_filter_valid(&decoded)) { return false; }
+    for (unsigned i = 2U + 11U * decoded.count; i < HEXCAN_GW_FILTER_BYTES; ++i) {
+        if (in[i]) { return false; }
+    }
+    *filter = decoded;
+    return true;
 }
 
 static size_t frame_write(uint8_t *p, const hexcan_gw_frame_t *f)
@@ -60,6 +96,9 @@ static bool request_valid(const hexcan_gw_request_t *r)
     case HEXCAN_GW_STOP:
         return r->dest == 0;
     case HEXCAN_GW_APPLY:
+        for (unsigned i = 0; i < HEXCAN_GW_SLOT_PORTS; ++i) {
+            if (!hexcan_gw_filter_valid(&r->filter[i])) { return false; }
+        }
         return !r->dest && r->generation && hexcan_gw_config_valid(&r->config);
     case HEXCAN_GW_TX:
     case HEXCAN_GW_SEND:
@@ -93,10 +132,18 @@ static bool matches(const canview_wire_view_t *v, uint8_t type, uint32_t token, 
 size_t hexcan_gw_encode(uint32_t token, uint32_t seq, const hexcan_gw_request_t *r, uint8_t out[HEXCAN_GW_PACKET])
 {
     if (!r || !request_valid(r)) { return 0; }
-    uint8_t p[96] = {VERSION, r->op, r->slot, r->dest};
+    uint8_t p[HEXCAN_GW_REQUEST_BYTES] = {VERSION, r->op, r->slot, r->dest};
     put32(p+4, r->generation);
     size_t size = REQUEST_HEADER;
-    if (r->op == HEXCAN_GW_APPLY) { config_write(p+size, &r->config); size += CONFIG_BYTES; }
+    if (r->op == HEXCAN_GW_APPLY) {
+        config_write(p+size, &r->config);
+        size += CONFIG_BYTES;
+        if (hexcan_gw_filters_enabled(r->filter)) {
+            for (unsigned i = 0; i < HEXCAN_GW_SLOT_PORTS; ++i, size += HEXCAN_GW_FILTER_BYTES) {
+                if (!hexcan_gw_filter_pack(&r->filter[i], p + size)) { return 0; }
+            }
+        }
+    }
     if (r->op == HEXCAN_GW_TX || r->op == HEXCAN_GW_SEND) { size += frame_write(p+size, &r->frame); }
     return packet(HEXCAN_GW_REQUEST, token, seq, p, size, out);
 }
@@ -107,8 +154,16 @@ static bool request_read(const uint8_t *p, size_t size, hexcan_gw_request_t *r)
     *r = (hexcan_gw_request_t){.op=p[1], .slot=p[2], .dest=p[3], .generation=get32(p+4)};
     size -= REQUEST_HEADER; p += REQUEST_HEADER;
     if (r->op == HEXCAN_GW_APPLY) {
-        if (size != CONFIG_BYTES) { return false; }
+        if (size != CONFIG_BYTES && size != CONFIG_BYTES + FILTER_BYTES) { return false; }
         config_read(p, &r->config);
+        if (size > CONFIG_BYTES) {
+            for (unsigned i = 0; i < HEXCAN_GW_SLOT_PORTS; ++i) {
+                if (!hexcan_gw_filter_unpack(&r->filter[i], p + CONFIG_BYTES + i * HEXCAN_GW_FILTER_BYTES)) {
+                    return false;
+                }
+            }
+            if (!hexcan_gw_filters_enabled(r->filter)) { return false; }
+        }
     } else if (r->op == HEXCAN_GW_TX || r->op == HEXCAN_GW_SEND) {
         if (size < FRAME_HEADER || frame_read(p, size, &r->frame) != size) { return false; }
     } else if (size) { return false; }
@@ -151,6 +206,9 @@ static size_t result_encode(uint32_t token, uint32_t seq, const hexcan_gw_result
         size_t n = frame_write(p+size,&r->frames[i]);
         if (!n) { return 0; }
         size += n;
+    }
+    if (r->filters_active) {
+        for (unsigned i = 0; i < HEXCAN_GW_SLOT_PORTS; ++i, size += 4) { put32(p + size, r->filtered[i]); }
     }
     return packet(HEXCAN_GW_RESULT,token,seq,p,size,out);
 }
@@ -202,6 +260,10 @@ bool hexcan_gw_accept(const canview_wire_view_t *v, uint32_t token, uint32_t seq
         size_t n=frame_read(p+used,v->payload_size-used,&r.frames[i]);
         if (!n || r.frames[i].port / 3 != r.slot) { return false; }
         used += n;
+    }
+    if (v->payload_size - used == FILTER_COUNTER_BYTES) {
+        r.filters_active = true;
+        for (unsigned i = 0; i < HEXCAN_GW_SLOT_PORTS; ++i, used += 4) { r.filtered[i] = get32(p + used); }
     }
     if (used != v->payload_size) { return false; }
     *out=r;

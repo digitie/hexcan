@@ -20,10 +20,15 @@ int main(void)
     original.config.port[4] = (hexcan_gw_port_t){250000, 1000000, HEXCAN_GW_RW, HEXCAN_GW_FORMAT_BRS};
     original.config.routes[0] = 1U << 4;
     original.donor = 5;
+    original.filter[1] = (hexcan_gw_filter_t){.mode=HEXCAN_GW_FILTER_MATCH, .count=1,
+        .rule={{.id=0x593, .mask=0x7ff, .flag_mask=HEXCAN_GW_IDE | HEXCAN_GW_RTR | HEXCAN_GW_FD,
+                .origin=HEXCAN_GW_ORIGIN_RX}}};
+    original.filter[5].mode = HEXCAN_GW_FILTER_OFF;
     uint8_t bytes[GATEWAY_PROFILE_BYTES], repacked[GATEWAY_PROFILE_BYTES];
     assert(gateway_profile_pack(&original, bytes));
     assert(gateway_profile_unpack(&reopened, bytes, sizeof(bytes)));
     assert(gateway_profile_port(&reopened, "monitor") == 4 && reopened.donor == 5);
+    assert(reopened.filter[1].mode == HEXCAN_GW_FILTER_MATCH && reopened.filter[1].rule[0].id == 0x593);
     assert(gateway_profile_pack(&reopened, repacked) && !memcmp(bytes, repacked, sizeof(bytes)));
 
     memcpy(bytes, repacked, sizeof(bytes));
@@ -33,11 +38,17 @@ int main(void)
     assert(gateway_profile_port(&reopened, "monitor") == 4);
     assert(!gateway_profile_unpack(&reopened, bytes, sizeof(bytes)));
     assert(!gateway_profile_unpack(&reopened, bytes, 0));
+    bytes[1] = 2;
+    assert(gateway_profile_unpack(&reopened, bytes, GATEWAY_PROFILE_V2_BYTES));
+    assert(reopened.donor == 5 && reopened.filter[1].mode == HEXCAN_GW_FILTER_ALL);
     memcpy(bytes, repacked, sizeof(bytes));
     assert(gateway_profile_unpack(&reopened, bytes, sizeof(bytes)));
-    bytes[sizeof(bytes) - 1] = GATEWAY_PORTS + 1;
+    bytes[GATEWAY_PROFILE_V2_BYTES - 1] = GATEWAY_PORTS + 1;
     assert(!gateway_profile_unpack(&reopened, bytes, sizeof(bytes)) && reopened.donor == 5);
-    bytes[sizeof(bytes) - 1] = reopened.donor;
+    bytes[GATEWAY_PROFILE_V2_BYTES - 1] = reopened.donor;
+    bytes[sizeof(bytes) - 1] = 1;
+    assert(!gateway_profile_unpack(&reopened, bytes, sizeof(bytes)));
+    bytes[sizeof(bytes) - 1] = 0;
 
     bytes[1]++;
     assert(!gateway_profile_unpack(&reopened, bytes, sizeof(bytes)));
