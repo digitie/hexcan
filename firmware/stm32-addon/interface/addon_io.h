@@ -25,7 +25,7 @@ bool addon_io_send(const canview_wire_can_record_t *record);
 uint32_t addon_io_now_ms(void);
 /** Obtain a nonzero, random per-boot seed for control token freshness. */
 bool addon_io_seed(uint32_t *seed);
-/** Nonblocking, one CAN FIFO element and at most one counted HW loss event. */
+/** Drain at most one CAN frame per port. A NULL queue records RX IDs without exporting frame data. */
 void addon_io_capture(hexcan_slot_queue_t *queue);
 /** Return one byte or -1 when idle, -2 when stream continuity was lost. */
 int32_t addon_io_read(void);

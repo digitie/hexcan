@@ -100,9 +100,10 @@ void addon_runtime_run(void)
         if (gateway_was_active && !addon_gateway_active()) {
             live=leased=false; hexcan_slot_control_expire(&reply);
         }
-        if (!addon_gateway_observing())
+        if (!addon_gateway_observing()) { addon_io_capture(NULL); }
+#else
+        addon_io_capture(&queue);
 #endif
-        { addon_io_capture(&queue); }
         for (uint8_t i = 0; i < 16; ++i) {
             int32_t byte = addon_io_read();
             if (byte == -1) { break; }

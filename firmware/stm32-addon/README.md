@@ -33,7 +33,7 @@ ctest --test-dir "$out/native" --output-on-failure
 
 ## 6채널 게이트웨이
 
-기본 Add-on 빌드에 양쪽 HS의 CAN FD, 세 물리 채널의 비트 타이밍, 로컬 전달과 캡처가 포함된다. Base가 새 세대의 프로필을 보내기 전에는 기존 Classic RO 런타임으로 기동한다. DUAL에서 같은 슬롯 전달은 STM이 처리하고 슬롯 간 프레임은 C6로 전달한다. [포트 설정·자동 감지·캡처](../../docs/controller-capabilities.md) · [슬롯 CANView 프로토콜](../components/hexcan_gateway/README.md)
+기본 Add-on 빌드에 양쪽 HS의 CAN FD, 세 물리 채널의 비트 타이밍, 로컬 전달과 캡처가 포함된다. Base가 새 세대의 프로필을 보내기 전에는 Classic RO로 기동하고 CAN ID만 기록한다. 게이트웨이 기본 프로필에서도 SPI 모니터링은 OFF다. DUAL에서 같은 슬롯 전달은 STM이 처리하고 슬롯 간 프레임은 C6로 전달한다. [포트 설정·자동 감지·캡처](../../docs/controller-capabilities.md) · [슬롯 CANView 프로토콜](../components/hexcan_gateway/README.md)
 
 ## 두 슬롯 C6 빌드
 
@@ -47,7 +47,7 @@ idf.py -B $out -D "SDKCONFIG=$out/sdkconfig" -D "SDKCONFIG_DEFAULTS=sdkconfig.de
 
 ## 로컬 콘솔
 
-한 줄에 명령 하나를 입력한다. MODE의 세 인자는 항상 **HS1 HS2 FT 순서**이며, 한 슬롯의 원하는 전체 상태를 지정한다. 아래 예는 A의 HS2만 RW로 사용한 뒤 다시 RO로 되돌린다. 같은 형식으로 슬롯 B를 선택할 수 있다.
+레거시 단발 송신을 시험할 때는 `GW STOP`으로 활성 게이트웨이를 내린다. 한 줄에 명령 하나를 입력한다. MODE의 세 인자는 항상 **HS1 HS2 FT 순서**이며, 한 슬롯의 원하는 전체 상태를 지정한다. 아래 예는 A의 HS2만 RW로 사용한 뒤 다시 RO로 되돌린다. 같은 형식으로 슬롯 B를 선택할 수 있다.
 
 ```text
 CAN SLOTS
@@ -68,7 +68,7 @@ CAN MODE A RO RO RO
 
 SPI 배선의 Controller와 Add-on에 각각 대응하는 펌웨어를 설치한다. SPI 보드에는 레이아웃 3 앱을 사용한다.
 
-1. JP201·202·203 개방 및 외부 CAN 분리 상태에서 A/B에 루프백 이미지를 설치한다. RO에서 100 ms마다 HS1·HS2·FT 순으로 순환하는 내부 0x321·322·323 프레임을 확인한다. 두 슬롯 각각 한 채널씩 RW를 요청해 단발 TX의 수신을 확인한다. 이 이미지에서 실제 OE는 모두 Low, 물리 TX 핀은 비구동이어야 한다.
+1. JP201·202·203 개방 및 외부 CAN 분리 상태에서 A/B에 루프백 이미지를 설치한다. 각 슬롯의 두 HS를 RO 500000, FT를 RO 125000의 CLASSIC으로 지정한다. `GW FILTER ALL ALL`, `GW APPLY`, `GW MON ALL`을 실행해 HS1·HS2·FT 순으로 순환하는 내부 0x321·322·323 프레임을 확인한다. 단발 TX 시험은 물리 조건을 확인한 후 별도로 RW를 요청한다. 이 이미지에서 실제 OE는 모두 Low, 물리 TX 핀은 비구동이어야 한다.
 2. 일반 이미지로 교체하고 슬롯별 세 채널이 모두 RO로 시작하는지 확인한다. HS 버스는 500 kbit/s, FT는 FT 대응 트랜시버와 125 kbit/s 시험망을 사용한다. 기준 송신기·ACK 담당 노드·분석기로 프레임을 대조한 뒤 ACK 담당 노드를 제거하고 HexCAN이 자체 ACK나 dominant 비트를 내보내지 않는지 관측한다. J203 2/3, 4/5, 6/7은 서로 독립된 채널이다. 기본 조립에서는 R228–R233이 미실장이므로 J201의 Legacy CAN 핀에서는 수신하지 않는다. [조립 BOM](../../docs/BOM.md)
 3. 기본 점퍼 OPEN으로 RW를 요청해 거절과 전체 RO를 확인한다. 전원을 차단하고 한 채널만 점퍼를 연결한다. RW 승인 후 0x321 DLC 4 한 건을 보내 독립 분석기에 정확히 한 번 나타나는지, 다른 채널로 전달되지 않는지 확인한다. 슬롯 및 버스를 바꿔 여섯 조합을 시험한다.
 4. MISO 단선·NSS 고정·짧거나 초과한 전송·버스오프·전원 복귀·OTA 진입을 시험한다. 모드 재설정 뒤 오래된 TX가 나타나지 않아야 한다. 수신 공백과 누락 계수는 세 채널 동시 부하에서 측정한다. TJA1055의 INH·전원 유지·주차 소비전류도 실측한다.

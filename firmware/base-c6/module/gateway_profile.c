@@ -11,6 +11,7 @@ void gateway_profile_default(gateway_profile_t *profile)
     hexcan_gw_defaults(&profile->config);
     for (unsigned port = 0; port < GATEWAY_PORTS; ++port) {
         profile->config.port[port].nominal_bps = 0;
+        profile->filter[port].mode = HEXCAN_GW_FILTER_OFF;
         if (port % 3U != 2U) { profile->config.port[port].format = HEXCAN_GW_FORMAT_AUTO; }
     }
 }
@@ -86,7 +87,8 @@ bool gateway_profile_unpack(gateway_profile_t *p, const uint8_t *in, size_t size
     else { return false; }
     if (in[0] != 'G' || in[1] != version) { return false; }
     in += 2;
-    gateway_profile_t candidate = {0};
+    gateway_profile_t candidate;
+    gateway_profile_default(&candidate);
     for (unsigned i = 0; i < GATEWAY_PORTS; ++i) {
         candidate.config.port[i] = (hexcan_gw_port_t){
             .nominal_bps=get32(in), .data_bps=get32(in + 4), .mode=in[8], .format=in[9]

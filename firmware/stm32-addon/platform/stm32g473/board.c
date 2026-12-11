@@ -465,6 +465,7 @@ static void capture_one(unsigned i, hexcan_slot_queue_t *queue)
 #ifdef HEXCAN_GATEWAY
     if (received == HAL_OK) { observe_rx(i, &header); }
 #endif
+    if (!queue) { return; }
     if (received != HAL_OK || header.FDFormat != FDCAN_CLASSIC_CAN || header.DataLength > 8U) {
         hexcan_slot_lost(queue);
         return;
@@ -487,10 +488,12 @@ void addon_io_capture(hexcan_slot_queue_t *queue)
     uint32_t now = TIM2->CNT;
     elapsed_us += (uint32_t)(now - last_tick);
     last_tick = now;
-    if (!initialized || !queue) { return; }
-    uint32_t lost = (uint32_t)queue->dropped + dropped;
-    queue->dropped = lost > UINT8_MAX ? UINT8_MAX : (uint8_t)lost;
-    dropped = 0;
+    if (!initialized) { return; }
+    if (queue) {
+        uint32_t lost = (uint32_t)queue->dropped + dropped;
+        queue->dropped = lost > UINT8_MAX ? UINT8_MAX : (uint8_t)lost;
+        dropped = 0;
+    }
     static unsigned first;
     for (unsigned j = 0; j < CHANNELS; ++j) { capture_one((first + j) % CHANNELS, queue); }
     first = (first + 1U) % CHANNELS;

@@ -225,12 +225,12 @@ bool gateway_console_start(void)
 
 void gateway_console_restore(void)
 {
-    if (profile_nvs(false)) {
-        /* Allow a freshly reset Add-on to answer its first legacy inventory poll. */
-        TickType_t wait = pdMS_TO_TICKS(300);
-        vTaskDelay(wait ? wait : 1);
-        printf("HXGW BOOT %s\n", apply(false) ? "RO" : "PENDING");
-    }
+    /* Use the RX-only, SPI capture off defaults when there is no saved profile. */
+    (void)profile_nvs(false);
+    /* Allow a freshly reset Add-on to answer its first inventory poll. */
+    TickType_t wait = pdMS_TO_TICKS(300);
+    vTaskDelay(wait ? wait : 1);
+    printf("HXGW BOOT %s\n", apply(false) ? "RO" : "PENDING");
     atomic_store(&ready, true);
 }
 
