@@ -4,7 +4,7 @@ HexCAN Debug(XIAO ESP32-C6)가 서명된 Add-on 패키지를 ESP-NOW로 보내�
 
 ## 부트 핀과 유지보수
 
-A는 GPIO8·GPIO3, B는 GPIO15·GPIO14로 BOOT0 요청과 NRST 해제를 제어한다. Base PMOS가 BOOT0 요청을 반전한다. 선택한 STM의 NRST를 Low로 한 상태에서 BOOT0 요청을 Low로 구동하고, NSS는 High에 둔 채 해당 NRST를 해제한다. ROM 설치가 끝나면 NRST를 다시 Low로 하고 BOOT0 요청을 Hi-Z로 놓는다. 정상 앱의 SPI 설정을 준비한 후 NRST를 해제하고 해당 UID의 앱 응답을 확인한다. [핀맵과 클럭](slot-spi.md)
+Base의 TCA9538 P0/P1로 A/B NRST를, P2/P3으로 A/B BOOT0 요청을 제어한다. Base PMOS가 BOOT0 요청을 반전한다. 선택한 STM의 NRST가 Low인 동안 BOOT0 요청을 Low로 구동하고, NSS를 High에 유지한 채 해당 NRST를 해제한다. ROM 설치가 끝나면 대상 NRST를 다시 Low로 두고 BOOT0 요청을 High로 복원한 뒤 NRST를 해제한다. ROM 통신은 애플리케이션 IRQ 대신 기존 8 MHz SPI 절차를 사용한다. [핀맵과 클럭](slot-spi.md)
 
 1. PC는 릴리스 파일에 설치할 슬롯 A/B와 96비트 UID를 붙인다. UID는 STM의 주소 증가 방향 12바이트를 24자리 hex로 적는다. 연결된 정상 릴리스 앱의 `STM INFO A` 또는 지그의 UID 측정값을 쓴다. 동일 모델의 A/B는 칩 기종 ID만으로 구분할 수 없다.
 2. Controller는 C6 자체 OTA와 공유하는 잠금을 얻고 등록된 암호화 피어 또는 로컬 서비스 세션에서 패키지를 받는다. 제품·레이아웃·릴리스, 외부 매니페스트 서명, native 서명, 전체 해시와 앱 내 고정 식별자를 확인한다. STM에서 실행할 영역은 MCUboot 서명 컨테이너의 본문이다. 헤더·TLV를 제외한 본문 시작이 벡터 테이블이다.
@@ -22,7 +22,7 @@ A는 GPIO8·GPIO3, B는 GPIO15·GPIO14로 BOOT0 요청과 NRST 해제를 제어�
 | C6 기기 이력 | 내부 NVS가 STM UID별 마지막 확인 릴리스와 signed native SHA-256을 보관한다. 다른 슬롯으로 옮긴 같은 UID에도 같은 하한을 적용한다. 낮은 릴리스와 같은 번호의 다른 signed 파일은 거절한다. 독립적으로 재서명했으면 새 릴리스 번호를 쓴다. |
 | 복구 | `STM RESUME A <UID>`는 마지막으로 온전하게 저장한 해당 슬롯·UID 파일을 다시 검증한다. `STM RESTORE A <UID>`는 해당 슬롯에 보존된 파일이 그 UID의 마지막 확정 릴리스·해시와 일치할 때만 재설치한다. 첫 설치에서는 복구할 이전 확정 파일이 없으므로 RESUME 또는 원본 재전송을 사용한다. |
 
-쓰기·검증·앱 응답에 실패하면 C6는 선택 슬롯의 NRST를 보류할 수 있다. 이 상태는 C6 RAM에 있다. 이미 벡터까지 기록된 높은 버전에서 이전 확정본으로 복구하려면, 같은 UID에서 해당 후보의 전체 SHA-256을 검증한 뒤 정상 INFO에 실패했다는 현재 세션의 근거와 ROM에서 다시 읽은 실제 후보 해시가 일치해야 한다. C6 재부팅으로 근거가 사라졌다면 먼저 최신 후보로 RESUME를 수행한다. 새 앱이 정상 응답하면 새 버전을 확정하고, 다시 실패하면 그 근거로 RESTORE할 수 있다. 소거된 벡터와 온전한 최신 앱을 구분해 정상 동작 중인 더 높은 버전의 하향 설치를 거절한다.
+쓰기·검증·앱 응답에 실패하면 C6는 선택 슬롯을 격리한다. `HELD`는 소프트웨어 격리 상태이며, `physical hold unconfirmed`가 함께 나오면 NRST·BOOT0 읽기 검증에 실패한 것이다. 이때는 Base EN으로 공통 리셋한 뒤 상태를 확인한다. 격리 상태는 C6 RAM에 있다. 이미 벡터까지 기록된 높은 버전에서 이전 확정본으로 복구하려면, 같은 UID에서 해당 후보의 전체 SHA-256을 검증한 뒤 정상 INFO에 실패했다는 현재 세션의 근거와 ROM에서 다시 읽은 실제 후보 해시가 일치해야 한다. C6 재부팅으로 근거가 사라졌다면 먼저 최신 후보로 RESUME를 수행한다. 새 앱이 정상 응답하면 새 버전을 확정하고, 다시 실패하면 그 근거로 RESTORE할 수 있다. 소거된 벡터와 온전한 최신 앱을 구분해 정상 동작 중인 더 높은 버전의 하향 설치를 거절한다.
 
 C6의 기존 factory·ota_0·ota_1·paircfg 주소는 유지한다. 구형 Base 파티션 테이블에는 `stmstage`가 없으므로 최초 유선 준비 시 테이블을 대조한다. C6 앱만 OTA하는 절차로 파티션 테이블을 교체할 수 없다. C6 자체 OTA의 `STAGED`는 C6 시험 부팅 전의 결과다. STM 작업은 C6 재부팅을 요구하지 않는다. [Base 파티션](../firmware/base-c6/partitions.csv) · [저장·복구 구현](../firmware/components/hexcan_ota/stm_stage.c)
 
@@ -40,7 +40,7 @@ python -B firmware/tools/stm_ota.py --keys "$STM_KEYS" package --mcuboot "$MCUBO
   --release "$RELEASE" "$STM_BUILD/addon.bin" "$RELEASE_DIR"
 ```
 
-Base의 `firmware/base-c6`에서 새 sdkconfig로 빌드한다. 아래 DUAL 예는 C6용 서명 설정과 STM용 공개키 두 개를 적용한다. 새 PCB용 Controller 보드 식별자는 `hexcan-base-c6-h4-spi`다. 이전 UART 보드의 OTA 이미지 및 STM 패키지는 식별자·레이아웃 검사에서 거절한다.
+Base의 `firmware/base-c6`에서 새 sdkconfig로 빌드한다. 아래 DUAL 예는 C6용 서명 설정과 STM용 공개키 두 개를 적용한다. 새 PCB용 Controller 보드 식별자는 `hexcan-base-c6-h4-spi-irq`다. 이전 UART 보드의 OTA 이미지 및 STM 패키지는 식별자·레이아웃 검사에서 거절한다.
 
 ```powershell
 idf.py -B $out -D "SDKCONFIG=$out/sdkconfig" -D "SDKCONFIG_DEFAULTS=sdkconfig.defaults;sdkconfig.defaults.dual;$c6ReleaseDefaults;$stmPublic/stm.defaults" build

@@ -1,4 +1,5 @@
 #include "slot_spi_bus.h"
+#include "slot_board.h"
 #include "hexcan_spi_mailbox.h"
 #include "driver/gpio.h"
 #include "driver/spi_master.h"
@@ -13,7 +14,7 @@
 #include <string.h>
 
 typedef struct { gpio_num_t sck,miso,mosi,nss; } slot_pins_t;
-static const slot_pins_t pins[]={{7,6,19,18},{21,20,23,22}};
+static const slot_pins_t pins[]={{7,6,19,SLOT_A_NSS},{21,20,23,SLOT_B_NSS}};
 static SemaphoreHandle_t gate;
 static spi_device_handle_t app,rom;
 static bool initialized;

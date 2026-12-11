@@ -9,10 +9,11 @@ MODEL = r"""
 #include "hexcan_spi_mailbox.h"
 #include <assert.h>
 #include <stdio.h>
-struct peripheral { uint32_t IDR, CCR, CNDTR, CMAR, CPAR, CR1, CR2, SR, DR, ISR, IFCR,
+struct peripheral { uint32_t BSRR, IDR, CCR, CNDTR, CMAR, CPAR, CR1, CR2, SR, DR, ISR, IFCR,
                       IMR1, PR1, RTSR1, FTSR1, EXTICR[4], CNT; };
-static struct peripheral gpio, exti, dma, rx, tx, spi, timer, mux[2], sys;
+static struct peripheral gpio, irq_gpio, exti, dma, rx, tx, spi, timer, mux[2], sys;
 #define GPIOA (&gpio)
+#define GPIOC (&irq_gpio)
 #define EXTI (&exti)
 #define DMA1 (&dma)
 #define DMA1_Channel1 (&rx)
@@ -28,6 +29,7 @@ enum { GPIO_PIN_4=16, GPIO_PIN_5=32, GPIO_PIN_6=64, GPIO_PIN_7=128,
   DMA_IFCR_CGIF1=1, DMA_IFCR_CGIF2=16, DMA_ISR_TEIF1=8, DMA_ISR_TEIF2=128,
   SPI_SR_OVR=1, SPI_SR_MODF=2, SPI_SR_FRLVL=12, SPI_CR2_DS_Pos=8, SPI_CR2_FRXTH=16,
   SPI_CR2_RXDMAEN=1, SPI_CR2_TXDMAEN=2, SPI_CR1_SPE=64, GPIO_MODE_AF_PP=2,
+  GPIO_MODE_OUTPUT_OD=3, GPIO_SPEED_FREQ_LOW=0,
   GPIO_NOPULL=0, GPIO_SPEED_FREQ_VERY_HIGH=3, GPIO_AF5_SPI1=5, EXTI4_IRQn=10,
   DMA_REQUEST_SPI1_RX=10, DMA_REQUEST_SPI1_TX=11, SYSCFG_EXTICR2_EXTI4=15 };
 typedef struct {uint32_t Pin,Mode,Pull,Speed,Alternate;} GPIO_InitTypeDef;
@@ -39,10 +41,16 @@ typedef struct {uint32_t Pin,Mode,Pull,Speed,Alternate;} GPIO_InitTypeDef;
 #define __HAL_RCC_DMAMUX1_CLK_ENABLE() ((void)0)
 #define __HAL_RCC_SPI1_CLK_ENABLE() ((void)0)
 #define __HAL_RCC_SYSCFG_CLK_ENABLE() ((void)0)
+#define __HAL_RCC_GPIOC_CLK_ENABLE() ((void)0)
 #define NVIC_ClearPendingIRQ(i) ((void)(i))
 #define NVIC_EnableIRQ(i) ((void)(i))
 #define NVIC_SetPriority(i,p) ((void)(i),(void)(p))
 static void HAL_GPIO_Init(struct peripheral *bank,const GPIO_InitTypeDef *pins) {
+    if (bank == GPIOC) {
+        assert(pins->Pin == GPIO_PIN_4 && pins->Mode == GPIO_MODE_OUTPUT_OD && !pins->Pull);
+        assert(irq_gpio.BSRR == GPIO_PIN_4);
+        return;
+    }
     assert(bank==GPIOA && pins->Pin==240 && pins->Mode==2 && !pins->Pull &&
            pins->Speed==3 && pins->Alternate==5);
 }
@@ -55,6 +63,7 @@ static void transfer(unsigned remaining, unsigned sr, unsigned flags, bool secon
     rx.CNDTR=tx.CNDTR=remaining; spi.SR=sr; dma.ISR=flags;
     exti.PR1=EXTI_PR1_PIF4; EXTI4_IRQHandler();
     assert(!((tx.CCR|rx.CCR)&DMA_CCR_EN));
+    assert(irq_gpio.BSRR == GPIO_PIN_4);
     if(second_edge) {exti.PR1=EXTI_PR1_PIF4;}
     addon_spi_service();
 }
@@ -76,6 +85,7 @@ int main(void) {
     for(size_t i=0;i<sizeof(packet);++i) {assert(addon_io_write(packet[i]));}
     addon_spi_service(); assert(armed);
     assert(hexcan_spi_unpack(tx_block,&out,&n) && n==sizeof(packet) && !memcmp(out,packet,n));
+    assert(irq_gpio.BSRR == (GPIO_PIN_4 << 16U));
     assert(hexcan_spi_pack(rx_block,NULL,0)); transfer(0,0,0,false);
     assert(armed && hexcan_spi_unpack(tx_block,&out,&n) && !n);
     assert(hexcan_spi_pack(rx_block,packet,sizeof(packet)));
@@ -90,7 +100,7 @@ int main(void) {
     gpio.IDR=0; timer.CNT=UINT32_MAX-100; addon_spi_service(); timer.CNT+=5000;
     transfer(0,0,0,false); accept_fault(); /* end before next foreground pass */
     gpio.IDR=0; addon_spi_service(); timer.CNT+=5000; addon_spi_service();
-    assert(!armed && addon_io_read()==-2 && addon_io_read()==0);
+    assert(!armed && irq_gpio.BSRR == GPIO_PIN_4 && addon_io_read()==-2 && addon_io_read()==0);
     addon_spi_service(); assert(!armed);
     gpio.IDR=GPIO_PIN_4; addon_spi_service(); assert(armed);
     puts("SPI1 NSS/DMA request/reply pipeline, short/extra/lost edges, faults and held NSS passed");

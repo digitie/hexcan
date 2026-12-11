@@ -39,7 +39,7 @@ def main():
                             "-o", str(exe)], check=True)
             subprocess.run([str(exe)], check=True)
             if profile != "OFF":
-                for fault in ("short-write", "read-error", "late-error", "stalled"):
+                for fault in ("short-write", "read-error", "late-error", "stalled", "irq"):
                     subprocess.run([str(exe), fault], check=True)
             if profile == "DUAL":
                 subprocess.run([str(exe), "gateway"], check=True)

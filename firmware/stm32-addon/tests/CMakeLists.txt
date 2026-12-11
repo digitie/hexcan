@@ -33,6 +33,11 @@ target_include_directories(identity_test PRIVATE ../app ../interface ${slot}/inc
 target_compile_definitions(identity_test PRIVATE HEXCAN_STM_RELEASE=6U)
 target_compile_options(identity_test PRIVATE -Wall -Wextra -Werror -UNDEBUG)
 add_test(NAME stm32_healthy_inventory COMMAND identity_test)
+set(slot_boot_bsp ../../bsp/hexcan_base)
+add_executable(slot_boot_test ../../base-c6/tests/test_slot_boot.c ${slot_boot_bsp}/slot_boot.c)
+target_include_directories(slot_boot_test PRIVATE ${slot_boot_bsp})
+target_compile_options(slot_boot_test PRIVATE -Wall -Wextra -Werror -UNDEBUG)
+add_test(NAME controller_slot_expander COMMAND slot_boot_test)
 set(gateway ../../components/hexcan_gateway)
 add_executable(gateway_test test_gateway.c ../app/gateway.c ../app/runtime.c ../module/detect.c
     ${gateway}/gateway.c ${gateway}/wire.c ${gateway}/id_wire.c ${gateway}/id_inventory.c ${slot}/slot.c ${wire}/protocol/src/canview_wire.c)

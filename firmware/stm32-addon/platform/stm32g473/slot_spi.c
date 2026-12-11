@@ -28,6 +28,7 @@ void EXTI4_IRQHandler(void)
     EXTI->PR1 = EXTI_PR1_PIF4;
     DMA1_Channel1->CCR &= ~DMA_CCR_EN;
     DMA1_Channel2->CCR &= ~DMA_CCR_EN;
+    GPIOC->BSRR = GPIO_PIN_4; /* Release IRQ after this mailbox exchange. */
     __DSB();
     ended_at = TIM2->CNT;
     ended = true;
@@ -35,6 +36,7 @@ void EXTI4_IRQHandler(void)
 
 static void link_fault(void)
 {
+    GPIOC->BSRR = GPIO_PIN_4;
     interrupted = true;
     unread = 0;
     response_size = 0;
@@ -76,6 +78,8 @@ static void arm(void)
         armed = false;
         return;
     }
+    /* PC4 active-low indicates a complete response armed in DMA. */
+    GPIOC->BSRR = response_size ? ((uint32_t)GPIO_PIN_4 << 16U) : GPIO_PIN_4;
     EXTI->IMR1 |= EXTI_IMR1_IM4;
 }
 
@@ -85,6 +89,11 @@ bool addon_spi_start(void)
     __HAL_RCC_DMAMUX1_CLK_ENABLE();
     __HAL_RCC_SPI1_CLK_ENABLE();
     __HAL_RCC_SYSCFG_CLK_ENABLE();
+    __HAL_RCC_GPIOC_CLK_ENABLE();
+    GPIOC->BSRR = GPIO_PIN_4;
+    GPIO_InitTypeDef irq = {.Pin=GPIO_PIN_4, .Mode=GPIO_MODE_OUTPUT_OD,
+                                  .Pull=GPIO_NOPULL, .Speed=GPIO_SPEED_FREQ_LOW};
+    HAL_GPIO_Init(GPIOC, &irq);
     GPIO_InitTypeDef pins = {.Pin = GPIO_PIN_4 | GPIO_PIN_5 | GPIO_PIN_6 | GPIO_PIN_7,
         .Mode = GPIO_MODE_AF_PP, .Pull = GPIO_NOPULL, .Speed = GPIO_SPEED_FREQ_VERY_HIGH,
         .Alternate = GPIO_AF5_SPI1};

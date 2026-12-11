@@ -225,9 +225,12 @@ bool slot_update_install(const hexcan_stm_install_t *img)
                          .remember_failed_boot=remember_failed_boot};
     slot_update_phase_t result=stm_program(img,&io);
     if (result==SLOT_UPDATE_HELD) {
-        /* Try both writes even when line reconfiguration or one GPIO failed. */
-        (void)slot_maintenance_reset(&u->lease,true);
-        (void)slot_maintenance_boot0(&u->lease,false);
+        /* Try both slot-control writes even if the preceding operation failed. */
+        bool reset = slot_maintenance_reset(&u->lease,true);
+        bool boot = slot_maintenance_boot0(&u->lease,false);
+        if (!reset || !boot) {
+            hexcan_diag_info("stm-rom", "%c physical hold unconfirmed; use Base EN reset", img->slot);
+        }
         slot_maintenance_quarantine(&u->lease,true);
     } else if (result==SLOT_UPDATE_RUNNING) {
         memset(&failed_boot[i],0,sizeof(failed_boot[i]));

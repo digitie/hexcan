@@ -3,27 +3,22 @@
 #include "slot_maintenance.h"
 #include "slot_recovery.h"
 #include "sdkconfig.h"
-#include "driver/gpio.h"
-#include "slot_boot_pins.h"
+#include "slot_board.h"
 #include <string.h>
 
-bool slot_maintenance_has_boot0(char slot) { return slot_boot_gpio(slot)>=0; }
+bool slot_maintenance_has_boot0(char slot) { return slot == 'A' || slot == 'B'; }
+
+static bool hold_both(void)
+{
+    if (!slot_board_lock()) { return false; }
+    bool held = slot_board_hold();
+    slot_board_unlock();
+    return held;
+}
 
 bool slot_uart_hold_at_boot(void)
 {
-    /* A CPU-only reset can retain GPIO outputs from a different slot profile. */
-    static const gpio_num_t reset_pins[] = {GPIO_NUM_3, GPIO_NUM_14};
-    bool ok = true;
-    for (size_t i = 0; i < sizeof(reset_pins) / sizeof(reset_pins[0]); i++) {
-        if (gpio_set_level(reset_pins[i], 0) != ESP_OK ||
-            gpio_set_direction(reset_pins[i], GPIO_MODE_OUTPUT) != ESP_OK) { ok = false; }
-    }
-    for (char slot='A';slot<='B';++slot) {
-        int pin=slot_boot_gpio(slot);
-        if (pin>=0 && (gpio_set_level(pin,1)!=ESP_OK ||
-                       gpio_set_direction(pin,GPIO_MODE_OUTPUT_OD)!=ESP_OK)) { ok=false; }
-    }
-    return ok;
+    return slot_board_init() && hold_both();
 }
 
 #if defined(CONFIG_HEXCAN_SLOT_A) || defined(CONFIG_HEXCAN_SLOT_B) || defined(CONFIG_HEXCAN_SLOT_DUAL)
@@ -37,6 +32,7 @@ bool slot_uart_hold_at_boot(void)
 #include "hexcan_watchdog.h"
 
 #define RESPONSE_US 50000
+#define IRQ_FALLBACK_US 3000
 #define REQUEST_US 100000
 #define POLL_US 10000
 #define RW_CHECK_US 60000
@@ -79,14 +75,13 @@ typedef struct {
 typedef struct {
     char name;
     uint8_t port;
-    gpio_num_t reset_n;
     /* Owned by the SPI task after startup. */
     canview_uart_stream_t parser;
     enum { IDLE, SNAPSHOT, CONTROL_SENDING, RESULT, GATEWAY_SENDING, GATEWAY_WAITING,
            IDS_SENDING, IDS_WAITING } waiting;
     uint32_t sequence, snapshot_seq, command_id;
     uint8_t expected_op;
-    int64_t wire_deadline, next_poll, next_check;
+    int64_t wire_deadline, next_poll, next_check, response_poll_at;
     uint8_t control[HEXCAN_SLOT_PACKET];
     size_t control_size;
     /* Shared with local command callers under lock. */
@@ -105,10 +100,10 @@ typedef struct {
 
 static endpoint_t endpoints[] = {
 #if defined(CONFIG_HEXCAN_SLOT_A) || defined(CONFIG_HEXCAN_SLOT_DUAL)
-    {.name='A', .port=0, .reset_n=GPIO_NUM_3},
+    {.name='A', .port=0},
 #endif
 #if defined(CONFIG_HEXCAN_SLOT_B) || defined(CONFIG_HEXCAN_SLOT_DUAL)
-    {.name='B', .port=1, .reset_n=GPIO_NUM_14},
+    {.name='B', .port=1},
 #endif
 };
 #define ENDPOINTS (sizeof(endpoints) / sizeof(endpoints[0]))
@@ -433,27 +428,35 @@ bool slot_maintenance_active(const slot_maintenance_t *lease)
     return active;
 }
 
+static void inhibit_slots(void);
+
+static bool drive_maintenance_pin(const slot_maintenance_t *lease, bool level,
+                                  bool (*drive)(char slot, bool level))
+{
+    if (!lease || !slot_board_lock()) { return false; }
+    bool active = slot_maintenance_active(lease);
+    bool ok = active && drive(lease->slot, level);
+    bool held = false;
+    if (active && !ok) {
+        inhibit_slots();
+        held = slot_board_hold();
+    }
+    slot_board_unlock();
+    if (active && !ok) {
+        hexcan_diag_info("slot", "%c expander fault, slots inhibited, reset=%s",
+                         lease->slot, held ? "VERIFIED" : "UNCONFIRMED");
+    }
+    return ok;
+}
+
 bool slot_maintenance_reset(const slot_maintenance_t *lease, bool asserted)
 {
-    endpoint_t *ep = lease ? find_slot(lease->slot) : NULL;
-    if (!ep) { return false; }
-    portENTER_CRITICAL(&lock);
-    bool active = !inhibited && ep->borrowed && ep->parked && ep->borrow_id == lease->id;
-    bool ok = active && gpio_set_level(ep->reset_n, asserted ? 0 : 1) == ESP_OK;
-    portEXIT_CRITICAL(&lock);
-    return ok;
+    return drive_maintenance_pin(lease, asserted, slot_board_reset);
 }
 
 bool slot_maintenance_boot0(const slot_maintenance_t *lease, bool high)
 {
-    endpoint_t *ep=lease ? find_slot(lease->slot) : NULL;
-    int pin=ep ? slot_boot_gpio(lease->slot) : -1;
-    if (pin<0) { return false; }
-    portENTER_CRITICAL(&lock);
-    bool ok=!inhibited && ep->borrowed && ep->parked && ep->borrow_id==lease->id &&
-            gpio_set_level(pin,high ? 0 : 1)==ESP_OK;
-    portEXIT_CRITICAL(&lock);
-    return ok;
+    return drive_maintenance_pin(lease, high, slot_board_boot0);
 }
 
 void slot_maintenance_quarantine(const slot_maintenance_t *lease, bool hold)
@@ -469,6 +472,7 @@ void slot_maintenance_release(const slot_maintenance_t *lease, bool target_resta
 {
     endpoint_t *ep = lease ? find_slot(lease->slot) : NULL;
     if (!ep) { return; }
+    /* The maintenance owner has stopped all pin operations before releasing the lease. */
     portENTER_CRITICAL(&lock);
     if (ep->borrowed && ep->parked && ep->borrow_id == lease->id) {
         (void)canview_uart_stream_reset(&ep->parser);
@@ -618,6 +622,7 @@ static bool poll_slot(endpoint_t *ep, int64_t now)
     if (sent==SLOT_SPI_BUSY) { return false; }
     if (sent==SLOT_SPI_DONE) {
         ep->waiting = SNAPSHOT;
+        ep->response_poll_at = esp_timer_get_time() + IRQ_FALLBACK_US;
         ep->wire_deadline = now + RESPONSE_US;
     } else {
         link_error(ep, SLOT_UART_IO_ERROR);
@@ -642,7 +647,10 @@ static void gateway_pump(endpoint_t *ep)
     if (g->sent_epoch!=g->epoch || inhibited) {
         if (result==SLOT_SPI_DONE) { g->quiet_until=esp_timer_get_time()+GATEWAY_QUIET_US; }
         ep->waiting=IDLE;
-    } else if (result==SLOT_SPI_DONE) { ep->waiting=GATEWAY_WAITING; }
+    } else if (result==SLOT_SPI_DONE) {
+        ep->waiting=GATEWAY_WAITING;
+        ep->response_poll_at=esp_timer_get_time()+IRQ_FALLBACK_US;
+    }
     portEXIT_CRITICAL(&lock);
     if (result==SLOT_SPI_ERROR) { link_error(ep,SLOT_UART_IO_ERROR); }
 }
@@ -880,7 +888,10 @@ static void service_slot(endpoint_t *ep)
         size_t ignored;
         slot_spi_result_t tx = transfer(ep, ep->ids.output, ep->ids.size, NULL, 0, &ignored);
         if (tx == SLOT_SPI_ERROR) { link_error(ep, SLOT_UART_IO_ERROR); }
-        else if (tx == SLOT_SPI_DONE) { ep->waiting = IDS_WAITING; }
+        else if (tx == SLOT_SPI_DONE) {
+            ep->waiting = IDS_WAITING;
+            ep->response_poll_at = esp_timer_get_time() + IRQ_FALLBACK_US;
+        }
         return;
     }
     if (ep->waiting==GATEWAY_SENDING) { gateway_pump(ep); }
@@ -894,17 +905,24 @@ static void service_slot(endpoint_t *ep)
         size_t ignored;
         slot_spi_result_t tx=transfer(ep,ep->control,ep->control_size,NULL,0,&ignored);
         if (tx==SLOT_SPI_ERROR) { link_error(ep,SLOT_UART_IO_ERROR); }
-        else if (tx==SLOT_SPI_DONE) { ep->waiting=RESULT; }
+        else if (tx==SLOT_SPI_DONE) {
+            ep->waiting=RESULT;
+            ep->response_poll_at=esp_timer_get_time()+IRQ_FALLBACK_US;
+        }
         return;
     }
     if (ep->waiting==IDLE && now>=ep->next_poll) { (void)poll_slot(ep,now); return; }
     if (ep->waiting!=SNAPSHOT && ep->waiting!=RESULT && ep->waiting!=GATEWAY_WAITING &&
         ep->waiting!=IDS_WAITING) { return; }
+    if (now < ep->response_poll_at && !slot_board_irq_asserted(ep->name)) { return; }
     uint8_t input[HEXCAN_SPI_PAYLOAD];
     size_t count=0;
     slot_spi_result_t tx=transfer(ep,NULL,0,input,sizeof(input),&count);
     if (tx==SLOT_SPI_ERROR) { link_error(ep,SLOT_UART_IO_ERROR); return; }
-    if (!count) { return; }
+    if (!count) {
+        if (tx == SLOT_SPI_DONE) { ep->response_poll_at = esp_timer_get_time() + IRQ_FALLBACK_US; }
+        return;
+    }
     /* A DMA block has exactly one whole COBS packet. Never join separate blocks. */
     (void)canview_uart_stream_reset(&ep->parser);
     for (size_t i=0;i<count;++i) {
@@ -930,11 +948,15 @@ static void poll_worker(void *unused)
     (void)unused;
     slot_inventory_t previous = {0};
     hexcan_watchdog_subscribe();
+    unsigned slots = 0, irq_streak = 0;
+    for (size_t i = 0; i < ENDPOINTS; ++i) { slots |= 1U << endpoints[i].port; }
+    if (!slot_board_irq_start(slots)) { hexcan_diag_info("slot-spi", "IRQ unavailable; using polling"); }
     for (;;) {
         portENTER_CRITICAL(&lock);
         bool stop = inhibited;
         portEXIT_CRITICAL(&lock);
         if (stop) {
+            slot_board_irq_stop();
             hexcan_watchdog_unsubscribe();
             vTaskDelete(NULL);
             return;
@@ -947,7 +969,12 @@ static void poll_worker(void *unused)
             previous = inventory;
         }
         hexcan_watchdog_feed();
-        vTaskDelay(1);
+        if (!ulTaskNotifyTake(pdTRUE, 1)) { irq_streak = 0; }
+        else if (++irq_streak == 2U) {
+            irq_streak = 0;
+            /* A bouncing input cannot keep the worker runnable every tick. */
+            vTaskDelay(1);
+        }
     }
 }
 
@@ -971,23 +998,25 @@ bool slot_uart_local_ready(void)
     return false;
 }
 
-bool slot_uart_inhibit(void)
+static void inhibit_slots(void)
 {
-    bool ok = true;
     portENTER_CRITICAL(&lock);
     inhibited = true;
     for (size_t i = 0; i < ENDPOINTS; i++) {
         endpoint_t *ep = &endpoints[i];
         gateway_disarm(ep,esp_timer_get_time());
-        if (gpio_set_level(ep->reset_n, 0) != ESP_OK) { ok = false; }
         ep->status.online = false;
         ep->status.mask_known = false;
         ep->owned_mask = 0;
         ep->status.state = SLOT_UART_INHIBITED;
     }
     portEXIT_CRITICAL(&lock);
-    /* Also hold the inactive slot, including updates entered before SPI startup. */
-    return slot_uart_hold_at_boot() && ok;
+}
+
+bool slot_uart_inhibit(void)
+{
+    inhibit_slots();
+    return hold_both();
 }
 
 bool slot_uart_start(slot_batch_fn consume)
@@ -1001,14 +1030,19 @@ bool slot_uart_start(slot_batch_fn consume)
         ep->sequence = esp_random();
         if (canview_uart_stream_reset(&ep->parser) != CANVIEW_OK) { goto fail; }
     }
+    if (!slot_board_lock()) { goto fail; }
     portENTER_CRITICAL(&lock);
     bool ready = !inhibited;
+    portEXIT_CRITICAL(&lock);
     for (size_t i = 0; ready && i < ENDPOINTS; i++) {
         endpoints[i].last_reply = esp_timer_get_time();
-        ready = gpio_set_level(endpoints[i].reset_n, 1) == ESP_OK;
+        ready = slot_board_reset(endpoints[i].name, false);
     }
+    portENTER_CRITICAL(&lock);
+    ready = ready && !inhibited;
     polling_started = ready;
     portEXIT_CRITICAL(&lock);
+    slot_board_unlock();
     if (ready && xTaskCreate(poll_worker, "slot-spi", 7168, NULL, 4, NULL) == pdPASS) { return true; }
 fail:
     (void)slot_uart_inhibit();
@@ -1038,7 +1072,7 @@ void slot_maintenance_release(const slot_maintenance_t *lease, bool restarted) {
 slot_inventory_t slot_uart_inventory(void) { return (slot_inventory_t){0}; }
 bool slot_uart_start(slot_batch_fn consume) { (void)consume; return true; }
 bool slot_uart_local_ready(void) { return true; }
-bool slot_uart_inhibit(void) { return slot_uart_hold_at_boot(); }
+bool slot_uart_inhibit(void) { return hold_both(); }
 bool slot_uart_status(char slot, slot_uart_status_t *out)
 {
     (void)slot;

@@ -9,9 +9,7 @@
 #include "slot_gateway.h"
 
 typedef int portMUX_TYPE;
-typedef int gpio_num_t;
-enum {ESP_OK=0,GPIO_MODE_OUTPUT=1,GPIO_MODE_OUTPUT_OD=2,pdPASS=1};
-enum { GPIO_NUM_3 = 3, GPIO_NUM_14 = 14 };
+enum {pdFALSE=0,pdTRUE=1,pdPASS=1};
 #define portMUX_INITIALIZER_UNLOCKED 0
 #define portENTER_CRITICAL(lock) ((void)(lock))
 #define portEXIT_CRITICAL(lock) ((void)(lock))
@@ -20,19 +18,40 @@ static int64_t now;
 static void (*while_waiting)(void);
 static bool trial_readonly;
 bool slot_recovery_trial_readonly(void) { return trial_readonly; }
-static int levels[16];
-static unsigned reset_writes;
+static bool reset_released[2], rom_selected[2], board_locked, pin_fault;
+static unsigned reset_writes, read_transfers;
+static bool irq_level[2];
 static bool read_error, short_write;
 int64_t esp_timer_get_time(void) { return now; }
 uint32_t esp_random(void) { return 42; }
-int gpio_set_level(int pin, int level)
+bool slot_board_init(void) { return true; }
+bool slot_board_lock(void) { assert(!board_locked); return board_locked = true; }
+void slot_board_unlock(void) { assert(board_locked); board_locked = false; }
+bool slot_board_hold(void)
 {
-    assert(pin==3 || pin==14 || pin==8 || pin==15);
-    levels[pin] = level;
-    if (pin==3 || pin==14) { ++reset_writes; }
-    return ESP_OK;
+    assert(board_locked);
+    for (unsigned i=0;i<2;++i) { reset_released[i]=rom_selected[i]=false; }
+    return true;
 }
-int gpio_set_direction(int pin, int dir) { return ESP_OK; }
+bool slot_board_reset(char slot, bool asserted)
+{
+    assert(board_locked && (slot=='A' || slot=='B'));
+    ++reset_writes;
+    if (pin_fault) { return false; }
+    reset_released[slot-'A'] = !asserted;
+    return true;
+}
+bool slot_board_boot0(char slot, bool high)
+{
+    assert(board_locked && !reset_released[slot-'A']);
+    if (pin_fault) { return false; }
+    rom_selected[slot-'A'] = high;
+    return true;
+}
+bool slot_board_irq_start(unsigned slots) { return slots != 0; }
+void slot_board_irq_stop(void) {}
+bool slot_board_irq_asserted(char slot) { return irq_level[slot-'A']; }
+unsigned ulTaskNotifyTake(int clear, int ticks) { return 0; }
 bool slot_spi_bus_start(void) { return true; }
 void slot_spi_bus_close(void) {}
 int xTaskCreate(void (*fn)(void *), const char *name, int stack, void *arg, int prio, void *handle) { return pdPASS; }
@@ -155,6 +174,7 @@ slot_spi_result_t slot_spi_frame(char slot,const uint8_t *tx,size_t len,uint8_t 
         peers[port].size=0;
     }
     if (len) { model_request(port,tx,len); }
+    if (rx) { ++read_transfers; }
     return SLOT_SPI_DONE;
 }
 
@@ -356,22 +376,43 @@ static void check_gateway(void)
 int main(int argc, char **argv)
 {
     assert(slot_maintenance_has_boot0('A') && slot_maintenance_has_boot0('B') && !slot_maintenance_has_boot0('C'));
-    levels[GPIO_NUM_3] = levels[GPIO_NUM_14] = 1;
+    reset_released[0] = reset_released[1] = true;
     assert(slot_uart_hold_at_boot());
-    assert(levels[GPIO_NUM_3] == 0 && levels[GPIO_NUM_14] == 0);
+    assert(!reset_released[0] && !reset_released[1]);
     assert(slot_uart_start(observe));
 #ifdef CONFIG_HEXCAN_SLOT_OFF
     check(SLOT_DISABLED, SLOT_DISABLED, 0);
     assert(slot_uart_local_ready());
 #else
     bool a = find_slot('A') != NULL, b = find_slot('B') != NULL;
-    assert(levels[GPIO_NUM_3] == a && levels[GPIO_NUM_14] == b);
+    assert(reset_released[0] == a && reset_released[1] == b);
     unsigned startup_writes = reset_writes;
     check(a ? SLOT_PROBING : SLOT_DISABLED, b ? SLOT_PROBING : SLOT_DISABLED, 0);
     if (argc == 2) {
 #ifdef CONFIG_HEXCAN_SLOT_DUAL
         if (!strcmp(argv[1],"gateway")) { check_gateway(); return 0; }
 #endif
+        if (!strcmp(argv[1], "irq")) {
+            endpoint_t *ep = &endpoints[0];
+            peers[ep->port].mode = VALID;
+            hexcan_slot_control_init(&peers[ep->port].cache, 0x809U);
+            now = 1000;
+            service_slot(ep);
+            assert(ep->waiting == SNAPSHOT && !read_transfers);
+            now += 1000;
+            service_slot(ep);
+            assert(!read_transfers);  /* High IRQ defers until fallback. */
+            irq_level[ep->port] = true;
+            service_slot(ep);
+            assert(read_transfers == 1 && ep->status.online);
+            irq_level[ep->port] = false;
+            now = ep->next_poll;
+            service_slot(ep);
+            now += IRQ_FALLBACK_US;
+            service_slot(ep);
+            assert(read_transfers == 2 && ep->status.online);
+            return 0;
+        }
         short_write = !strcmp(argv[1], "short-write");
         read_error = !strcmp(argv[1], "read-error");
         advance(1);
@@ -433,29 +474,31 @@ int main(int argc, char **argv)
     assert(slot_maintenance_acquire(selected->name,&lease));
     assert(!slot_maintenance_acquire(selected->name,&stale));
     assert(slot_maintenance_active(&lease));
+    unsigned selected_port = selected->port;
+    assert(slot_maintenance_reset(&lease,true) && !reset_released[selected_port]);
     unsigned writes_before_boot0=reset_writes;
-    int boot=slot_boot_gpio(lease.slot);
-    assert(slot_maintenance_boot0(&lease,true) && levels[boot]==0 && reset_writes==writes_before_boot0);
-    assert(levels[boot==8?15:8]==1);
-    assert(slot_maintenance_boot0(&lease,false) && levels[boot]==1);
+    assert(slot_maintenance_boot0(&lease,true) && rom_selected[selected_port] && reset_writes==writes_before_boot0);
+    assert(!rom_selected[1U-selected_port]);
+    assert(slot_maintenance_boot0(&lease,false) && !rom_selected[selected_port]);
     assert((a ? slot_uart_inventory().a : slot_uart_inventory().b)==SLOT_MAINTENANCE);
-    assert(slot_maintenance_reset(&lease,true) && !levels[selected->reset_n]);
     if (ENDPOINTS==2) {
         endpoint_t *other=&endpoints[1];
-        assert(levels[other->reset_n]);
+        assert(reset_released[other->port]);
         uint32_t seq=other->sequence;
         advance(100);
-        assert(levels[other->reset_n] && other->sequence!=seq);
+        assert(reset_released[other->port] && other->sequence!=seq);
     }
     assert(slot_maintenance_reset(&lease,false));
     slot_maintenance_release(&lease,true);
     assert(!slot_maintenance_reset(&lease,true) && !slot_maintenance_active(&lease));
     assert(slot_maintenance_acquire(selected->name,&stale) && stale.id!=lease.id);
     assert(!slot_maintenance_reset(&lease,true));
-    assert(slot_uart_inhibit());
+    pin_fault = true;
     assert(!slot_maintenance_reset(&stale,false));
+    assert(!slot_maintenance_active(&stale));
+    assert(slot_uart_inhibit());
     slot_maintenance_release(&stale,true);
-    assert(!levels[GPIO_NUM_3] && !levels[GPIO_NUM_14]);
+    assert(!reset_released[0] && !reset_released[1]);
     check(a ? SLOT_INHIBITED : SLOT_DISABLED, b ? SLOT_INHIBITED : SLOT_DISABLED, 0);
 #endif
     return 0;
