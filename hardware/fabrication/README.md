@@ -2,17 +2,18 @@
 
 한 세트는 Base 한 장과 동일한 Add-on 두 장이다. PCB 주문은 보드별로 분리한다. 조립 발주 시 같은 행의 BOM과 CPL을 함께 사용한다.
 
-| 보드 또는 실장 옵션 | PCB | BOM · CPL | 실장 수량 |
-| --- | --- | --- | ---: |
-| Base | [Gerber·드릴](Base/Base-PCB.zip) | [BOM](Base/BOM.csv) · [CPL](Base/CPL.csv) | 139 |
-| Add-on 기본형 | [Gerber·드릴](Addon/Addon-PCB.zip) | [BOM](Addon/BOM.csv) · [CPL](Addon/CPL.csv) | 105 |
-| Add-on 수신 전용 벤치형 | 위와 동일 | [BOM](Addon/rx-only/BOM.csv) · [CPL](Addon/rx-only/CPL.csv) | 102 |
+| 보드 | PCB | BOM · CPL | 세트당 기판 | 기판당 실장 |
+| --- | --- | --- | ---: | ---: |
+| Base | [Gerber·드릴](Base/Base-PCB.zip) | [BOM](Base/BOM.csv) · [CPL](Base/CPL.csv) | 1장 | 139개 |
+| Add-on A·B 공통 송수신형 | [Gerber·드릴](Addon/Addon-PCB.zip) | [BOM](Addon/BOM.csv) · [CPL](Addon/CPL.csv) | 2장 | 105개 |
+
+한 세트의 CPL 실장 수는 349개다. 수작업 납 브리지 6곳은 별도다.
 
 ## PCB 및 조립 업체 전달 사항
 
 - Both boards: 4-layer, 1.6 mm FR-4, stackup **JLC04161H-7628**. Use **epoxy-filled, copper-capped plated vias** including vias in solder lands. Base drill sizes are 0.20/0.25/0.30 mm and Add-on drill sizes are 0.20/0.30 mm for these vias. Base U111 pad 6 and Add-on U201 exposed pad 49 are inspection points. U201 pad 49 contains three vias. Confirm a flat solderable finish, stencil apertures and exposed-pad paste coverage in assembly DFM. Select the filled-and-capped option on **both** 4-layer quotes. [JLCPCB process capabilities](https://jlcpcb.com/capabilities/pcb-capabilities)
 - Base USB D+/D−: **90 Ω differential** on the uniform F.Cu section, 0.261 mm trace / 0.180 mm edge gap referenced to L2 GND. Nominal L1–L2 prepreg is 0.2104 mm, outer copper 0.035 mm, inner copper 0.0152 mm and core 1.065 mm. Confirm the production cross section and tolerance with the fabricator. Record coupon/TDR results if ordered. The 90.09 Ω calculation applies to this section. Fanout, vias and connector transitions require separate assessment. [JLCPCB stackup](https://jlcpcb.com/features/4-layer-pcb) · [계산 근거](../../docs/routing-review.md)
-- For the **RX-only** assembly, leave U208, U209 and U210 unpopulated on each Add-on. Keep JP201–JP203 open. The supplied common paste Gerbers depict the fully populated board. Confirm stencil treatment for the three DNP footprints if ordering the RX-only assembly.
+- Assemble **two identical bidirectional Add-ons** per Base using the same BOM and CPL. Fit U208, U209 and U210 (C5217868) on each. Leave the solder jumpers open at reflow for initial power and programming checks. The bench technician closes and tests all six links after these checks, before final stacking.
 
 ## 실장 방향 검수
 
@@ -23,6 +24,11 @@ Gerber·드릴과 CPL은 동일한 KiCad 보조 원점 기준이다. CPL의 좌�
 | Base | [상면](Base/top-assembly.pdf) · [하면](Base/bottom-assembly.pdf) | [좌표표](Base/pad1-reference.csv) |
 | Add-on | [상면](Addon/top-assembly.pdf) · [하면](Addon/bottom-assembly.pdf) | [좌표표](Addon/pad1-reference.csv) |
 
-수신 전용형은 MCU TX와 세 트랜시버의 TXD 사이에 있는 버퍼를 미실장한다. R204·R206·R210은 각 TXD를 recessive로 풀업한다. 이 구성에서는 로컬 CAN ACK도 제공하지 않으므로 통신 시험에는 ACK를 보내는 다른 노드가 필요하다. 기본형의 JP201–JP203은 래치의 D 입력을 제어한다. 이미 활성화된 송신을 즉시 끄는 스위치로 쓰지 않는다. 어느 옵션도 정상 전압에서 동작하는 독립 하트비트 감시기의 차단 시간 검증을 대신하지 않는다. [부팅 및 고장 시험](../../docs/slot-boot.md)
+## 양방향 벤치 조립 및 인수 시험
+
+1. 외부 CAN을 분리하고 점퍼가 열린 상태에서 초기 전원 검사를 한다. Base에는 `base-c6` DUAL, 두 Add-on에는 `stm32-addon` 물리 보드용 이미지를 준비한다.
+2. 전원을 분리하고 두 Add-on 각각에서 **JP201(HS1, 상면), JP202(HS2, 상면), JP203(FT, 하면)** 양 패드를 납으로 연결한다. 페이스트 개구가 없어 리플로우만으로는 연결되지 않는다. 최종 체결 전에 여섯 곳 모두 양 패드 간 연속성과 인접 동박 단락 여부를 검사한다.
+3. 차량과 분리된 벤치에서 동일 종류의 포트끼리 연결하고 채널에 맞는 종단과 비트율을 설정한다. 전원을 다시 인가해 여섯 포트가 모두 RO이고 송신 OE가 Low인지 확인한다. 점퍼는 래치의 D 입력을 연결하며 송신 승인에는 펌웨어의 채널별 RW 설정과 `GW ARM`이 필요하다.
+4. 대응 포트 쌍을 RW로 승인하고 독립 CAN 분석기로 A→B와 B→A를 각각 시험한다. 방향별로 다른 식별자·데이터를 보내 상대 슬롯에서 같은 프레임을 수신하는지 확인한다. HS1·HS2에서는 CAN FD, FT에서는 Classic CAN으로 시험한다. 나머지 포트는 RO로 유지하고, 다음 쌍으로 넘어가기 전에 승인을 해제한다. 정상 전압에서 통신 상실 시 송신이 차단되는 시간은 별도의 실측 항목이다. [부팅 및 고장 시험](../../docs/slot-boot.md)
 
 재생성에는 KiCad 10의 Python과 CLI를 사용한다. 저장소 루트에서 KiCad Python으로 `hardware/fabrication/export.py Base`와 `hardware/fabrication/export.py Addon`을 각각 실행한다. CLI가 PATH에 없으면 `--cli`로 위치를 지정한다.

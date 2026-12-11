@@ -21,14 +21,12 @@ def write_csv(path, columns, rows):
         writer.writerows(rows)
 
 
-def assembly(out, parts, positions, omit=()):
+def assembly(out, parts, positions):
     out.mkdir(exist_ok=True)
     grouped = {}
     placements = []
     for pos in positions:
         ref = pos["Ref"]
-        if ref in omit:
-            continue
         value, footprint, code = parts[ref]
         if not re.fullmatch(r"C[0-9]+", code):
             raise ValueError(f"{ref}: invalid LCSC code {code}")
@@ -86,13 +84,12 @@ def export(tag, cli, tmp, out):
         if pad:
             px, py = xy(pad.GetPosition())
             pin_rows.append((pos["Ref"], side, f"{px:.6f}", f"{py:.6f}"))
-    out.mkdir(exist_ok=True, parents=True)
-    assembly(out, parts, positions)
     if tag == "Addon":
         buffers = {"U208", "U209", "U210"}
         if not all(parts.get(ref, ("", "", ""))[2] == "C5217868" for ref in buffers):
-            raise ValueError("RX-only BOM requires review: TX buffer assignment changed")
-        assembly(out / "rx-only", parts, positions, buffers)
+            raise ValueError("Bidirectional Add-on requires C5217868 at U208, U209 and U210")
+    out.mkdir(exist_ok=True, parents=True)
+    assembly(out, parts, positions)
     write_csv(out / "pad1-reference.csv", ["Designator", "Layer", "Pad 1 X (mm)", "Pad 1 Y (mm)"], pin_rows)
     for side, layer in (("top", "F.Fab"), ("bottom", "B.Fab")):
         run("pcb", "export", "pdf", "--mode-single", "--layers", layer + ",Edge.Cuts",
