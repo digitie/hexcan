@@ -195,7 +195,7 @@
 (symbol (lib_id "Connector_Generic:Conn_01x03") (at 106.68 76.2 0) (unit 1) (in_bom yes) (on_board yes) (dnp no) (uuid 2adbb4a4-1904-5da8-b15a-dd2bae0f8be1)
 (property "Reference" "J106" (at 106.68 70.26 0) (effects (font (size 1.13 1.13))))
 (property "Value" "Molex 504050-0391" (at 106.68 67.86 0) (effects (font (size 1.13 1.13))))
-(property "Footprint" "Connector_Molex:Molex_Pico-Lock_504050-0391_1x03-1MP_P1.50mm_Horizontal" (at 106.68 76.2 0) (effects (font (size 1.27 1.27)) (hide yes)))
+(property "Footprint" "HexCAN_KiCad9:Molex_Pico-Lock_504050-0391_1x03-1MP_P1.50mm_Horizontal" (at 106.68 76.2 0) (effects (font (size 1.27 1.27)) (hide yes)))
 (property "Datasheet" "https://www.molex.com/en-us/products/part-detail/000000005040500391" (at 106.68 76.2 0) (effects (font (size 1.27 1.27)) (hide yes)))
 (property "Assembly" "Right-angle SMT, mate forward" (at 106.68 76.2 0) (effects (font (size 1.27 1.27)) (hide yes)))
 (pin "1" (uuid 71a10658-2e01-56bb-b475-5acbc9b908f6))

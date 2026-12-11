@@ -144,7 +144,8 @@ HexCAN은 차량에 장착하는 다중 CAN 게이트웨이 모듈이다. 여러
 | 대상 | 경로 |
 | --- | --- |
 | Base | [hardware/Gateway_Base/](hardware/Gateway_Base/) |
-| Add-on A/B 공용 | [hardware/Gateway_Addon/](hardware/Gateway_Addon/) |
+| 이전 A/B 통합 Add-on | [hardware/Gateway_Addon_AB/](hardware/Gateway_Addon_AB/) |
+| 공통 Add-on · A/B 각 1장 | [hardware/Gateway_Addon/](hardware/Gateway_Addon/) |
 | 공용 심볼·풋프린트 | [hardware/Library/](hardware/Library/) |
 | 검증 결과 | [hardware/verification/](hardware/verification/) |
 
@@ -154,7 +155,7 @@ HexCAN은 차량에 장착하는 다중 CAN 게이트웨이 모듈이다. 여러
 
 - 회로 변경은 회로도에서 시작해 PCB에 반영한다. 심볼 핀과 풋프린트 패드 번호를 대조하고 커넥터 양쪽의 핀 연결을 확인한다.
 - 배치·배선을 바꾸면 영향받는 CAN 보호·종단·트랜시버 경로와 디커플링, 전원·리턴 경로를 확인한다.
-- 외형, 장착 홀, 커넥터, 높이 제한을 바꾸면 케이스와 패널 도면을 대조한다. 공용 Add-on은 A/B 두 슬롯을 확인하고 공칭 모델 검사와 실물 체결 결과를 구분해 기록한다.
+- 외형, 장착 홀, 커넥터, 높이 제한을 바꾸면 케이스와 패널 도면을 대조한다. 공통 Add-on 두 장의 J201과 Base J102·J103의 체결, 네 지지 홀, 두 J203 외부 포트와 Base 리셋 접근성을 확인하고 공칭 모델 검사와 실물 체결 결과를 구분해 기록한다.
 
 ### 검증과 완료 기준
 

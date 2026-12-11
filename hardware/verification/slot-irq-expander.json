@@ -1,0 +1,288 @@
+{
+  "Base": {
+    "unconnected_items": 0,
+    "violations": 0,
+    "schematic_parity": 0,
+    "pcb_sha256": "63ad6bca49ddc8eef33c8d28fe92e13f050c24ddb368387faadc780da630a3c0",
+    "spi": {
+      "A_SPI_SCK": {
+        "mm": 27.461,
+        "vias": 4,
+        "layers": {
+          "F.Cu": 19.312,
+          "In2.Cu": 8.149
+        },
+        "outside_adjacent_gnd_mm": 4.195,
+        "source_widths_mm": [
+          0.15
+        ]
+      },
+      "A_SPI_MISO": {
+        "mm": 24.182,
+        "vias": 4,
+        "layers": {
+          "F.Cu": 0.849,
+          "B.Cu": 3.175,
+          "In2.Cu": 20.158
+        },
+        "outside_adjacent_gnd_mm": 5.976,
+        "source_widths_mm": [
+          0.15
+        ]
+      },
+      "A_SPI_MOSI": {
+        "mm": 24.652,
+        "vias": 3,
+        "layers": {
+          "F.Cu": 1.835,
+          "B.Cu": 4.678,
+          "In1.Cu": 10.53,
+          "In2.Cu": 7.609
+        },
+        "outside_adjacent_gnd_mm": 16.014,
+        "source_widths_mm": [
+          0.125
+        ]
+      },
+      "A_SPI_NSS": {
+        "mm": 36.202,
+        "vias": 8,
+        "layers": {
+          "F.Cu": 8.649,
+          "B.Cu": 5.114,
+          "In1.Cu": 11.522,
+          "In2.Cu": 10.917
+        },
+        "outside_adjacent_gnd_mm": 17.461,
+        "source_widths_mm": [
+          0.125
+        ]
+      },
+      "B_SPI_SCK": {
+        "mm": 10.891,
+        "vias": 2,
+        "layers": {
+          "F.Cu": 1.54,
+          "In2.Cu": 9.351
+        },
+        "outside_adjacent_gnd_mm": 2.142,
+        "source_widths_mm": [
+          0.125,
+          0.15
+        ]
+      },
+      "B_SPI_MISO": {
+        "mm": 18.79,
+        "vias": 2,
+        "layers": {
+          "F.Cu": 1.052,
+          "In2.Cu": 17.738
+        },
+        "outside_adjacent_gnd_mm": 1.536,
+        "source_widths_mm": [
+          0.15
+        ]
+      },
+      "B_SPI_MOSI": {
+        "mm": 12.862,
+        "vias": 3,
+        "layers": {
+          "F.Cu": 0.99,
+          "B.Cu": 9.256,
+          "In2.Cu": 2.616
+        },
+        "outside_adjacent_gnd_mm": 10.547,
+        "source_widths_mm": [
+          0.125
+        ]
+      },
+      "B_SPI_NSS": {
+        "mm": 27.04,
+        "vias": 2,
+        "layers": {
+          "F.Cu": 3.844,
+          "B.Cu": 17.147,
+          "In2.Cu": 6.05
+        },
+        "outside_adjacent_gnd_mm": 19.242,
+        "source_widths_mm": [
+          0.125,
+          0.128,
+          0.165
+        ]
+      },
+      "B_SPI_SCK_SRC": {
+        "mm": 5.29,
+        "vias": 2,
+        "layers": {
+          "B.Cu": 1.393,
+          "In2.Cu": 3.897
+        },
+        "outside_adjacent_gnd_mm": 2.75,
+        "source_widths_mm": [
+          0.125
+        ]
+      },
+      "A_SPI_SCK_SRC": {
+        "mm": 1.641,
+        "vias": 1,
+        "layers": {
+          "F.Cu": 0.441,
+          "B.Cu": 1.2
+        },
+        "outside_adjacent_gnd_mm": 0.832,
+        "source_widths_mm": [
+          0.15
+        ]
+      }
+    },
+    "existing_power_via_group_regression": null,
+    "gerber_netcheck": [
+      "pads and vias in the netlist 1011, on copper 1011; plated hits touching < 2 layers 0",
+      "",
+      "SUMMARY shorts 0, opens 0, pads without copper 0, undrilled 0"
+    ],
+    "new_interface": {
+      "/ESP32-C6 radio, reset and service interface/ESP_EN": [
+        "C114.1",
+        "J105.5",
+        "R116.2",
+        "R129.1",
+        "U104.8",
+        "U111.3"
+      ],
+      "/ESP32-C6 radio, reset and service interface/RST_A_RELEASE": [
+        "R119.1",
+        "U105.1",
+        "U111.4"
+      ],
+      "/ESP32-C6 radio, reset and service interface/RST_B_RELEASE": [
+        "R120.1",
+        "U105.3",
+        "U111.5"
+      ],
+      "A_BOOT_REQ_N": [
+        "Q110.1",
+        "R117.2",
+        "U111.6"
+      ],
+      "A_IRQ_N": [
+        "J102.14",
+        "R155.2",
+        "U104.6"
+      ],
+      "B_BOOT_REQ_N": [
+        "Q111.1",
+        "R150.2",
+        "U111.7"
+      ],
+      "B_IRQ_N": [
+        "J103.14",
+        "R156.2",
+        "U104.19"
+      ],
+      "IO_SCL": [
+        "R153.2",
+        "U104.22",
+        "U111.14"
+      ],
+      "IO_SDA": [
+        "R154.2",
+        "U104.20",
+        "U111.15"
+      ]
+    },
+    "erc": {
+      "errors": 0,
+      "warnings": 3
+    },
+    "netlist_sha256": "0fb8a517adb5a1df5301de14f947e9c51dc217fab5be4d1b33a4dd6d818c0cd3",
+    "boot_tests": {
+      "register_state_combinations": 65536,
+      "i2c_transactions": 7,
+      "failure_injection": "NACK/error at every transaction, acknowledged data mismatch at each read and output pin mismatch",
+      "scope": "C host model; external reset circuit and on-board voltages unmeasured",
+      "translated_sources": [
+        "firmware/bsp/hexcan_base/slot_boot.c",
+        "firmware/tests/slot_boot/test_slot_boot.c"
+      ]
+    }
+  },
+  "Addon": {
+    "unconnected_items": 0,
+    "violations": 0,
+    "schematic_parity": 0,
+    "pcb_sha256": "3c5a2f1f5ac44845101e418fb0293955a0b32797f8666156337cc19b548a9ec0",
+    "spi": {
+      "SPI_NSS": {
+        "mm": 36.671,
+        "vias": 4,
+        "layers": {
+          "F.Cu": 4.001,
+          "B.Cu": 30.805,
+          "In2.Cu": 1.865
+        },
+        "outside_adjacent_gnd_mm": 31.267,
+        "source_widths_mm": [
+          0.125,
+          0.15
+        ]
+      },
+      "SPI_SCK": {
+        "mm": 20.881,
+        "vias": 2,
+        "layers": {
+          "F.Cu": 4.567,
+          "B.Cu": 2.004,
+          "In2.Cu": 14.31
+        },
+        "outside_adjacent_gnd_mm": 8.68,
+        "source_widths_mm": [
+          0.15
+        ]
+      },
+      "SPI_MISO": {
+        "mm": 20.076,
+        "vias": 2,
+        "layers": {
+          "F.Cu": 1.123,
+          "B.Cu": 1.4,
+          "In2.Cu": 17.553
+        },
+        "outside_adjacent_gnd_mm": 5.858,
+        "source_widths_mm": [
+          0.15
+        ]
+      },
+      "SPI_MOSI": {
+        "mm": 21.209,
+        "vias": 3,
+        "layers": {
+          "B.Cu": 5.704,
+          "In2.Cu": 15.505
+        },
+        "outside_adjacent_gnd_mm": 11.679,
+        "source_widths_mm": [
+          0.125
+        ]
+      }
+    },
+    "existing_power_via_group_regression": null,
+    "gerber_netcheck": [
+      "pads and vias in the netlist 678, on copper 678; plated hits touching < 2 layers 0",
+      "",
+      "SUMMARY shorts 0, opens 0, pads without copper 0, undrilled 0"
+    ],
+    "new_interface": {
+      "HOST_IRQ_N": [
+        "J201.14",
+        "U201.16"
+      ]
+    },
+    "erc": {
+      "errors": 0,
+      "warnings": 16
+    },
+    "netlist_sha256": "f6da7417b639b6e0541782563a6477275b0ff78194f12a4ccf60c95982952cb2"
+  }
+}

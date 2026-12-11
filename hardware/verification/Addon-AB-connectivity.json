@@ -1,0 +1,174 @@
+{
+  "pcb": "Gateway_Addon_AB",
+  "schematic_parts": 228,
+  "pcb_footprints": 232,
+  "netlist_nets": 193,
+  "only_shared_net": "GND",
+  "bank_equivalence": {
+    "A": {
+      "original_nets_mapped_one_to_one": 97,
+      "schematic_pin_entries_checked": 388
+    },
+    "B": {
+      "original_nets_mapped_one_to_one": 97,
+      "schematic_pin_entries_checked": 388
+    }
+  },
+  "copper_layers": 4,
+  "track_segments": 3271,
+  "vias": 472,
+  "L2_ground_polygons": [
+    1
+  ],
+  "copper_track_length_mm_by_layer": {
+    "F.Cu": 939.94,
+    "In1.Cu": 111.65,
+    "In2.Cu": 1467.19,
+    "B.Cu": 1329.38
+  },
+  "unconnected": 0,
+  "unconnected_by_net": {},
+  "other_drc_errors": 0,
+  "warnings": {},
+  "schematic_parity_items": 0,
+  "ft_and_external_port_copper_paths": {
+    "A_FT_RX": {
+      "pads": [
+        "U201.41",
+        "U204.6"
+      ],
+      "same_copper_component": true
+    },
+    "A_FT_TX_MCU": {
+      "pads": [
+        "U201.42",
+        "U210.2"
+      ],
+      "same_copper_component": true
+    },
+    "A_FT_TX_PHY": {
+      "pads": [
+        "U210.4",
+        "U203.2"
+      ],
+      "same_copper_component": true
+    },
+    "A_HS1_H": {
+      "pads": [
+        "J203.2",
+        "D201.1",
+        "U202.7"
+      ],
+      "same_copper_component": true
+    },
+    "A_HS1_L": {
+      "pads": [
+        "J203.3",
+        "D201.2",
+        "U202.6"
+      ],
+      "same_copper_component": true
+    },
+    "A_HS2_H": {
+      "pads": [
+        "J203.4",
+        "D202.1",
+        "U215.7"
+      ],
+      "same_copper_component": true
+    },
+    "A_HS2_L": {
+      "pads": [
+        "J203.5",
+        "D202.2",
+        "U215.6"
+      ],
+      "same_copper_component": true
+    },
+    "A_FT_H": {
+      "pads": [
+        "J203.6",
+        "D203.1",
+        "U203.11"
+      ],
+      "same_copper_component": true
+    },
+    "A_FT_L": {
+      "pads": [
+        "J203.7",
+        "D203.2",
+        "U203.12"
+      ],
+      "same_copper_component": true
+    },
+    "B_FT_RX": {
+      "pads": [
+        "U301.41",
+        "U304.6"
+      ],
+      "same_copper_component": true
+    },
+    "B_FT_TX_MCU": {
+      "pads": [
+        "U301.42",
+        "U310.2"
+      ],
+      "same_copper_component": true
+    },
+    "B_FT_TX_PHY": {
+      "pads": [
+        "U310.4",
+        "U303.2"
+      ],
+      "same_copper_component": true
+    },
+    "B_HS1_H": {
+      "pads": [
+        "J303.2",
+        "D301.1",
+        "U302.7"
+      ],
+      "same_copper_component": true
+    },
+    "B_HS1_L": {
+      "pads": [
+        "J303.3",
+        "D301.2",
+        "U302.6"
+      ],
+      "same_copper_component": true
+    },
+    "B_HS2_H": {
+      "pads": [
+        "J303.4",
+        "D302.1",
+        "U315.7"
+      ],
+      "same_copper_component": true
+    },
+    "B_HS2_L": {
+      "pads": [
+        "J303.5",
+        "D302.2",
+        "U315.6"
+      ],
+      "same_copper_component": true
+    },
+    "B_FT_H": {
+      "pads": [
+        "J303.6",
+        "D303.1",
+        "U303.11"
+      ],
+      "same_copper_component": true
+    },
+    "B_FT_L": {
+      "pads": [
+        "J303.7",
+        "D303.2",
+        "U303.12"
+      ],
+      "same_copper_component": true
+    }
+  }
+}

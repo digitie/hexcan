@@ -1,0 +1,7 @@
+(kicad_sch (version 20250114) (generator "eeschema") (generator_version "9.0")
+(uuid 4ad46281-2ae3-53b0-823e-8763048a9c60) (paper "A4")
+(title_block (title "HexCAN integrated A/B daughterboard") (company "HexCAN"))
+(lib_symbols)
+(sheet (at 70 65)(size 110 20)(stroke(width 0.254)(type default))(fill(color 230 239 248 1))(uuid 0baa7c6e-6a8e-56a5-863e-2c89c9093e0e)(property "Sheetname" "A" (at 70 64 0)(effects(font(size 1.5 1.5))(justify left bottom)))(property "Sheetfile" "A_Gateway_Addon.kicad_sch" (at 70 86 0)(effects(font(size 1.27 1.27))(justify left top)))(instances(project "Gateway_Addon_AB"(path "/4ad46281-2ae3-53b0-823e-8763048a9c60"(page "2")))))
+(sheet (at 70 110)(size 110 20)(stroke(width 0.254)(type default))(fill(color 230 239 248 1))(uuid 1808c317-b23b-5727-92a6-12dbb5db4ad7)(property "Sheetname" "B" (at 70 109 0)(effects(font(size 1.5 1.5))(justify left bottom)))(property "Sheetfile" "B_Gateway_Addon.kicad_sch" (at 70 131 0)(effects(font(size 1.27 1.27))(justify left top)))(instances(project "Gateway_Addon_AB"(path "/4ad46281-2ae3-53b0-823e-8763048a9c60"(page "9")))))
+(sheet_instances (path "/" (page "1"))) (embedded_fonts no))

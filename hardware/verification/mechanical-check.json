@@ -30,12 +30,6 @@
         "R_0402_1005Metric"
       ],
       [
-        "R206",
-        "R_0201_0603Metric",
-        "R136",
-        "R_1206_3216Metric"
-      ],
-      [
         "R231",
         "R_0402_1005Metric",
         "R138",
@@ -108,12 +102,6 @@
         "R_0402_1005Metric"
       ],
       [
-        "C234",
-        "C_0201_0603Metric",
-        "D113",
-        "D_SOD-323"
-      ],
-      [
         "R254",
         "R_0402_1005Metric",
         "R139",
@@ -140,26 +128,8 @@
       [
         "U214",
         "TI_BQA0014A",
-        "R130",
+        "R120",
         "R_0402_1005Metric"
-      ],
-      [
-        "U214",
-        "TI_BQA0014A",
-        "R101",
-        "R_0402_1005Metric"
-      ],
-      [
-        "C233",
-        "C_0201_0603Metric",
-        "D107",
-        "SOT-323_SC-70"
-      ],
-      [
-        "R214",
-        "R_0201_0603Metric",
-        "D113",
-        "D_SOD-323"
       ],
       [
         "U213",
@@ -221,8 +191,8 @@
     ],
     "service_radius_mm": 3.0,
     "minimum_outline_clearance_mm": {
-      "A": 7.29,
-      "B": 6.767
+      "A": 6.659,
+      "B": 6.55
     },
     "harness_nominal_clearance_mm": 0.375,
     "service_state": "Enclosure open, both Add-on PCBs installed"
@@ -296,62 +266,75 @@
   "Addon_outline": [
     [
       114.55,
-      84.75
+      82.75
     ],
     [
       64.35,
-      84.75
+      82.75
     ],
     [
       64.35,
-      103.75
+      105.75
     ],
     [
       114.55,
-      103.75
+      105.75
     ]
   ],
   "SlotA_outline": [
     [
       129.55,
-      84.5
+      82.5
     ],
     [
       79.35,
-      84.5
+      82.5
     ],
     [
       79.35,
-      103.5
+      105.5
     ],
     [
       129.55,
-      103.5
+      105.5
     ]
   ],
   "SlotB_outline": [
     [
       129.55,
-      57.0
+      55.0
     ],
     [
       79.35,
-      57.0
+      55.0
     ],
     [
       79.35,
-      76.0
+      78.0
     ],
     [
       129.55,
-      76.0
+      78.0
     ]
   ],
   "areas_mm2": {
     "Base": 4030.375,
-    "Addon": 953.8
+    "Addon": 1154.6
   },
-  "min_addon_gap_mm": 8.5,
+  "min_addon_gap_mm": 4.5,
+  "U214_R120_stack": {
+    "package_max_mm": {
+      "U214": 0.8,
+      "R120": 0.4
+    },
+    "allowance_per_part_mm": 0.05,
+    "nominal_board_gap_mm": 1.5,
+    "remaining_clearance_mm": 0.2,
+    "refs": {
+      "U214": "SN74HCS74BQAR",
+      "R120": "RC0402FR-0747KL"
+    }
+  },
   "model": {
     "body_length": 77.0,
     "panel_thickness": 1.5,
@@ -423,7 +406,490 @@
       "CAN B plug envelope/front panel": 0.0,
       "CAN B plug envelope/rear panel": 0.0,
       "SW101 service path/SlotA": 0.0,
-      "SW101 service path/SlotB": 0.0
+      "SW101 service path/SlotB": 0.0,
+      "Slot A U214/Base R120": 0.0,
+      "Slot A U214/Base PCB": 0.0,
+      "Base R120/Slot A PCB": 0.0,
+      "Slot B U214/Base R120": 0.0,
+      "Slot B U214/Base PCB": 0.0,
+      "Base R120/Slot B PCB": 0.0,
+      "Base R120/case extrusion": 0.0,
+      "Base R120/front panel": 0.0,
+      "Base R120/rear panel": 0.0,
+      "Slot A U214/case extrusion": 0.0,
+      "Slot A U214/front panel": 0.0,
+      "Slot A U214/rear panel": 0.0,
+      "Slot B U214/case extrusion": 0.0,
+      "Slot B U214/front panel": 0.0,
+      "Slot B U214/rear panel": 0.0
+    }
+  },
+  "routing_component_clearances": {
+    "method": "Axis-aligned KiCad STEP package envelopes with 0.05 mm allowance on each exposed face, compared against the nominal RT-6080 case, panels, connectors, spacers and opposing Base PCB for both slots. Physical tolerances and fit have not been measured.",
+    "components": {
+      "Base C143": {
+        "model": "Capacitor_SMD.3dshapes/C_1210_3225Metric.step",
+        "component_height_mm": 2.5,
+        "envelope_with_allowance_mm": [
+          2.6,
+          3.3,
+          2.55
+        ],
+        "intersection_mm3": {
+          "case extrusion": 0.0,
+          "front panel": 0.0,
+          "rear panel": 0.0,
+          "Front J106": 0.0,
+          "Back J203 A": 0.0,
+          "Back J203 B": 0.0,
+          "Insulated spacer A1": 0.0,
+          "Insulated spacer A2": 0.0,
+          "Insulated spacer B1": 0.0,
+          "Insulated spacer B2": 0.0
+        }
+      },
+      "Base C109": {
+        "model": "Capacitor_SMD.3dshapes/C_1210_3225Metric.step",
+        "component_height_mm": 2.5,
+        "envelope_with_allowance_mm": [
+          2.6,
+          3.3,
+          2.55
+        ],
+        "intersection_mm3": {
+          "case extrusion": 0.0,
+          "front panel": 0.0,
+          "rear panel": 0.0,
+          "Front J106": 0.0,
+          "Back J203 A": 0.0,
+          "Back J203 B": 0.0,
+          "Insulated spacer A1": 0.0,
+          "Insulated spacer A2": 0.0,
+          "Insulated spacer B1": 0.0,
+          "Insulated spacer B2": 0.0
+        }
+      },
+      "A C204": {
+        "model": "Capacitor_SMD.3dshapes/C_0201_0603Metric.step",
+        "component_height_mm": 0.3,
+        "envelope_with_allowance_mm": [
+          0.4,
+          0.7,
+          0.35
+        ],
+        "intersection_mm3": {
+          "case extrusion": 0.0,
+          "front panel": 0.0,
+          "rear panel": 0.0,
+          "Front J106": 0.0,
+          "Back J203 A": 0.0,
+          "Back J203 B": 0.0,
+          "Insulated spacer A1": 0.0,
+          "Insulated spacer A2": 0.0,
+          "Insulated spacer B1": 0.0,
+          "Insulated spacer B2": 0.0,
+          "Base PCB": 0.0
+        }
+      },
+      "B C204": {
+        "model": "Capacitor_SMD.3dshapes/C_0201_0603Metric.step",
+        "component_height_mm": 0.3,
+        "envelope_with_allowance_mm": [
+          0.4,
+          0.7,
+          0.35
+        ],
+        "intersection_mm3": {
+          "case extrusion": 0.0,
+          "front panel": 0.0,
+          "rear panel": 0.0,
+          "Front J106": 0.0,
+          "Back J203 A": 0.0,
+          "Back J203 B": 0.0,
+          "Insulated spacer A1": 0.0,
+          "Insulated spacer A2": 0.0,
+          "Insulated spacer B1": 0.0,
+          "Insulated spacer B2": 0.0,
+          "Base PCB": 0.0
+        }
+      },
+      "A R221": {
+        "model": "Resistor_SMD.3dshapes/R_0201_0603Metric.step",
+        "component_height_mm": 0.23,
+        "envelope_with_allowance_mm": [
+          0.7,
+          0.4,
+          0.28
+        ],
+        "intersection_mm3": {
+          "case extrusion": 0.0,
+          "front panel": 0.0,
+          "rear panel": 0.0,
+          "Front J106": 0.0,
+          "Back J203 A": 0.0,
+          "Back J203 B": 0.0,
+          "Insulated spacer A1": 0.0,
+          "Insulated spacer A2": 0.0,
+          "Insulated spacer B1": 0.0,
+          "Insulated spacer B2": 0.0,
+          "Base PCB": 0.0
+        }
+      },
+      "B R221": {
+        "model": "Resistor_SMD.3dshapes/R_0201_0603Metric.step",
+        "component_height_mm": 0.23,
+        "envelope_with_allowance_mm": [
+          0.7,
+          0.4,
+          0.28
+        ],
+        "intersection_mm3": {
+          "case extrusion": 0.0,
+          "front panel": 0.0,
+          "rear panel": 0.0,
+          "Front J106": 0.0,
+          "Back J203 A": 0.0,
+          "Back J203 B": 0.0,
+          "Insulated spacer A1": 0.0,
+          "Insulated spacer A2": 0.0,
+          "Insulated spacer B1": 0.0,
+          "Insulated spacer B2": 0.0,
+          "Base PCB": 0.0
+        }
+      },
+      "A R203": {
+        "model": "Resistor_SMD.3dshapes/R_0201_0603Metric.step",
+        "component_height_mm": 0.23,
+        "envelope_with_allowance_mm": [
+          0.7,
+          0.4,
+          0.28
+        ],
+        "intersection_mm3": {
+          "case extrusion": 0.0,
+          "front panel": 0.0,
+          "rear panel": 0.0,
+          "Front J106": 0.0,
+          "Back J203 A": 0.0,
+          "Back J203 B": 0.0,
+          "Insulated spacer A1": 0.0,
+          "Insulated spacer A2": 0.0,
+          "Insulated spacer B1": 0.0,
+          "Insulated spacer B2": 0.0,
+          "Base PCB": 0.0
+        }
+      },
+      "B R203": {
+        "model": "Resistor_SMD.3dshapes/R_0201_0603Metric.step",
+        "component_height_mm": 0.23,
+        "envelope_with_allowance_mm": [
+          0.7,
+          0.4,
+          0.28
+        ],
+        "intersection_mm3": {
+          "case extrusion": 0.0,
+          "front panel": 0.0,
+          "rear panel": 0.0,
+          "Front J106": 0.0,
+          "Back J203 A": 0.0,
+          "Back J203 B": 0.0,
+          "Insulated spacer A1": 0.0,
+          "Insulated spacer A2": 0.0,
+          "Insulated spacer B1": 0.0,
+          "Insulated spacer B2": 0.0,
+          "Base PCB": 0.0
+        }
+      },
+      "A C205": {
+        "model": "Capacitor_SMD.3dshapes/C_0402_1005Metric.step",
+        "component_height_mm": 0.5,
+        "envelope_with_allowance_mm": [
+          1.1,
+          0.6,
+          0.55
+        ],
+        "intersection_mm3": {
+          "case extrusion": 0.0,
+          "front panel": 0.0,
+          "rear panel": 0.0,
+          "Front J106": 0.0,
+          "Back J203 A": 0.0,
+          "Back J203 B": 0.0,
+          "Insulated spacer A1": 0.0,
+          "Insulated spacer A2": 0.0,
+          "Insulated spacer B1": 0.0,
+          "Insulated spacer B2": 0.0,
+          "Base PCB": 0.0
+        }
+      },
+      "B C205": {
+        "model": "Capacitor_SMD.3dshapes/C_0402_1005Metric.step",
+        "component_height_mm": 0.5,
+        "envelope_with_allowance_mm": [
+          1.1,
+          0.6,
+          0.55
+        ],
+        "intersection_mm3": {
+          "case extrusion": 0.0,
+          "front panel": 0.0,
+          "rear panel": 0.0,
+          "Front J106": 0.0,
+          "Back J203 A": 0.0,
+          "Back J203 B": 0.0,
+          "Insulated spacer A1": 0.0,
+          "Insulated spacer A2": 0.0,
+          "Insulated spacer B1": 0.0,
+          "Insulated spacer B2": 0.0,
+          "Base PCB": 0.0
+        }
+      },
+      "A C234": {
+        "model": "Capacitor_SMD.3dshapes/C_0201_0603Metric.step",
+        "component_height_mm": 0.3,
+        "envelope_with_allowance_mm": [
+          0.7,
+          0.4,
+          0.35
+        ],
+        "intersection_mm3": {
+          "case extrusion": 0.0,
+          "front panel": 0.0,
+          "rear panel": 0.0,
+          "Front J106": 0.0,
+          "Back J203 A": 0.0,
+          "Back J203 B": 0.0,
+          "Insulated spacer A1": 0.0,
+          "Insulated spacer A2": 0.0,
+          "Insulated spacer B1": 0.0,
+          "Insulated spacer B2": 0.0,
+          "Base PCB": 0.0
+        }
+      },
+      "B C234": {
+        "model": "Capacitor_SMD.3dshapes/C_0201_0603Metric.step",
+        "component_height_mm": 0.3,
+        "envelope_with_allowance_mm": [
+          0.7,
+          0.4,
+          0.35
+        ],
+        "intersection_mm3": {
+          "case extrusion": 0.0,
+          "front panel": 0.0,
+          "rear panel": 0.0,
+          "Front J106": 0.0,
+          "Back J203 A": 0.0,
+          "Back J203 B": 0.0,
+          "Insulated spacer A1": 0.0,
+          "Insulated spacer A2": 0.0,
+          "Insulated spacer B1": 0.0,
+          "Insulated spacer B2": 0.0,
+          "Base PCB": 0.0
+        }
+      },
+      "Base C113": {
+        "model": "Capacitor_SMD.3dshapes/C_0402_1005Metric.step",
+        "component_height_mm": 0.5,
+        "envelope_with_allowance_mm": [
+          0.6,
+          1.1,
+          0.55
+        ],
+        "intersection_mm3": {
+          "case extrusion": 0.0,
+          "front panel": 0.0,
+          "rear panel": 0.0,
+          "Front J106": 0.0,
+          "Back J203 A": 0.0,
+          "Back J203 B": 0.0,
+          "Insulated spacer A1": 0.0,
+          "Insulated spacer A2": 0.0,
+          "Insulated spacer B1": 0.0,
+          "Insulated spacer B2": 0.0,
+          "SlotA": 0.0,
+          "SlotB": 0.0
+        }
+      },
+      "A R206": {
+        "model": "Resistor_SMD.3dshapes/R_0201_0603Metric.step",
+        "component_height_mm": 0.23,
+        "envelope_with_allowance_mm": [
+          0.7,
+          0.4,
+          0.28
+        ],
+        "intersection_mm3": {
+          "case extrusion": 0.0,
+          "front panel": 0.0,
+          "rear panel": 0.0,
+          "Front J106": 0.0,
+          "Back J203 A": 0.0,
+          "Back J203 B": 0.0,
+          "Insulated spacer A1": 0.0,
+          "Insulated spacer A2": 0.0,
+          "Insulated spacer B1": 0.0,
+          "Insulated spacer B2": 0.0,
+          "Base PCB": 0.0
+        }
+      },
+      "B R206": {
+        "model": "Resistor_SMD.3dshapes/R_0201_0603Metric.step",
+        "component_height_mm": 0.23,
+        "envelope_with_allowance_mm": [
+          0.7,
+          0.4,
+          0.28
+        ],
+        "intersection_mm3": {
+          "case extrusion": 0.0,
+          "front panel": 0.0,
+          "rear panel": 0.0,
+          "Front J106": 0.0,
+          "Back J203 A": 0.0,
+          "Back J203 B": 0.0,
+          "Insulated spacer A1": 0.0,
+          "Insulated spacer A2": 0.0,
+          "Insulated spacer B1": 0.0,
+          "Insulated spacer B2": 0.0,
+          "Base PCB": 0.0
+        }
+      },
+      "A C226": {
+        "model": "Capacitor_SMD.3dshapes/C_0201_0603Metric.step",
+        "component_height_mm": 0.3,
+        "envelope_with_allowance_mm": [
+          0.7,
+          0.4,
+          0.35
+        ],
+        "intersection_mm3": {
+          "case extrusion": 0.0,
+          "front panel": 0.0,
+          "rear panel": 0.0,
+          "Front J106": 0.0,
+          "Back J203 A": 0.0,
+          "Back J203 B": 0.0,
+          "Insulated spacer A1": 0.0,
+          "Insulated spacer A2": 0.0,
+          "Insulated spacer B1": 0.0,
+          "Insulated spacer B2": 0.0,
+          "Base PCB": 0.0
+        }
+      },
+      "B C226": {
+        "model": "Capacitor_SMD.3dshapes/C_0201_0603Metric.step",
+        "component_height_mm": 0.3,
+        "envelope_with_allowance_mm": [
+          0.7,
+          0.4,
+          0.35
+        ],
+        "intersection_mm3": {
+          "case extrusion": 0.0,
+          "front panel": 0.0,
+          "rear panel": 0.0,
+          "Front J106": 0.0,
+          "Back J203 A": 0.0,
+          "Back J203 B": 0.0,
+          "Insulated spacer A1": 0.0,
+          "Insulated spacer A2": 0.0,
+          "Insulated spacer B1": 0.0,
+          "Insulated spacer B2": 0.0,
+          "Base PCB": 0.0
+        }
+      },
+      "Base R146": {
+        "model": "Resistor_SMD.3dshapes/R_0402_1005Metric.step",
+        "component_height_mm": 0.35,
+        "envelope_with_allowance_mm": [
+          0.6,
+          1.1,
+          0.4
+        ],
+        "intersection_mm3": {
+          "case extrusion": 0.0,
+          "front panel": 0.0,
+          "rear panel": 0.0,
+          "Front J106": 0.0,
+          "Back J203 A": 0.0,
+          "Back J203 B": 0.0,
+          "Insulated spacer A1": 0.0,
+          "Insulated spacer A2": 0.0,
+          "Insulated spacer B1": 0.0,
+          "Insulated spacer B2": 0.0,
+          "SlotA": 0.0,
+          "SlotB": 0.0
+        }
+      },
+      "Base C107": {
+        "model": "Capacitor_SMD.3dshapes/C_0402_1005Metric.step",
+        "component_height_mm": 0.5,
+        "envelope_with_allowance_mm": [
+          1.1,
+          0.6,
+          0.55
+        ],
+        "intersection_mm3": {
+          "case extrusion": 0.0,
+          "front panel": 0.0,
+          "rear panel": 0.0,
+          "Front J106": 0.0,
+          "Back J203 A": 0.0,
+          "Back J203 B": 0.0,
+          "Insulated spacer A1": 0.0,
+          "Insulated spacer A2": 0.0,
+          "Insulated spacer B1": 0.0,
+          "Insulated spacer B2": 0.0,
+          "SlotA": 0.0,
+          "SlotB": 0.0
+        }
+      },
+      "A R229": {
+        "model": "Resistor_SMD.3dshapes/R_0402_1005Metric.step",
+        "component_height_mm": 0.35,
+        "envelope_with_allowance_mm": [
+          1.1,
+          0.6,
+          0.4
+        ],
+        "intersection_mm3": {
+          "case extrusion": 0.0,
+          "front panel": 0.0,
+          "rear panel": 0.0,
+          "Front J106": 0.0,
+          "Back J203 A": 0.0,
+          "Back J203 B": 0.0,
+          "Insulated spacer A1": 0.0,
+          "Insulated spacer A2": 0.0,
+          "Insulated spacer B1": 0.0,
+          "Insulated spacer B2": 0.0,
+          "Base PCB": 0.0
+        }
+      },
+      "B R229": {
+        "model": "Resistor_SMD.3dshapes/R_0402_1005Metric.step",
+        "component_height_mm": 0.35,
+        "envelope_with_allowance_mm": [
+          1.1,
+          0.6,
+          0.4
+        ],
+        "intersection_mm3": {
+          "case extrusion": 0.0,
+          "front panel": 0.0,
+          "rear panel": 0.0,
+          "Front J106": 0.0,
+          "Back J203 A": 0.0,
+          "Back J203 B": 0.0,
+          "Insulated spacer A1": 0.0,
+          "Insulated spacer A2": 0.0,
+          "Insulated spacer B1": 0.0,
+          "Insulated spacer B2": 0.0,
+          "Base PCB": 0.0
+        }
+      }
     }
   }
 }

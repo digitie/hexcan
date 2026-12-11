@@ -1,8 +1,8 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <export version="E">
   <design>
-    <source>hardware/Gateway_Addon/Gateway_Addon.kicad_sch</source>
-    <date>2026-11-29T12:42:09</date>
+    <source>F:\dev\hexcan\hardware\Gateway_Addon\Gateway_Addon.kicad_sch</source>
+    <date>2026-12-11T18:37:35</date>
     <tool>Eeschema 10.0.6</tool>
     <sheet number="1" name="/" tstamps="/">
       <title_block>
@@ -58,9 +58,9 @@
         <comment number="9" value=""/>
       </title_block>
     </sheet>
-    <sheet number="4" name="/Add-on / external CAN and legacy selection/" tstamps="/9b449550-256b-5960-b534-0cfe727ab9de/">
+    <sheet number="4" name="/Add-on / external CAN/" tstamps="/9b449550-256b-5960-b534-0cfe727ab9de/">
       <title_block>
-        <title>Add-on / external CAN and legacy selection</title>
+        <title>Add-on / external CAN</title>
         <company>CAN / ESP-NOW Gateway</company>
         <rev>Z</rev>
         <date>2026-11-26</date>
@@ -134,10 +134,10 @@
   <components>
     <comp ref="C201">
       <value>100n</value>
-      <footprint>Capacitor_SMD:C_0201_0603Metric</footprint>
+      <footprint>HexCAN_KiCad9:C_0201_0603Metric</footprint>
       <fields>
         <field name="LCSC">C7393837</field>
-        <field name="Footprint">Capacitor_SMD:C_0201_0603Metric</field>
+        <field name="Footprint">HexCAN_KiCad9:C_0201_0603Metric</field>
         <field name="Datasheet"/>
         <field name="Description"/>
       </fields>
@@ -160,10 +160,10 @@
     </comp>
     <comp ref="C202">
       <value>12p / C0G</value>
-      <footprint>Capacitor_SMD:C_0201_0603Metric</footprint>
+      <footprint>HexCAN_KiCad9:C_0201_0603Metric</footprint>
       <fields>
         <field name="LCSC">C277478</field>
-        <field name="Footprint">Capacitor_SMD:C_0201_0603Metric</field>
+        <field name="Footprint">HexCAN_KiCad9:C_0201_0603Metric</field>
         <field name="Datasheet"/>
         <field name="Description"/>
       </fields>
@@ -186,10 +186,10 @@
     </comp>
     <comp ref="C203">
       <value>12p / C0G</value>
-      <footprint>Capacitor_SMD:C_0201_0603Metric</footprint>
+      <footprint>HexCAN_KiCad9:C_0201_0603Metric</footprint>
       <fields>
         <field name="LCSC">C277478</field>
-        <field name="Footprint">Capacitor_SMD:C_0201_0603Metric</field>
+        <field name="Footprint">HexCAN_KiCad9:C_0201_0603Metric</field>
         <field name="Datasheet"/>
         <field name="Description"/>
       </fields>
@@ -212,10 +212,10 @@
     </comp>
     <comp ref="C204">
       <value>100n</value>
-      <footprint>Capacitor_SMD:C_0201_0603Metric</footprint>
+      <footprint>HexCAN_KiCad9:C_0201_0603Metric</footprint>
       <fields>
         <field name="LCSC">C7393837</field>
-        <field name="Footprint">Capacitor_SMD:C_0201_0603Metric</field>
+        <field name="Footprint">HexCAN_KiCad9:C_0201_0603Metric</field>
         <field name="Datasheet"/>
         <field name="Description"/>
       </fields>
@@ -238,10 +238,10 @@
     </comp>
     <comp ref="C205">
       <value>1u</value>
-      <footprint>Capacitor_SMD:C_0402_1005Metric</footprint>
+      <footprint>HexCAN_KiCad9:C_0402_1005Metric</footprint>
       <fields>
         <field name="LCSC">C47325373</field>
-        <field name="Footprint">Capacitor_SMD:C_0402_1005Metric</field>
+        <field name="Footprint">HexCAN_KiCad9:C_0402_1005Metric</field>
         <field name="Datasheet"/>
         <field name="Description"/>
       </fields>
@@ -264,10 +264,10 @@
     </comp>
     <comp ref="C206">
       <value>100n</value>
-      <footprint>Capacitor_SMD:C_0201_0603Metric</footprint>
+      <footprint>HexCAN_KiCad9:C_0201_0603Metric</footprint>
       <fields>
         <field name="LCSC">C7393837</field>
-        <field name="Footprint">Capacitor_SMD:C_0201_0603Metric</field>
+        <field name="Footprint">HexCAN_KiCad9:C_0201_0603Metric</field>
         <field name="Datasheet"/>
         <field name="Description"/>
       </fields>
@@ -290,10 +290,10 @@
     </comp>
     <comp ref="C207">
       <value>100n</value>
-      <footprint>Capacitor_SMD:C_0201_0603Metric</footprint>
+      <footprint>HexCAN_KiCad9:C_0201_0603Metric</footprint>
       <fields>
         <field name="LCSC">C7393837</field>
-        <field name="Footprint">Capacitor_SMD:C_0201_0603Metric</field>
+        <field name="Footprint">HexCAN_KiCad9:C_0201_0603Metric</field>
         <field name="Datasheet"/>
         <field name="Description"/>
       </fields>
@@ -316,10 +316,10 @@
     </comp>
     <comp ref="C208">
       <value>100n</value>
-      <footprint>Capacitor_SMD:C_0201_0603Metric</footprint>
+      <footprint>HexCAN_KiCad9:C_0201_0603Metric</footprint>
       <fields>
         <field name="LCSC">C7393837</field>
-        <field name="Footprint">Capacitor_SMD:C_0201_0603Metric</field>
+        <field name="Footprint">HexCAN_KiCad9:C_0201_0603Metric</field>
         <field name="Datasheet"/>
         <field name="Description"/>
       </fields>
@@ -342,10 +342,10 @@
     </comp>
     <comp ref="C209">
       <value>4.7u / 16V X7R</value>
-      <footprint>Capacitor_SMD:C_0603_1608Metric</footprint>
+      <footprint>HexCAN_KiCad9:C_0603_1608Metric</footprint>
       <fields>
         <field name="LCSC">C389010</field>
-        <field name="Footprint">Capacitor_SMD:C_0603_1608Metric</field>
+        <field name="Footprint">HexCAN_KiCad9:C_0603_1608Metric</field>
         <field name="Datasheet"/>
         <field name="Description"/>
       </fields>
@@ -368,10 +368,10 @@
     </comp>
     <comp ref="C210">
       <value>4.7u / 16V X7R</value>
-      <footprint>Capacitor_SMD:C_0603_1608Metric</footprint>
+      <footprint>HexCAN_KiCad9:C_0603_1608Metric</footprint>
       <fields>
         <field name="LCSC">C389010</field>
-        <field name="Footprint">Capacitor_SMD:C_0603_1608Metric</field>
+        <field name="Footprint">HexCAN_KiCad9:C_0603_1608Metric</field>
         <field name="Datasheet"/>
         <field name="Description"/>
       </fields>
@@ -394,10 +394,10 @@
     </comp>
     <comp ref="C234">
       <value>10pF C0G</value>
-      <footprint>Capacitor_SMD:C_0201_0603Metric</footprint>
+      <footprint>HexCAN_KiCad9:C_0201_0603Metric</footprint>
       <fields>
         <field name="LCSC">C85870</field>
-        <field name="Footprint">Capacitor_SMD:C_0201_0603Metric</field>
+        <field name="Footprint">HexCAN_KiCad9:C_0201_0603Metric</field>
         <field name="Datasheet"/>
         <field name="Description"/>
       </fields>
@@ -420,10 +420,10 @@
     </comp>
     <comp ref="C235">
       <value>10pF C0G</value>
-      <footprint>Capacitor_SMD:C_0201_0603Metric</footprint>
+      <footprint>HexCAN_KiCad9:C_0201_0603Metric</footprint>
       <fields>
         <field name="LCSC">C85870</field>
-        <field name="Footprint">Capacitor_SMD:C_0201_0603Metric</field>
+        <field name="Footprint">HexCAN_KiCad9:C_0201_0603Metric</field>
         <field name="Datasheet"/>
         <field name="Description"/>
       </fields>
@@ -489,28 +489,35 @@
       </units>
     </comp>
     <comp ref="J202">
-      <value>STM32 SWD / BOOT0 pads</value>
-      <footprint>Gateway:Service_1x06_P1.27</footprint>
+      <value>STM32 SWD / BOOT0 header</value>
+      <footprint>Gateway:LXWCONN_254PZ-2x3P-SMT-H2.5-PA6.0</footprint>
+      <datasheet>https://datasheet.lcsc.com/datasheet/pdf/4e2e4f290397f3a6d399c6d5ab4ff42c.pdf</datasheet>
       <fields>
-        <field name="Footprint">Gateway:Service_1x06_P1.27</field>
-        <field name="Datasheet"/>
+        <field name="MPN">254PZ-2x3P-SMT-H2.5-PA6.0</field>
+        <field name="Manufacturer">LXWCONN</field>
+        <field name="LCSC">C54930135</field>
+        <field name="Footprint">Gateway:LXWCONN_254PZ-2x3P-SMT-H2.5-PA6.0</field>
+        <field name="Datasheet">https://datasheet.lcsc.com/datasheet/pdf/4e2e4f290397f3a6d399c6d5ab4ff42c.pdf</field>
         <field name="Description"/>
       </fields>
-      <libsource lib="Connector_Generic" part="Conn_01x06" description="Generic connector, single row, 01x06, script generated (kicad-library-utils/schlib/autogen/connector/)"/>
+      <libsource lib="Connector_Generic" part="Conn_02x03_Odd_Even" description="Generic connector, double row, 02x03, odd/even pin numbering scheme (row 1 odd numbers, row 2 even numbers), script generated (kicad-library-utils/schlib/autogen/connector/)"/>
+      <property name="MPN" value="254PZ-2x3P-SMT-H2.5-PA6.0"/>
+      <property name="Manufacturer" value="LXWCONN"/>
+      <property name="LCSC" value="C54930135"/>
       <property name="Sheetname" value="Gateway_Addon"/>
       <property name="Sheetfile" value="Gateway_Addon.kicad_sch"/>
       <property name="ki_keywords" value="connector"/>
-      <property name="ki_fp_filters" value="Connector*:*_1x??_*"/>
+      <property name="ki_fp_filters" value="Connector*:*_2x??_*"/>
       <sheetpath names="/" tstamps="/"/>
       <tstamps>1d6a6325-6b20-5a79-a838-28ea13c0630f</tstamps>
       <units>
         <unit name="A">
           <pins>
             <pin num="1"/>
-            <pin num="2"/>
             <pin num="3"/>
-            <pin num="4"/>
             <pin num="5"/>
+            <pin num="2"/>
+            <pin num="4"/>
             <pin num="6"/>
           </pins>
         </unit>
@@ -518,10 +525,10 @@
     </comp>
     <comp ref="R201">
       <value>10k</value>
-      <footprint>Resistor_SMD:R_0201_0603Metric</footprint>
+      <footprint>HexCAN_KiCad9:R_0201_0603Metric</footprint>
       <fields>
         <field name="LCSC">C143978</field>
-        <field name="Footprint">Resistor_SMD:R_0201_0603Metric</field>
+        <field name="Footprint">HexCAN_KiCad9:R_0201_0603Metric</field>
         <field name="Datasheet"/>
         <field name="Description"/>
       </fields>
@@ -544,10 +551,10 @@
     </comp>
     <comp ref="R202">
       <value>47k</value>
-      <footprint>Resistor_SMD:R_0201_0603Metric</footprint>
+      <footprint>HexCAN_KiCad9:R_0201_0603Metric</footprint>
       <fields>
         <field name="LCSC">C138139</field>
-        <field name="Footprint">Resistor_SMD:R_0201_0603Metric</field>
+        <field name="Footprint">HexCAN_KiCad9:R_0201_0603Metric</field>
         <field name="Datasheet"/>
         <field name="Description"/>
       </fields>
@@ -570,10 +577,10 @@
     </comp>
     <comp ref="R203">
       <value>0R</value>
-      <footprint>Resistor_SMD:R_0201_0603Metric</footprint>
+      <footprint>HexCAN_KiCad9:R_0201_0603Metric</footprint>
       <fields>
         <field name="LCSC">C106228</field>
-        <field name="Footprint">Resistor_SMD:R_0201_0603Metric</field>
+        <field name="Footprint">HexCAN_KiCad9:R_0201_0603Metric</field>
         <field name="Datasheet"/>
         <field name="Description"/>
       </fields>
@@ -596,11 +603,11 @@
     </comp>
     <comp ref="R225">
       <value>10k</value>
-      <footprint>Resistor_SMD:R_0201_0603Metric</footprint>
+      <footprint>HexCAN_KiCad9:R_0201_0603Metric</footprint>
       <fields>
         <field name="Assembly">Both slots / fit</field>
         <field name="LCSC">C143978</field>
-        <field name="Footprint">Resistor_SMD:R_0201_0603Metric</field>
+        <field name="Footprint">HexCAN_KiCad9:R_0201_0603Metric</field>
         <field name="Datasheet"/>
         <field name="Description"/>
       </fields>
@@ -624,11 +631,11 @@
     </comp>
     <comp ref="R226">
       <value>10k</value>
-      <footprint>Resistor_SMD:R_0201_0603Metric</footprint>
+      <footprint>HexCAN_KiCad9:R_0201_0603Metric</footprint>
       <fields>
         <field name="Assembly">Both slots / fit</field>
         <field name="LCSC">C143978</field>
-        <field name="Footprint">Resistor_SMD:R_0201_0603Metric</field>
+        <field name="Footprint">HexCAN_KiCad9:R_0201_0603Metric</field>
         <field name="Datasheet"/>
         <field name="Description"/>
       </fields>
@@ -652,21 +659,47 @@
     </comp>
     <comp ref="R253">
       <value>330R</value>
-      <footprint>Resistor_SMD:R_0201_0603Metric</footprint>
+      <footprint>HexCAN_KiCad9:R_0201_0603Metric</footprint>
       <fields>
-        <field name="LCSC">C142017</field>
-        <field name="Footprint">Resistor_SMD:R_0201_0603Metric</field>
+        <field name="LCSC">C274872</field>
+        <field name="Footprint">HexCAN_KiCad9:R_0201_0603Metric</field>
         <field name="Datasheet"/>
         <field name="Description"/>
       </fields>
       <libsource lib="Device" part="R" description="Resistor"/>
-      <property name="LCSC" value="C142017"/>
+      <property name="LCSC" value="C274872"/>
       <property name="Sheetname" value="Gateway_Addon"/>
       <property name="Sheetfile" value="Gateway_Addon.kicad_sch"/>
       <property name="ki_keywords" value="R res resistor"/>
       <property name="ki_fp_filters" value="R_*"/>
       <sheetpath names="/" tstamps="/"/>
       <tstamps>903812c2-5c98-5216-8639-88e5d0cac8c7</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="R256">
+      <value>10k</value>
+      <footprint>HexCAN_KiCad9:R_0201_0603Metric</footprint>
+      <fields>
+        <field name="LCSC">C143978</field>
+        <field name="Footprint">HexCAN_KiCad9:R_0201_0603Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Device" part="R" description="Resistor"/>
+      <property name="LCSC" value="C143978"/>
+      <property name="Sheetname" value="Gateway_Addon"/>
+      <property name="Sheetfile" value="Gateway_Addon.kicad_sch"/>
+      <property name="ki_keywords" value="R res resistor"/>
+      <property name="ki_fp_filters" value="R_*"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>ee3a7f21-1737-5f82-b3af-83a6301e9b8d</tstamps>
       <units>
         <unit name="A">
           <pins>
@@ -704,13 +737,59 @@
         </unit>
       </units>
     </comp>
+    <comp ref="TP202">
+      <value>BOOT_UART3_TX</value>
+      <footprint>TestPoint:TestPoint_Pad_D1.0mm</footprint>
+      <fields>
+        <field name="Footprint">TestPoint:TestPoint_Pad_D1.0mm</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Connector" part="TestPoint" description="test point"/>
+      <property name="Sheetname" value="Gateway_Addon"/>
+      <property name="Sheetfile" value="Gateway_Addon.kicad_sch"/>
+      <property name="ki_keywords" value="test point tp"/>
+      <property name="ki_fp_filters" value="Pin* Test*"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>53903dfa-90c7-5f2d-a225-24773770eb96</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="TP203">
+      <value>BOOT_UART3_RX</value>
+      <footprint>TestPoint:TestPoint_Pad_D1.0mm</footprint>
+      <fields>
+        <field name="Footprint">TestPoint:TestPoint_Pad_D1.0mm</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Connector" part="TestPoint" description="test point"/>
+      <property name="Sheetname" value="Gateway_Addon"/>
+      <property name="Sheetfile" value="Gateway_Addon.kicad_sch"/>
+      <property name="ki_keywords" value="test point tp"/>
+      <property name="ki_fp_filters" value="Pin* Test*"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>7055efc3-b886-59f4-85bf-43d577069c99</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
     <comp ref="U201">
       <value>STM32G473CEU6</value>
-      <footprint>Package_DFN_QFN:QFN-48-1EP_7x7mm_P0.5mm_EP5.6x5.6mm</footprint>
+      <footprint>HexCAN_KiCad9:QFN-48-1EP_7x7mm_P0.5mm_EP5.6x5.6mm</footprint>
       <datasheet>https://www.st.com/resource/en/datasheet/stm32g473cb.pdf</datasheet>
       <fields>
         <field name="LCSC">C1342773</field>
-        <field name="Footprint">Package_DFN_QFN:QFN-48-1EP_7x7mm_P0.5mm_EP5.6x5.6mm</field>
+        <field name="Footprint">HexCAN_KiCad9:QFN-48-1EP_7x7mm_P0.5mm_EP5.6x5.6mm</field>
         <field name="Datasheet">https://www.st.com/resource/en/datasheet/stm32g473cb.pdf</field>
         <field name="Description"/>
       </fields>
@@ -835,17 +914,17 @@
     </comp>
     <comp ref="C211">
       <value>100n X7R</value>
-      <footprint>Capacitor_SMD:C_0201_0603Metric</footprint>
+      <footprint>HexCAN_KiCad9:C_0201_0603Metric</footprint>
       <fields>
         <field name="Assembly">Both slots / fit</field>
-        <field name="LCSC">C161494</field>
-        <field name="Footprint">Capacitor_SMD:C_0201_0603Metric</field>
+        <field name="LCSC">C7393837</field>
+        <field name="Footprint">HexCAN_KiCad9:C_0201_0603Metric</field>
         <field name="Datasheet"/>
         <field name="Description"/>
       </fields>
       <libsource lib="Device" part="C" description="Unpolarized capacitor"/>
       <property name="Assembly" value="Both slots / fit"/>
-      <property name="LCSC" value="C161494"/>
+      <property name="LCSC" value="C7393837"/>
       <property name="Sheetname" value="Add-on / dual HS and fault-tolerant PHY"/>
       <property name="Sheetfile" value="Addon_CAN.kicad_sch"/>
       <property name="ki_keywords" value="cap capacitor"/>
@@ -863,17 +942,17 @@
     </comp>
     <comp ref="C212">
       <value>100n X7R</value>
-      <footprint>Capacitor_SMD:C_0201_0603Metric</footprint>
+      <footprint>HexCAN_KiCad9:C_0201_0603Metric</footprint>
       <fields>
         <field name="Assembly">Both slots / fit</field>
-        <field name="LCSC">C161494</field>
-        <field name="Footprint">Capacitor_SMD:C_0201_0603Metric</field>
+        <field name="LCSC">C7393837</field>
+        <field name="Footprint">HexCAN_KiCad9:C_0201_0603Metric</field>
         <field name="Datasheet"/>
         <field name="Description"/>
       </fields>
       <libsource lib="Device" part="C" description="Unpolarized capacitor"/>
       <property name="Assembly" value="Both slots / fit"/>
-      <property name="LCSC" value="C161494"/>
+      <property name="LCSC" value="C7393837"/>
       <property name="Sheetname" value="Add-on / dual HS and fault-tolerant PHY"/>
       <property name="Sheetfile" value="Addon_CAN.kicad_sch"/>
       <property name="ki_keywords" value="cap capacitor"/>
@@ -891,11 +970,11 @@
     </comp>
     <comp ref="C214">
       <value>4.7n / 100V</value>
-      <footprint>Capacitor_SMD:C_0805_2012Metric</footprint>
+      <footprint>HexCAN_KiCad9:C_0805_2012Metric</footprint>
       <fields>
         <field name="Assembly">Both slots / fit</field>
         <field name="LCSC">C342588</field>
-        <field name="Footprint">Capacitor_SMD:C_0805_2012Metric</field>
+        <field name="Footprint">HexCAN_KiCad9:C_0805_2012Metric</field>
         <field name="Datasheet"/>
         <field name="Description"/>
       </fields>
@@ -919,11 +998,11 @@
     </comp>
     <comp ref="C215">
       <value>100n</value>
-      <footprint>Capacitor_SMD:C_0201_0603Metric</footprint>
+      <footprint>HexCAN_KiCad9:C_0201_0603Metric</footprint>
       <fields>
         <field name="Assembly">Both slots / fit</field>
         <field name="LCSC">C7393837</field>
-        <field name="Footprint">Capacitor_SMD:C_0201_0603Metric</field>
+        <field name="Footprint">HexCAN_KiCad9:C_0201_0603Metric</field>
         <field name="Datasheet"/>
         <field name="Description"/>
       </fields>
@@ -947,11 +1026,11 @@
     </comp>
     <comp ref="C216">
       <value>100n</value>
-      <footprint>Capacitor_SMD:C_0201_0603Metric</footprint>
+      <footprint>HexCAN_KiCad9:C_0201_0603Metric</footprint>
       <fields>
         <field name="Assembly">Both slots / fit</field>
         <field name="LCSC">C7393837</field>
-        <field name="Footprint">Capacitor_SMD:C_0201_0603Metric</field>
+        <field name="Footprint">HexCAN_KiCad9:C_0201_0603Metric</field>
         <field name="Datasheet"/>
         <field name="Description"/>
       </fields>
@@ -975,17 +1054,17 @@
     </comp>
     <comp ref="C232">
       <value>100n X7R</value>
-      <footprint>Capacitor_SMD:C_0201_0603Metric</footprint>
+      <footprint>HexCAN_KiCad9:C_0201_0603Metric</footprint>
       <fields>
         <field name="Assembly">Both slots / fit</field>
-        <field name="LCSC">C161494</field>
-        <field name="Footprint">Capacitor_SMD:C_0201_0603Metric</field>
+        <field name="LCSC">C7393837</field>
+        <field name="Footprint">HexCAN_KiCad9:C_0201_0603Metric</field>
         <field name="Datasheet"/>
         <field name="Description"/>
       </fields>
       <libsource lib="Device" part="C" description="Unpolarized capacitor"/>
       <property name="Assembly" value="Both slots / fit"/>
-      <property name="LCSC" value="C161494"/>
+      <property name="LCSC" value="C7393837"/>
       <property name="Sheetname" value="Add-on / dual HS and fault-tolerant PHY"/>
       <property name="Sheetfile" value="Addon_CAN.kicad_sch"/>
       <property name="ki_keywords" value="cap capacitor"/>
@@ -1003,17 +1082,17 @@
     </comp>
     <comp ref="C233">
       <value>100n X7R</value>
-      <footprint>Capacitor_SMD:C_0201_0603Metric</footprint>
+      <footprint>HexCAN_KiCad9:C_0201_0603Metric</footprint>
       <fields>
         <field name="Assembly">Both slots / fit</field>
-        <field name="LCSC">C161494</field>
-        <field name="Footprint">Capacitor_SMD:C_0201_0603Metric</field>
+        <field name="LCSC">C7393837</field>
+        <field name="Footprint">HexCAN_KiCad9:C_0201_0603Metric</field>
         <field name="Datasheet"/>
         <field name="Description"/>
       </fields>
       <libsource lib="Device" part="C" description="Unpolarized capacitor"/>
       <property name="Assembly" value="Both slots / fit"/>
-      <property name="LCSC" value="C161494"/>
+      <property name="LCSC" value="C7393837"/>
       <property name="Sheetname" value="Add-on / dual HS and fault-tolerant PHY"/>
       <property name="Sheetfile" value="Addon_CAN.kicad_sch"/>
       <property name="ki_keywords" value="cap capacitor"/>
@@ -1089,11 +1168,11 @@
     </comp>
     <comp ref="R204">
       <value>10k</value>
-      <footprint>Resistor_SMD:R_0201_0603Metric</footprint>
+      <footprint>HexCAN_KiCad9:R_0201_0603Metric</footprint>
       <fields>
         <field name="Assembly">Both slots / fit</field>
         <field name="LCSC">C143978</field>
-        <field name="Footprint">Resistor_SMD:R_0201_0603Metric</field>
+        <field name="Footprint">HexCAN_KiCad9:R_0201_0603Metric</field>
         <field name="Datasheet"/>
         <field name="Description"/>
       </fields>
@@ -1117,11 +1196,11 @@
     </comp>
     <comp ref="R205">
       <value>10k</value>
-      <footprint>Resistor_SMD:R_0201_0603Metric</footprint>
+      <footprint>HexCAN_KiCad9:R_0201_0603Metric</footprint>
       <fields>
         <field name="Assembly">Both slots / fit</field>
         <field name="LCSC">C143978</field>
-        <field name="Footprint">Resistor_SMD:R_0201_0603Metric</field>
+        <field name="Footprint">HexCAN_KiCad9:R_0201_0603Metric</field>
         <field name="Datasheet"/>
         <field name="Description"/>
       </fields>
@@ -1145,11 +1224,11 @@
     </comp>
     <comp ref="R206">
       <value>10k</value>
-      <footprint>Resistor_SMD:R_0201_0603Metric</footprint>
+      <footprint>HexCAN_KiCad9:R_0201_0603Metric</footprint>
       <fields>
         <field name="Assembly">Both slots / fit</field>
         <field name="LCSC">C143978</field>
-        <field name="Footprint">Resistor_SMD:R_0201_0603Metric</field>
+        <field name="Footprint">HexCAN_KiCad9:R_0201_0603Metric</field>
         <field name="Datasheet"/>
         <field name="Description"/>
       </fields>
@@ -1173,11 +1252,11 @@
     </comp>
     <comp ref="R207">
       <value>10k</value>
-      <footprint>Resistor_SMD:R_0201_0603Metric</footprint>
+      <footprint>HexCAN_KiCad9:R_0201_0603Metric</footprint>
       <fields>
         <field name="Assembly">Both slots / fit</field>
         <field name="LCSC">C143978</field>
-        <field name="Footprint">Resistor_SMD:R_0201_0603Metric</field>
+        <field name="Footprint">HexCAN_KiCad9:R_0201_0603Metric</field>
         <field name="Datasheet"/>
         <field name="Description"/>
       </fields>
@@ -1201,11 +1280,11 @@
     </comp>
     <comp ref="R210">
       <value>10k</value>
-      <footprint>Resistor_SMD:R_0201_0603Metric</footprint>
+      <footprint>HexCAN_KiCad9:R_0201_0603Metric</footprint>
       <fields>
         <field name="Assembly">Both slots / fit</field>
         <field name="LCSC">C143978</field>
-        <field name="Footprint">Resistor_SMD:R_0201_0603Metric</field>
+        <field name="Footprint">HexCAN_KiCad9:R_0201_0603Metric</field>
         <field name="Datasheet"/>
         <field name="Description"/>
       </fields>
@@ -1229,11 +1308,11 @@
     </comp>
     <comp ref="R211">
       <value>4.7k / 1%</value>
-      <footprint>Resistor_SMD:R_0603_1608Metric</footprint>
+      <footprint>HexCAN_KiCad9:R_0603_1608Metric</footprint>
       <fields>
         <field name="Assembly">Both slots / verify FT bus bias</field>
         <field name="LCSC">C99782</field>
-        <field name="Footprint">Resistor_SMD:R_0603_1608Metric</field>
+        <field name="Footprint">HexCAN_KiCad9:R_0603_1608Metric</field>
         <field name="Datasheet"/>
         <field name="Description"/>
       </fields>
@@ -1257,11 +1336,11 @@
     </comp>
     <comp ref="R212">
       <value>4.7k / 1%</value>
-      <footprint>Resistor_SMD:R_0603_1608Metric</footprint>
+      <footprint>HexCAN_KiCad9:R_0603_1608Metric</footprint>
       <fields>
         <field name="Assembly">Both slots / verify FT bus bias</field>
         <field name="LCSC">C99782</field>
-        <field name="Footprint">Resistor_SMD:R_0603_1608Metric</field>
+        <field name="Footprint">HexCAN_KiCad9:R_0603_1608Metric</field>
         <field name="Datasheet"/>
         <field name="Description"/>
       </fields>
@@ -1285,11 +1364,11 @@
     </comp>
     <comp ref="R213">
       <value>100R</value>
-      <footprint>Resistor_SMD:R_0603_1608Metric</footprint>
+      <footprint>HexCAN_KiCad9:R_0603_1608Metric</footprint>
       <fields>
         <field name="Assembly">Both slots / fit</field>
         <field name="LCSC">C125923</field>
-        <field name="Footprint">Resistor_SMD:R_0603_1608Metric</field>
+        <field name="Footprint">HexCAN_KiCad9:R_0603_1608Metric</field>
         <field name="Datasheet"/>
         <field name="Description"/>
       </fields>
@@ -1313,11 +1392,11 @@
     </comp>
     <comp ref="R214">
       <value>47k</value>
-      <footprint>Resistor_SMD:R_0201_0603Metric</footprint>
+      <footprint>HexCAN_KiCad9:R_0201_0603Metric</footprint>
       <fields>
         <field name="Assembly">Both slots / fit</field>
         <field name="LCSC">C138139</field>
-        <field name="Footprint">Resistor_SMD:R_0201_0603Metric</field>
+        <field name="Footprint">HexCAN_KiCad9:R_0201_0603Metric</field>
         <field name="Datasheet"/>
         <field name="Description"/>
       </fields>
@@ -1341,11 +1420,11 @@
     </comp>
     <comp ref="R215">
       <value>10k</value>
-      <footprint>Resistor_SMD:R_0603_1608Metric</footprint>
+      <footprint>HexCAN_KiCad9:R_0603_1608Metric</footprint>
       <fields>
         <field name="Assembly">Both slots / fit</field>
         <field name="LCSC">C98220</field>
-        <field name="Footprint">Resistor_SMD:R_0603_1608Metric</field>
+        <field name="Footprint">HexCAN_KiCad9:R_0603_1608Metric</field>
         <field name="Datasheet"/>
         <field name="Description"/>
       </fields>
@@ -1369,11 +1448,11 @@
     </comp>
     <comp ref="R216">
       <value>10k</value>
-      <footprint>Resistor_SMD:R_0201_0603Metric</footprint>
+      <footprint>HexCAN_KiCad9:R_0201_0603Metric</footprint>
       <fields>
         <field name="Assembly">Both slots / fit</field>
         <field name="LCSC">C143978</field>
-        <field name="Footprint">Resistor_SMD:R_0201_0603Metric</field>
+        <field name="Footprint">HexCAN_KiCad9:R_0201_0603Metric</field>
         <field name="Datasheet"/>
         <field name="Description"/>
       </fields>
@@ -1397,11 +1476,11 @@
     </comp>
     <comp ref="R217">
       <value>100k</value>
-      <footprint>Resistor_SMD:R_0201_0603Metric</footprint>
+      <footprint>HexCAN_KiCad9:R_0201_0603Metric</footprint>
       <fields>
         <field name="Assembly">Both slots / fit</field>
         <field name="LCSC">C2479072</field>
-        <field name="Footprint">Resistor_SMD:R_0201_0603Metric</field>
+        <field name="Footprint">HexCAN_KiCad9:R_0201_0603Metric</field>
         <field name="Datasheet"/>
         <field name="Description"/>
       </fields>
@@ -1425,11 +1504,11 @@
     </comp>
     <comp ref="R218">
       <value>10k</value>
-      <footprint>Resistor_SMD:R_0201_0603Metric</footprint>
+      <footprint>HexCAN_KiCad9:R_0201_0603Metric</footprint>
       <fields>
         <field name="Assembly">Both slots / fit</field>
         <field name="LCSC">C143978</field>
-        <field name="Footprint">Resistor_SMD:R_0201_0603Metric</field>
+        <field name="Footprint">HexCAN_KiCad9:R_0201_0603Metric</field>
         <field name="Datasheet"/>
         <field name="Description"/>
       </fields>
@@ -1453,11 +1532,11 @@
     </comp>
     <comp ref="R219">
       <value>4.7k</value>
-      <footprint>Resistor_SMD:R_0201_0603Metric</footprint>
+      <footprint>HexCAN_KiCad9:R_0201_0603Metric</footprint>
       <fields>
         <field name="Assembly">Both slots / fit</field>
         <field name="LCSC">C138135</field>
-        <field name="Footprint">Resistor_SMD:R_0201_0603Metric</field>
+        <field name="Footprint">HexCAN_KiCad9:R_0201_0603Metric</field>
         <field name="Datasheet"/>
         <field name="Description"/>
       </fields>
@@ -1481,11 +1560,11 @@
     </comp>
     <comp ref="R220">
       <value>4.7k</value>
-      <footprint>Resistor_SMD:R_0201_0603Metric</footprint>
+      <footprint>HexCAN_KiCad9:R_0201_0603Metric</footprint>
       <fields>
         <field name="Assembly">Both slots / fit</field>
         <field name="LCSC">C138135</field>
-        <field name="Footprint">Resistor_SMD:R_0201_0603Metric</field>
+        <field name="Footprint">HexCAN_KiCad9:R_0201_0603Metric</field>
         <field name="Datasheet"/>
         <field name="Description"/>
       </fields>
@@ -1509,12 +1588,12 @@
     </comp>
     <comp ref="U202">
       <value>TCAN1044AVDRBRQ1</value>
-      <footprint>Package_SON:VSON-8-1EP_3x3mm_P0.65mm_EP1.65x2.4mm</footprint>
+      <footprint>HexCAN_KiCad9:VSON-8-1EP_3x3mm_P0.65mm_EP1.65x2.4mm</footprint>
       <datasheet>https://www.ti.com/lit/ds/symlink/tcan1044a-q1.pdf</datasheet>
       <fields>
         <field name="Assembly">Both slots / fit</field>
         <field name="LCSC">C3234119</field>
-        <field name="Footprint">Package_SON:VSON-8-1EP_3x3mm_P0.65mm_EP1.65x2.4mm</field>
+        <field name="Footprint">HexCAN_KiCad9:VSON-8-1EP_3x3mm_P0.65mm_EP1.65x2.4mm</field>
         <field name="Datasheet">https://www.ti.com/lit/ds/symlink/tcan1044a-q1.pdf</field>
         <field name="Description"/>
       </fields>
@@ -1545,12 +1624,12 @@
     </comp>
     <comp ref="U203">
       <value>TJA1055T/3/1J</value>
-      <footprint>Package_SO:SOIC-14_3.9x8.7mm_P1.27mm</footprint>
+      <footprint>HexCAN_KiCad9:SOIC-14_3.9x8.7mm_P1.27mm</footprint>
       <datasheet>https://www.nxp.com/docs/en/data-sheet/TJA1055.pdf</datasheet>
       <fields>
         <field name="Assembly">Both slots / fit</field>
         <field name="LCSC">C2998207</field>
-        <field name="Footprint">Package_SO:SOIC-14_3.9x8.7mm_P1.27mm</field>
+        <field name="Footprint">HexCAN_KiCad9:SOIC-14_3.9x8.7mm_P1.27mm</field>
         <field name="Datasheet">https://www.nxp.com/docs/en/data-sheet/TJA1055.pdf</field>
         <field name="Description"/>
       </fields>
@@ -1584,12 +1663,12 @@
     </comp>
     <comp ref="U204">
       <value>SN74LVC2G17QDCKRQ1</value>
-      <footprint>Package_TO_SOT_SMD:SOT-363_SC-70-6</footprint>
+      <footprint>HexCAN_KiCad9:SOT-363_SC-70-6</footprint>
       <datasheet>http://www.ti.com/lit/sg/scyt129e/scyt129e.pdf</datasheet>
       <fields>
         <field name="Assembly">Both slots / fit</field>
         <field name="LCSC">C2867022</field>
-        <field name="Footprint">Package_TO_SOT_SMD:SOT-363_SC-70-6</field>
+        <field name="Footprint">HexCAN_KiCad9:SOT-363_SC-70-6</field>
         <field name="Datasheet">http://www.ti.com/lit/sg/scyt129e/scyt129e.pdf</field>
         <field name="Description"/>
       </fields>
@@ -1719,11 +1798,11 @@
     </comp>
     <comp ref="R221">
       <value>47k</value>
-      <footprint>Resistor_SMD:R_0201_0603Metric</footprint>
+      <footprint>HexCAN_KiCad9:R_0201_0603Metric</footprint>
       <fields>
         <field name="Assembly">Both slots / fit</field>
         <field name="LCSC">C138139</field>
-        <field name="Footprint">Resistor_SMD:R_0201_0603Metric</field>
+        <field name="Footprint">HexCAN_KiCad9:R_0201_0603Metric</field>
         <field name="Datasheet"/>
         <field name="Description"/>
       </fields>
@@ -1747,11 +1826,11 @@
     </comp>
     <comp ref="R222">
       <value>10k</value>
-      <footprint>Resistor_SMD:R_0603_1608Metric</footprint>
+      <footprint>HexCAN_KiCad9:R_0603_1608Metric</footprint>
       <fields>
         <field name="Assembly">Both slots / fit</field>
         <field name="LCSC">C98220</field>
-        <field name="Footprint">Resistor_SMD:R_0603_1608Metric</field>
+        <field name="Footprint">HexCAN_KiCad9:R_0603_1608Metric</field>
         <field name="Datasheet"/>
         <field name="Description"/>
       </fields>
@@ -1775,11 +1854,11 @@
     </comp>
     <comp ref="R223">
       <value>10k</value>
-      <footprint>Resistor_SMD:R_0201_0603Metric</footprint>
+      <footprint>HexCAN_KiCad9:R_0201_0603Metric</footprint>
       <fields>
         <field name="Assembly">Both slots / fit</field>
         <field name="LCSC">C143978</field>
-        <field name="Footprint">Resistor_SMD:R_0201_0603Metric</field>
+        <field name="Footprint">HexCAN_KiCad9:R_0201_0603Metric</field>
         <field name="Datasheet"/>
         <field name="Description"/>
       </fields>
@@ -1803,11 +1882,11 @@
     </comp>
     <comp ref="R224">
       <value>100k</value>
-      <footprint>Resistor_SMD:R_0201_0603Metric</footprint>
+      <footprint>HexCAN_KiCad9:R_0201_0603Metric</footprint>
       <fields>
         <field name="Assembly">Both slots / fit</field>
         <field name="LCSC">C2479072</field>
-        <field name="Footprint">Resistor_SMD:R_0201_0603Metric</field>
+        <field name="Footprint">HexCAN_KiCad9:R_0201_0603Metric</field>
         <field name="Datasheet"/>
         <field name="Description"/>
       </fields>
@@ -1831,11 +1910,11 @@
     </comp>
     <comp ref="R227">
       <value>10k</value>
-      <footprint>Resistor_SMD:R_0201_0603Metric</footprint>
+      <footprint>HexCAN_KiCad9:R_0201_0603Metric</footprint>
       <fields>
         <field name="Assembly">Both slots / fit</field>
         <field name="LCSC">C143978</field>
-        <field name="Footprint">Resistor_SMD:R_0201_0603Metric</field>
+        <field name="Footprint">HexCAN_KiCad9:R_0201_0603Metric</field>
         <field name="Datasheet"/>
         <field name="Description"/>
       </fields>
@@ -1859,23 +1938,23 @@
     </comp>
     <comp ref="D201">
       <value>ESD2CAN24DCKRQ1</value>
-      <footprint>Package_TO_SOT_SMD:SOT-323_SC-70</footprint>
+      <footprint>HexCAN_KiCad9:SOT-323_SC-70</footprint>
       <datasheet>https://www.ti.com/lit/ds/symlink/esd2can24-q1.pdf</datasheet>
       <fields>
         <field name="Assembly">Both slots / direct three-channel CAN</field>
         <field name="LCSC">C7469913</field>
-        <field name="Footprint">Package_TO_SOT_SMD:SOT-323_SC-70</field>
+        <field name="Footprint">HexCAN_KiCad9:SOT-323_SC-70</field>
         <field name="Datasheet">https://www.ti.com/lit/ds/symlink/esd2can24-q1.pdf</field>
         <field name="Description"/>
       </fields>
       <libsource lib="Power_Protection" part="NUP2105L" description="Dual Line CAN Bus Protector, 24Vrwm"/>
       <property name="Assembly" value="Both slots / direct three-channel CAN"/>
       <property name="LCSC" value="C7469913"/>
-      <property name="Sheetname" value="Add-on / external CAN and legacy selection"/>
+      <property name="Sheetname" value="Add-on / external CAN"/>
       <property name="Sheetfile" value="Addon_CAN_Ingress.kicad_sch"/>
       <property name="ki_keywords" value="can esd protection suppression transient"/>
       <property name="ki_fp_filters" value="SOT?23*"/>
-      <sheetpath names="/Add-on / external CAN and legacy selection/" tstamps="/9b449550-256b-5960-b534-0cfe727ab9de/"/>
+      <sheetpath names="/Add-on / external CAN/" tstamps="/9b449550-256b-5960-b534-0cfe727ab9de/"/>
       <tstamps>93830181-38b7-59fa-a84d-0d00a2262265</tstamps>
       <units>
         <unit name="A">
@@ -1889,23 +1968,23 @@
     </comp>
     <comp ref="D202">
       <value>ESD2CAN24DCKRQ1</value>
-      <footprint>Package_TO_SOT_SMD:SOT-323_SC-70</footprint>
+      <footprint>HexCAN_KiCad9:SOT-323_SC-70</footprint>
       <datasheet>https://www.ti.com/lit/ds/symlink/esd2can24-q1.pdf</datasheet>
       <fields>
         <field name="Assembly">Both slots / direct three-channel CAN</field>
         <field name="LCSC">C7469913</field>
-        <field name="Footprint">Package_TO_SOT_SMD:SOT-323_SC-70</field>
+        <field name="Footprint">HexCAN_KiCad9:SOT-323_SC-70</field>
         <field name="Datasheet">https://www.ti.com/lit/ds/symlink/esd2can24-q1.pdf</field>
         <field name="Description"/>
       </fields>
       <libsource lib="Power_Protection" part="NUP2105L" description="Dual Line CAN Bus Protector, 24Vrwm"/>
       <property name="Assembly" value="Both slots / direct three-channel CAN"/>
       <property name="LCSC" value="C7469913"/>
-      <property name="Sheetname" value="Add-on / external CAN and legacy selection"/>
+      <property name="Sheetname" value="Add-on / external CAN"/>
       <property name="Sheetfile" value="Addon_CAN_Ingress.kicad_sch"/>
       <property name="ki_keywords" value="can esd protection suppression transient"/>
       <property name="ki_fp_filters" value="SOT?23*"/>
-      <sheetpath names="/Add-on / external CAN and legacy selection/" tstamps="/9b449550-256b-5960-b534-0cfe727ab9de/"/>
+      <sheetpath names="/Add-on / external CAN/" tstamps="/9b449550-256b-5960-b534-0cfe727ab9de/"/>
       <tstamps>862a1de0-960e-5045-a1c5-9c7d02fe4efe</tstamps>
       <units>
         <unit name="A">
@@ -1919,23 +1998,23 @@
     </comp>
     <comp ref="D203">
       <value>ESD2CAN24DCKRQ1</value>
-      <footprint>Package_TO_SOT_SMD:SOT-323_SC-70</footprint>
+      <footprint>HexCAN_KiCad9:SOT-323_SC-70</footprint>
       <datasheet>https://www.ti.com/lit/ds/symlink/esd2can24-q1.pdf</datasheet>
       <fields>
         <field name="Assembly">Both slots / direct three-channel CAN</field>
         <field name="LCSC">C7469913</field>
-        <field name="Footprint">Package_TO_SOT_SMD:SOT-323_SC-70</field>
+        <field name="Footprint">HexCAN_KiCad9:SOT-323_SC-70</field>
         <field name="Datasheet">https://www.ti.com/lit/ds/symlink/esd2can24-q1.pdf</field>
         <field name="Description"/>
       </fields>
       <libsource lib="Power_Protection" part="NUP2105L" description="Dual Line CAN Bus Protector, 24Vrwm"/>
       <property name="Assembly" value="Both slots / direct three-channel CAN"/>
       <property name="LCSC" value="C7469913"/>
-      <property name="Sheetname" value="Add-on / external CAN and legacy selection"/>
+      <property name="Sheetname" value="Add-on / external CAN"/>
       <property name="Sheetfile" value="Addon_CAN_Ingress.kicad_sch"/>
       <property name="ki_keywords" value="can esd protection suppression transient"/>
       <property name="ki_fp_filters" value="SOT?23*"/>
-      <sheetpath names="/Add-on / external CAN and legacy selection/" tstamps="/9b449550-256b-5960-b534-0cfe727ab9de/"/>
+      <sheetpath names="/Add-on / external CAN/" tstamps="/9b449550-256b-5960-b534-0cfe727ab9de/"/>
       <tstamps>80b81ffb-ee60-574b-b154-53e5f665ad6d</tstamps>
       <units>
         <unit name="A">
@@ -1949,21 +2028,21 @@
     </comp>
     <comp ref="J203">
       <value>SM07B-SRSS-TB(LF)(SN)</value>
-      <footprint>Connector_JST:JST_SH_SM07B-SRSS-TB_1x07-1MP_P1.00mm_Horizontal</footprint>
+      <footprint>HexCAN_KiCad9:JST_SH_SM07B-SRSS-TB_1x07-1MP_P1.00mm_Horizontal</footprint>
       <datasheet>https://www.jst.com/wp-content/uploads/2021/01/eSH.pdf</datasheet>
       <fields>
         <field name="LCSC">C160406</field>
-        <field name="Footprint">Connector_JST:JST_SH_SM07B-SRSS-TB_1x07-1MP_P1.00mm_Horizontal</field>
+        <field name="Footprint">HexCAN_KiCad9:JST_SH_SM07B-SRSS-TB_1x07-1MP_P1.00mm_Horizontal</field>
         <field name="Datasheet">https://www.jst.com/wp-content/uploads/2021/01/eSH.pdf</field>
         <field name="Description"/>
       </fields>
       <libsource lib="Connector_Generic" part="Conn_01x07" description="Generic connector, single row, 01x07, script generated (kicad-library-utils/schlib/autogen/connector/)"/>
       <property name="LCSC" value="C160406"/>
-      <property name="Sheetname" value="Add-on / external CAN and legacy selection"/>
+      <property name="Sheetname" value="Add-on / external CAN"/>
       <property name="Sheetfile" value="Addon_CAN_Ingress.kicad_sch"/>
       <property name="ki_keywords" value="connector"/>
       <property name="ki_fp_filters" value="Connector*:*_1x??_*"/>
-      <sheetpath names="/Add-on / external CAN and legacy selection/" tstamps="/9b449550-256b-5960-b534-0cfe727ab9de/"/>
+      <sheetpath names="/Add-on / external CAN/" tstamps="/9b449550-256b-5960-b534-0cfe727ab9de/"/>
       <tstamps>ae99dad5-5587-5c6f-8a39-1e654a4dd0b6</tstamps>
       <units>
         <unit name="A">
@@ -1979,176 +2058,14 @@
         </unit>
       </units>
     </comp>
-    <comp ref="R228">
-      <value>0R</value>
-      <footprint>Resistor_SMD:R_0402_1005Metric</footprint>
-      <fields>
-        <field name="Assembly">Legacy J101 only</field>
-        <field name="Footprint">Resistor_SMD:R_0402_1005Metric</field>
-        <field name="Datasheet"/>
-        <field name="Description"/>
-      </fields>
-      <libsource lib="Device" part="R" description="Resistor"/>
-      <property name="Assembly" value="Legacy J101 only"/>
-      <property name="Sheetname" value="Add-on / external CAN and legacy selection"/>
-      <property name="Sheetfile" value="Addon_CAN_Ingress.kicad_sch"/>
-      <property name="dnp"/>
-      <property name="ki_keywords" value="R res resistor"/>
-      <property name="ki_fp_filters" value="R_*"/>
-      <sheetpath names="/Add-on / external CAN and legacy selection/" tstamps="/9b449550-256b-5960-b534-0cfe727ab9de/"/>
-      <tstamps>95cc90b3-f920-5561-be49-bd3cd08f565d</tstamps>
-      <units>
-        <unit name="A">
-          <pins>
-            <pin num="1"/>
-            <pin num="2"/>
-          </pins>
-        </unit>
-      </units>
-    </comp>
-    <comp ref="R229">
-      <value>0R</value>
-      <footprint>Resistor_SMD:R_0402_1005Metric</footprint>
-      <fields>
-        <field name="Assembly">Legacy J101 only</field>
-        <field name="Footprint">Resistor_SMD:R_0402_1005Metric</field>
-        <field name="Datasheet"/>
-        <field name="Description"/>
-      </fields>
-      <libsource lib="Device" part="R" description="Resistor"/>
-      <property name="Assembly" value="Legacy J101 only"/>
-      <property name="Sheetname" value="Add-on / external CAN and legacy selection"/>
-      <property name="Sheetfile" value="Addon_CAN_Ingress.kicad_sch"/>
-      <property name="dnp"/>
-      <property name="ki_keywords" value="R res resistor"/>
-      <property name="ki_fp_filters" value="R_*"/>
-      <sheetpath names="/Add-on / external CAN and legacy selection/" tstamps="/9b449550-256b-5960-b534-0cfe727ab9de/"/>
-      <tstamps>d815956b-1dfb-518f-a0d9-85713f202f9b</tstamps>
-      <units>
-        <unit name="A">
-          <pins>
-            <pin num="1"/>
-            <pin num="2"/>
-          </pins>
-        </unit>
-      </units>
-    </comp>
-    <comp ref="R230">
-      <value>0R</value>
-      <footprint>Resistor_SMD:R_0402_1005Metric</footprint>
-      <fields>
-        <field name="Assembly">Legacy J101 only</field>
-        <field name="Footprint">Resistor_SMD:R_0402_1005Metric</field>
-        <field name="Datasheet"/>
-        <field name="Description"/>
-      </fields>
-      <libsource lib="Device" part="R" description="Resistor"/>
-      <property name="Assembly" value="Legacy J101 only"/>
-      <property name="Sheetname" value="Add-on / external CAN and legacy selection"/>
-      <property name="Sheetfile" value="Addon_CAN_Ingress.kicad_sch"/>
-      <property name="dnp"/>
-      <property name="ki_keywords" value="R res resistor"/>
-      <property name="ki_fp_filters" value="R_*"/>
-      <sheetpath names="/Add-on / external CAN and legacy selection/" tstamps="/9b449550-256b-5960-b534-0cfe727ab9de/"/>
-      <tstamps>d0e78c46-2f5d-54cd-9af5-eac00b745ed7</tstamps>
-      <units>
-        <unit name="A">
-          <pins>
-            <pin num="1"/>
-            <pin num="2"/>
-          </pins>
-        </unit>
-      </units>
-    </comp>
-    <comp ref="R231">
-      <value>0R</value>
-      <footprint>Resistor_SMD:R_0402_1005Metric</footprint>
-      <fields>
-        <field name="Assembly">Legacy J101 only</field>
-        <field name="Footprint">Resistor_SMD:R_0402_1005Metric</field>
-        <field name="Datasheet"/>
-        <field name="Description"/>
-      </fields>
-      <libsource lib="Device" part="R" description="Resistor"/>
-      <property name="Assembly" value="Legacy J101 only"/>
-      <property name="Sheetname" value="Add-on / external CAN and legacy selection"/>
-      <property name="Sheetfile" value="Addon_CAN_Ingress.kicad_sch"/>
-      <property name="dnp"/>
-      <property name="ki_keywords" value="R res resistor"/>
-      <property name="ki_fp_filters" value="R_*"/>
-      <sheetpath names="/Add-on / external CAN and legacy selection/" tstamps="/9b449550-256b-5960-b534-0cfe727ab9de/"/>
-      <tstamps>e6fa5c4d-dca4-5bd8-87db-60bdfa400d09</tstamps>
-      <units>
-        <unit name="A">
-          <pins>
-            <pin num="1"/>
-            <pin num="2"/>
-          </pins>
-        </unit>
-      </units>
-    </comp>
-    <comp ref="R232">
-      <value>0R</value>
-      <footprint>Resistor_SMD:R_0402_1005Metric</footprint>
-      <fields>
-        <field name="Assembly">Legacy J101 only</field>
-        <field name="Footprint">Resistor_SMD:R_0402_1005Metric</field>
-        <field name="Datasheet"/>
-        <field name="Description"/>
-      </fields>
-      <libsource lib="Device" part="R" description="Resistor"/>
-      <property name="Assembly" value="Legacy J101 only"/>
-      <property name="Sheetname" value="Add-on / external CAN and legacy selection"/>
-      <property name="Sheetfile" value="Addon_CAN_Ingress.kicad_sch"/>
-      <property name="dnp"/>
-      <property name="ki_keywords" value="R res resistor"/>
-      <property name="ki_fp_filters" value="R_*"/>
-      <sheetpath names="/Add-on / external CAN and legacy selection/" tstamps="/9b449550-256b-5960-b534-0cfe727ab9de/"/>
-      <tstamps>74950dfc-2fae-5191-adfe-6ea6df840768</tstamps>
-      <units>
-        <unit name="A">
-          <pins>
-            <pin num="1"/>
-            <pin num="2"/>
-          </pins>
-        </unit>
-      </units>
-    </comp>
-    <comp ref="R233">
-      <value>0R</value>
-      <footprint>Resistor_SMD:R_0402_1005Metric</footprint>
-      <fields>
-        <field name="Assembly">Legacy J101 only</field>
-        <field name="Footprint">Resistor_SMD:R_0402_1005Metric</field>
-        <field name="Datasheet"/>
-        <field name="Description"/>
-      </fields>
-      <libsource lib="Device" part="R" description="Resistor"/>
-      <property name="Assembly" value="Legacy J101 only"/>
-      <property name="Sheetname" value="Add-on / external CAN and legacy selection"/>
-      <property name="Sheetfile" value="Addon_CAN_Ingress.kicad_sch"/>
-      <property name="dnp"/>
-      <property name="ki_keywords" value="R res resistor"/>
-      <property name="ki_fp_filters" value="R_*"/>
-      <sheetpath names="/Add-on / external CAN and legacy selection/" tstamps="/9b449550-256b-5960-b534-0cfe727ab9de/"/>
-      <tstamps>d825bca0-64de-5311-aa88-f5ecc1015d74</tstamps>
-      <units>
-        <unit name="A">
-          <pins>
-            <pin num="1"/>
-            <pin num="2"/>
-          </pins>
-        </unit>
-      </units>
-    </comp>
     <comp ref="R260">
       <value>120R / 1% / 2W</value>
-      <footprint>Resistor_SMD:R_2512_6332Metric</footprint>
+      <footprint>HexCAN_KiCad9:R_2512_6332Metric</footprint>
       <datasheet>https://www.te.com/en/product-1-2176331-4.html</datasheet>
       <fields>
         <field name="Assembly">Both slots / fit</field>
         <field name="LCSC">C2076052</field>
-        <field name="Footprint">Resistor_SMD:R_2512_6332Metric</field>
+        <field name="Footprint">HexCAN_KiCad9:R_2512_6332Metric</field>
         <field name="Datasheet">https://www.te.com/en/product-1-2176331-4.html</field>
         <field name="Description"/>
       </fields>
@@ -2172,12 +2089,12 @@
     </comp>
     <comp ref="R261">
       <value>120R / 1% / 2W</value>
-      <footprint>Resistor_SMD:R_2512_6332Metric</footprint>
+      <footprint>HexCAN_KiCad9:R_2512_6332Metric</footprint>
       <datasheet>https://www.te.com/en/product-1-2176331-4.html</datasheet>
       <fields>
         <field name="Assembly">Both slots / fit</field>
         <field name="LCSC">C2076052</field>
-        <field name="Footprint">Resistor_SMD:R_2512_6332Metric</field>
+        <field name="Footprint">HexCAN_KiCad9:R_2512_6332Metric</field>
         <field name="Datasheet">https://www.te.com/en/product-1-2176331-4.html</field>
         <field name="Description"/>
       </fields>
@@ -2201,12 +2118,12 @@
     </comp>
     <comp ref="R262">
       <value>120R / 1% / 2W</value>
-      <footprint>Resistor_SMD:R_2512_6332Metric</footprint>
+      <footprint>HexCAN_KiCad9:R_2512_6332Metric</footprint>
       <datasheet>https://www.te.com/en/product-1-2176331-4.html</datasheet>
       <fields>
         <field name="Assembly">Both slots / fit</field>
         <field name="LCSC">C2076052</field>
-        <field name="Footprint">Resistor_SMD:R_2512_6332Metric</field>
+        <field name="Footprint">HexCAN_KiCad9:R_2512_6332Metric</field>
         <field name="Datasheet">https://www.te.com/en/product-1-2176331-4.html</field>
         <field name="Description"/>
       </fields>
@@ -2230,12 +2147,12 @@
     </comp>
     <comp ref="R263">
       <value>120R / 1% / 2W</value>
-      <footprint>Resistor_SMD:R_2512_6332Metric</footprint>
+      <footprint>HexCAN_KiCad9:R_2512_6332Metric</footprint>
       <datasheet>https://www.te.com/en/product-1-2176331-4.html</datasheet>
       <fields>
         <field name="Assembly">Both slots / fit</field>
         <field name="LCSC">C2076052</field>
-        <field name="Footprint">Resistor_SMD:R_2512_6332Metric</field>
+        <field name="Footprint">HexCAN_KiCad9:R_2512_6332Metric</field>
         <field name="Datasheet">https://www.te.com/en/product-1-2176331-4.html</field>
         <field name="Description"/>
       </fields>
@@ -2259,12 +2176,12 @@
     </comp>
     <comp ref="R264">
       <value>6.8R / 1% / 0.1W</value>
-      <footprint>Resistor_SMD:R_0603_1608Metric</footprint>
+      <footprint>HexCAN_KiCad9:R_0603_1608Metric</footprint>
       <datasheet>https://yageogroup.com/component-documentation/download/specsheet/RC0603FR-076R8L</datasheet>
       <fields>
         <field name="Assembly">Both slots / fit</field>
         <field name="LCSC">C185313</field>
-        <field name="Footprint">Resistor_SMD:R_0603_1608Metric</field>
+        <field name="Footprint">HexCAN_KiCad9:R_0603_1608Metric</field>
         <field name="Datasheet">https://yageogroup.com/component-documentation/download/specsheet/RC0603FR-076R8L</field>
         <field name="Description"/>
       </fields>
@@ -2288,12 +2205,12 @@
     </comp>
     <comp ref="R265">
       <value>6.8R / 1% / 0.1W</value>
-      <footprint>Resistor_SMD:R_0603_1608Metric</footprint>
+      <footprint>HexCAN_KiCad9:R_0603_1608Metric</footprint>
       <datasheet>https://yageogroup.com/component-documentation/download/specsheet/RC0603FR-076R8L</datasheet>
       <fields>
         <field name="Assembly">Both slots / fit</field>
         <field name="LCSC">C185313</field>
-        <field name="Footprint">Resistor_SMD:R_0603_1608Metric</field>
+        <field name="Footprint">HexCAN_KiCad9:R_0603_1608Metric</field>
         <field name="Datasheet">https://yageogroup.com/component-documentation/download/specsheet/RC0603FR-076R8L</field>
         <field name="Description"/>
       </fields>
@@ -2354,10 +2271,10 @@
     </comp>
     <comp ref="C220">
       <value>100n X7R</value>
-      <footprint>Capacitor_SMD:C_0201_0603Metric</footprint>
+      <footprint>HexCAN_KiCad9:C_0201_0603Metric</footprint>
       <fields>
         <field name="LCSC">C7393837</field>
-        <field name="Footprint">Capacitor_SMD:C_0201_0603Metric</field>
+        <field name="Footprint">HexCAN_KiCad9:C_0201_0603Metric</field>
         <field name="Datasheet"/>
         <field name="Description"/>
       </fields>
@@ -2380,10 +2297,10 @@
     </comp>
     <comp ref="C221">
       <value>100n X7R</value>
-      <footprint>Capacitor_SMD:C_0201_0603Metric</footprint>
+      <footprint>HexCAN_KiCad9:C_0201_0603Metric</footprint>
       <fields>
         <field name="LCSC">C7393837</field>
-        <field name="Footprint">Capacitor_SMD:C_0201_0603Metric</field>
+        <field name="Footprint">HexCAN_KiCad9:C_0201_0603Metric</field>
         <field name="Datasheet"/>
         <field name="Description"/>
       </fields>
@@ -2406,10 +2323,10 @@
     </comp>
     <comp ref="C222">
       <value>100n X7R</value>
-      <footprint>Capacitor_SMD:C_0201_0603Metric</footprint>
+      <footprint>HexCAN_KiCad9:C_0201_0603Metric</footprint>
       <fields>
         <field name="LCSC">C7393837</field>
-        <field name="Footprint">Capacitor_SMD:C_0201_0603Metric</field>
+        <field name="Footprint">HexCAN_KiCad9:C_0201_0603Metric</field>
         <field name="Datasheet"/>
         <field name="Description"/>
       </fields>
@@ -2432,10 +2349,10 @@
     </comp>
     <comp ref="C223">
       <value>100n X7R</value>
-      <footprint>Capacitor_SMD:C_0201_0603Metric</footprint>
+      <footprint>HexCAN_KiCad9:C_0201_0603Metric</footprint>
       <fields>
         <field name="LCSC">C7393837</field>
-        <field name="Footprint">Capacitor_SMD:C_0201_0603Metric</field>
+        <field name="Footprint">HexCAN_KiCad9:C_0201_0603Metric</field>
         <field name="Datasheet"/>
         <field name="Description"/>
       </fields>
@@ -2458,10 +2375,10 @@
     </comp>
     <comp ref="C224">
       <value>100n X7R</value>
-      <footprint>Capacitor_SMD:C_0201_0603Metric</footprint>
+      <footprint>HexCAN_KiCad9:C_0201_0603Metric</footprint>
       <fields>
         <field name="LCSC">C7393837</field>
-        <field name="Footprint">Capacitor_SMD:C_0201_0603Metric</field>
+        <field name="Footprint">HexCAN_KiCad9:C_0201_0603Metric</field>
         <field name="Datasheet"/>
         <field name="Description"/>
       </fields>
@@ -2484,10 +2401,10 @@
     </comp>
     <comp ref="C225">
       <value>100n X7R</value>
-      <footprint>Capacitor_SMD:C_0201_0603Metric</footprint>
+      <footprint>HexCAN_KiCad9:C_0201_0603Metric</footprint>
       <fields>
         <field name="LCSC">C7393837</field>
-        <field name="Footprint">Capacitor_SMD:C_0201_0603Metric</field>
+        <field name="Footprint">HexCAN_KiCad9:C_0201_0603Metric</field>
         <field name="Datasheet"/>
         <field name="Description"/>
       </fields>
@@ -2510,10 +2427,10 @@
     </comp>
     <comp ref="C226">
       <value>100n X7R</value>
-      <footprint>Capacitor_SMD:C_0201_0603Metric</footprint>
+      <footprint>HexCAN_KiCad9:C_0201_0603Metric</footprint>
       <fields>
         <field name="LCSC">C7393837</field>
-        <field name="Footprint">Capacitor_SMD:C_0201_0603Metric</field>
+        <field name="Footprint">HexCAN_KiCad9:C_0201_0603Metric</field>
         <field name="Datasheet"/>
         <field name="Description"/>
       </fields>
@@ -2536,10 +2453,10 @@
     </comp>
     <comp ref="C227">
       <value>22n / 25V X7R</value>
-      <footprint>Capacitor_SMD:C_0402_1005Metric</footprint>
+      <footprint>HexCAN_KiCad9:C_0402_1005Metric</footprint>
       <fields>
         <field name="LCSC">C318578</field>
-        <field name="Footprint">Capacitor_SMD:C_0402_1005Metric</field>
+        <field name="Footprint">HexCAN_KiCad9:C_0402_1005Metric</field>
         <field name="Datasheet"/>
         <field name="Description"/>
       </fields>
@@ -2562,10 +2479,10 @@
     </comp>
     <comp ref="C228">
       <value>100n X7R</value>
-      <footprint>Capacitor_SMD:C_0201_0603Metric</footprint>
+      <footprint>HexCAN_KiCad9:C_0201_0603Metric</footprint>
       <fields>
         <field name="LCSC">C7393837</field>
-        <field name="Footprint">Capacitor_SMD:C_0201_0603Metric</field>
+        <field name="Footprint">HexCAN_KiCad9:C_0201_0603Metric</field>
         <field name="Datasheet"/>
         <field name="Description"/>
       </fields>
@@ -2588,10 +2505,10 @@
     </comp>
     <comp ref="C229">
       <value>22n / 25V X7R</value>
-      <footprint>Capacitor_SMD:C_0402_1005Metric</footprint>
+      <footprint>HexCAN_KiCad9:C_0402_1005Metric</footprint>
       <fields>
         <field name="LCSC">C318578</field>
-        <field name="Footprint">Capacitor_SMD:C_0402_1005Metric</field>
+        <field name="Footprint">HexCAN_KiCad9:C_0402_1005Metric</field>
         <field name="Datasheet"/>
         <field name="Description"/>
       </fields>
@@ -2614,10 +2531,10 @@
     </comp>
     <comp ref="R240">
       <value>10k</value>
-      <footprint>Resistor_SMD:R_0201_0603Metric</footprint>
+      <footprint>HexCAN_KiCad9:R_0201_0603Metric</footprint>
       <fields>
         <field name="LCSC">C143978</field>
-        <field name="Footprint">Resistor_SMD:R_0201_0603Metric</field>
+        <field name="Footprint">HexCAN_KiCad9:R_0201_0603Metric</field>
         <field name="Datasheet"/>
         <field name="Description"/>
       </fields>
@@ -2640,10 +2557,10 @@
     </comp>
     <comp ref="R241">
       <value>10k</value>
-      <footprint>Resistor_SMD:R_0201_0603Metric</footprint>
+      <footprint>HexCAN_KiCad9:R_0201_0603Metric</footprint>
       <fields>
         <field name="LCSC">C143978</field>
-        <field name="Footprint">Resistor_SMD:R_0201_0603Metric</field>
+        <field name="Footprint">HexCAN_KiCad9:R_0201_0603Metric</field>
         <field name="Datasheet"/>
         <field name="Description"/>
       </fields>
@@ -2666,10 +2583,10 @@
     </comp>
     <comp ref="R242">
       <value>10k</value>
-      <footprint>Resistor_SMD:R_0201_0603Metric</footprint>
+      <footprint>HexCAN_KiCad9:R_0201_0603Metric</footprint>
       <fields>
         <field name="LCSC">C143978</field>
-        <field name="Footprint">Resistor_SMD:R_0201_0603Metric</field>
+        <field name="Footprint">HexCAN_KiCad9:R_0201_0603Metric</field>
         <field name="Datasheet"/>
         <field name="Description"/>
       </fields>
@@ -2692,10 +2609,10 @@
     </comp>
     <comp ref="R243">
       <value>47k</value>
-      <footprint>Resistor_SMD:R_0201_0603Metric</footprint>
+      <footprint>HexCAN_KiCad9:R_0201_0603Metric</footprint>
       <fields>
         <field name="LCSC">C138139</field>
-        <field name="Footprint">Resistor_SMD:R_0201_0603Metric</field>
+        <field name="Footprint">HexCAN_KiCad9:R_0201_0603Metric</field>
         <field name="Datasheet"/>
         <field name="Description"/>
       </fields>
@@ -2718,10 +2635,10 @@
     </comp>
     <comp ref="R244">
       <value>47k</value>
-      <footprint>Resistor_SMD:R_0201_0603Metric</footprint>
+      <footprint>HexCAN_KiCad9:R_0201_0603Metric</footprint>
       <fields>
         <field name="LCSC">C138139</field>
-        <field name="Footprint">Resistor_SMD:R_0201_0603Metric</field>
+        <field name="Footprint">HexCAN_KiCad9:R_0201_0603Metric</field>
         <field name="Datasheet"/>
         <field name="Description"/>
       </fields>
@@ -2744,10 +2661,10 @@
     </comp>
     <comp ref="R245">
       <value>47k</value>
-      <footprint>Resistor_SMD:R_0201_0603Metric</footprint>
+      <footprint>HexCAN_KiCad9:R_0201_0603Metric</footprint>
       <fields>
         <field name="LCSC">C138139</field>
-        <field name="Footprint">Resistor_SMD:R_0201_0603Metric</field>
+        <field name="Footprint">HexCAN_KiCad9:R_0201_0603Metric</field>
         <field name="Datasheet"/>
         <field name="Description"/>
       </fields>
@@ -2770,10 +2687,10 @@
     </comp>
     <comp ref="R246">
       <value>32.0k / 0.1%</value>
-      <footprint>Resistor_SMD:R_0603_1608Metric</footprint>
+      <footprint>HexCAN_KiCad9:R_0603_1608Metric</footprint>
       <fields>
         <field name="LCSC">C861325</field>
-        <field name="Footprint">Resistor_SMD:R_0603_1608Metric</field>
+        <field name="Footprint">HexCAN_KiCad9:R_0603_1608Metric</field>
         <field name="Datasheet"/>
         <field name="Description"/>
       </fields>
@@ -2796,10 +2713,10 @@
     </comp>
     <comp ref="R247">
       <value>10.0k / 0.1%</value>
-      <footprint>Resistor_SMD:R_0201_0603Metric</footprint>
+      <footprint>HexCAN_KiCad9:R_0201_0603Metric</footprint>
       <fields>
         <field name="LCSC">C7293338</field>
-        <field name="Footprint">Resistor_SMD:R_0201_0603Metric</field>
+        <field name="Footprint">HexCAN_KiCad9:R_0201_0603Metric</field>
         <field name="Datasheet"/>
         <field name="Description"/>
       </fields>
@@ -2822,10 +2739,10 @@
     </comp>
     <comp ref="R248">
       <value>10k</value>
-      <footprint>Resistor_SMD:R_0201_0603Metric</footprint>
+      <footprint>HexCAN_KiCad9:R_0201_0603Metric</footprint>
       <fields>
         <field name="LCSC">C143978</field>
-        <field name="Footprint">Resistor_SMD:R_0201_0603Metric</field>
+        <field name="Footprint">HexCAN_KiCad9:R_0201_0603Metric</field>
         <field name="Datasheet"/>
         <field name="Description"/>
       </fields>
@@ -2848,10 +2765,10 @@
     </comp>
     <comp ref="R254">
       <value>20.0k / 0.1%</value>
-      <footprint>Resistor_SMD:R_0402_1005Metric</footprint>
+      <footprint>HexCAN_KiCad9:R_0402_1005Metric</footprint>
       <fields>
         <field name="LCSC">C705630</field>
-        <field name="Footprint">Resistor_SMD:R_0402_1005Metric</field>
+        <field name="Footprint">HexCAN_KiCad9:R_0402_1005Metric</field>
         <field name="Datasheet"/>
         <field name="Description"/>
       </fields>
@@ -2874,10 +2791,10 @@
     </comp>
     <comp ref="R255">
       <value>11.3k / 0.1%</value>
-      <footprint>Resistor_SMD:R_0402_1005Metric</footprint>
+      <footprint>HexCAN_KiCad9:R_0402_1005Metric</footprint>
       <fields>
         <field name="LCSC">C852492</field>
-        <field name="Footprint">Resistor_SMD:R_0402_1005Metric</field>
+        <field name="Footprint">HexCAN_KiCad9:R_0402_1005Metric</field>
         <field name="Datasheet"/>
         <field name="Description"/>
       </fields>
@@ -2923,16 +2840,16 @@
     </comp>
     <comp ref="U208">
       <value>TXU0101DCKR</value>
-      <footprint>Package_TO_SOT_SMD:SOT-363_SC-70-6</footprint>
+      <footprint>HexCAN_KiCad9:SOT-363_SC-70-6</footprint>
       <datasheet>https://www.ti.com/lit/ds/symlink/txu0101.pdf</datasheet>
       <fields>
         <field name="Assembly">Common interlock; each PHY TXD has its own pull-up</field>
         <field name="LCSC">C5217868</field>
-        <field name="Footprint">Package_TO_SOT_SMD:SOT-363_SC-70-6</field>
+        <field name="Footprint">HexCAN_KiCad9:SOT-363_SC-70-6</field>
         <field name="Datasheet">https://www.ti.com/lit/ds/symlink/txu0101.pdf</field>
         <field name="Description"/>
       </fields>
-      <libsource lib="Gateway" part="TXU0101QDCKRQ1" description=""/>
+      <libsource lib="Gateway" part="TXU0101DCKR" description=""/>
       <property name="Assembly" value="Common interlock; each PHY TXD has its own pull-up"/>
       <property name="LCSC" value="C5217868"/>
       <property name="Sheetname" value="Add-on / TX gates and voltage supervisors"/>
@@ -2942,28 +2859,28 @@
       <units>
         <unit name="A">
           <pins>
-            <pin num="2"/>
+            <pin num="3"/>
             <pin num="5"/>
             <pin num="1"/>
             <pin num="4"/>
             <pin num="6"/>
-            <pin num="3"/>
+            <pin num="2"/>
           </pins>
         </unit>
       </units>
     </comp>
     <comp ref="U209">
       <value>TXU0101DCKR</value>
-      <footprint>Package_TO_SOT_SMD:SOT-363_SC-70-6</footprint>
+      <footprint>HexCAN_KiCad9:SOT-363_SC-70-6</footprint>
       <datasheet>https://www.ti.com/lit/ds/symlink/txu0101.pdf</datasheet>
       <fields>
         <field name="Assembly">Common interlock; each PHY TXD has its own pull-up</field>
         <field name="LCSC">C5217868</field>
-        <field name="Footprint">Package_TO_SOT_SMD:SOT-363_SC-70-6</field>
+        <field name="Footprint">HexCAN_KiCad9:SOT-363_SC-70-6</field>
         <field name="Datasheet">https://www.ti.com/lit/ds/symlink/txu0101.pdf</field>
         <field name="Description"/>
       </fields>
-      <libsource lib="Gateway" part="TXU0101QDCKRQ1" description=""/>
+      <libsource lib="Gateway" part="TXU0101DCKR" description=""/>
       <property name="Assembly" value="Common interlock; each PHY TXD has its own pull-up"/>
       <property name="LCSC" value="C5217868"/>
       <property name="Sheetname" value="Add-on / TX gates and voltage supervisors"/>
@@ -2973,28 +2890,28 @@
       <units>
         <unit name="A">
           <pins>
-            <pin num="2"/>
+            <pin num="3"/>
             <pin num="5"/>
             <pin num="1"/>
             <pin num="4"/>
             <pin num="6"/>
-            <pin num="3"/>
+            <pin num="2"/>
           </pins>
         </unit>
       </units>
     </comp>
     <comp ref="U210">
       <value>TXU0101DCKR</value>
-      <footprint>Package_TO_SOT_SMD:SOT-363_SC-70-6</footprint>
+      <footprint>HexCAN_KiCad9:SOT-363_SC-70-6</footprint>
       <datasheet>https://www.ti.com/lit/ds/symlink/txu0101.pdf</datasheet>
       <fields>
         <field name="Assembly">Common interlock; each PHY TXD has its own pull-up</field>
         <field name="LCSC">C5217868</field>
-        <field name="Footprint">Package_TO_SOT_SMD:SOT-363_SC-70-6</field>
+        <field name="Footprint">HexCAN_KiCad9:SOT-363_SC-70-6</field>
         <field name="Datasheet">https://www.ti.com/lit/ds/symlink/txu0101.pdf</field>
         <field name="Description"/>
       </fields>
-      <libsource lib="Gateway" part="TXU0101QDCKRQ1" description=""/>
+      <libsource lib="Gateway" part="TXU0101DCKR" description=""/>
       <property name="Assembly" value="Common interlock; each PHY TXD has its own pull-up"/>
       <property name="LCSC" value="C5217868"/>
       <property name="Sheetname" value="Add-on / TX gates and voltage supervisors"/>
@@ -3004,12 +2921,12 @@
       <units>
         <unit name="A">
           <pins>
-            <pin num="2"/>
+            <pin num="3"/>
             <pin num="5"/>
             <pin num="1"/>
             <pin num="4"/>
             <pin num="6"/>
-            <pin num="3"/>
+            <pin num="2"/>
           </pins>
         </unit>
       </units>
@@ -3078,10 +2995,10 @@
     </comp>
     <comp ref="C230">
       <value>100n X7R</value>
-      <footprint>Capacitor_SMD:C_0201_0603Metric</footprint>
+      <footprint>HexCAN_KiCad9:C_0201_0603Metric</footprint>
       <fields>
         <field name="LCSC">C7393837</field>
-        <field name="Footprint">Capacitor_SMD:C_0201_0603Metric</field>
+        <field name="Footprint">HexCAN_KiCad9:C_0201_0603Metric</field>
         <field name="Datasheet"/>
         <field name="Description"/>
       </fields>
@@ -3104,10 +3021,10 @@
     </comp>
     <comp ref="C231">
       <value>100n X7R</value>
-      <footprint>Capacitor_SMD:C_0201_0603Metric</footprint>
+      <footprint>HexCAN_KiCad9:C_0201_0603Metric</footprint>
       <fields>
         <field name="LCSC">C7393837</field>
-        <field name="Footprint">Capacitor_SMD:C_0201_0603Metric</field>
+        <field name="Footprint">HexCAN_KiCad9:C_0201_0603Metric</field>
         <field name="Datasheet"/>
         <field name="Description"/>
       </fields>
@@ -3211,10 +3128,10 @@
     </comp>
     <comp ref="R249">
       <value>47k</value>
-      <footprint>Resistor_SMD:R_0201_0603Metric</footprint>
+      <footprint>HexCAN_KiCad9:R_0201_0603Metric</footprint>
       <fields>
         <field name="LCSC">C138139</field>
-        <field name="Footprint">Resistor_SMD:R_0201_0603Metric</field>
+        <field name="Footprint">HexCAN_KiCad9:R_0201_0603Metric</field>
         <field name="Datasheet"/>
         <field name="Description"/>
       </fields>
@@ -3237,10 +3154,10 @@
     </comp>
     <comp ref="R250">
       <value>47k</value>
-      <footprint>Resistor_SMD:R_0201_0603Metric</footprint>
+      <footprint>HexCAN_KiCad9:R_0201_0603Metric</footprint>
       <fields>
         <field name="LCSC">C138139</field>
-        <field name="Footprint">Resistor_SMD:R_0201_0603Metric</field>
+        <field name="Footprint">HexCAN_KiCad9:R_0201_0603Metric</field>
         <field name="Datasheet"/>
         <field name="Description"/>
       </fields>
@@ -3263,10 +3180,10 @@
     </comp>
     <comp ref="R251">
       <value>47k</value>
-      <footprint>Resistor_SMD:R_0201_0603Metric</footprint>
+      <footprint>HexCAN_KiCad9:R_0201_0603Metric</footprint>
       <fields>
         <field name="LCSC">C138139</field>
-        <field name="Footprint">Resistor_SMD:R_0201_0603Metric</field>
+        <field name="Footprint">HexCAN_KiCad9:R_0201_0603Metric</field>
         <field name="Datasheet"/>
         <field name="Description"/>
       </fields>
@@ -3289,10 +3206,10 @@
     </comp>
     <comp ref="R252">
       <value>47k</value>
-      <footprint>Resistor_SMD:R_0201_0603Metric</footprint>
+      <footprint>HexCAN_KiCad9:R_0201_0603Metric</footprint>
       <fields>
         <field name="LCSC">C138139</field>
-        <field name="Footprint">Resistor_SMD:R_0201_0603Metric</field>
+        <field name="Footprint">HexCAN_KiCad9:R_0201_0603Metric</field>
         <field name="Datasheet"/>
         <field name="Description"/>
       </fields>
@@ -3479,27 +3396,6 @@
         <pin num="1" name="1" type="passive"/>
       </pins>
     </libpart>
-    <libpart lib="Connector_Generic" part="Conn_01x06">
-      <description>Generic connector, single row, 01x06, script generated (kicad-library-utils/schlib/autogen/connector/)</description>
-      <footprints>
-        <fp>Connector*:*_1x??_*</fp>
-      </footprints>
-      <fields>
-        <field name="Reference">J</field>
-        <field name="Value">Conn_01x06</field>
-        <field name="Footprint"/>
-        <field name="Datasheet"/>
-        <field name="Description">Generic connector, single row, 01x06, script generated (kicad-library-utils/schlib/autogen/connector/)</field>
-      </fields>
-      <pins>
-        <pin num="1" name="Pin_1" type="passive"/>
-        <pin num="2" name="Pin_2" type="passive"/>
-        <pin num="3" name="Pin_3" type="passive"/>
-        <pin num="4" name="Pin_4" type="passive"/>
-        <pin num="5" name="Pin_5" type="passive"/>
-        <pin num="6" name="Pin_6" type="passive"/>
-      </pins>
-    </libpart>
     <libpart lib="Connector_Generic" part="Conn_01x07">
       <description>Generic connector, single row, 01x07, script generated (kicad-library-utils/schlib/autogen/connector/)</description>
       <footprints>
@@ -3520,6 +3416,27 @@
         <pin num="5" name="Pin_5" type="passive"/>
         <pin num="6" name="Pin_6" type="passive"/>
         <pin num="7" name="Pin_7" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="Connector_Generic" part="Conn_02x03_Odd_Even">
+      <description>Generic connector, double row, 02x03, odd/even pin numbering scheme (row 1 odd numbers, row 2 even numbers), script generated (kicad-library-utils/schlib/autogen/connector/)</description>
+      <footprints>
+        <fp>Connector*:*_2x??_*</fp>
+      </footprints>
+      <fields>
+        <field name="Reference">J</field>
+        <field name="Value">Conn_02x03_Odd_Even</field>
+        <field name="Footprint"/>
+        <field name="Datasheet"/>
+        <field name="Description">Generic connector, double row, 02x03, odd/even pin numbering scheme (row 1 odd numbers, row 2 even numbers), script generated (kicad-library-utils/schlib/autogen/connector/)</field>
+      </fields>
+      <pins>
+        <pin num="1" name="Pin_1" type="passive"/>
+        <pin num="2" name="Pin_2" type="passive"/>
+        <pin num="3" name="Pin_3" type="passive"/>
+        <pin num="4" name="Pin_4" type="passive"/>
+        <pin num="5" name="Pin_5" type="passive"/>
+        <pin num="6" name="Pin_6" type="passive"/>
       </pins>
     </libpart>
     <libpart lib="Connector_Generic" part="Conn_02x10_Odd_Even">
@@ -3671,19 +3588,19 @@
         <pin num="6" name="~{RESET}" type="open_collector"/>
       </pins>
     </libpart>
-    <libpart lib="Gateway" part="TXU0101QDCKRQ1">
-      <docs>https://www.ti.com/lit/ds/symlink/txu0101-q1.pdf</docs>
+    <libpart lib="Gateway" part="TXU0101DCKR">
+      <docs>https://www.ti.com/lit/ds/symlink/txu0101.pdf</docs>
       <fields>
         <field name="Reference">U</field>
-        <field name="Value">TXU0101QDCKRQ1</field>
+        <field name="Value">TXU0101DCKR</field>
         <field name="Footprint">Package_TO_SOT_SMD:SOT-363_SC-70-6</field>
-        <field name="Datasheet">https://www.ti.com/lit/ds/symlink/txu0101-q1.pdf</field>
+        <field name="Datasheet">https://www.ti.com/lit/ds/symlink/txu0101.pdf</field>
         <field name="Description"/>
       </fields>
       <pins>
         <pin num="1" name="VCCA" type="power_in"/>
-        <pin num="2" name="A" type="input"/>
-        <pin num="3" name="GND" type="power_in"/>
+        <pin num="2" name="GND" type="power_in"/>
+        <pin num="3" name="A" type="input"/>
         <pin num="4" name="B" type="output"/>
         <pin num="5" name="OE" type="input"/>
         <pin num="6" name="VCCB" type="power_in"/>
@@ -4012,98 +3929,91 @@
       <node ref="U203" pin="7" pinfunction="WAKE_7" pintype="input"/>
     </net>
     <net code="20" name="/BOOT0" class="Default">
+      <node ref="J201" pin="13" pinfunction="Pin_13_13" pintype="passive"/>
       <node ref="J202" pin="6" pinfunction="Pin_6_6" pintype="passive"/>
       <node ref="R202" pin="1" pintype="passive"/>
       <node ref="U201" pin="46" pinfunction="PB8_46" pintype="bidirectional"/>
     </net>
-    <net code="21" name="/FT_PRESENT_N" class="Default">
+    <net code="21" name="/BOOT_UART3_RX" class="Default">
+      <node ref="TP203" pin="1" pinfunction="1_1" pintype="passive"/>
+      <node ref="U201" pin="40" pinfunction="PC11_40" pintype="bidirectional"/>
+    </net>
+    <net code="22" name="/BOOT_UART3_TX" class="Default">
+      <node ref="TP202" pin="1" pinfunction="1_1" pintype="passive"/>
+      <node ref="U201" pin="39" pinfunction="PC10_39" pintype="bidirectional"/>
+    </net>
+    <net code="23" name="/FT_PRESENT_N" class="Default">
       <node ref="R225" pin="1" pintype="passive"/>
       <node ref="U201" pin="2" pinfunction="PC13_2" pintype="bidirectional"/>
     </net>
-    <net code="22" name="/HS2 / internal manual termination DIP/TERM_A" class="Default">
+    <net code="24" name="/HS2 / internal manual termination DIP/TERM_A" class="Default">
       <node ref="R260" pin="1" pintype="passive"/>
       <node ref="SW202" pin="3" pinfunction="C_3" pintype="passive"/>
     </net>
-    <net code="23" name="/HS2 / internal manual termination DIP/TERM_A_MID" class="Default">
+    <net code="25" name="/HS2 / internal manual termination DIP/TERM_A_MID" class="Default">
       <node ref="R260" pin="2" pintype="passive"/>
       <node ref="R261" pin="1" pintype="passive"/>
     </net>
-    <net code="24" name="/HS2 / internal manual termination DIP/TERM_A_TAIL" class="Default">
+    <net code="26" name="/HS2 / internal manual termination DIP/TERM_A_TAIL" class="Default">
       <node ref="R261" pin="2" pintype="passive"/>
       <node ref="R264" pin="1" pintype="passive"/>
     </net>
-    <net code="25" name="/HS2 / internal manual termination DIP/TERM_B" class="Default">
+    <net code="27" name="/HS2 / internal manual termination DIP/TERM_B" class="Default">
       <node ref="R262" pin="1" pintype="passive"/>
       <node ref="SW202" pin="6" pinfunction="C_6" pintype="passive"/>
     </net>
-    <net code="26" name="/HS2 / internal manual termination DIP/TERM_B_MID" class="Default">
+    <net code="28" name="/HS2 / internal manual termination DIP/TERM_B_MID" class="Default">
       <node ref="R262" pin="2" pintype="passive"/>
       <node ref="R263" pin="1" pintype="passive"/>
     </net>
-    <net code="27" name="/HS2 / internal manual termination DIP/TERM_B_TAIL" class="Default">
+    <net code="29" name="/HS2 / internal manual termination DIP/TERM_B_TAIL" class="Default">
       <node ref="R263" pin="2" pintype="passive"/>
       <node ref="R265" pin="1" pintype="passive"/>
     </net>
-    <net code="28" name="/HSE_IN" class="Default">
+    <net code="30" name="/HSE_IN" class="Default">
       <node ref="C202" pin="1" pintype="passive"/>
       <node ref="U201" pin="5" pinfunction="PF0_5" pintype="bidirectional"/>
       <node ref="Y201" pin="1" pinfunction="1_1" pintype="passive"/>
     </net>
-    <net code="29" name="/HSE_OUT" class="Default">
+    <net code="31" name="/HSE_OUT" class="Default">
       <node ref="C203" pin="1" pintype="passive"/>
       <node ref="U201" pin="6" pinfunction="PF1_6" pintype="bidirectional"/>
       <node ref="Y201" pin="3" pinfunction="3_3" pintype="passive"/>
     </net>
-    <net code="30" name="/HS_PRESENT_N" class="Default">
+    <net code="32" name="/HS_PRESENT_N" class="Default">
       <node ref="R226" pin="1" pintype="passive"/>
       <node ref="U201" pin="47" pinfunction="PB9_47" pintype="bidirectional"/>
     </net>
-    <net code="31" name="/LSE_IN" class="Default">
+    <net code="33" name="/LSE_IN" class="Default">
       <node ref="C234" pin="1" pintype="passive"/>
       <node ref="U201" pin="3" pinfunction="PC14_3" pintype="bidirectional"/>
       <node ref="Y202" pin="1" pinfunction="1_1" pintype="passive"/>
     </net>
-    <net code="32" name="/LSE_OUT" class="Default">
+    <net code="34" name="/LSE_OUT" class="Default">
       <node ref="C235" pin="1" pintype="passive"/>
       <node ref="U201" pin="4" pinfunction="PC15_4" pintype="bidirectional"/>
       <node ref="Y202" pin="2" pinfunction="2_2" pintype="passive"/>
     </net>
-    <net code="33" name="/MOD_CTS_N" class="Default">
-      <node ref="J201" pin="10" pinfunction="Pin_10_10" pintype="passive"/>
-      <node ref="U201" pin="8" pinfunction="PA0_8" pintype="bidirectional"/>
-    </net>
-    <net code="34" name="/MOD_RTS_N" class="Default">
-      <node ref="J201" pin="9" pinfunction="Pin_9_9" pintype="passive"/>
-      <node ref="U201" pin="9" pinfunction="PA1_9" pintype="bidirectional"/>
-    </net>
-    <net code="35" name="/MOD_RXD" class="Default">
-      <node ref="J201" pin="8" pinfunction="Pin_8_8" pintype="passive"/>
-      <node ref="U201" pin="11" pinfunction="PA3_11" pintype="bidirectional"/>
-    </net>
-    <net code="36" name="/MOD_TXD" class="Default">
-      <node ref="J201" pin="7" pinfunction="Pin_7_7" pintype="passive"/>
-      <node ref="U201" pin="10" pinfunction="PA2_10" pintype="bidirectional"/>
-    </net>
-    <net code="37" name="/SW201_CONTACT" class="Default">
+    <net code="35" name="/SW201_CONTACT" class="Default">
       <node ref="R253" pin="2" pintype="passive"/>
       <node ref="SW201" pin="1" pinfunction="1_1" pintype="passive"/>
     </net>
-    <net code="38" name="/SWCLK" class="Default">
+    <net code="36" name="/SWCLK" class="Default">
       <node ref="J202" pin="4" pinfunction="Pin_4_4" pintype="passive"/>
       <node ref="U201" pin="37" pinfunction="PA14_37" pintype="bidirectional"/>
     </net>
-    <net code="39" name="/SWDIO" class="Default">
+    <net code="37" name="/SWDIO" class="Default">
       <node ref="J202" pin="3" pinfunction="Pin_3_3" pintype="passive"/>
       <node ref="U201" pin="36" pinfunction="PA13_36" pintype="bidirectional"/>
     </net>
-    <net code="40" name="/VDDA_REF" class="Default">
+    <net code="38" name="/VDDA_REF" class="Default">
       <node ref="C204" pin="1" pintype="passive"/>
       <node ref="C205" pin="1" pintype="passive"/>
       <node ref="R203" pin="2" pintype="passive"/>
       <node ref="U201" pin="20" pinfunction="VREF+_20" pintype="input"/>
       <node ref="U201" pin="21" pinfunction="VDDA_21" pintype="power_in"/>
     </net>
-    <net code="41" name="3V3_SYS" class="Default">
+    <net code="39" name="3V3_SYS" class="Default">
       <node ref="C206" pin="1" pintype="passive"/>
       <node ref="C207" pin="1" pintype="passive"/>
       <node ref="C208" pin="1" pintype="passive"/>
@@ -4134,6 +4044,7 @@
       <node ref="R242" pin="1" pintype="passive"/>
       <node ref="R248" pin="1" pintype="passive"/>
       <node ref="R254" pin="1" pintype="passive"/>
+      <node ref="R256" pin="2" pintype="passive"/>
       <node ref="U201" pin="1" pinfunction="VBAT_1" pintype="power_in"/>
       <node ref="U201" pin="23" pinfunction="VDD_23" pintype="power_in"/>
       <node ref="U201" pin="35" pinfunction="VDD_35" pintype="power_in"/>
@@ -4156,7 +4067,7 @@
       <node ref="U214" pin="4" pinfunction="~{S}_4" pintype="input"/>
       <node ref="U215" pin="5" pinfunction="VIO_5" pintype="power_in"/>
     </net>
-    <net code="42" name="5V_CAN" class="Default">
+    <net code="40" name="5V_CAN" class="Default">
       <node ref="C210" pin="1" pintype="passive"/>
       <node ref="C211" pin="1" pintype="passive"/>
       <node ref="C215" pin="1" pintype="passive"/>
@@ -4177,70 +4088,68 @@
       <node ref="U210" pin="6" pinfunction="VCCB_6" pintype="power_in"/>
       <node ref="U215" pin="3" pinfunction="VCC_3" pintype="power_in"/>
     </net>
-    <net code="43" name="FT_BAT_AON" class="Default">
+    <net code="41" name="FT_BAT_AON" class="Default">
       <node ref="J201" pin="19" pinfunction="Pin_19_19" pintype="passive"/>
       <node ref="R213" pin="1" pintype="passive"/>
     </net>
-    <net code="44" name="FT_EN_5V" class="Default">
+    <net code="42" name="FT_EN_5V" class="Default">
       <node ref="Q203" pin="3" pinfunction="C_3" pintype="passive"/>
       <node ref="R227" pin="1" pintype="passive"/>
       <node ref="U203" pin="6" pinfunction="EN_6" pintype="input"/>
     </net>
-    <net code="45" name="FT_EN_CTL" class="Default">
+    <net code="43" name="FT_EN_CTL" class="Default">
       <node ref="R223" pin="1" pintype="passive"/>
       <node ref="U201" pin="30" pinfunction="PA8_30" pintype="bidirectional"/>
     </net>
-    <net code="46" name="FT_ERR_N" class="Default">
-      <node ref="U201" pin="15" pinfunction="PA7_15" pintype="bidirectional"/>
+    <net code="44" name="FT_ERR_N" class="Default">
+      <node ref="U201" pin="45" pinfunction="PB7_45" pintype="bidirectional"/>
       <node ref="U204" pin="4" pintype="output"/>
     </net>
-    <net code="47" name="FT_H" class="CAN">
+    <net code="45" name="FT_H" class="CAN">
       <node ref="D203" pin="1" pinfunction="K_1" pintype="passive"/>
       <node ref="J203" pin="6" pinfunction="Pin_6_6" pintype="passive"/>
       <node ref="R211" pin="1" pintype="passive"/>
-      <node ref="R232" pin="1" pintype="passive"/>
       <node ref="U203" pin="11" pinfunction="CANH_11" pintype="bidirectional"/>
     </net>
-    <net code="48" name="FT_INH" class="Default">
+    <net code="46" name="FT_INH" class="Default">
       <node ref="J201" pin="12" pinfunction="Pin_12_12" pintype="passive"/>
       <node ref="U203" pin="1" pinfunction="INH_1" pintype="output"/>
     </net>
-    <net code="49" name="FT_L" class="CAN">
+    <net code="47" name="FT_L" class="CAN">
       <node ref="D203" pin="2" pinfunction="K_2" pintype="passive"/>
       <node ref="J203" pin="7" pinfunction="Pin_7_7" pintype="passive"/>
       <node ref="R212" pin="1" pintype="passive"/>
-      <node ref="R233" pin="1" pintype="passive"/>
       <node ref="U203" pin="12" pinfunction="CANL_12" pintype="bidirectional"/>
     </net>
-    <net code="50" name="FT_RXD" class="Default">
+    <net code="48" name="FT_RXD" class="Default">
       <node ref="U201" pin="41" pinfunction="FDCAN3_RX_41" pintype="bidirectional"/>
       <node ref="U204" pin="6" pintype="output"/>
     </net>
-    <net code="51" name="FT_STB_CTL" class="Default">
+    <net code="49" name="FT_STB_CTL" class="Default">
       <node ref="R216" pin="1" pintype="passive"/>
-      <node ref="U201" pin="14" pinfunction="PA6_14" pintype="bidirectional"/>
+      <node ref="U201" pin="22" pinfunction="PB10_22" pintype="bidirectional"/>
     </net>
-    <net code="52" name="FT_TX_MCU" class="Default">
+    <net code="50" name="FT_TX_MCU" class="Default">
       <node ref="R242" pin="2" pintype="passive"/>
       <node ref="U201" pin="42" pinfunction="FDCAN3_TX_42" pintype="bidirectional"/>
-      <node ref="U210" pin="2" pinfunction="A_2" pintype="input"/>
+      <node ref="U210" pin="3" pinfunction="A_3" pintype="input"/>
     </net>
-    <net code="53" name="FT_TX_OE" class="Default">
+    <net code="51" name="FT_TX_OE" class="Default">
       <node ref="R245" pin="1" pintype="passive"/>
       <node ref="U201" pin="28" pinfunction="PB15_28" pintype="bidirectional"/>
       <node ref="U210" pin="5" pinfunction="OE_5" pintype="input"/>
       <node ref="U214" pin="5" pinfunction="Q_5" pintype="output"/>
     </net>
-    <net code="54" name="FT_TX_PHY" class="Default">
+    <net code="52" name="FT_TX_PHY" class="Default">
       <node ref="R210" pin="2" pintype="passive"/>
       <node ref="U203" pin="2" pinfunction="TXD_2" pintype="input"/>
       <node ref="U210" pin="4" pinfunction="B_4" pintype="output"/>
     </net>
-    <net code="55" name="FT_TX_REQ" class="Default">
+    <net code="53" name="FT_TX_REQ" class="Default">
       <node ref="JP203" pin="1" pinfunction="A_1" pintype="passive"/>
       <node ref="U201" pin="19" pinfunction="PB2_19" pintype="bidirectional"/>
     </net>
-    <net code="56" name="GND" class="Default">
+    <net code="54" name="GND" class="Default">
       <node ref="C201" pin="2" pintype="passive"/>
       <node ref="C202" pin="2" pintype="passive"/>
       <node ref="C203" pin="2" pintype="passive"/>
@@ -4304,9 +4213,9 @@
       <node ref="U202" pin="9" pinfunction="GND_9" pintype="power_in"/>
       <node ref="U203" pin="13" pinfunction="GND_13" pintype="power_in"/>
       <node ref="U204" pin="2" pinfunction="GND_2" pintype="power_in"/>
-      <node ref="U208" pin="3" pinfunction="GND_3" pintype="power_in"/>
-      <node ref="U209" pin="3" pinfunction="GND_3" pintype="power_in"/>
-      <node ref="U210" pin="3" pinfunction="GND_3" pintype="power_in"/>
+      <node ref="U208" pin="2" pinfunction="GND_2" pintype="power_in"/>
+      <node ref="U209" pin="2" pinfunction="GND_2" pintype="power_in"/>
+      <node ref="U210" pin="2" pinfunction="GND_2" pintype="power_in"/>
       <node ref="U211" pin="2" pinfunction="GND_2" pintype="power_in"/>
       <node ref="U212" pin="2" pinfunction="GND_2" pintype="power_in"/>
       <node ref="U213" pin="7" pinfunction="GND_7" pintype="power_in"/>
@@ -4319,117 +4228,93 @@
       <node ref="Y201" pin="2" pinfunction="2_2" pintype="passive"/>
       <node ref="Y201" pin="4" pinfunction="4_4" pintype="passive"/>
     </net>
-    <net code="57" name="HS1_H" class="CAN">
+    <net code="55" name="HOST_IRQ_N" class="Default">
+      <node ref="J201" pin="14" pinfunction="Pin_14_14" pintype="passive"/>
+      <node ref="U201" pin="16" pinfunction="PC4_16" pintype="bidirectional"/>
+    </net>
+    <net code="56" name="HS1_H" class="CAN">
       <node ref="D201" pin="1" pinfunction="K_1" pintype="passive"/>
       <node ref="J203" pin="2" pinfunction="Pin_2_2" pintype="passive"/>
-      <node ref="R228" pin="1" pintype="passive"/>
       <node ref="U202" pin="7" pinfunction="CANH_7" pintype="bidirectional"/>
     </net>
-    <net code="58" name="HS1_L" class="CAN">
+    <net code="57" name="HS1_L" class="CAN">
       <node ref="D201" pin="2" pinfunction="K_2" pintype="passive"/>
       <node ref="J203" pin="3" pinfunction="Pin_3_3" pintype="passive"/>
-      <node ref="R229" pin="1" pintype="passive"/>
       <node ref="U202" pin="6" pinfunction="CANL_6" pintype="bidirectional"/>
     </net>
-    <net code="59" name="HS1_RXD" class="Default">
+    <net code="58" name="HS1_RXD" class="Default">
       <node ref="U201" pin="33" pinfunction="PA11_33" pintype="bidirectional"/>
       <node ref="U202" pin="4" pinfunction="RXD_4" pintype="output"/>
     </net>
-    <net code="60" name="HS1_STB" class="Default">
+    <net code="59" name="HS1_STB" class="Default">
       <node ref="R205" pin="2" pintype="passive"/>
-      <node ref="U201" pin="12" pinfunction="PA4_12" pintype="bidirectional"/>
+      <node ref="U201" pin="8" pinfunction="PA0_8" pintype="bidirectional"/>
       <node ref="U202" pin="8" pinfunction="STB_8" pintype="input"/>
     </net>
-    <net code="61" name="HS1_TX_MCU" class="Default">
+    <net code="60" name="HS1_TX_MCU" class="Default">
       <node ref="R240" pin="2" pintype="passive"/>
       <node ref="U201" pin="34" pinfunction="PA12_34" pintype="bidirectional"/>
-      <node ref="U208" pin="2" pinfunction="A_2" pintype="input"/>
+      <node ref="U208" pin="3" pinfunction="A_3" pintype="input"/>
     </net>
-    <net code="62" name="HS1_TX_OE" class="Default">
+    <net code="61" name="HS1_TX_OE" class="Default">
       <node ref="R243" pin="1" pintype="passive"/>
       <node ref="U201" pin="26" pinfunction="PB13_26" pintype="bidirectional"/>
       <node ref="U208" pin="5" pinfunction="OE_5" pintype="input"/>
       <node ref="U213" pin="5" pinfunction="Q_5" pintype="output"/>
     </net>
-    <net code="63" name="HS1_TX_PHY" class="Default">
+    <net code="62" name="HS1_TX_PHY" class="Default">
       <node ref="R204" pin="2" pintype="passive"/>
       <node ref="U202" pin="1" pinfunction="TXD_1" pintype="input"/>
       <node ref="U208" pin="4" pinfunction="B_4" pintype="output"/>
     </net>
-    <net code="64" name="HS1_TX_REQ" class="Default">
+    <net code="63" name="HS1_TX_REQ" class="Default">
       <node ref="JP201" pin="1" pinfunction="A_1" pintype="passive"/>
       <node ref="U201" pin="17" pinfunction="PB0_17" pintype="bidirectional"/>
     </net>
-    <net code="65" name="HS2_H" class="CAN">
+    <net code="64" name="HS2_H" class="CAN">
       <node ref="D202" pin="1" pinfunction="K_1" pintype="passive"/>
       <node ref="J203" pin="4" pinfunction="Pin_4_4" pintype="passive"/>
-      <node ref="R230" pin="1" pintype="passive"/>
       <node ref="SW202" pin="2" pinfunction="B_2" pintype="passive"/>
       <node ref="SW202" pin="5" pinfunction="B_5" pintype="passive"/>
       <node ref="U215" pin="7" pinfunction="CANH_7" pintype="bidirectional"/>
     </net>
-    <net code="66" name="HS2_L" class="CAN">
+    <net code="65" name="HS2_L" class="CAN">
       <node ref="D202" pin="2" pinfunction="K_2" pintype="passive"/>
       <node ref="J203" pin="5" pinfunction="Pin_5_5" pintype="passive"/>
-      <node ref="R231" pin="1" pintype="passive"/>
       <node ref="R264" pin="2" pintype="passive"/>
       <node ref="R265" pin="2" pintype="passive"/>
       <node ref="U215" pin="6" pinfunction="CANL_6" pintype="bidirectional"/>
     </net>
-    <net code="67" name="HS2_RXD" class="Default">
+    <net code="66" name="HS2_RXD" class="Default">
       <node ref="U201" pin="43" pinfunction="PB5_43" pintype="bidirectional"/>
       <node ref="U215" pin="4" pinfunction="RXD_4" pintype="output"/>
     </net>
-    <net code="68" name="HS2_STB" class="Default">
+    <net code="67" name="HS2_STB" class="Default">
       <node ref="R207" pin="2" pintype="passive"/>
-      <node ref="U201" pin="13" pinfunction="PA5_13" pintype="bidirectional"/>
+      <node ref="U201" pin="9" pinfunction="PA1_9" pintype="bidirectional"/>
       <node ref="U215" pin="8" pinfunction="STB_8" pintype="input"/>
     </net>
-    <net code="69" name="HS2_TX_MCU" class="Default">
+    <net code="68" name="HS2_TX_MCU" class="Default">
       <node ref="R241" pin="2" pintype="passive"/>
       <node ref="U201" pin="44" pinfunction="PB6_44" pintype="bidirectional"/>
-      <node ref="U209" pin="2" pinfunction="A_2" pintype="input"/>
+      <node ref="U209" pin="3" pinfunction="A_3" pintype="input"/>
     </net>
-    <net code="70" name="HS2_TX_OE" class="Default">
+    <net code="69" name="HS2_TX_OE" class="Default">
       <node ref="R244" pin="1" pintype="passive"/>
-      <node ref="U201" pin="27" pinfunction="PB14_27" pintype="bidirectional"/>
+      <node ref="U201" pin="24" pinfunction="PB11_24" pintype="bidirectional"/>
       <node ref="U209" pin="5" pinfunction="OE_5" pintype="input"/>
       <node ref="U213" pin="9" pinfunction="Q_9" pintype="output"/>
     </net>
-    <net code="71" name="HS2_TX_PHY" class="Default">
+    <net code="70" name="HS2_TX_PHY" class="Default">
       <node ref="R206" pin="2" pintype="passive"/>
       <node ref="U209" pin="4" pinfunction="B_4" pintype="output"/>
       <node ref="U215" pin="1" pinfunction="TXD_1" pintype="input"/>
     </net>
-    <net code="72" name="HS2_TX_REQ" class="Default">
+    <net code="71" name="HS2_TX_REQ" class="Default">
       <node ref="JP202" pin="1" pinfunction="A_1" pintype="passive"/>
       <node ref="U201" pin="18" pinfunction="PB1_18" pintype="bidirectional"/>
     </net>
-    <net code="73" name="LEG_FT_H" class="CAN">
-      <node ref="J201" pin="17" pinfunction="Pin_17_17" pintype="passive"/>
-      <node ref="R232" pin="2" pintype="passive"/>
-    </net>
-    <net code="74" name="LEG_FT_L" class="CAN">
-      <node ref="J201" pin="18" pinfunction="Pin_18_18" pintype="passive"/>
-      <node ref="R233" pin="2" pintype="passive"/>
-    </net>
-    <net code="75" name="LEG_HS1_H" class="CAN">
-      <node ref="J201" pin="13" pinfunction="Pin_13_13" pintype="passive"/>
-      <node ref="R228" pin="2" pintype="passive"/>
-    </net>
-    <net code="76" name="LEG_HS1_L" class="CAN">
-      <node ref="J201" pin="14" pinfunction="Pin_14_14" pintype="passive"/>
-      <node ref="R229" pin="2" pintype="passive"/>
-    </net>
-    <net code="77" name="LEG_HS2_H" class="CAN">
-      <node ref="J201" pin="15" pinfunction="Pin_15_15" pintype="passive"/>
-      <node ref="R230" pin="2" pintype="passive"/>
-    </net>
-    <net code="78" name="LEG_HS2_L" class="CAN">
-      <node ref="J201" pin="16" pinfunction="Pin_16_16" pintype="passive"/>
-      <node ref="R231" pin="2" pintype="passive"/>
-    </net>
-    <net code="79" name="MCU_NRST" class="Default">
+    <net code="72" name="MCU_NRST" class="Default">
       <node ref="C201" pin="1" pintype="passive"/>
       <node ref="J201" pin="11" pinfunction="Pin_11_11" pintype="passive"/>
       <node ref="J202" pin="5" pinfunction="Pin_5_5" pintype="passive"/>
@@ -4438,14 +4323,31 @@
       <node ref="U201" pin="7" pinfunction="PG10_7" pintype="bidirectional"/>
       <node ref="U211" pin="3" pinfunction="~{MR}_3" pintype="input"/>
     </net>
-    <net code="80" name="TX_COMMIT" class="Default">
+    <net code="73" name="SPI_MISO" class="Default">
+      <node ref="J201" pin="8" pinfunction="Pin_8_8" pintype="passive"/>
+      <node ref="U201" pin="14" pinfunction="PA6_14" pintype="bidirectional"/>
+    </net>
+    <net code="74" name="SPI_MOSI" class="Default">
+      <node ref="J201" pin="9" pinfunction="Pin_9_9" pintype="passive"/>
+      <node ref="U201" pin="15" pinfunction="PA7_15" pintype="bidirectional"/>
+    </net>
+    <net code="75" name="SPI_NSS" class="Default">
+      <node ref="J201" pin="10" pinfunction="Pin_10_10" pintype="passive"/>
+      <node ref="R256" pin="1" pintype="passive"/>
+      <node ref="U201" pin="12" pinfunction="PA4_12" pintype="bidirectional"/>
+    </net>
+    <net code="76" name="SPI_SCK" class="Default">
+      <node ref="J201" pin="7" pinfunction="Pin_7_7" pintype="passive"/>
+      <node ref="U201" pin="13" pinfunction="PA5_13" pintype="bidirectional"/>
+    </net>
+    <net code="77" name="TX_COMMIT" class="Default">
       <node ref="R252" pin="1" pintype="passive"/>
       <node ref="U201" pin="29" pinfunction="PC6_29" pintype="bidirectional"/>
       <node ref="U213" pin="11" pinfunction="C_11" pintype="input"/>
       <node ref="U213" pin="3" pinfunction="C_3" pintype="input"/>
       <node ref="U214" pin="3" pinfunction="C_3" pintype="input"/>
     </net>
-    <net code="81" name="TX_READY_NCLR" class="Default">
+    <net code="78" name="TX_READY_NCLR" class="Default">
       <node ref="R248" pin="2" pintype="passive"/>
       <node ref="TP201" pin="1" pinfunction="1_1" pintype="passive"/>
       <node ref="U201" pin="25" pinfunction="PB12_25" pintype="bidirectional"/>
@@ -4455,52 +4357,55 @@
       <node ref="U213" pin="13" pinfunction="~{R}_13" pintype="input"/>
       <node ref="U214" pin="1" pinfunction="~{R}_1" pintype="input"/>
     </net>
-    <net code="82" name="unconnected-(SW202A-A-Pad1)" class="Default">
+    <net code="79" name="unconnected-(J201-Pin_15-Pad15)" class="Default">
+      <node ref="J201" pin="15" pinfunction="Pin_15_15" pintype="passive+no_connect"/>
+    </net>
+    <net code="80" name="unconnected-(J201-Pin_16-Pad16)" class="Default">
+      <node ref="J201" pin="16" pinfunction="Pin_16_16" pintype="passive+no_connect"/>
+    </net>
+    <net code="81" name="unconnected-(J201-Pin_17-Pad17)" class="Default">
+      <node ref="J201" pin="17" pinfunction="Pin_17_17" pintype="passive+no_connect"/>
+    </net>
+    <net code="82" name="unconnected-(J201-Pin_18-Pad18)" class="Default">
+      <node ref="J201" pin="18" pinfunction="Pin_18_18" pintype="passive+no_connect"/>
+    </net>
+    <net code="83" name="unconnected-(SW202A-A-Pad1)" class="Default">
       <node ref="SW202" pin="1" pinfunction="A_1" pintype="passive+no_connect"/>
     </net>
-    <net code="83" name="unconnected-(SW202B-A-Pad4)" class="Default">
+    <net code="84" name="unconnected-(SW202B-A-Pad4)" class="Default">
       <node ref="SW202" pin="4" pinfunction="A_4" pintype="passive+no_connect"/>
     </net>
-    <net code="84" name="unconnected-(U201-PA9-Pad31)" class="Default">
+    <net code="85" name="unconnected-(U201-PA2-Pad10)" class="Default">
+      <node ref="U201" pin="10" pinfunction="PA2_10" pintype="bidirectional+no_connect"/>
+    </net>
+    <net code="86" name="unconnected-(U201-PA3-Pad11)" class="Default">
+      <node ref="U201" pin="11" pinfunction="PA3_11" pintype="bidirectional+no_connect"/>
+    </net>
+    <net code="87" name="unconnected-(U201-PA9-Pad31)" class="Default">
       <node ref="U201" pin="31" pinfunction="PA9_31" pintype="bidirectional+no_connect"/>
     </net>
-    <net code="85" name="unconnected-(U201-PA10-Pad32)" class="Default">
+    <net code="88" name="unconnected-(U201-PA10-Pad32)" class="Default">
       <node ref="U201" pin="32" pinfunction="PA10_32" pintype="bidirectional+no_connect"/>
     </net>
-    <net code="86" name="unconnected-(U201-PA15-Pad38)" class="Default">
+    <net code="89" name="unconnected-(U201-PA15-Pad38)" class="Default">
       <node ref="U201" pin="38" pinfunction="PA15_38" pintype="bidirectional+no_connect"/>
     </net>
-    <net code="87" name="unconnected-(U201-PB7-Pad45)" class="Default">
-      <node ref="U201" pin="45" pinfunction="PB7_45" pintype="bidirectional+no_connect"/>
+    <net code="90" name="unconnected-(U201-PB14-Pad27)" class="Default">
+      <node ref="U201" pin="27" pinfunction="PB14_27" pintype="bidirectional+no_connect"/>
     </net>
-    <net code="88" name="unconnected-(U201-PB10-Pad22)" class="Default">
-      <node ref="U201" pin="22" pinfunction="PB10_22" pintype="bidirectional+no_connect"/>
-    </net>
-    <net code="89" name="unconnected-(U201-PB11-Pad24)" class="Default">
-      <node ref="U201" pin="24" pinfunction="PB11_24" pintype="bidirectional+no_connect"/>
-    </net>
-    <net code="90" name="unconnected-(U201-PC4-Pad16)" class="Default">
-      <node ref="U201" pin="16" pinfunction="PC4_16" pintype="bidirectional+no_connect"/>
-    </net>
-    <net code="91" name="unconnected-(U201-PC10-Pad39)" class="Default">
-      <node ref="U201" pin="39" pinfunction="PC10_39" pintype="bidirectional+no_connect"/>
-    </net>
-    <net code="92" name="unconnected-(U201-PC11-Pad40)" class="Default">
-      <node ref="U201" pin="40" pinfunction="PC11_40" pintype="bidirectional+no_connect"/>
-    </net>
-    <net code="93" name="unconnected-(U213A-~{Q}-Pad6)" class="Default">
+    <net code="91" name="unconnected-(U213A-~{Q}-Pad6)" class="Default">
       <node ref="U213" pin="6" pinfunction="~{Q}_6" pintype="output+no_connect"/>
     </net>
-    <net code="94" name="unconnected-(U213B-~{Q}-Pad8)" class="Default">
+    <net code="92" name="unconnected-(U213B-~{Q}-Pad8)" class="Default">
       <node ref="U213" pin="8" pinfunction="~{Q}_8" pintype="output+no_connect"/>
     </net>
-    <net code="95" name="unconnected-(U214A-~{Q}-Pad6)" class="Default">
+    <net code="93" name="unconnected-(U214A-~{Q}-Pad6)" class="Default">
       <node ref="U214" pin="6" pinfunction="~{Q}_6" pintype="output+no_connect"/>
     </net>
-    <net code="96" name="unconnected-(U214B-Q-Pad9)" class="Default">
+    <net code="94" name="unconnected-(U214B-Q-Pad9)" class="Default">
       <node ref="U214" pin="9" pinfunction="Q_9" pintype="output+no_connect"/>
     </net>
-    <net code="97" name="unconnected-(U214B-~{Q}-Pad8)" class="Default">
+    <net code="95" name="unconnected-(U214B-~{Q}-Pad8)" class="Default">
       <node ref="U214" pin="8" pinfunction="~{Q}_8" pintype="output+no_connect"/>
     </net>
   </nets>

@@ -2,16 +2,19 @@
 
 KiCad 10.0.6에서 Base·Add-on의 루트 회로도와 하위 시트를 읽어 추출했다. 수량은 각 PCB 1장 기준이다.
 동일한 값·풋프린트·LCSC 코드·실장 메모를 가진 항목은 한 줄로 묶었다.
-값·품번과 LCSC 코드는 회로도 표기를 사용했다. 두 회로도 모두 별도 MPN 필드가 비어 있다. 구매 전 LCSC 코드가 실제 품번, 패키지, 정격과 일치하는지 확인해야 한다.
+값·품번과 LCSC 코드는 회로도 표기를 사용했다. J105와 J202에는 제조사와 MPN도 기록했다. 구매 전 LCSC 코드가 실제 품번, 패키지, 정격과 일치하는지 확인해야 한다.
 
 | 보드 | 실장 부품 | DNP | PCB 패드 | 회로도 BOM 제외 |
 | --- | ---: | ---: | ---: | ---: |
-| Base | 127 | 6 | 15 | 0 |
-| Add-on | 103 | 6 | 2 | 3 |
+| Base | 139 | 0 | 14 | 0 |
+| 이전 A/B 통합 Add-on | 206 | 12 | 4 | 6 |
+| 공통 Add-on 1장 | 105 | 0 | 3 | 3 |
 
-Base 1장과 Add-on 2장에는 회로도 기준으로 실장 부품 333개가 필요하다. PCB 자체, 보드 전용 기구 피처, 외부 하네스, 케이스와 안테나는 집계 범위 밖이다.
+Base 1장과 동일한 Add-on 2장의 실장 부품은 총 349개다(139 + 105 × 2). 아래 Add-on 표는 PCB 한 장 기준이다. 한 세트 구매 수량은 두 배이며, 두 장에서 같은 참조번호를 쓴다. 두 외부 포트 모두 J203이다. [공통 Add-on 넷리스트](../hardware/verification/Addon-netlist.xml)
 
-기본 구성은 Add-on J203에 CAN을 직접 연결한다. Base D107–D112와 Add-on R228–R233은 회로도의 `Legacy J101 only` 옵션이며 기본 실장 수량에서 제외했다.
+Base와 Add-on의 `HexCAN_KiCad9`는 표에 적힌 원본 KiCad 풋프린트를 프로젝트 상대 경로로 제공한다. [풋프린트 출처](../hardware/Library/HexCAN_KiCad9.md)
+
+외부 CAN은 각 Add-on의 J203에 연결한다. Base의 Q110·Q111은 슬롯별 BOOT0를 구동하고 R150은 B 슬롯 제어 입력을 풀업한다. Base R151·R152는 각 슬롯의 SCK 직렬저항(22 Ω), Add-on R256은 SPI1 NSS 풀업(10 kΩ)이다.
 
 ## Base
 
@@ -26,7 +29,7 @@ Base 1장과 Add-on 2장에는 회로도 기준으로 실장 부품 333개가 �
 | C103 | 1 | 10u / 50V | Capacitor_SMD:C_1210_3225Metric | C33546018 | — |
 | C104, C131, C132, C144, C145 | 5 | 10u / 50V X7R | Capacitor_SMD:C_1206_3216Metric | C89632 | — |
 | C105 | 1 | 470n / 50V | Capacitor_SMD:C_0805_2012Metric | C376994 | — |
-| C106, C107, C121, C124, C130, C134, C137, C140, C142 | 9 | 100n / 25V | Capacitor_SMD:C_0402_1005Metric | C466234 | — |
+| C106, C107, C121, C124, C130, C134, C137, C140, C142, C148 | 10 | 100n / 25V | Capacitor_SMD:C_0402_1005Metric | C466234 | — |
 | C108, C109, C129, C143 | 4 | 22u / 16V X7R | Capacitor_SMD:C_1210_3225Metric | C417134 | — |
 | C110 | 1 | 22u / 16V | Capacitor_SMD:C_1206_3216Metric | C385906 | — |
 | C111, C116, C139 | 3 | 22u / 10V | Capacitor_SMD:C_0805_2012Metric | C380336 | — |
@@ -48,21 +51,22 @@ Base 1장과 Add-on 2장에는 회로도 기준으로 실장 부품 333개가 �
 | D118 | 1 | BZX384-C3V3,115 | Diode_SMD:D_SOD-323 | C454966 | — |
 | D119 | 1 | BZX384-C12 | Diode_SMD:D_SOD-323 | C7508112 | — |
 | J102, J103 | 2 | DF40C-20DS-0.4V(51) | Gateway:DF40C-20DS-0.4V | C424638 | — |
+| J105 | 1 | 254PZ-2x3P-SMT-H2.5-PA6.0 | Gateway:LXWCONN_254PZ-2x3P-SMT-H2.5-PA6.0 | C54930135 | ESP32-C6 UART0 · 2.54 mm 수헤더 |
 | J106 | 1 | Molex 504050-0391 | Connector_Molex:Molex_Pico-Lock_504050-0391_1x03-1MP_P1.50mm_Horizontal | C17265920 | Right-angle SMT, mate forward |
 | L101 | 1 | XAL5030-222MEC / 2.2uH | Inductor_SMD:L_Coilcraft_XAL5030-XXX | C920280 | — |
 | L102 | 1 | DFE252012F-100M=P2 / 10uH | Gateway:Murata_DFE252012F | C703141 | — |
 | L103 | 1 | DFE252012F-R47M=P2 / 470nH | Gateway:Murata_DFE252012F | C703140 | — |
-| Q101, Q109 | 2 | BSS84W-7-F | Package_TO_SOT_SMD:SOT-323_SC-70 | C110490 | — |
+| Q101, Q109, Q110, Q111 | 4 | BSS84W-7-F | Package_TO_SOT_SMD:SOT-323_SC-70 | C110490 | — |
 | Q103, Q104, Q108 | 3 | MMBT5551Q | Package_TO_SOT_SMD:SOT-23 | C2942587 | — |
 | Q105, Q106 | 2 | SQSA12CENW-T1-GE3 | Package_SO:Vishay_PowerPAK_1212-8_Single | C7012549 | — |
-| R101, R107 | 2 | 4.7k | Resistor_SMD:R_0402_1005Metric | C174364 | — |
+| R101, R107, R153, R154 | 4 | 4.7k | Resistor_SMD:R_0402_1005Metric | C174364 | — |
 | R102 | 1 | 15.0k / 1% | Resistor_SMD:R_0402_1005Metric | C149917 | — |
 | R103, R106, R128, R134 | 4 | 100k | Resistor_SMD:R_0402_1005Metric | C60491 | — |
 | R104, R108, R119, R120 | 4 | 47k | Resistor_SMD:R_0402_1005Metric | C93943 | — |
-| R109, R112, R116, R117, R118, R127, R147 | 7 | 10k | Resistor_SMD:R_0402_1005Metric | C60490 | — |
+| R109, R112, R116, R117, R118, R127, R147, R150, R155, R156 | 10 | 10k | Resistor_SMD:R_0402_1005Metric | C60490 | — |
 | R113, R114 | 2 | 100k / 0.5% | Resistor_SMD:R_0805_2012Metric | C327042 | — |
 | R115 | 1 | 10k / 0.5% | Resistor_SMD:R_0402_1005Metric | C5889706 | — |
-| R121, R122 | 2 | 22R | Resistor_SMD:R_0402_1005Metric | C325383 | — |
+| R121, R122, R151, R152 | 4 | 22R | Resistor_SMD:R_0402_1005Metric | C325383 | — |
 | R124 | 1 | 430k / 1% | Resistor_SMD:R_0402_1005Metric | C2906419 | — |
 | R125 | 1 | 100k / 1% | Resistor_SMD:R_0402_1005Metric | C60491 | — |
 | R126 | 1 | 22k | Resistor_SMD:R_0402_1005Metric | C82868 | — |
@@ -90,13 +94,8 @@ Base 1장과 Add-on 2장에는 회로도 기준으로 실장 부품 333개가 �
 | U106 | 1 | TPS61040DRVR | Gateway:TI_DRV0006A_GND_EP | C2678534 | — |
 | U107 | 1 | LM74800QDRRRQ1 | Gateway:TI_DRR0012E | C3215600 | Pad 13 is floating; keep isolated copper with no thermal vias. |
 | U110 | 1 | TPS389001DSER | Package_SON:WSON-6_1.5x1.5mm_P0.5mm | C1509297 | — |
+| U111 | 1 | TCA9538PWR | Package_SO:TSSOP-16_4.4x5mm_P0.65mm | C2652286 | [JLCPCB 부품](https://jlcpcb.com/partdetail/TCA9538PWR/C2652286) |
 | Y101 | 1 | 32.768kHz / 6pF | Crystal:Crystal_SMD_2012-2Pin_2.0x1.2mm | C2450098 | — |
-
-### 미실장 부품 (DNP)
-
-| 참조번호 | 수량 | 값·품번 | KiCad 풋프린트 | LCSC | 실장 메모 |
-| --- | ---: | --- | --- | --- | --- |
-| D107, D108, D109, D110, D111, D112 | 6 | ESD2CAN24DCKRQ1 | Package_TO_SOT_SMD:SOT-323_SC-70 | C7469913 | Legacy J101 only |
 
 ### PCB 패드
 
@@ -104,7 +103,6 @@ Base 1장과 Add-on 2장에는 회로도 기준으로 실장 부품 333개가 �
 | --- | ---: | --- | --- | --- | --- |
 | J101 | 1 | Harness / wire solder pads 16p | Gateway:Wire_Pigtail_2x08_P2.5 | — | — |
 | J104 | 1 | USB Serial/JTAG pads | Gateway:Service_1x03_P1.27 | — | — |
-| J105 | 1 | ESP recovery / UART0 pads | Gateway:Service_1x06_P1.27 | — | — |
 | TP101, TP108 | 2 | 5V_CAN | TestPoint:TestPoint_Pad_D1.0mm | — | — |
 | TP102, TP112 | 2 | 3V3_SYS | TestPoint:TestPoint_Pad_D1.0mm | — | — |
 | TP103 | 1 | GND | TestPoint:TestPoint_Pad_D1.0mm | — | — |
@@ -128,7 +126,7 @@ Base 1장과 Add-on 2장에는 회로도 기준으로 실장 부품 333개가 �
 | C202, C203 | 2 | 12p / C0G | Capacitor_SMD:C_0201_0603Metric | C277478 | — |
 | C205 | 1 | 1u | Capacitor_SMD:C_0402_1005Metric | C47325373 | — |
 | C209, C210 | 2 | 4.7u / 16V X7R | Capacitor_SMD:C_0603_1608Metric | C389010 | — |
-| C211, C212, C232, C233 | 4 | 100n X7R | Capacitor_SMD:C_0201_0603Metric | C161494 | Both slots / fit |
+| C211, C212, C232, C233 | 4 | 100n X7R | Capacitor_SMD:C_0201_0603Metric | C7393837 | Both slots / fit |
 | C214 | 1 | 4.7n / 100V | Capacitor_SMD:C_0805_2012Metric | C342588 | Both slots / fit |
 | C215, C216 | 2 | 100n | Capacitor_SMD:C_0201_0603Metric | C7393837 | Both slots / fit |
 | C220, C221, C222, C223, C224, C225, C226, C228, C230, C231 | 10 | 100n X7R | Capacitor_SMD:C_0201_0603Metric | C7393837 | — |
@@ -136,10 +134,11 @@ Base 1장과 Add-on 2장에는 회로도 기준으로 실장 부품 333개가 �
 | C234, C235 | 2 | 10pF C0G | Capacitor_SMD:C_0201_0603Metric | C85870 | — |
 | D201, D202, D203 | 3 | ESD2CAN24DCKRQ1 | Package_TO_SOT_SMD:SOT-323_SC-70 | C7469913 | Both slots / direct three-channel CAN |
 | J201 | 1 | DF40C-20DP-0.4V(51) | Gateway:DF40C-20DP-0.4V | C424637 | — |
+| J202 | 1 | 254PZ-2x3P-SMT-H2.5-PA6.0 | Gateway:LXWCONN_254PZ-2x3P-SMT-H2.5-PA6.0 | C54930135 | STM32 SWD·BOOT0 · 2.54 mm 수헤더 |
 | J203 | 1 | SM07B-SRSS-TB(LF)(SN) | Connector_JST:JST_SH_SM07B-SRSS-TB_1x07-1MP_P1.00mm_Horizontal | C160406 | — |
 | Q201, Q203 | 2 | MMBT3906TT1G | Package_TO_SOT_SMD:SOT-416 | C82042 | Both slots / fit |
 | Q202, Q204 | 2 | MMBT3904TT1G | Package_TO_SOT_SMD:SOT-416 | C242260 | Both slots / fit |
-| R201, R240, R241, R242, R248 | 5 | 10k | Resistor_SMD:R_0201_0603Metric | C143978 | — |
+| R201, R240, R241, R242, R248, R256 | 6 | 10k | Resistor_SMD:R_0201_0603Metric | C143978 | — |
 | R202, R243, R244, R245, R249, R250, R251, R252 | 8 | 47k | Resistor_SMD:R_0201_0603Metric | C138139 | — |
 | R203 | 1 | 0R | Resistor_SMD:R_0201_0603Metric | C106228 | — |
 | R204, R205, R206, R207, R210, R216, R218, R223, R225, R226, R227 | 11 | 10k | Resistor_SMD:R_0201_0603Metric | C143978 | Both slots / fit |
@@ -151,7 +150,7 @@ Base 1장과 Add-on 2장에는 회로도 기준으로 실장 부품 333개가 �
 | R219, R220 | 2 | 4.7k | Resistor_SMD:R_0201_0603Metric | C138135 | Both slots / fit |
 | R246 | 1 | 32.0k / 0.1% | Resistor_SMD:R_0603_1608Metric | C861325 | — |
 | R247 | 1 | 10.0k / 0.1% | Resistor_SMD:R_0201_0603Metric | C7293338 | — |
-| R253 | 1 | 330R | Resistor_SMD:R_0201_0603Metric | C142017 | — |
+| R253 | 1 | 330R | Resistor_SMD:R_0201_0603Metric | C274872 | — |
 | R254 | 1 | 20.0k / 0.1% | Resistor_SMD:R_0402_1005Metric | C705630 | — |
 | R255 | 1 | 11.3k / 0.1% | Resistor_SMD:R_0402_1005Metric | C852492 | — |
 | R260, R261, R262, R263 | 4 | 120R / 1% / 2W | Resistor_SMD:R_2512_6332Metric | C2076052 | Both slots / fit |
@@ -169,18 +168,13 @@ Base 1장과 Add-on 2장에는 회로도 기준으로 실장 부품 333개가 �
 | Y201 | 1 | 16MHz / 8pF | Crystal:Crystal_SMD_2016-4Pin_2.0x1.6mm | C2965577 | — |
 | Y202 | 1 | 32.768kHz / 6pF | Crystal:Crystal_SMD_2012-2Pin_2.0x1.2mm | C2450098 | — |
 
-### 미실장 부품 (DNP)
-
-| 참조번호 | 수량 | 값·품번 | KiCad 풋프린트 | LCSC | 실장 메모 |
-| --- | ---: | --- | --- | --- | --- |
-| R228, R229, R230, R231, R232, R233 | 6 | 0R | Resistor_SMD:R_0402_1005Metric | — | Legacy J101 only |
-
 ### PCB 패드
 
 | 참조번호 | 수량 | 값·품번 | KiCad 풋프린트 | LCSC | 실장 메모 |
 | --- | ---: | --- | --- | --- | --- |
-| J202 | 1 | STM32 SWD / BOOT0 pads | Gateway:Service_1x06_P1.27 | — | — |
 | TP201 | 1 | TX_READY_NCLR | TestPoint:TestPoint_Pad_D1.0mm | — | — |
+| TP202 | 1 | BOOT_UART3_TX | TestPoint:TestPoint_Pad_D1.0mm | — | — |
+| TP203 | 1 | BOOT_UART3_RX | TestPoint:TestPoint_Pad_D1.0mm | — | — |
 
 ### 회로도 BOM 제외
 

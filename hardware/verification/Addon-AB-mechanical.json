@@ -1,0 +1,182 @@
+{
+  "outline_base_coordinates_mm": [
+    [
+      129.55,
+      55.0
+    ],
+    [
+      79.35,
+      55.0
+    ],
+    [
+      79.35,
+      105.5
+    ],
+    [
+      129.55,
+      105.5
+    ]
+  ],
+  "length_width_mm": [
+    50.2,
+    50.5
+  ],
+  "area_mm2": 2535.1,
+  "two_legacy_boards_area_mm2": 2309.2,
+  "area_gain_mm2": 225.9,
+  "changed_placements": 214,
+  "footprints": 232,
+  "mating": {
+    "J201": {
+      "base": "J102",
+      "pin_offset_mm": {
+        "1": 0.035,
+        "2": 0.035,
+        "3": 0.035,
+        "4": 0.035,
+        "5": 0.035,
+        "6": 0.035,
+        "7": 0.035,
+        "8": 0.035,
+        "9": 0.035,
+        "10": 0.035,
+        "11": 0.035,
+        "12": 0.035,
+        "13": 0.035,
+        "14": 0.035,
+        "15": 0.035,
+        "16": 0.035,
+        "17": 0.035,
+        "18": 0.035,
+        "19": 0.035,
+        "20": 0.035
+      }
+    },
+    "J301": {
+      "base": "J103",
+      "pin_offset_mm": {
+        "1": 0.035,
+        "2": 0.035,
+        "3": 0.035,
+        "4": 0.035,
+        "5": 0.035,
+        "6": 0.035,
+        "7": 0.035,
+        "8": 0.035,
+        "9": 0.035,
+        "10": 0.035,
+        "11": 0.035,
+        "12": 0.035,
+        "13": 0.035,
+        "14": 0.035,
+        "15": 0.035,
+        "16": 0.035,
+        "17": 0.035,
+        "18": 0.035,
+        "19": 0.035,
+        "20": 0.035
+      }
+    }
+  },
+  "ports": {
+    "J203": [
+      126.4,
+      94.0
+    ],
+    "J303": [
+      126.4,
+      66.5
+    ]
+  },
+  "holes": {
+    "H201": {
+      "base_ref": "H101",
+      "position_mm": [
+        81.2,
+        95.1
+      ],
+      "offset_mm": 0.0
+    },
+    "H202": {
+      "base_ref": "H102",
+      "position_mm": [
+        120.45,
+        88.65
+      ],
+      "offset_mm": 0.0
+    },
+    "H301": {
+      "base_ref": "H103",
+      "position_mm": [
+        81.2,
+        67.6
+      ],
+      "offset_mm": 0.0
+    },
+    "H302": {
+      "base_ref": "H104",
+      "position_mm": [
+        120.45,
+        61.15
+      ],
+      "offset_mm": 0.0
+    }
+  },
+  "covered_base_testpads": [
+    "TP102",
+    "TP103",
+    "TP110",
+    "TP101",
+    "TP106",
+    "TP104",
+    "TP107",
+    "TP112",
+    "TP111",
+    "TP105",
+    "TP109"
+  ],
+  "bottom_package_overlaps": [],
+  "reset_center_to_board_edge_mm": 7.6,
+  "model": {
+    "included": [
+      "Case4U extrusion",
+      "machined front and rear panels",
+      "base substrate",
+      "single A+B substrate",
+      "J106, J203 and J303 body envelopes",
+      "4 spacers",
+      "SW101 body"
+    ],
+    "gap_mm": 1.5,
+    "checked_intersections_mm3": {
+      "Base/case extrusion": 0.0,
+      "Base/front panel": 0.0,
+      "Base/rear panel": 0.0,
+      "A+B PCB/case extrusion": 0.0,
+      "A+B PCB/front panel": 0.0,
+      "A+B PCB/rear panel": 0.0,
+      "Front J106/case extrusion": 0.0,
+      "Front J106/front panel": 0.0,
+      "Front J106/rear panel": 0.0,
+      "Back J203 A/case extrusion": 0.0,
+      "Back J203 A/front panel": 0.0,
+      "Back J203 A/rear panel": 0.0,
+      "Back J203 B/case extrusion": 0.0,
+      "Back J203 B/front panel": 0.0,
+      "Back J203 B/rear panel": 0.0,
+      "Back J203 A/Base": 0.0,
+      "Back J203 B/Base": 0.0,
+      "power plug envelope/case extrusion": 0.0,
+      "power plug envelope/front panel": 0.0,
+      "power plug envelope/rear panel": 0.0,
+      "CAN A plug envelope/case extrusion": 0.0,
+      "CAN A plug envelope/front panel": 0.0,
+      "CAN A plug envelope/rear panel": 0.0,
+      "CAN B plug envelope/case extrusion": 0.0,
+      "CAN B plug envelope/front panel": 0.0,
+      "CAN B plug envelope/rear panel": 0.0,
+      "SW101 cylindrical tool/A+B PCB": 0.0
+    },
+    "step_solid_count": 13
+  }
+}

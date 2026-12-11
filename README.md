@@ -12,10 +12,13 @@ HexCAN 게이트웨이의 KiCad 원본, 설계 문서, 펌웨어를 관리하는
 
 ## 하드웨어
 
-KiCad 9에서 각 보드의 프로젝트 파일을 엽니다. 두 프로젝트는 같은 상위 폴더에 있는 `Library/`를 상대 경로로 참조합니다.
+RT‑6080 조립에는 Base 한 장과 동일한 3채널 Add-on 두 장을 사용합니다. PCB는 KiCad 10에서 열며, 각 프로젝트는 공용 `hardware/Library/`를 상대 경로로 참조합니다.
 
-- [Gateway Base](hardware/Gateway_Base/Gateway_Base.kicad_pro)
-- [Gateway Addon](hardware/Gateway_Addon/Gateway_Addon.kicad_pro)
+- [Gateway Base](hardware/Gateway_Base/Gateway_Base.kicad_pro) · [양면 배선도](hardware/verification/RT6080-base-routing.png) · [배선 검증 결과](docs/routing-review.md)
+- [공통 Add-on · 슬롯당 CAN 3채널, J203 포트 1개](hardware/Gateway_Addon/Gateway_Addon.kicad_pro)
+- [이전 A/B 통합 설계](hardware/Gateway_Addon_AB/Gateway_Addon_AB.kicad_pro)
+
+공통 Add-on 두 장의 배치, 배선, 기구 검증 결과는 [설계 인수인계](docs/design-handoff.md)에서 확인할 수 있습니다. Base와 Add-on에 사용한 KiCad 풋프린트 원본과 라이선스는 [라이브러리 출처](hardware/Library/HexCAN_KiCad9.md)에 있습니다.
 
 `hardware/verification/`에는 ZIP에 포함된 ERC·DRC 보고서, 넷리스트, 기타 검사 결과를 보관합니다.
 
