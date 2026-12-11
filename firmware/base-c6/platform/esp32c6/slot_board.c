@@ -14,12 +14,11 @@ static unsigned irq_installed;
 
 bool slot_board_init(void)
 {
-    if (control) { return true; }
-    const gpio_config_t irq = {
-        .pin_bit_mask=(1ULL << GPIO_NUM_3) | (1ULL << GPIO_NUM_14),
-        .mode=GPIO_MODE_INPUT, .intr_type=GPIO_INTR_DISABLE
-    };
-    if (gpio_config(&irq) != ESP_OK) { return false; }
+    if (startup_attempted) { return control && !control_fault; }
+    startup_attempted = true;
+    /* Before tasks or optional IRQ setup, assert and verify both physical resets. */
+    control_fault = !base_startup_hold_slots();
+    if (control_fault) { return false; }
     control = xSemaphoreCreateMutex();
     return control != NULL;
 }
@@ -34,8 +33,8 @@ void slot_board_unlock(void)
     (void)xSemaphoreGive(control);
 }
 
-/* An interrupted I2C write must not be followed with more clocks, even
- * for a recovery attempt. EN resets U111 and clears this software latch. */
+/* An interrupted I2C write prohibits more clocks in this run. Base EN
+ * resets U111 too. A CPU-only restart begins again with the idle checks. */
 static bool slot_board_checked(bool ok)
 {
     if (!ok) { control_fault = true; }
@@ -44,11 +43,7 @@ static bool slot_board_checked(bool ok)
 
 bool slot_board_hold(void)
 {
-    if (!startup_attempted) {
-        startup_attempted = true;
-        return slot_board_checked(base_startup_hold_slots());
-    }
-    return !control_fault && slot_board_checked(boot_i2c_hold_slots());
+    return startup_attempted && !control_fault && slot_board_checked(boot_i2c_hold_slots());
 }
 
 bool slot_board_reset(char slot, bool asserted)
@@ -70,6 +65,11 @@ static void irq_notify(void *arg)
 
 bool slot_board_irq_start(unsigned slots)
 {
+    const gpio_config_t irq = {
+        .pin_bit_mask=(1ULL << GPIO_NUM_3) | (1ULL << GPIO_NUM_14),
+        .mode=GPIO_MODE_INPUT, .intr_type=GPIO_INTR_DISABLE
+    };
+    if (gpio_config(&irq) != ESP_OK) { return false; }
     esp_err_t error = gpio_install_isr_service(0);
     if (error != ESP_OK && error != ESP_ERR_INVALID_STATE) { return false; }
     TaskHandle_t task = xTaskGetCurrentTaskHandle();

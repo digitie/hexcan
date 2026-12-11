@@ -18,7 +18,7 @@ static bool hold_both(void)
 
 bool slot_uart_hold_at_boot(void)
 {
-    return slot_board_init() && hold_both();
+    return slot_board_init();
 }
 
 #if defined(CONFIG_HEXCAN_SLOT_A) || defined(CONFIG_HEXCAN_SLOT_B) || defined(CONFIG_HEXCAN_SLOT_DUAL)

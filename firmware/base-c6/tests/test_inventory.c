@@ -24,7 +24,11 @@ static bool irq_level[2];
 static bool read_error, short_write;
 int64_t esp_timer_get_time(void) { return now; }
 uint32_t esp_random(void) { return 42; }
-bool slot_board_init(void) { return true; }
+bool slot_board_init(void)
+{
+    for (unsigned i=0;i<2;++i) { reset_released[i]=rom_selected[i]=false; }
+    return true;
+}
 bool slot_board_lock(void) { assert(!board_locked); return board_locked = true; }
 void slot_board_unlock(void) { assert(board_locked); board_locked = false; }
 bool slot_board_hold(void)
