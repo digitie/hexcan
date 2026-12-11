@@ -1,0 +1,1231 @@
+{
+  "source": "hardware/Gateway_Base/Gateway_Base.kicad_pcb",
+  "sha256": "a02b5dcc9471e59cde0f83f7a321f0f130ee3e63ddd343b5d2736548b8d8cbf5",
+  "kicad_version": "10.0.6",
+  "copper_layers": 4,
+  "segments": 4388,
+  "through_vias": 527,
+  "trace_length_mm_by_layer": {
+    "F.Cu": 1219.897,
+    "In1.Cu": 98.796,
+    "In2.Cu": 1027.565,
+    "B.Cu": 1333.253
+  },
+  "drc": {
+    "unconnected": 0,
+    "errors": 0,
+    "warnings": 0,
+    "parity": 0
+  },
+  "erc": {
+    "errors": 0,
+    "warnings": 3,
+    "warning_type": "lib_symbol_mismatch"
+  },
+  "pcb_footprints": 152,
+  "net_bearing_physical_pads": 470,
+  "nets_with_pads": 107,
+  "pad_net_changes": 0,
+  "nets_with_disjoint_pad_groups": [],
+  "L2_ground_polygons": 1,
+  "rail_pad_groups": {
+    "GND": [
+      123
+    ],
+    "3V3_SYS": [
+      27
+    ],
+    "5V_CAN": [
+      28
+    ]
+  },
+  "can_harness_branches": [
+    {
+      "net": "/Vehicle interface and mezzanine sockets/A_HS1_H",
+      "pins": [
+        "J101.5",
+        "D107.1",
+        "J102.13"
+      ],
+      "same_copper_component": true,
+      "harness_to_tvs_mm": 38.185,
+      "tvs_to_slot_mm": 7.54,
+      "harness_to_slot_mm": 45.343
+    },
+    {
+      "net": "/Vehicle interface and mezzanine sockets/A_HS1_L",
+      "pins": [
+        "J101.6",
+        "D107.2",
+        "J102.14"
+      ],
+      "same_copper_component": true,
+      "harness_to_tvs_mm": 38.332,
+      "tvs_to_slot_mm": 24.264,
+      "harness_to_slot_mm": 44.872
+    },
+    {
+      "net": "/Vehicle interface and mezzanine sockets/A_HS2_H",
+      "pins": [
+        "J101.7",
+        "D108.1",
+        "J102.15"
+      ],
+      "same_copper_component": true,
+      "harness_to_tvs_mm": 4.107,
+      "tvs_to_slot_mm": 58.866,
+      "harness_to_slot_mm": 60.696
+    },
+    {
+      "net": "/Vehicle interface and mezzanine sockets/A_HS2_L",
+      "pins": [
+        "J101.8",
+        "D108.2",
+        "J102.16"
+      ],
+      "same_copper_component": true,
+      "harness_to_tvs_mm": 2.088,
+      "tvs_to_slot_mm": 49.394,
+      "harness_to_slot_mm": 47.306
+    },
+    {
+      "net": "/Vehicle interface and mezzanine sockets/A_FT_H",
+      "pins": [
+        "J101.9",
+        "D109.1",
+        "J102.17"
+      ],
+      "same_copper_component": true,
+      "harness_to_tvs_mm": 31.809,
+      "tvs_to_slot_mm": 31.049,
+      "harness_to_slot_mm": 54.937
+    },
+    {
+      "net": "/Vehicle interface and mezzanine sockets/A_FT_L",
+      "pins": [
+        "J101.10",
+        "D109.2",
+        "J102.18"
+      ],
+      "same_copper_component": true,
+      "harness_to_tvs_mm": 22.285,
+      "tvs_to_slot_mm": 34.032,
+      "harness_to_slot_mm": 51.664
+    },
+    {
+      "net": "/Vehicle interface and mezzanine sockets/B_HS1_H",
+      "pins": [
+        "J101.11",
+        "D110.1",
+        "J103.13"
+      ],
+      "same_copper_component": true,
+      "harness_to_tvs_mm": 29.412,
+      "tvs_to_slot_mm": 52.761,
+      "harness_to_slot_mm": 63.504
+    },
+    {
+      "net": "/Vehicle interface and mezzanine sockets/B_HS1_L",
+      "pins": [
+        "J101.12",
+        "D110.2",
+        "J103.14"
+      ],
+      "same_copper_component": true,
+      "harness_to_tvs_mm": 27.191,
+      "tvs_to_slot_mm": 38.314,
+      "harness_to_slot_mm": 54.045
+    },
+    {
+      "net": "/Vehicle interface and mezzanine sockets/B_HS2_H",
+      "pins": [
+        "J101.13",
+        "D111.1",
+        "J103.15"
+      ],
+      "same_copper_component": true,
+      "harness_to_tvs_mm": 26.41,
+      "tvs_to_slot_mm": 28.532,
+      "harness_to_slot_mm": 52.99
+    },
+    {
+      "net": "/Vehicle interface and mezzanine sockets/B_HS2_L",
+      "pins": [
+        "J101.14",
+        "D111.2",
+        "J103.16"
+      ],
+      "same_copper_component": true,
+      "harness_to_tvs_mm": 28.442,
+      "tvs_to_slot_mm": 61.789,
+      "harness_to_slot_mm": 52.085
+    },
+    {
+      "net": "/Vehicle interface and mezzanine sockets/B_FT_H",
+      "pins": [
+        "J101.15",
+        "D112.1",
+        "J103.17"
+      ],
+      "same_copper_component": true,
+      "harness_to_tvs_mm": 4.126,
+      "tvs_to_slot_mm": 44.482,
+      "harness_to_slot_mm": 48.608
+    },
+    {
+      "net": "/Vehicle interface and mezzanine sockets/B_FT_L",
+      "pins": [
+        "J101.16",
+        "D112.2",
+        "J103.18"
+      ],
+      "same_copper_component": true,
+      "harness_to_tvs_mm": 2.062,
+      "tvs_to_slot_mm": 43.004,
+      "harness_to_slot_mm": 45.066
+    }
+  ],
+  "controller_and_power_paths": {
+    "A_HOST_RX": {
+      "net": "A_HOST_RX",
+      "pins": [
+        "J102.7",
+        "U104.16"
+      ],
+      "same_copper_component": true
+    },
+    "A_HOST_TX": {
+      "net": "A_HOST_TX",
+      "pins": [
+        "J102.8",
+        "U104.15"
+      ],
+      "same_copper_component": true
+    },
+    "A_HOST_CTS_N": {
+      "net": "A_HOST_CTS_N",
+      "pins": [
+        "J102.9",
+        "U104.25"
+      ],
+      "same_copper_component": true
+    },
+    "A_HOST_RTS_N": {
+      "net": "A_HOST_RTS_N",
+      "pins": [
+        "J102.10",
+        "U104.24"
+      ],
+      "same_copper_component": true
+    },
+    "A_NRST": {
+      "net": "A_NRST",
+      "pins": [
+        "J102.11",
+        "U105.6"
+      ],
+      "same_copper_component": true
+    },
+    "B_HOST_RX": {
+      "net": "B_HOST_RX",
+      "pins": [
+        "J103.7",
+        "U104.27"
+      ],
+      "same_copper_component": true
+    },
+    "B_HOST_TX": {
+      "net": "B_HOST_TX",
+      "pins": [
+        "J103.8",
+        "U104.26"
+      ],
+      "same_copper_component": true
+    },
+    "B_HOST_CTS_N": {
+      "net": "B_HOST_CTS_N",
+      "pins": [
+        "J103.9",
+        "U104.29"
+      ],
+      "same_copper_component": true
+    },
+    "B_HOST_RTS_N": {
+      "net": "B_HOST_RTS_N",
+      "pins": [
+        "J103.10",
+        "U104.28"
+      ],
+      "same_copper_component": true
+    },
+    "B_NRST": {
+      "net": "B_NRST",
+      "pins": [
+        "J103.11",
+        "U105.4"
+      ],
+      "same_copper_component": true
+    },
+    "OV_MID": {
+      "net": "/Input protection and wake {slash} hold/OV_MID",
+      "pins": [
+        "U107.10",
+        "U107.12",
+        "C124.2",
+        "Q106.5"
+      ],
+      "same_copper_component": true
+    },
+    "OV_CAP": {
+      "net": "/Input protection and wake {slash} hold/OV_CAP",
+      "pins": [
+        "U107.11",
+        "C124.1"
+      ],
+      "same_copper_component": true,
+      "copper_length_mm": 1.46
+    },
+    "HGATE": {
+      "net": "/Input protection and wake {slash} hold/HGATE",
+      "pins": [
+        "U107.8",
+        "Q106.4"
+      ],
+      "same_copper_component": true
+    },
+    "DGATE": {
+      "net": "/Input protection and wake {slash} hold/DGATE",
+      "pins": [
+        "U107.1",
+        "Q105.4"
+      ],
+      "same_copper_component": true
+    },
+    "BB_VCC": {
+      "net": "/5.137 V buck-boost and output filter/BB_VCC",
+      "pins": [
+        "U101.2",
+        "U101.18",
+        "C120.1"
+      ],
+      "same_copper_component": true
+    }
+  },
+  "track_length_method": "Shortest connected sequence of copper segments by summed segment lengths. Vias and the internal lengths of components are excluded.",
+  "fabrication_checks": "CAD geometry and nominal mechanical envelopes; no physical assembly or powered testing.",
+  "RT6080": {
+    "moved_parts": 38,
+    "case_panel_slot_spacer_volume_checks": 342,
+    "maximum_intersection_mm3": 0.0,
+    "opposed_body_overlaps": [],
+    "smallest_above_base_margin_mm": 0.2,
+    "assembly_allowance_mm": 0.05,
+    "parts": [
+      {
+        "ref": "C101",
+        "oldxy": [
+          94.91,
+          94.12
+        ],
+        "xy": [
+          64.433281,
+          69.040448
+        ],
+        "side": "F.Cu",
+        "height_mm": 0.8,
+        "height_basis": "KiCad STEP model height",
+        "under_addon": [],
+        "vertical_clearance_to_addon_with_0.05mm_allowance_mm": null
+      },
+      {
+        "ref": "C105",
+        "oldxy": [
+          95.12,
+          90.71
+        ],
+        "xy": [
+          66.436082,
+          67.153134
+        ],
+        "side": "F.Cu",
+        "height_mm": 1.25,
+        "height_basis": "KiCad STEP model height",
+        "under_addon": [],
+        "vertical_clearance_to_addon_with_0.05mm_allowance_mm": null
+      },
+      {
+        "ref": "C106",
+        "oldxy": [
+          113.86,
+          96.36
+        ],
+        "xy": [
+          90.86,
+          65.36
+        ],
+        "side": "B.Cu",
+        "height_mm": 0.5,
+        "height_basis": "KiCad STEP model height",
+        "under_addon": [],
+        "vertical_clearance_to_addon_with_0.05mm_allowance_mm": null
+      },
+      {
+        "ref": "C107",
+        "oldxy": [
+          115.97,
+          96.525
+        ],
+        "xy": [
+          92.97,
+          65.525
+        ],
+        "side": "B.Cu",
+        "height_mm": 0.5,
+        "height_basis": "KiCad STEP model height",
+        "under_addon": [],
+        "vertical_clearance_to_addon_with_0.05mm_allowance_mm": null
+      },
+      {
+        "ref": "C108",
+        "oldxy": [
+          120.6,
+          95.15
+        ],
+        "xy": [
+          97.6,
+          64.15
+        ],
+        "side": "B.Cu",
+        "height_mm": 2.5,
+        "height_basis": "KiCad STEP model height",
+        "under_addon": [],
+        "vertical_clearance_to_addon_with_0.05mm_allowance_mm": null
+      },
+      {
+        "ref": "C109",
+        "oldxy": [
+          125.25,
+          78.0
+        ],
+        "xy": [
+          101.342601,
+          62.228651
+        ],
+        "side": "B.Cu",
+        "height_mm": 2.5,
+        "height_basis": "KiCad STEP model height",
+        "under_addon": [],
+        "vertical_clearance_to_addon_with_0.05mm_allowance_mm": null
+      },
+      {
+        "ref": "C120",
+        "oldxy": [
+          117.17,
+          98.05
+        ],
+        "xy": [
+          94.17,
+          67.05
+        ],
+        "side": "B.Cu",
+        "height_mm": 1.25,
+        "height_basis": "KiCad STEP model height",
+        "under_addon": [],
+        "vertical_clearance_to_addon_with_0.05mm_allowance_mm": null
+      },
+      {
+        "ref": "C124",
+        "oldxy": [
+          114.12,
+          97.47
+        ],
+        "xy": [
+          80.35,
+          64.02
+        ],
+        "side": "B.Cu",
+        "height_mm": 0.5,
+        "height_basis": "KiCad STEP model height",
+        "under_addon": [],
+        "vertical_clearance_to_addon_with_0.05mm_allowance_mm": null
+      },
+      {
+        "ref": "C125",
+        "oldxy": [
+          113.2,
+          101.95
+        ],
+        "xy": [
+          78.2,
+          75.95
+        ],
+        "side": "F.Cu",
+        "height_mm": 0.8,
+        "height_basis": "KiCad STEP model height",
+        "under_addon": [],
+        "vertical_clearance_to_addon_with_0.05mm_allowance_mm": null
+      },
+      {
+        "ref": "C126",
+        "oldxy": [
+          118.11,
+          83.03
+        ],
+        "xy": [
+          79.068571,
+          62.748468
+        ],
+        "side": "F.Cu",
+        "height_mm": 1.25,
+        "height_basis": "KiCad STEP model height",
+        "under_addon": [
+          "B"
+        ],
+        "vertical_clearance_to_addon_with_0.05mm_allowance_mm": 0.2
+      },
+      {
+        "ref": "C129",
+        "oldxy": [
+          120.35,
+          84.7
+        ],
+        "xy": [
+          97.85,
+          56.2
+        ],
+        "side": "B.Cu",
+        "height_mm": 2.5,
+        "height_basis": "KiCad STEP model height",
+        "under_addon": [],
+        "vertical_clearance_to_addon_with_0.05mm_allowance_mm": null
+      },
+      {
+        "ref": "C130",
+        "oldxy": [
+          118.435,
+          92.8
+        ],
+        "xy": [
+          95.435,
+          61.8
+        ],
+        "side": "B.Cu",
+        "height_mm": 0.5,
+        "height_basis": "KiCad STEP model height",
+        "under_addon": [],
+        "vertical_clearance_to_addon_with_0.05mm_allowance_mm": null
+      },
+      {
+        "ref": "C131",
+        "oldxy": [
+          110.66,
+          92.19
+        ],
+        "xy": [
+          87.66,
+          61.19
+        ],
+        "side": "B.Cu",
+        "height_mm": 1.6,
+        "height_basis": "KiCad STEP model height",
+        "under_addon": [],
+        "vertical_clearance_to_addon_with_0.05mm_allowance_mm": null
+      },
+      {
+        "ref": "C132",
+        "oldxy": [
+          96.07,
+          92.201
+        ],
+        "xy": [
+          61.221885,
+          67.773148
+        ],
+        "side": "B.Cu",
+        "height_mm": 1.6,
+        "height_basis": "KiCad STEP model height",
+        "under_addon": [],
+        "vertical_clearance_to_addon_with_0.05mm_allowance_mm": null
+      },
+      {
+        "ref": "C133",
+        "oldxy": [
+          111.47,
+          98.68
+        ],
+        "xy": [
+          88.97,
+          67.18
+        ],
+        "side": "F.Cu",
+        "height_mm": 0.8,
+        "height_basis": "KiCad STEP model height",
+        "under_addon": [
+          "B"
+        ],
+        "vertical_clearance_to_addon_with_0.05mm_allowance_mm": 0.65
+      },
+      {
+        "ref": "C134",
+        "oldxy": [
+          119.6,
+          99.6
+        ],
+        "xy": [
+          96.6,
+          69.1
+        ],
+        "side": "B.Cu",
+        "height_mm": 0.5,
+        "height_basis": "KiCad STEP model height",
+        "under_addon": [],
+        "vertical_clearance_to_addon_with_0.05mm_allowance_mm": null
+      },
+      {
+        "ref": "C135",
+        "oldxy": [
+          125.185,
+          86.16
+        ],
+        "xy": [
+          98.641607,
+          58.405926
+        ],
+        "side": "F.Cu",
+        "height_mm": 0.8,
+        "height_basis": "KiCad STEP model height",
+        "under_addon": [
+          "B"
+        ],
+        "vertical_clearance_to_addon_with_0.05mm_allowance_mm": 0.65
+      },
+      {
+        "ref": "C136",
+        "oldxy": [
+          120.04,
+          96.8
+        ],
+        "xy": [
+          97.04,
+          65.8
+        ],
+        "side": "F.Cu",
+        "height_mm": 0.5,
+        "height_basis": "KiCad STEP model height",
+        "under_addon": [
+          "B"
+        ],
+        "vertical_clearance_to_addon_with_0.05mm_allowance_mm": 0.95
+      },
+      {
+        "ref": "C143",
+        "oldxy": [
+          127.25,
+          83.0
+        ],
+        "xy": [
+          101.68849,
+          56.84099
+        ],
+        "side": "B.Cu",
+        "height_mm": 2.5,
+        "height_basis": "KiCad STEP model height",
+        "under_addon": [],
+        "vertical_clearance_to_addon_with_0.05mm_allowance_mm": null
+      },
+      {
+        "ref": "D103",
+        "oldxy": [
+          102.72,
+          90.82
+        ],
+        "xy": [
+          67.72,
+          64.82
+        ],
+        "side": "B.Cu",
+        "height_mm": 2.31,
+        "height_basis": "KiCad STEP model height",
+        "under_addon": [],
+        "vertical_clearance_to_addon_with_0.05mm_allowance_mm": null
+      },
+      {
+        "ref": "L101",
+        "oldxy": [
+          115.509999,
+          88.6
+        ],
+        "xy": [
+          92.509999,
+          57.6
+        ],
+        "side": "B.Cu",
+        "height_mm": 3.1,
+        "height_basis": "KiCad STEP model height",
+        "under_addon": [],
+        "vertical_clearance_to_addon_with_0.05mm_allowance_mm": null
+      },
+      {
+        "ref": "Q105",
+        "oldxy": [
+          100.65,
+          96.4
+        ],
+        "xy": [
+          65.65,
+          70.4
+        ],
+        "side": "B.Cu",
+        "height_mm": 4.0,
+        "height_basis": "4 mm bounding envelope (back side)",
+        "under_addon": [],
+        "vertical_clearance_to_addon_with_0.05mm_allowance_mm": null
+      },
+      {
+        "ref": "Q106",
+        "oldxy": [
+          105.4,
+          96.4
+        ],
+        "xy": [
+          70.4,
+          70.4
+        ],
+        "side": "B.Cu",
+        "height_mm": 4.0,
+        "height_basis": "4 mm bounding envelope (back side)",
+        "under_addon": [],
+        "vertical_clearance_to_addon_with_0.05mm_allowance_mm": null
+      },
+      {
+        "ref": "R130",
+        "oldxy": [
+          108.8,
+          94.24
+        ],
+        "xy": [
+          73.8,
+          68.24
+        ],
+        "side": "F.Cu",
+        "height_mm": 0.35,
+        "height_basis": "KiCad STEP model height",
+        "under_addon": [],
+        "vertical_clearance_to_addon_with_0.05mm_allowance_mm": null
+      },
+      {
+        "ref": "R131",
+        "oldxy": [
+          108.42,
+          97.85
+        ],
+        "xy": [
+          73.42,
+          71.85
+        ],
+        "side": "F.Cu",
+        "height_mm": 0.35,
+        "height_basis": "KiCad STEP model height",
+        "under_addon": [],
+        "vertical_clearance_to_addon_with_0.05mm_allowance_mm": null
+      },
+      {
+        "ref": "R132",
+        "oldxy": [
+          116.12,
+          96.79
+        ],
+        "xy": [
+          81.12,
+          70.79
+        ],
+        "side": "F.Cu",
+        "height_mm": 0.35,
+        "height_basis": "KiCad STEP model height",
+        "under_addon": [
+          "B"
+        ],
+        "vertical_clearance_to_addon_with_0.05mm_allowance_mm": 1.1
+      },
+      {
+        "ref": "R135",
+        "oldxy": [
+          114.31,
+          97.47
+        ],
+        "xy": [
+          91.31,
+          66.47
+        ],
+        "side": "B.Cu",
+        "height_mm": 0.35,
+        "height_basis": "KiCad STEP model height",
+        "under_addon": [],
+        "vertical_clearance_to_addon_with_0.05mm_allowance_mm": null
+      },
+      {
+        "ref": "R136",
+        "oldxy": [
+          118.49,
+          92.72
+        ],
+        "xy": [
+          95.49,
+          62.22
+        ],
+        "side": "F.Cu",
+        "height_mm": 0.55,
+        "height_basis": "KiCad STEP model height",
+        "under_addon": [
+          "B"
+        ],
+        "vertical_clearance_to_addon_with_0.05mm_allowance_mm": 0.9
+      },
+      {
+        "ref": "R137",
+        "oldxy": [
+          114.08,
+          98.53
+        ],
+        "xy": [
+          92.08,
+          66.53
+        ],
+        "side": "F.Cu",
+        "height_mm": 0.35,
+        "height_basis": "KiCad STEP model height",
+        "under_addon": [
+          "B"
+        ],
+        "vertical_clearance_to_addon_with_0.05mm_allowance_mm": 1.1
+      },
+      {
+        "ref": "R138",
+        "oldxy": [
+          116.21,
+          97.99
+        ],
+        "xy": [
+          94.71,
+          66.49
+        ],
+        "side": "F.Cu",
+        "height_mm": 0.35,
+        "height_basis": "KiCad STEP model height",
+        "under_addon": [
+          "B"
+        ],
+        "vertical_clearance_to_addon_with_0.05mm_allowance_mm": 1.1
+      },
+      {
+        "ref": "R139",
+        "oldxy": [
+          121.34,
+          91.96
+        ],
+        "xy": [
+          99.84,
+          60.96
+        ],
+        "side": "F.Cu",
+        "height_mm": 0.35,
+        "height_basis": "KiCad STEP model height",
+        "under_addon": [
+          "B"
+        ],
+        "vertical_clearance_to_addon_with_0.05mm_allowance_mm": 1.1
+      },
+      {
+        "ref": "R140",
+        "oldxy": [
+          121.34,
+          96.14
+        ],
+        "xy": [
+          98.34,
+          66.14
+        ],
+        "side": "F.Cu",
+        "height_mm": 0.35,
+        "height_basis": "KiCad STEP model height",
+        "under_addon": [
+          "B"
+        ],
+        "vertical_clearance_to_addon_with_0.05mm_allowance_mm": 1.1
+      },
+      {
+        "ref": "R141",
+        "oldxy": [
+          116.18,
+          99.11
+        ],
+        "xy": [
+          93.18,
+          68.11
+        ],
+        "side": "F.Cu",
+        "height_mm": 0.35,
+        "height_basis": "KiCad STEP model height",
+        "under_addon": [
+          "B"
+        ],
+        "vertical_clearance_to_addon_with_0.05mm_allowance_mm": 1.1
+      },
+      {
+        "ref": "R142",
+        "oldxy": [
+          118.11,
+          89.3
+        ],
+        "xy": [
+          95.11,
+          58.3
+        ],
+        "side": "F.Cu",
+        "height_mm": 0.35,
+        "height_basis": "KiCad STEP model height",
+        "under_addon": [
+          "B"
+        ],
+        "vertical_clearance_to_addon_with_0.05mm_allowance_mm": 1.1
+      },
+      {
+        "ref": "R148",
+        "oldxy": [
+          121.59,
+          91.81
+        ],
+        "xy": [
+          98.59,
+          60.31
+        ],
+        "side": "B.Cu",
+        "height_mm": 0.35,
+        "height_basis": "KiCad STEP model height",
+        "under_addon": [],
+        "vertical_clearance_to_addon_with_0.05mm_allowance_mm": null
+      },
+      {
+        "ref": "TP109",
+        "oldxy": [
+          120.77,
+          94.05
+        ],
+        "xy": [
+          98.27,
+          63.55
+        ],
+        "side": "F.Cu",
+        "height_mm": 0.04,
+        "height_basis": "exposed copper pad",
+        "under_addon": [
+          "B"
+        ],
+        "vertical_clearance_to_addon_with_0.05mm_allowance_mm": 1.41
+      },
+      {
+        "ref": "U101",
+        "oldxy": [
+          114.9,
+          93.75
+        ],
+        "xy": [
+          91.9,
+          62.75
+        ],
+        "side": "B.Cu",
+        "height_mm": 4.0,
+        "height_basis": "4 mm bounding envelope (back side)",
+        "under_addon": [],
+        "vertical_clearance_to_addon_with_0.05mm_allowance_mm": null
+      },
+      {
+        "ref": "U107",
+        "oldxy": [
+          109.83,
+          96.4
+        ],
+        "xy": [
+          77.5,
+          63.75
+        ],
+        "side": "B.Cu",
+        "height_mm": 4.0,
+        "height_basis": "4 mm bounding envelope (back side)",
+        "under_addon": [],
+        "vertical_clearance_to_addon_with_0.05mm_allowance_mm": null
+      }
+    ]
+  },
+  "project_footprint_library": {
+    "name": "HexCAN_KiCad9",
+    "footprint_instances_checked": 105,
+    "pad_edge_max_delta_mm": 0.0,
+    "matched_land_patterns": 15
+  },
+  "gerber_ipc_d356": {
+    "method": "Gerber raster netcheck at 50 pixels/mm against IPC-D-356, four copper layers and Excellon plated/nonplated drills exported using the same plot origin",
+    "netlist_pad_via_sites": 999,
+    "sites_on_copper": 999,
+    "plated_hits_touching_fewer_than_two_layers": 0,
+    "shorts": 0,
+    "opens": 0,
+    "pads_without_copper": 0,
+    "undrilled": 0
+  },
+  "smd_pad_via_drill_overlap": {
+    "method": "Through-via drill circle intersects same-net mask-exposed SMD pad copper; coordinates in KiCad board millimetres",
+    "prior_pad_count": 29,
+    "final_pad_count": 27,
+    "newly_affected_pads": [
+      "C120.2",
+      "R138.2",
+      "R148.2"
+    ],
+    "final_pad_vias_xy_and_drill_mm": {
+      "C103.2": [
+        [
+          [
+            70.275,
+            93.5
+          ],
+          0.2
+        ]
+      ],
+      "C104.1": [
+        [
+          [
+            63.4949,
+            83.3991
+          ],
+          0.3
+        ]
+      ],
+      "C110.2": [
+        [
+          [
+            56.35,
+            99.725
+          ],
+          0.2
+        ]
+      ],
+      "C120.2": [
+        [
+          [
+            95.12,
+            66.49
+          ],
+          0.2
+        ]
+      ],
+      "C123.2": [
+        [
+          [
+            69.85,
+            102.55
+          ],
+          0.2
+        ]
+      ],
+      "C146.2": [
+        [
+          [
+            94.66,
+            87.79
+          ],
+          0.2
+        ]
+      ],
+      "D105.2": [
+        [
+          [
+            88.105,
+            77.344
+          ],
+          0.2
+        ]
+      ],
+      "D117.1": [
+        [
+          [
+            98.2395,
+            75.2156
+          ],
+          0.2
+        ]
+      ],
+      "J102.20": [
+        [
+          [
+            114.94,
+            95.53
+          ],
+          0.2
+        ]
+      ],
+      "J104.1": [
+        [
+          [
+            75.75,
+            72.77
+          ],
+          0.3
+        ]
+      ],
+      "J105.3": [
+        [
+          [
+            70.5,
+            72.135
+          ],
+          0.2
+        ]
+      ],
+      "Q104.1": [
+        [
+          [
+            99.11,
+            87.1975
+          ],
+          0.2
+        ]
+      ],
+      "Q109.1": [
+        [
+          [
+            114.162,
+            73.268
+          ],
+          0.2
+        ]
+      ],
+      "R120.2": [
+        [
+          [
+            107.53,
+            84.355
+          ],
+          0.3
+        ]
+      ],
+      "R124.1": [
+        [
+          [
+            66.41,
+            105.2
+          ],
+          0.2
+        ]
+      ],
+      "R125.2": [
+        [
+          [
+            63.9,
+            104.14
+          ],
+          0.2
+        ]
+      ],
+      "R128.1": [
+        [
+          [
+            103.848,
+            76.642
+          ],
+          0.2
+        ]
+      ],
+      "R130.1": [
+        [
+          [
+            74.022,
+            68.75
+          ],
+          0.3
+        ]
+      ],
+      "R133.2": [
+        [
+          [
+            87.2,
+            98.195
+          ],
+          0.3
+        ]
+      ],
+      "R138.2": [
+        [
+          [
+            95.12,
+            66.49
+          ],
+          0.2
+        ]
+      ],
+      "R148.2": [
+        [
+          [
+            98.541,
+            59.6262
+          ],
+          0.3
+        ]
+      ],
+      "TP110.1": [
+        [
+          [
+            104.05,
+            83.79
+          ],
+          0.2
+        ]
+      ],
+      "U102.5": [
+        [
+          [
+            114.5,
+            82.71
+          ],
+          0.3
+        ]
+      ],
+      "U104.46": [
+        [
+          [
+            109.6012,
+            84.0251
+          ],
+          0.3
+        ]
+      ],
+      "U104.47": [
+        [
+          [
+            109.2205,
+            84.4395
+          ],
+          0.3
+        ]
+      ],
+      "U104.51": [
+        [
+          [
+            99.5336,
+            74.7417
+          ],
+          0.2
+        ]
+      ],
+      "U106.2": [
+        [
+          [
+            63.4,
+            102.0875
+          ],
+          0.2
+        ]
+      ]
+    }
+  }
+}

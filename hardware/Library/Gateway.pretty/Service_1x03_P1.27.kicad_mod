@@ -2,7 +2,7 @@
  (layer "F.Cu") (descr "Exposed gold service pads; no solder paste.")
  (property "Reference" "REF**" (at 0 -3) (layer "F.SilkS") (effects (font (size 1 1))))
  (property "Value" "Service_1x03_P1.27" (at 0 3) (layer "F.Fab") (effects (font (size 1 1))))
- (attr smd)
+ (attr smd exclude_from_pos_files)
 (pad "1" smd rect (at -1.27 0 0) (size 0.85 1.6) (layers "F.Cu" "F.Mask"))
 (pad "2" smd rect (at 0 0 0) (size 0.85 1.6) (layers "F.Cu" "F.Mask"))
 (pad "3" smd rect (at 1.27 0 0) (size 0.85 1.6) (layers "F.Cu" "F.Mask"))

@@ -2,7 +2,7 @@
  (layer "F.Cu") (descr "16 PTH wire pads. Harness is landed 1:1 to an external Micro-Fit plug.")
  (property "Reference" "REF**" (at 0 -3) (layer "F.SilkS") (effects (font (size 1 1))))
  (property "Value" "Wire_Pigtail_2x08_P2.5" (at 0 3) (layer "F.Fab") (effects (font (size 1 1))))
- (attr through_hole)
+ (attr through_hole exclude_from_pos_files)
 (pad "1" thru_hole rect (at -8.75 -1.25) (size 1.85 1.85) (drill 1) (layers "*.Cu" "*.Mask"))
 (pad "3" thru_hole circle (at -6.25 -1.25) (size 1.85 1.85) (drill 1) (layers "*.Cu" "*.Mask"))
 (pad "5" thru_hole circle (at -3.75 -1.25) (size 1.85 1.85) (drill 1) (layers "*.Cu" "*.Mask"))

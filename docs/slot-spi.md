@@ -14,15 +14,15 @@ Base의 ESP32-C6 SPI2가 호스트다. 두 Add-on의 STM32G473CE는 각각 SPI1 
 | BOOT0 | 13번 / U111 P2 → Q110 | 13번 / U111 P3 → Q111 | 13번 → PB8 · R202 47 kΩ 풀다운 |
 | IRQ_N | 14번 / GPIO3 입력 | 14번 / GPIO14 입력 | 14번 ← PC4 오픈드레인 |
 
-Base GPIO8(SCL)·GPIO15(SDA)는 100 kHz I²C로 U111(TCA9538PWR, 7비트 주소 `0x70`)에 연결된다. 두 핀의 외부 풀업은 각 4.7 kΩ이다. U111의 RESET은 C6와 공통 ESP_EN이다. GPIO3·14는 슬롯별 IRQ 입력이며 R155·R156의 10 kΩ 외부 풀업을 쓴다. U111의 INT는 미연결이다.
+Base GPIO8(SCL)·GPIO15(SDA)는 약 100 kHz의 오픈드레인 I²C로 U111(TCA9538PWR, 7비트 주소 `0x70`)에 연결된다. 두 핀의 외부 풀업은 각 4.7 kΩ이다. U111의 RESET은 C6와 공통 ESP_EN이다. GPIO3·14는 슬롯별 IRQ 입력이며 R155·R156의 10 kΩ 외부 풀업을 쓴다. U111의 INT는 미연결이다.
 
-두 NSS를 High로 두고 U111 출력 래치에 `0x0C`를 먼저 기록한다. 반전과 방향을 0으로 설정한 뒤 레지스터와 포트 값을 확인한다. P0/P1은 0일 때 NRST를 유지한다. P2/P3은 0일 때 PMOS가 BOOT0를 High로 올린다. 정상 시작은 선택 슬롯의 NRST만 해제한다. ROM 진입은 대상 NRST를 유지한 상태에서 BOOT0를 바꾼다. 포트 쓰기는 직렬화하며, 쓰기 전후에 읽어 상대 슬롯 값을 보존한다. I²C 전송이 실패하거나 읽기값이 다르면 두 슬롯 서비스를 차단하고 안전 상태를 다시 요청한다. `UNCONFIRMED`는 물리 리셋 상태를 확인할 수 없다는 뜻이다. C6 CPU만 재시작하면 U111 출력이 유지될 수 있으므로 첫 I²C 명령 이전의 송신 차단 시점은 실물 확인이 필요하다. [TI TCA9538 레지스터](https://www.ti.com/lit/ds/symlink/tca9538.pdf#page=20) · [ESP32-C6 스트랩 조건](https://docs.espressif.com/projects/esp-hardware-design-guidelines/en/latest/esp32c6/schematic-checklist.html)
+두 NSS를 High로 두고 U111 출력 래치에 `0x0C`를 먼저 기록한다. 반전과 방향을 0으로 설정한 뒤 레지스터와 포트 값을 확인한다. P0/P1은 0일 때 NRST를 유지한다. P2/P3은 0일 때 PMOS가 BOOT0를 High로 올린다. 정상 시작은 선택 슬롯의 NRST만 해제한다. ROM 진입은 대상 NRST를 유지한 상태에서 BOOT0를 바꾼다. 포트 쓰기는 직렬화하며, 쓰기 전후에 읽어 상대 슬롯 값을 보존한다. Controller는 부팅 검증 앱과 같은 오픈드레인 I²C 구현을 사용한다. I²C 전송이 실패하거나 읽기값이 다르면 두 슬롯 서비스를 차단하고 이후 SCL을 더 클록하지 않는다. Base EN으로 공통 리셋한 뒤 다시 시도한다. `UNCONFIRMED`는 물리 리셋 상태를 확인할 수 없다는 뜻이다. C6 CPU만 재시작하면 U111 출력이 유지될 수 있으므로 첫 I²C 명령 이전의 송신 차단 시점은 실물 확인이 필요하다. [TI TCA9538 레지스터](https://www.ti.com/lit/ds/symlink/tca9538.pdf#page=20) · [ESP32-C6 스트랩 조건](https://docs.espressif.com/projects/esp-hardware-design-guidelines/en/latest/esp32c6/schematic-checklist.html)
 
 Controller의 OTA 보드 ID는 `hexcan-base-c6-h4-spi-irq`다. GPIO3·14를 리셋 출력으로 쓰던 펌웨어는 이 PCB의 공장 이미지, OTA 파티션 및 롤백 후보에서 제외한다.
 
 Add-on의 HS1_STB·HS2_STB는 PA0·PA1, FT_STB_CTL은 PB10, FT_ERR_N은 PB7이다. J105의 GPIO16·17은 서비스 UART0으로 계속 쓸 수 있다. J104 네이티브 USB는 별도 콘솔 설정에서 사용한다. Add-on J202의 SWD·BOOT0와 TP202/TP203 USART3는 직접 서비스 접점이다.
 
-KiCad 10.0.6에서 `F:/dev/hexcan`의 최신 회로를 다시 XML netlist로 내보내 U111, U104, J102·J103·J201, U201의 해당 연결을 대조했다. 대조한 Base·Add-on PCB SHA-256은 각각 `63ad6bca49ddc8eef33c8d28fe92e13f050c24ddb368387faadc780da630a3c0`, `3c5a2f1f5ac44845101e418fb0293955a0b32797f8666156337cc19b548a9ec0`다.
+KiCad 10.0.6에서 [Base](../hardware/Gateway_Base/Gateway_Base.kicad_sch)와 [공통 Add-on](../hardware/Gateway_Addon/Gateway_Addon.kicad_sch)을 XML netlist로 다시 내보내 U111, U104, J102·J103·J201, U201의 연결을 대조했다. 대조한 Base·Add-on PCB SHA-256은 각각 `63ad6bca49ddc8eef33c8d28fe92e13f050c24ddb368387faadc780da630a3c0`, `3c5a2f1f5ac44845101e418fb0293955a0b32797f8666156337cc19b548a9ec0`다.
 
 ## 클럭
 
@@ -40,3 +40,32 @@ NSS가 한 번 내려가는 동안 양방향 각각 520바이트를 교환한다
 STM은 완성된 응답을 SPI DMA에 장착한 뒤 PC4를 Low로 내린다. NSS가 올라가거나 전송이 오류로 끝나면 IRQ를 해제한다. C6는 활성 슬롯의 하강 에지만 등록한다. GPIO ISR은 슬롯 작업자를 깨우기만 하며, 연속 알림이 들어와도 다른 작업에 실행 시간을 양보한다. 작업자는 응답 대기 중 핀의 현재 레벨도 확인하고, IRQ가 오지 않으면 3 ms 뒤부터 폴링한다. 기존 응답 제한, 슬롯별 1 ms NSS 간격, CRC 및 요청 번호 검증을 함께 적용한다. IRQ는 이미 만들어진 SPI 응답의 준비 표시다. 신규 CAN 프레임 수신 자체는 기존 주기적 요청에서 처리한다. 구형 Add-on, IRQ 단선, STM 시스템 ROM도 폴링 경로를 사용한다.
 
 실물에서는 A/B 단독과 두 장 동시 상태에서 BOOT0·NRST·IRQ·NSS, ROM 8 MHz 바이트 간격, 운용 20 MHz SCK와 MISO 셋업·홀드, DMA 블록 무결성, CAN 한 슬롯 업데이트 중 다른 슬롯의 유지 및 부하 손실을 확인한다. 24 MHz는 요구 상한으로 관리한다.
+
+## 4층 PCB 배선 결과
+
+SCK는 C6 쪽에 직렬저항 실장 자리를 두고 초기값을 22 Ω으로 잡는다. 종단값은 C6 구동 강도, 실제 적층·커넥터와 부하에 따라 파형으로 결정한다. SCK와 MISO의 실제 동박 경로, 층 전환, 바로 인접한 기준면의 분할·개구를 확인한다. 층을 바꾸면 귀환 전류가 옮겨갈 GND 경로도 확보한다. 길이를 맞추려고 미앤더를 추가하면 MISO 왕복 시간은 더 늘어난다.
+
+측정한 길이는 배선 중심선의 합이다. 접지면이 비는 길이는 배선 중심선을 바로 위·아래층의 채워진 GND 존에 투영해 구했다. 비아 배럴과 커넥터 내부의 길이는 제외했다. 이 검사는 귀환 경로의 취약 구간을 찾기 위한 것으로, 실제 전파 지연과 임피던스는 적층과 커넥터 특성에 따라 달라진다.
+
+| 구간 | 배선 길이 | 비아 | 인접 GND 존 밖의 길이 |
+| --- | ---: | ---: | ---: |
+| Base A SCK, C6 → 직렬저항 → 슬롯 7번 | 1.64 + 27.46 mm | 1 + 4 | 0.83 + 4.20 mm |
+| Base A MISO, 슬롯 8번 → C6 | 24.18 mm | 4 | 5.98 mm |
+| Base B SCK, C6 → 직렬저항 → 슬롯 7번 | 5.29 + 10.89 mm | 2 + 2 | 2.75 + 2.14 mm |
+| Base B MISO, 슬롯 8번 → C6 | 18.79 mm | 2 | 1.54 mm |
+| 공통 Add-on SCK | 20.88 mm | 2 | 8.68 mm |
+| 공통 Add-on MISO | 20.08 mm | 2 | 5.86 mm |
+| 공통 Add-on MOSI | 21.21 mm | 3 | 11.68 mm |
+| 공통 Add-on NSS | 36.67 mm | 4 | 31.27 mm |
+
+Add-on MOSI를 48.89 mm·비아 5개에서 21.21 mm·3개로 줄였다. SCK·MISO의 인접 접지면 공백은 각각 8.68 mm, 5.86 mm다. NSS에는 31.27 mm가 남아 있어 R02는 미해결이다. [현재 PCB 동박 측정](../hardware/verification/slot-irq-expander.json)
+
+Base·Add-on의 DRC 위반·미연결·회로도 불일치·ERC 오류는 모두 0건이다. 기존 ERC 경고는 각각 3건과 16건이다. Gerber·드릴에서 Base 1,011개와 Add-on 678개 패드·비아를 IPC-D-356과 대조해 단선·단락·누락 0건을 확인했다. [슬롯 부팅 및 IRQ 동작](slot-boot.md)
+
+Add-on NSS 아래 L3에는 GND 비아 두 개로 연결한 11.04 mm²의 접지면을 두었다. Base USB D+/D−는 각각 7.110 mm, Add-on J203–U215 HS2 H/L은 각각 12.697 mm로 재확인했다.
+
+## 운용 클럭 결정
+
+SCK 편도와 MISO 귀로의 보드 배선 합은 A 94.24 mm, B 75.93 mm다. 전파 지연을 6 ps/mm로 가정하면 각각 0.57 ns와 0.46 ns다. 40 MHz에서 반 주기와 STM32의 최대 MISO 출력 지연 차이는 0.50 ns이므로 이 조건에서 두 슬롯 모두 타이밍 여유가 부족하다. 이 추정에는 커넥터·비아 지연, C6 입력 셋업과 지터가 빠져 있다. 실물에서 C6 수신 샘플 시점과 듀티를 조정할 때는 MISO 셋업과 홀드를 모두 측정한다. [Espressif SPI 샘플링 및 클럭 설정](https://docs.espressif.com/projects/esp-idf/en/stable/esp32c6/api-reference/peripherals/spi_master.html)
+
+실물 검증은 각 슬롯 하나만 장착한 경우와 두 장을 모두 장착한 경우에 수행한다. ROM은 8 MHz 이하에서 식별·쓰기·읽기 검증을 하고, 앱은 10 → 20 → 24 → 26.67 → 40 MHz에서 SCK 듀티·링잉, STM32 핀에서의 MOSI 셋업, C6 핀에서의 MISO 셋업·홀드를 측정한다. DMA 블록 CRC·시퀀스 누락, FDCAN FIFO 오버런, 슬롯별 최대 서비스 지연을 기록한다. 공급전압과 온도 범위에서 여유가 확인된 최고 단계가 운용 클럭이다. 각 단계에서 C6가 실제로 생성한 SCK 주파수도 기록한다. 실물 최고 속도는 미측정이다.

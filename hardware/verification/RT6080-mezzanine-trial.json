@@ -1,0 +1,477 @@
+{
+  "status": "Placement and routing trial, not released",
+  "kicad": "10.0.6",
+  "installed_copper_layers": {
+    "Base": 4,
+    "Addon": 4
+  },
+  "baseline": {
+    "Base": {
+      "unconnected": 19,
+      "other_errors": 0,
+      "warnings": 126,
+      "schematic_parity": 0
+    },
+    "Addon": {
+      "unconnected": 36,
+      "other_errors": 0,
+      "warnings": 100,
+      "schematic_parity": 0
+    }
+  },
+  "trial": {
+    "Base": {
+      "unconnected": 31,
+      "other_errors": 0,
+      "warnings": 165,
+      "schematic_parity": 0
+    },
+    "Addon": {
+      "unconnected": 38,
+      "other_errors": 0,
+      "warnings": 125,
+      "schematic_parity": 0
+    }
+  },
+  "positions_mm": {
+    "before": {
+      "J102": [
+        113.0,
+        94.0
+      ],
+      "J103": [
+        113.0,
+        66.5
+      ],
+      "J201": [
+        98.0,
+        94.25
+      ]
+    },
+    "trial": {
+      "J102": [
+        89.5,
+        87.0
+      ],
+      "J103": [
+        89.5,
+        59.5
+      ],
+      "J201": [
+        74.5,
+        87.25
+      ]
+    }
+  },
+  "delta_mm": [
+    -23.5,
+    -7.0
+  ],
+  "mating": {
+    "J102": {
+      "translation_mm": [
+        15.0,
+        -0.25
+      ],
+      "pin_offsets_mm": [
+        [
+          0.0,
+          0.035
+        ],
+        [
+          0.0,
+          -0.035
+        ],
+        [
+          0.0,
+          0.035
+        ],
+        [
+          0.0,
+          -0.035
+        ],
+        [
+          0.0,
+          0.035
+        ],
+        [
+          0.0,
+          -0.035
+        ],
+        [
+          0.0,
+          0.035
+        ],
+        [
+          0.0,
+          -0.035
+        ],
+        [
+          0.0,
+          0.035
+        ],
+        [
+          0.0,
+          -0.035
+        ],
+        [
+          0.0,
+          0.035
+        ],
+        [
+          0.0,
+          -0.035
+        ],
+        [
+          0.0,
+          0.035
+        ],
+        [
+          0.0,
+          -0.035
+        ],
+        [
+          0.0,
+          0.035
+        ],
+        [
+          0.0,
+          -0.035
+        ],
+        [
+          0.0,
+          0.035
+        ],
+        [
+          0.0,
+          -0.035
+        ],
+        [
+          0.0,
+          0.035
+        ],
+        [
+          0.0,
+          -0.035
+        ]
+      ]
+    },
+    "J103": {
+      "translation_mm": [
+        15.0,
+        -27.75
+      ],
+      "pin_offsets_mm": [
+        [
+          0.0,
+          0.035
+        ],
+        [
+          0.0,
+          -0.035
+        ],
+        [
+          0.0,
+          0.035
+        ],
+        [
+          0.0,
+          -0.035
+        ],
+        [
+          0.0,
+          0.035
+        ],
+        [
+          0.0,
+          -0.035
+        ],
+        [
+          0.0,
+          0.035
+        ],
+        [
+          0.0,
+          -0.035
+        ],
+        [
+          0.0,
+          0.035
+        ],
+        [
+          0.0,
+          -0.035
+        ],
+        [
+          0.0,
+          0.035
+        ],
+        [
+          0.0,
+          -0.035
+        ],
+        [
+          0.0,
+          0.035
+        ],
+        [
+          0.0,
+          -0.035
+        ],
+        [
+          0.0,
+          0.035
+        ],
+        [
+          0.0,
+          -0.035
+        ],
+        [
+          0.0,
+          0.035
+        ],
+        [
+          0.0,
+          -0.035
+        ],
+        [
+          0.0,
+          0.035
+        ],
+        [
+          0.0,
+          -0.035
+        ]
+      ]
+    }
+  },
+  "paths": [
+    {
+      "from": "J102.3",
+      "to": "U105.5",
+      "before": true,
+      "trial": true
+    },
+    {
+      "from": "J102.4",
+      "to": "U105.5",
+      "before": false,
+      "trial": true
+    },
+    {
+      "from": "J102.19",
+      "to": "D116.1",
+      "before": false,
+      "trial": true
+    },
+    {
+      "from": "J102.11",
+      "to": "U105.6",
+      "before": true,
+      "trial": false
+    },
+    {
+      "from": "J103.11",
+      "to": "U105.4",
+      "before": true,
+      "trial": true
+    },
+    {
+      "from": "J102.15",
+      "to": "D108.1",
+      "before": false,
+      "trial": false
+    },
+    {
+      "from": "J102.16",
+      "to": "D108.2",
+      "before": false,
+      "trial": false
+    },
+    {
+      "from": "J201.11",
+      "to": "U201.7",
+      "before": true,
+      "trial": true
+    },
+    {
+      "from": "J201.12",
+      "to": "U203.1",
+      "before": false,
+      "trial": false
+    }
+  ],
+  "J201_breakout": [
+    {
+      "pin": 7,
+      "net": "/MOD_TXD",
+      "via_mm": [
+        73.6,
+        86.695
+      ],
+      "diameter_mm": 0.42,
+      "drill_mm": 0.2,
+      "remote_pad": "U201.10",
+      "remote_connected": false
+    },
+    {
+      "pin": 8,
+      "net": "/MOD_RXD",
+      "via_mm": [
+        73.9,
+        89.405
+      ],
+      "diameter_mm": 0.42,
+      "drill_mm": 0.2,
+      "remote_pad": "U201.11",
+      "remote_connected": false
+    },
+    {
+      "pin": 9,
+      "net": "/MOD_RTS_N",
+      "via_mm": [
+        74.3,
+        85.095
+      ],
+      "diameter_mm": 0.42,
+      "drill_mm": 0.2,
+      "remote_pad": "U201.9",
+      "remote_connected": false
+    },
+    {
+      "pin": 10,
+      "net": "/MOD_CTS_N",
+      "via_mm": [
+        74.15,
+        87.805
+      ],
+      "diameter_mm": 0.42,
+      "drill_mm": 0.2,
+      "remote_pad": "U201.8",
+      "remote_connected": false
+    },
+    {
+      "pin": 12,
+      "net": "FT_INH",
+      "via_mm": [
+        74.05,
+        87.105
+      ],
+      "diameter_mm": 0.42,
+      "drill_mm": 0.2,
+      "remote_pad": "U203.1",
+      "remote_connected": false
+    },
+    {
+      "pin": 13,
+      "net": "LEG_HS1_H",
+      "via_mm": [
+        74.8,
+        84.645
+      ],
+      "diameter_mm": 0.52,
+      "drill_mm": 0.3,
+      "remote_pad": "R228.2",
+      "remote_connected": false
+    },
+    {
+      "pin": 14,
+      "net": "LEG_HS1_L",
+      "via_mm": [
+        74.8,
+        87.105
+      ],
+      "diameter_mm": 0.52,
+      "drill_mm": 0.3,
+      "remote_pad": "R229.2",
+      "remote_connected": false
+    },
+    {
+      "pin": 15,
+      "net": "LEG_HS2_H",
+      "via_mm": [
+        75.5,
+        84.395
+      ],
+      "diameter_mm": 0.52,
+      "drill_mm": 0.3,
+      "remote_pad": "R230.2",
+      "remote_connected": false
+    },
+    {
+      "pin": 16,
+      "net": "LEG_HS2_L",
+      "via_mm": [
+        75.65,
+        87.105
+      ],
+      "diameter_mm": 0.52,
+      "drill_mm": 0.3,
+      "remote_pad": "R231.2",
+      "remote_connected": false
+    },
+    {
+      "pin": 17,
+      "net": "LEG_FT_H",
+      "via_mm": [
+        76.2,
+        85.095
+      ],
+      "diameter_mm": 0.52,
+      "drill_mm": 0.3,
+      "remote_pad": "R232.2",
+      "remote_connected": false
+    },
+    {
+      "pin": 18,
+      "net": "LEG_FT_L",
+      "via_mm": [
+        76.2,
+        87.805
+      ],
+      "diameter_mm": 0.52,
+      "drill_mm": 0.3,
+      "remote_pad": "R233.2",
+      "remote_connected": false
+    }
+  ],
+  "assembly": {
+    "hole_centres_mm": {
+      "A": [
+        [
+          81.2,
+          95.1
+        ],
+        [
+          120.45,
+          88.65
+        ]
+      ],
+      "B": [
+        [
+          81.2,
+          67.6
+        ],
+        [
+          120.45,
+          61.15
+        ]
+      ]
+    },
+    "rear_notch_clearance_mm": {
+      "A": 0.85,
+      "B": 0.85
+    },
+    "reset_body_gap_mm": {
+      "A": 6.659,
+      "B": 6.55
+    },
+    "addon_gap_mm": 4.5,
+    "physical_fit": "not tested"
+  },
+  "schematic_erc_errors": {
+    "Base": 0,
+    "Addon": 0
+  },
+  "archive_sha256": "1472a278617b172061e81b3bcb03f97fe8536697ed7c97018cd4b081c2179160"
+}
