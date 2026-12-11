@@ -10,6 +10,8 @@
 
 ## 현용 보드의 발주 판단
 
+두 보드의 KiCad 비아 충전·캡 설정과 Base USB 임피던스 제어 설정에 제작 의도를 반영했다. 공통 원점을 적용한 Gerber·드릴, BOM/CPL, 조립도, 고객 측 핀 1 좌표를 보드별로 내보냈다. 송신 버퍼 세 개를 미실장하는 수신 전용 벤치 옵션도 준비했다. [시제품 발주 파일과 업체 전달 조건](../hardware/fabrication/README.md)
+
 **격리 벤치용 초도 시제품은 제조 조건 확인 후 진행 가능하다. 차량 장착과 양산 승인은 보류한다.** KiCad 10.0.6에서 두 PCB의 DRC 위반·미연결·회로도 불일치와 ERC 오류는 모두 0건이다. 기존 ERC 경고는 Base 3건, Add-on 16건이다. [현용 PCB 해시 및 제조 동박 검사](../hardware/verification/slot-irq-expander.json)
 
 - 하드웨어 독립 리뷰에서 Add-on U201.49의 Ø0.20 mm 관통 비아 3개와 Base U111.6의 패드 내 비아를 확인했다. 두 보드 모두 4층 견적에서 비아 충전·동도금 캡, 스텐실 조건, BOM/CPL의 핀 1과 실장 회전을 확인한다. Base USB 90 Ω 목표는 제조 적층으로 재확인한다. [JLCPCB 공정 사양](https://jlcpcb.com/capabilities/pcb-capabilities) · [USB 단면 계산](routing-review.md)
