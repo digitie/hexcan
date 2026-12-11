@@ -1,0 +1,118 @@
+{
+  "board": "Gateway_Addon",
+  "kicad_version": "10.0.6",
+  "changed_schematic_pad_assignments": {
+    "TP202.1": [
+      null,
+      "/BOOT_UART3_TX"
+    ],
+    "TP203.1": [
+      null,
+      "/BOOT_UART3_RX"
+    ],
+    "U201.24": [
+      "unconnected-(U201-PB11-Pad24)",
+      "HS2_TX_OE"
+    ],
+    "U201.27": [
+      "HS2_TX_OE",
+      "unconnected-(U201-PB14-Pad27)"
+    ],
+    "U201.39": [
+      "unconnected-(U201-PC10-Pad39)",
+      "/BOOT_UART3_TX"
+    ],
+    "U201.40": [
+      "unconnected-(U201-PC11-Pad40)",
+      "/BOOT_UART3_RX"
+    ]
+  },
+  "pcb_connected_paths": {
+    "J202.3 - U201.36": "/SWDIO",
+    "J202.4 - U201.37": "/SWCLK",
+    "J202.5 - U201.7": "MCU_NRST",
+    "J202.6 - U201.46": "/BOOT0",
+    "TP202.1 - U201.39": "/BOOT_UART3_TX",
+    "TP203.1 - U201.40": "/BOOT_UART3_RX",
+    "J201.7 - U201.10": "/MOD_TXD",
+    "J201.8 - U201.11": "/MOD_RXD",
+    "U213.9 - U201.24": "HS2_TX_OE",
+    "U213.9 - U209.5": "HS2_TX_OE",
+    "U204.6 - U201.41": "FT_RXD",
+    "U210.2 - U201.42": "FT_TX_MCU"
+  },
+  "front_side_service_pads": {
+    "J202.1": {
+      "net": "GND",
+      "xy_mm": [
+        66.725,
+        99.35
+      ]
+    },
+    "J202.2": {
+      "net": "3V3_SYS",
+      "xy_mm": [
+        67.995,
+        99.35
+      ]
+    },
+    "J202.3": {
+      "net": "/SWDIO",
+      "xy_mm": [
+        69.265,
+        99.35
+      ]
+    },
+    "J202.4": {
+      "net": "/SWCLK",
+      "xy_mm": [
+        70.535,
+        99.35
+      ]
+    },
+    "J202.5": {
+      "net": "MCU_NRST",
+      "xy_mm": [
+        71.805,
+        99.35
+      ]
+    },
+    "J202.6": {
+      "net": "/BOOT0",
+      "xy_mm": [
+        73.075,
+        99.35
+      ]
+    },
+    "TP202.1": {
+      "net": "/BOOT_UART3_TX",
+      "xy_mm": [
+        69.5,
+        92.5
+      ]
+    },
+    "TP203.1": {
+      "net": "/BOOT_UART3_RX",
+      "xy_mm": [
+        66.96,
+        92.5
+      ]
+    }
+  },
+  "gerber_ipcd356": [
+    "pads and vias in the netlist 648, on copper 648; plated hits touching < 2 layers 0",
+    "SUMMARY shorts 0, opens 0, pads without copper 0, undrilled 0"
+  ],
+  "bench_validation": "pending",
+  "sha256": {
+    "Gateway_Addon.kicad_sch": "97c81cf7a6b34a09afa7e7e6f6845c4c614fbd8be2f790cab6f5e440290679a3",
+    "Gateway_Addon.kicad_pcb": "4742d8893c26a33b7c9736c3b8c263bede92dc911d837e327ce357d94531f137"
+  },
+  "kicad_checks": {
+    "violations": 0,
+    "unconnected_items": 0,
+    "schematic_parity": 0,
+    "erc_errors": 0,
+    "erc_library_symbol_warnings": 16
+  }
+}

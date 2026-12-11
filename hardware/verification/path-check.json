@@ -28,7 +28,7 @@
         ]
       ],
       "connected": true,
-      "length_mm": 40.976
+      "length_mm": 44.872
     },
     {
       "net": "A_HS2_H",
@@ -42,8 +42,8 @@
           "15"
         ]
       ],
-      "connected": false,
-      "length_mm": null
+      "connected": true,
+      "length_mm": 60.696
     },
     {
       "net": "A_HS2_L",
@@ -57,8 +57,8 @@
           "16"
         ]
       ],
-      "connected": false,
-      "length_mm": null
+      "connected": true,
+      "length_mm": 47.306
     },
     {
       "net": "A_FT_H",
@@ -87,8 +87,8 @@
           "18"
         ]
       ],
-      "connected": false,
-      "length_mm": null
+      "connected": true,
+      "length_mm": 51.664
     },
     {
       "net": "B_HS1_H",
@@ -133,7 +133,7 @@
         ]
       ],
       "connected": true,
-      "length_mm": 52.838
+      "length_mm": 52.99
     },
     {
       "net": "B_HS2_L",
@@ -147,8 +147,8 @@
           "16"
         ]
       ],
-      "connected": false,
-      "length_mm": null
+      "connected": true,
+      "length_mm": 52.085
     },
     {
       "net": "B_FT_H",
@@ -162,8 +162,8 @@
           "17"
         ]
       ],
-      "connected": false,
-      "length_mm": null
+      "connected": true,
+      "length_mm": 48.608
     },
     {
       "net": "B_FT_L",
@@ -177,8 +177,8 @@
           "18"
         ]
       ],
-      "connected": false,
-      "length_mm": null
+      "connected": true,
+      "length_mm": 45.066
     }
   ],
   "addon_protection": [
@@ -262,7 +262,7 @@
       "J106.1–J101.1": {
         "net": "BPLUS_IN",
         "connected": true,
-        "length_mm": 18.994
+        "length_mm": 16.645
       },
       "J106.1–D101.2": {
         "net": "BPLUS_IN",
@@ -302,12 +302,12 @@
       "J103.1–C118.1": {
         "net": "5V_CAN",
         "connected": true,
-        "length_mm": 31.515
+        "length_mm": 31.439
       },
       "J103.3–J103.4": {
         "net": "3V3_SYS",
         "connected": true,
-        "length_mm": 3.85
+        "length_mm": 1.918
       },
       "SW101.1–R129.2": {
         "net": "/ESP32-C6 radio, reset and service interface/SW101_CONTACT",
@@ -317,7 +317,7 @@
       "J105.5–R129.1": {
         "net": "/ESP32-C6 radio, reset and service interface/ESP_EN",
         "connected": true,
-        "length_mm": 11.625
+        "length_mm": 10.382
       },
       "J104.1–R121.2": {
         "net": "/ESP32-C6 radio, reset and service interface/USB_DM",
@@ -327,7 +327,7 @@
       "J104.2–R122.2": {
         "net": "/ESP32-C6 radio, reset and service interface/USB_DP",
         "connected": true,
-        "length_mm": 22.68
+        "length_mm": 21.835
       },
       "L102.2–U106.6": {
         "net": "/FT keep-alive supply and switched ADC/FT_BOOST_SW",
@@ -338,6 +338,262 @@
         "net": "/FT keep-alive supply and switched ADC/FT_BOOST_SW",
         "connected": true,
         "length_mm": 4.204
+      },
+      "U105.6–J102.11": {
+        "net": "A_NRST",
+        "connected": true,
+        "length_mm": 7.113
+      },
+      "U105.4–J103.11": {
+        "net": "B_NRST",
+        "connected": true,
+        "length_mm": 25.409
+      },
+      "U105.3–R120.1": {
+        "net": "/ESP32-C6 radio, reset and service interface/RST_B_RELEASE",
+        "connected": true,
+        "length_mm": 16.761
+      },
+      "U104.23–R118.2": {
+        "net": "/ESP32-C6 radio, reset and service interface/ESP_BOOT_N",
+        "connected": true,
+        "length_mm": 39.028
+      },
+      "U104.31–J105.3": {
+        "net": "/ESP32-C6 radio, reset and service interface/ESP_U0TXD",
+        "connected": true,
+        "length_mm": 43.193
+      },
+      "Q103.1–R127.2": {
+        "net": "/FT keep-alive supply and switched ADC/ADC_NBASE",
+        "connected": true,
+        "length_mm": 29.227
+      },
+      "Q103.1–R128.1": {
+        "net": "/FT keep-alive supply and switched ADC/ADC_NBASE",
+        "connected": true,
+        "length_mm": 27.53
+      },
+      "U104.23–J105.6": {
+        "net": "/ESP32-C6 radio, reset and service interface/ESP_BOOT_N",
+        "connected": true,
+        "length_mm": 41.34
+      },
+      "U104.16–J102.7": {
+        "net": "A_HOST_RX",
+        "connected": true,
+        "length_mm": 57.773
+      },
+      "TP111.1–U102.2": {
+        "net": "/3.36 V buck and sequenced enable/LOGIC_EN",
+        "connected": true,
+        "length_mm": 46.775
+      },
+      "D119.2–Q101.1": {
+        "net": "/FT keep-alive supply and switched ADC/ADC_PGATE",
+        "connected": true,
+        "length_mm": 82.516
+      },
+      "D119.2–R103.2": {
+        "net": "/FT keep-alive supply and switched ADC/ADC_PGATE",
+        "connected": true,
+        "length_mm": 72.033
+      },
+      "D119.2–R126.1": {
+        "net": "/FT keep-alive supply and switched ADC/ADC_PGATE",
+        "connected": true,
+        "length_mm": 50.965
+      },
+      "R112.2–TP111.1": {
+        "net": "/3.36 V buck and sequenced enable/LOGIC_EN",
+        "connected": true,
+        "length_mm": 40.789
+      },
+      "U107.6–TP105.1": {
+        "net": "/Input protection and wake {slash} hold/IGN_REQ",
+        "connected": true,
+        "length_mm": 62.247
+      },
+      "J105.4–U104.30": {
+        "net": "/ESP32-C6 radio, reset and service interface/ESP_U0RXD",
+        "connected": true,
+        "length_mm": 40.086
+      },
+      "U104.19–U105.3": {
+        "net": "/ESP32-C6 radio, reset and service interface/RST_B_RELEASE",
+        "connected": true,
+        "length_mm": 29.686
+      },
+      "U107.11–C124.1": {
+        "net": "/Input protection and wake {slash} hold/OV_CAP",
+        "connected": true,
+        "length_mm": 1.46
+      },
+      "J102.6–J102.20": {
+        "net": "GND",
+        "connected": true,
+        "method": "Continuity through F.Cu ground fill, plated vias and the L2 ground plane.",
+        "length_mm": null
+      },
+      "C125.1–C124.2": {
+        "net": "/Input protection and wake {slash} hold/OV_MID",
+        "connected": true,
+        "length_mm": 16.13
+      },
+      "U110.5–C138.1": {
+        "net": "/3.36 V buck and sequenced enable/LOGIC_DELAY",
+        "connected": true,
+        "length_mm": 1.655
+      },
+      "U110.6–U102.2": {
+        "net": "/3.36 V buck and sequenced enable/LOGIC_EN",
+        "connected": true,
+        "length_mm": 18.635
+      },
+      "U110.1–R143.2": {
+        "net": "/3.36 V buck and sequenced enable/LOGIC_SENSE_5V",
+        "connected": true,
+        "length_mm": 2.129
+      },
+      "U110.1–R144.1": {
+        "net": "/3.36 V buck and sequenced enable/LOGIC_SENSE_5V",
+        "connected": true,
+        "length_mm": 1.465
+      },
+      "U110.3–U110.4": {
+        "net": "5V_CAN",
+        "connected": true,
+        "length_mm": 1.15
+      },
+      "U110.3–R143.1": {
+        "net": "5V_CAN",
+        "connected": true,
+        "length_mm": 6.024
+      },
+      "J102.19–D116.1": {
+        "net": "FT_BAT_AON",
+        "connected": true,
+        "length_mm": 65.754
+      },
+      "R132.1–Q106.4": {
+        "net": "/Input protection and wake {slash} hold/HGATE",
+        "connected": true,
+        "length_mm": 15.508
+      },
+      "J102.15–D108.1": {
+        "net": "/Vehicle interface and mezzanine sockets/A_HS2_H",
+        "connected": true,
+        "length_mm": 58.866
+      },
+      "J102.9–U104.25": {
+        "net": "A_HOST_CTS_N",
+        "connected": true,
+        "length_mm": 23.873
+      },
+      "J102.7–U104.16": {
+        "net": "A_HOST_RX",
+        "connected": true,
+        "length_mm": 57.773
+      },
+      "C109.1–C143.1": {
+        "net": "/5.137 V buck-boost and output filter/BB_RAW_5V",
+        "connected": true,
+        "length_mm": 8.045
+      },
+      "C143.1–U101.11": {
+        "net": "/5.137 V buck-boost and output filter/BB_RAW_5V",
+        "connected": true,
+        "length_mm": 6.806
+      },
+      "C143.1–U101.12": {
+        "net": "/5.137 V buck-boost and output filter/BB_RAW_5V",
+        "connected": true,
+        "length_mm": 6.806
+      },
+      "J101.6–J102.14": {
+        "net": "/Vehicle interface and mezzanine sockets/A_HS1_L",
+        "connected": true,
+        "length_mm": 44.872
+      },
+      "J102.14–D107.2": {
+        "net": "/Vehicle interface and mezzanine sockets/A_HS1_L",
+        "connected": true,
+        "length_mm": 24.264
+      },
+      "R126.2–Q103.3": {
+        "net": "/FT keep-alive supply and switched ADC/ADC_NCOL",
+        "connected": true,
+        "length_mm": 21.416
+      },
+      "C113.1–U103.4": {
+        "net": "3V3_SYS",
+        "connected": true,
+        "length_mm": 4.447
+      },
+      "R135.1–U101.6": {
+        "net": "/5.137 V buck-boost and output filter/BB_FSW",
+        "connected": true,
+        "length_mm": 8.875
+      },
+      "U106.4–R124.2": {
+        "net": "/FT keep-alive supply and switched ADC/FT_BOOST_FB",
+        "connected": true,
+        "length_mm": 5.395
+      },
+      "U106.4–R125.1": {
+        "net": "/FT keep-alive supply and switched ADC/FT_BOOST_FB",
+        "connected": true,
+        "length_mm": 6.845
+      },
+      "U106.6–D115.2": {
+        "net": "/FT keep-alive supply and switched ADC/FT_BOOST_SW",
+        "connected": true,
+        "length_mm": 4.204
+      },
+      "U106.6–L102.2": {
+        "net": "/FT keep-alive supply and switched ADC/FT_BOOST_SW",
+        "connected": true,
+        "length_mm": 2.318
+      },
+      "C144.1–U101.7": {
+        "net": "VIN_PROT",
+        "connected": true,
+        "length_mm": 97.548
+      },
+      "C144.1–Q106.1": {
+        "net": "VIN_PROT",
+        "connected": true,
+        "length_mm": 86.481
+      },
+      "R146.1–R145.2": {
+        "net": "/3.36 V buck and sequenced enable/BUCK_FB",
+        "connected": true,
+        "length_mm": 1.916
+      },
+      "R146.1–U102.5": {
+        "net": "/3.36 V buck and sequenced enable/BUCK_FB",
+        "connected": true,
+        "length_mm": 3.174
+      },
+      "J102.12–D106.2": {
+        "net": "A_FT_INH",
+        "connected": true,
+        "length_mm": 34.515
+      },
+      "J103.7–U104.27": {
+        "net": "B_HOST_RX",
+        "connected": true,
+        "length_mm": 13.976
+      },
+      "C107.1–U101.19": {
+        "net": "/5.137 V buck-boost and output filter/BB_BOOT2",
+        "connected": true,
+        "length_mm": 1.06
+      },
+      "C107.2–U101.10": {
+        "net": "/5.137 V buck-boost and output filter/BB_SW2",
+        "connected": true,
+        "length_mm": 2.46
       }
     },
     "addon_moved_and_critical": {
@@ -349,12 +605,12 @@
       "J202.4–U201.37": {
         "net": "/SWCLK",
         "connected": true,
-        "length_mm": 29.931
+        "length_mm": 30.235
       },
       "J202.5–U201.7": {
         "net": "MCU_NRST",
         "connected": true,
-        "length_mm": 40.416
+        "length_mm": 40.103
       },
       "J202.6–U201.46": {
         "net": "/BOOT0",
@@ -369,22 +625,22 @@
       "U211.3–U201.7": {
         "net": "MCU_NRST",
         "connected": true,
-        "length_mm": 17.736
+        "length_mm": 17.78
       },
       "U211.6–U201.25": {
         "net": "TX_READY_NCLR",
         "connected": true,
-        "length_mm": 42.169
+        "length_mm": 42.649
       },
       "U201.29–U214.3": {
         "net": "TX_COMMIT",
         "connected": true,
-        "length_mm": 10.147
+        "length_mm": 7.251
       },
       "U201.41–U204.6": {
         "net": "FT_RXD",
         "connected": true,
-        "length_mm": 6.331
+        "length_mm": 6.503
       },
       "U201.42–U210.2": {
         "net": "FT_TX_MCU",
@@ -394,12 +650,272 @@
       "U210.4–U203.2": {
         "net": "FT_TX_PHY",
         "connected": true,
-        "length_mm": 19.291
+        "length_mm": 14.447
       },
       "U203.9–R212.2": {
-        "net": "/Add-on / dual HS and fault-tolerant PHY/FT_RTL",
+        "net": "/Add-on {slash} dual HS and fault-tolerant PHY/FT_RTL",
         "connected": true,
-        "length_mm": 25.065
+        "length_mm": 12.799
+      },
+      "U214.1–U201.25": {
+        "net": "TX_READY_NCLR",
+        "connected": true,
+        "length_mm": 11.958
+      },
+      "U214.3–R252.1": {
+        "net": "TX_COMMIT",
+        "connected": true,
+        "length_mm": 15.654
+      },
+      "U212.1–R246.2": {
+        "net": "/Add-on {slash} TX gates and voltage supervisors/TX_SENSE5",
+        "connected": true,
+        "length_mm": 5.618
+      },
+      "U212.1–R247.1": {
+        "net": "/Add-on {slash} TX gates and voltage supervisors/TX_SENSE5",
+        "connected": true,
+        "length_mm": 3.009
+      },
+      "U214.2–JP203.2": {
+        "net": "/Add-on {slash} TX arm and hardware latch/FT_TX_ARMED_REQ",
+        "connected": true,
+        "length_mm": 18.733
+      },
+      "U214.2–R251.1": {
+        "net": "/Add-on {slash} TX arm and hardware latch/FT_TX_ARMED_REQ",
+        "connected": true,
+        "length_mm": 4.925
+      },
+      "U201.28–U214.5": {
+        "net": "FT_TX_OE",
+        "connected": true,
+        "length_mm": 12.179
+      },
+      "U210.5–U214.5": {
+        "net": "FT_TX_OE",
+        "connected": true,
+        "length_mm": 22.391
+      },
+      "Q204.3–R222.2": {
+        "net": "/Add-on {slash} FT independent sleep-mode control/FT_EN_NPN_C",
+        "connected": true,
+        "length_mm": 26.169
+      },
+      "R245.1–U210.5": {
+        "net": "FT_TX_OE",
+        "connected": true,
+        "length_mm": 5.9
+      },
+      "R245.1–U214.5": {
+        "net": "FT_TX_OE",
+        "connected": true,
+        "length_mm": 20.896
+      },
+      "R205.2–U202.8": {
+        "net": "HS1_STB",
+        "connected": true,
+        "length_mm": 9.204
+      },
+      "U203.3–R219.2": {
+        "net": "/Add-on {slash} dual HS and fault-tolerant PHY/FT_RX_5V",
+        "connected": true,
+        "length_mm": 25.524
+      },
+      "U203.3–U204.1": {
+        "net": "/Add-on {slash} dual HS and fault-tolerant PHY/FT_RX_5V",
+        "connected": true,
+        "length_mm": 26.033
+      },
+      "R230.1–U215.7": {
+        "net": "HS2_H",
+        "connected": true,
+        "length_mm": 4.162
+      },
+      "R243.1–U208.5": {
+        "net": "HS1_TX_OE",
+        "connected": true,
+        "length_mm": 2.23
+      },
+      "Q201.1–R214.2": {
+        "net": "/Add-on {slash} dual HS and fault-tolerant PHY/FT_PNP_B",
+        "connected": true,
+        "length_mm": 3.653
+      },
+      "Q201.1–R215.1": {
+        "net": "/Add-on {slash} dual HS and fault-tolerant PHY/FT_PNP_B",
+        "connected": true,
+        "length_mm": 1.775
+      },
+      "Q201.3–R218.1": {
+        "net": "/Add-on {slash} dual HS and fault-tolerant PHY/FT_STB_5V",
+        "connected": true,
+        "length_mm": 1.8
+      },
+      "Q201.3–U203.5": {
+        "net": "/Add-on {slash} dual HS and fault-tolerant PHY/FT_STB_5V",
+        "connected": true,
+        "length_mm": 38.05
+      },
+      "R215.2–Q202.3": {
+        "net": "/Add-on {slash} dual HS and fault-tolerant PHY/FT_NPN_C",
+        "connected": true,
+        "length_mm": 2.325
+      },
+      "Q202.1–R216.2": {
+        "net": "/Add-on {slash} dual HS and fault-tolerant PHY/FT_NPN_B",
+        "connected": true,
+        "length_mm": 1.53
+      },
+      "Q202.1–R217.1": {
+        "net": "/Add-on {slash} dual HS and fault-tolerant PHY/FT_NPN_B",
+        "connected": true,
+        "length_mm": 1.53
+      },
+      "JP202.2–R250.1": {
+        "net": "/Add-on {slash} TX arm and hardware latch/HS2_TX_ARMED_REQ",
+        "connected": true,
+        "length_mm": 1.43
+      },
+      "R211.1–U203.11": {
+        "net": "FT_H",
+        "connected": true,
+        "length_mm": 14.279
+      },
+      "R211.2–U203.8": {
+        "net": "/Add-on {slash} dual HS and fault-tolerant PHY/FT_RTH",
+        "connected": true,
+        "length_mm": 1.756
+      },
+      "R212.1–U203.12": {
+        "net": "FT_L",
+        "connected": true,
+        "length_mm": 4.842
+      },
+      "R212.2–U203.9": {
+        "net": "/Add-on {slash} dual HS and fault-tolerant PHY/FT_RTL",
+        "connected": true,
+        "length_mm": 12.799
+      },
+      "Q201.2–R214.1": {
+        "net": "5V_CAN",
+        "connected": true,
+        "length_mm": 4.152
+      },
+      "Q201.2–U203.10": {
+        "net": "5V_CAN",
+        "connected": true,
+        "length_mm": 40.556
+      },
+      "J201.12–U203.1": {
+        "net": "FT_INH",
+        "connected": true,
+        "length_mm": 24.269
+      },
+      "U213.5–U208.5": {
+        "net": "HS1_TX_OE",
+        "connected": true,
+        "length_mm": 15.301
+      },
+      "R265.1–R263.2": {
+        "net": "/HS2 {slash} internal manual termination DIP/TERM_B_TAIL",
+        "connected": true,
+        "length_mm": 28.022
+      },
+      "R203.2–C205.1": {
+        "net": "/VDDA_REF",
+        "connected": true,
+        "length_mm": 2.228
+      },
+      "R203.2–C204.1": {
+        "net": "/VDDA_REF",
+        "connected": true,
+        "length_mm": 6.868
+      },
+      "C205.1–U201.20": {
+        "net": "/VDDA_REF",
+        "connected": true,
+        "length_mm": 9.63
+      },
+      "C205.1–U201.21": {
+        "net": "/VDDA_REF",
+        "connected": true,
+        "length_mm": 9.135
+      },
+      "R221.1–Q201.2": {
+        "net": "5V_CAN",
+        "connected": true,
+        "length_mm": 3.607
+      },
+      "R221.2–Q203.1": {
+        "net": "/Add-on {slash} FT independent sleep-mode control/FT_EN_PNP_B",
+        "connected": true,
+        "length_mm": 8.363
+      },
+      "R221.2–R222.1": {
+        "net": "/Add-on {slash} FT independent sleep-mode control/FT_EN_PNP_B",
+        "connected": true,
+        "length_mm": 1.747
+      },
+      "C204.1–U201.20": {
+        "net": "/VDDA_REF",
+        "connected": true,
+        "length_mm": 2.003
+      },
+      "U204.3–U203.4": {
+        "net": "/Add-on {slash} dual HS and fault-tolerant PHY/FT_ERR_5V",
+        "connected": true,
+        "length_mm": 36.916
+      },
+      "R220.2–U203.4": {
+        "net": "/Add-on {slash} dual HS and fault-tolerant PHY/FT_ERR_5V",
+        "connected": true,
+        "length_mm": 19.27
+      },
+      "U201.2–R225.1": {
+        "net": "/FT_PRESENT_N",
+        "connected": true,
+        "length_mm": 23.77
+      },
+      "C234.1–Y202.1": {
+        "net": "/LSE_IN",
+        "connected": true,
+        "length_mm": 3.058
+      },
+      "Y202.1–U201.3": {
+        "net": "/LSE_IN",
+        "connected": true,
+        "length_mm": 1.592
+      },
+      "U201.18–JP202.1": {
+        "net": "HS2_TX_REQ",
+        "connected": true,
+        "length_mm": 11.151
+      },
+      "U209.4–U215.1": {
+        "net": "HS2_TX_PHY",
+        "connected": true,
+        "length_mm": 26.526
+      },
+      "R206.2–U215.1": {
+        "net": "HS2_TX_PHY",
+        "connected": true,
+        "length_mm": 6.07
+      },
+      "R254.2–U211.1": {
+        "net": "/Add-on {slash} TX gates and voltage supervisors/TX_SENSE3",
+        "connected": true,
+        "length_mm": 29.135
+      },
+      "R255.1–U211.1": {
+        "net": "/Add-on {slash} TX gates and voltage supervisors/TX_SENSE3",
+        "connected": true,
+        "length_mm": 25.342
+      },
+      "U201.25–U211.6": {
+        "net": "TX_READY_NCLR",
+        "connected": true,
+        "length_mm": 42.572
       }
     },
     "l2_gnd_filled_outlines": {
@@ -407,5 +923,4500 @@
       "Addon": 1
     },
     "waypoint_length_method": "Shortest connected sequence of copper segments by summed segment lengths. Vias and the internal lengths of components are excluded."
-  }
+  },
+  "base_harness_protection": [
+    {
+      "channel": "A_HS1",
+      "net": "A_HS1_H",
+      "harness": "J101.5",
+      "tvs": "D107.1",
+      "slot": "J102.13",
+      "harness_to_tvs_mm": 38.185,
+      "tvs_to_slot_connected": true,
+      "tvs_to_slot_mm": 7.54
+    },
+    {
+      "channel": "A_HS1",
+      "net": "A_HS1_L",
+      "harness": "J101.6",
+      "tvs": "D107.2",
+      "slot": "J102.14",
+      "harness_to_tvs_mm": 38.332,
+      "tvs_to_slot_connected": true,
+      "tvs_to_slot_mm": 24.264
+    },
+    {
+      "channel": "A_HS2",
+      "net": "A_HS2_H",
+      "harness": "J101.7",
+      "tvs": "D108.1",
+      "slot": "J102.15",
+      "harness_to_tvs_mm": 4.107,
+      "tvs_to_slot_connected": true,
+      "tvs_to_slot_mm": 58.866
+    },
+    {
+      "channel": "A_HS2",
+      "net": "A_HS2_L",
+      "harness": "J101.8",
+      "tvs": "D108.2",
+      "slot": "J102.16",
+      "harness_to_tvs_mm": 2.088,
+      "tvs_to_slot_connected": true,
+      "tvs_to_slot_mm": 49.394
+    },
+    {
+      "channel": "A_FT",
+      "net": "A_FT_H",
+      "harness": "J101.9",
+      "tvs": "D109.1",
+      "slot": "J102.17",
+      "harness_to_tvs_mm": 31.809,
+      "tvs_to_slot_connected": true,
+      "tvs_to_slot_mm": 31.049
+    },
+    {
+      "channel": "A_FT",
+      "net": "A_FT_L",
+      "harness": "J101.10",
+      "tvs": "D109.2",
+      "slot": "J102.18",
+      "harness_to_tvs_mm": 22.285,
+      "tvs_to_slot_connected": true,
+      "tvs_to_slot_mm": 34.032
+    },
+    {
+      "channel": "B_HS1",
+      "net": "B_HS1_H",
+      "harness": "J101.11",
+      "tvs": "D110.1",
+      "slot": "J103.13",
+      "harness_to_tvs_mm": 29.412,
+      "tvs_to_slot_connected": true,
+      "tvs_to_slot_mm": 52.761
+    },
+    {
+      "channel": "B_HS1",
+      "net": "B_HS1_L",
+      "harness": "J101.12",
+      "tvs": "D110.2",
+      "slot": "J103.14",
+      "harness_to_tvs_mm": 27.191,
+      "tvs_to_slot_connected": true,
+      "tvs_to_slot_mm": 38.314
+    },
+    {
+      "channel": "B_HS2",
+      "net": "B_HS2_H",
+      "harness": "J101.13",
+      "tvs": "D111.1",
+      "slot": "J103.15",
+      "harness_to_tvs_mm": 26.41,
+      "tvs_to_slot_connected": true,
+      "tvs_to_slot_mm": 28.532
+    },
+    {
+      "channel": "B_HS2",
+      "net": "B_HS2_L",
+      "harness": "J101.14",
+      "tvs": "D111.2",
+      "slot": "J103.16",
+      "harness_to_tvs_mm": 28.442,
+      "tvs_to_slot_connected": true,
+      "tvs_to_slot_mm": 61.789
+    },
+    {
+      "channel": "B_FT",
+      "net": "B_FT_H",
+      "harness": "J101.15",
+      "tvs": "D112.1",
+      "slot": "J103.17",
+      "harness_to_tvs_mm": 4.126,
+      "tvs_to_slot_connected": true,
+      "tvs_to_slot_mm": 44.482
+    },
+    {
+      "channel": "B_FT",
+      "net": "B_FT_L",
+      "harness": "J101.16",
+      "tvs": "D112.2",
+      "slot": "J103.18",
+      "harness_to_tvs_mm": 2.062,
+      "tvs_to_slot_connected": true,
+      "tvs_to_slot_mm": 43.004
+    }
+  ],
+  "existing_copper_cleanup": {
+    "measurement_scope": "Before and after cleanup of existing straight tracks, before adding new branches. Bend counts are changes of direction at joins between two equal-width segments on the same net and layer.",
+    "Base": {
+      "before": {
+        "segments": 5310,
+        "line_length_mm": 3180.766422,
+        "off_grid_angles": 355,
+        "vias": 414,
+        "degree_two_bends": 4325
+      },
+      "after": {
+        "segments": 4951,
+        "line_length_mm": 3172.928617,
+        "off_grid_angles": 343,
+        "vias": 414,
+        "degree_two_bends": 3955
+      },
+      "reduction": {
+        "segments": 359,
+        "line_length_mm": 7.837805,
+        "off_grid_angles": 12,
+        "vias": 0,
+        "degree_two_bends": 370
+      },
+      "nearest_switch_copper_mm": {
+        "B.Cu/BB_FB": {
+          "before": 1.6775,
+          "after": 1.6775
+        },
+        "B.Cu/BB_SENSE": {
+          "before": 4.4775,
+          "after": 4.4775
+        },
+        "B.Cu/BUCK_FB": {
+          "before": 0.7925,
+          "after": 0.7925
+        },
+        "B.Cu/FT_BIAS_6V5": {
+          "before": 9.006316,
+          "after": 9.006316
+        },
+        "B.Cu/VIN_ADC_SW": {
+          "before": 21.083754,
+          "after": 21.083754
+        },
+        "F.Cu/BB_FB": {
+          "before": 32.349525,
+          "after": 32.349525
+        },
+        "F.Cu/BB_SENSE": {
+          "before": 26.928249,
+          "after": 26.928249
+        },
+        "F.Cu/BUCK_FB": {
+          "before": 28.480605,
+          "after": 28.480605
+        },
+        "F.Cu/FT_BIAS_6V5": {
+          "before": 1.975,
+          "after": 1.975
+        },
+        "F.Cu/FT_BOOST_FB": {
+          "before": 0.2418,
+          "after": 0.2418
+        },
+        "F.Cu/VIN_ADC_SW": {
+          "before": 6.957809,
+          "after": 6.957809
+        }
+      }
+    },
+    "Addon": {
+      "before": {
+        "segments": 4557,
+        "line_length_mm": 1463.584078,
+        "off_grid_angles": 290,
+        "vias": 254,
+        "degree_two_bends": 3676
+      },
+      "after": {
+        "segments": 4241,
+        "line_length_mm": 1460.870939,
+        "off_grid_angles": 286,
+        "vias": 254,
+        "degree_two_bends": 3356
+      },
+      "reduction": {
+        "segments": 316,
+        "line_length_mm": 2.713139,
+        "off_grid_angles": 4,
+        "vias": 0,
+        "degree_two_bends": 320
+      },
+      "nearest_switch_copper_mm": {}
+    }
+  },
+  "r245_ground": {
+    "ref": "R245.2",
+    "connected": true,
+    "copper_to_l2": [
+      {
+        "kind": "pad",
+        "position_mm": [
+          91.7,
+          93.28
+        ]
+      },
+      {
+        "kind": "zone",
+        "position_mm": null
+      },
+      {
+        "kind": "via",
+        "position_mm": [
+          90.972937,
+          92.449229
+        ]
+      },
+      {
+        "kind": "zone",
+        "position_mm": null
+      }
+    ]
+  },
+  "r243_ground": {
+    "ref": "R243.2",
+    "connected": true,
+    "copper_to_l2": [
+      {
+        "kind": "pad",
+        "position_mm": [
+          94.0,
+          91.92
+        ]
+      },
+      {
+        "kind": "zone",
+        "position_mm": null
+      },
+      {
+        "kind": "via",
+        "position_mm": [
+          90.972937,
+          92.449229
+        ]
+      },
+      {
+        "kind": "zone",
+        "position_mm": null
+      }
+    ]
+  },
+  "c125_ground": {
+    "ref": "C125.2",
+    "connected": true,
+    "copper_to_l2": [
+      {
+        "kind": "pad",
+        "position_mm": [
+          113.975,
+          101.95
+        ]
+      },
+      {
+        "kind": "zone",
+        "position_mm": null
+      },
+      {
+        "kind": "via",
+        "position_mm": [
+          114.955,
+          101.95
+        ]
+      },
+      {
+        "kind": "zone",
+        "position_mm": null
+      }
+    ]
+  },
+  "r218_ground": {
+    "ref": "R218.2",
+    "connected": true,
+    "copper_to_l2": [
+      {
+        "kind": "pad",
+        "position_mm": [
+          90.27,
+          83.95
+        ]
+      },
+      {
+        "kind": "zone",
+        "position_mm": null
+      },
+      {
+        "kind": "via",
+        "position_mm": [
+          78.3961,
+          88.75
+        ]
+      },
+      {
+        "kind": "zone",
+        "position_mm": null
+      }
+    ]
+  },
+  "r250_ground": {
+    "ref": "R250.2",
+    "connected": true,
+    "copper_to_l2": [
+      {
+        "kind": "pad",
+        "position_mm": [
+          98.32,
+          84.1
+        ]
+      },
+      {
+        "kind": "zone",
+        "position_mm": null
+      },
+      {
+        "kind": "via",
+        "position_mm": [
+          113.662,
+          88.009
+        ]
+      },
+      {
+        "kind": "zone",
+        "position_mm": null
+      }
+    ]
+  },
+  "q202_ground": {
+    "ref": "Q202.2",
+    "connected": true,
+    "copper_to_l2": [
+      {
+        "kind": "pad",
+        "position_mm": [
+          83.25,
+          86.3
+        ]
+      },
+      {
+        "kind": "zone",
+        "position_mm": null
+      },
+      {
+        "kind": "via",
+        "position_mm": [
+          83.575,
+          88.675
+        ]
+      },
+      {
+        "kind": "zone",
+        "position_mm": null
+      }
+    ]
+  },
+  "r217_ground": {
+    "ref": "R217.2",
+    "connected": true,
+    "copper_to_l2": [
+      {
+        "kind": "pad",
+        "position_mm": [
+          80.03,
+          86.25
+        ]
+      },
+      {
+        "kind": "zone",
+        "position_mm": null
+      },
+      {
+        "kind": "via",
+        "position_mm": [
+          78.3961,
+          88.75
+        ]
+      },
+      {
+        "kind": "zone",
+        "position_mm": null
+      }
+    ]
+  },
+  "u110_ground": {
+    "ref": "U110.2",
+    "connected": true,
+    "copper_to_l2": [
+      {
+        "kind": "pad",
+        "position_mm": [
+          121.5,
+          75.825
+        ]
+      },
+      {
+        "kind": "track",
+        "position_mm": [
+          121.5,
+          76.14
+        ]
+      },
+      {
+        "kind": "track",
+        "position_mm": [
+          121.43,
+          76.3
+        ]
+      },
+      {
+        "kind": "track",
+        "position_mm": [
+          121.32,
+          76.454
+        ]
+      },
+      {
+        "kind": "track",
+        "position_mm": [
+          121.254,
+          76.63
+        ]
+      },
+      {
+        "kind": "track",
+        "position_mm": [
+          120.55,
+          77.334
+        ]
+      },
+      {
+        "kind": "track",
+        "position_mm": [
+          120.55,
+          77.642
+        ]
+      },
+      {
+        "kind": "track",
+        "position_mm": [
+          120.484,
+          77.818
+        ]
+      },
+      {
+        "kind": "track",
+        "position_mm": [
+          120.286,
+          77.972
+        ]
+      },
+      {
+        "kind": "track",
+        "position_mm": [
+          119.714,
+          77.972
+        ]
+      },
+      {
+        "kind": "track",
+        "position_mm": [
+          119.538,
+          78.17
+        ]
+      },
+      {
+        "kind": "track",
+        "position_mm": [
+          119.472,
+          78.346
+        ]
+      },
+      {
+        "kind": "via",
+        "position_mm": [
+          118.4627,
+          79.37
+        ]
+      },
+      {
+        "kind": "zone",
+        "position_mm": null
+      }
+    ]
+  },
+  "c138_ground": {
+    "ref": "C138.2",
+    "connected": true,
+    "copper_to_l2": [
+      {
+        "kind": "pad",
+        "position_mm": [
+          120.52,
+          73.0
+        ]
+      },
+      {
+        "kind": "zone",
+        "position_mm": null
+      },
+      {
+        "kind": "via",
+        "position_mm": [
+          119.1,
+          71.1
+        ]
+      },
+      {
+        "kind": "zone",
+        "position_mm": null
+      }
+    ]
+  },
+  "r144_ground": {
+    "ref": "R144.2",
+    "connected": true,
+    "copper_to_l2": [
+      {
+        "kind": "pad",
+        "position_mm": [
+          118.49,
+          75.75
+        ]
+      },
+      {
+        "kind": "zone",
+        "position_mm": null
+      },
+      {
+        "kind": "via",
+        "position_mm": [
+          118.945,
+          76.28
+        ]
+      },
+      {
+        "kind": "zone",
+        "position_mm": null
+      }
+    ]
+  },
+  "u110_5v_supply": {
+    "source": "U110.3",
+    "destination": "U102.3",
+    "net": "5V_CAN",
+    "connected": true,
+    "copper_path": [
+      {
+        "kind": "pad",
+        "position_mm": [
+          122.0,
+          75.825
+        ]
+      },
+      {
+        "kind": "track",
+        "position_mm": [
+          122.0,
+          75.825
+        ]
+      },
+      {
+        "kind": "track",
+        "position_mm": [
+          122.0,
+          78.37
+        ]
+      },
+      {
+        "kind": "track",
+        "position_mm": [
+          121.36,
+          79.01
+        ]
+      },
+      {
+        "kind": "via",
+        "position_mm": [
+          120.42,
+          79.9
+        ]
+      },
+      {
+        "kind": "In2.Cu zone",
+        "position_mm": null
+      },
+      {
+        "kind": "via",
+        "position_mm": [
+          119.815,
+          84.685
+        ]
+      },
+      {
+        "kind": "track",
+        "position_mm": [
+          119.1093,
+          83.9793
+        ]
+      },
+      {
+        "kind": "track",
+        "position_mm": [
+          117.9907,
+          83.9793
+        ]
+      },
+      {
+        "kind": "track",
+        "position_mm": [
+          117.43,
+          84.54
+        ]
+      },
+      {
+        "kind": "track",
+        "position_mm": [
+          116.25,
+          84.539999
+        ]
+      },
+      {
+        "kind": "track",
+        "position_mm": [
+          115.999,
+          83.9293
+        ]
+      },
+      {
+        "kind": "track",
+        "position_mm": [
+          115.517,
+          83.9293
+        ]
+      },
+      {
+        "kind": "track",
+        "position_mm": [
+          115.25,
+          84.1962
+        ]
+      },
+      {
+        "kind": "pad",
+        "position_mm": [
+          115.25,
+          84.54
+        ]
+      }
+    ]
+  },
+  "ft_bias_routing": {
+    "board": "Addon",
+    "method": "KiCad copper paths were checked between every pad on each net before and after trimming. Lengths exclude component bodies and via barrels. The before lengths below use the routed trial before relocating R211 and R212.",
+    "before_move_mm": {
+      "R211.1 to U203.11": 62.072,
+      "R211.2 to U203.8": 49.941,
+      "R212.1 to U203.12": null,
+      "R212.2 to U203.9": 25.875
+    },
+    "removed_unused_copper_mm": {
+      "FT_H": 53.2769,
+      "FT_RTH": 55.1059,
+      "FT_L": 5.0616,
+      "FT_RTL": 17.9479
+    },
+    "removed_unused_vias": {
+      "FT_H": 2,
+      "FT_RTH": 7,
+      "FT_L": 0,
+      "FT_RTL": 1
+    }
+  },
+  "base_can_branch_cleanup": {
+    "board": "Base",
+    "method": "All physical pad pairs on both nets were retained. Unused branches and the portions beyond the last junction were removed.",
+    "removed_unused_copper_mm": {
+      "A_HS1_L": 7.4665,
+      "B_HS1_H": 3.4902
+    },
+    "removed_unused_vias": {
+      "A_HS1_L": 1,
+      "B_HS1_H": 0
+    }
+  },
+  "power_and_ft_control_routing": {
+    "Base": {
+      "original_non_ground_pad_groups_preserved": 126,
+      "pads_checked": 347,
+      "continuity": {
+        "C109.1–C143.1": {
+          "net": "/5.137 V buck-boost and output filter/BB_RAW_5V",
+          "connected": true,
+          "length_mm": 5.625
+        },
+        "C143.1–U101.11": {
+          "net": "/5.137 V buck-boost and output filter/BB_RAW_5V",
+          "connected": true,
+          "length_mm": 16.535
+        },
+        "C143.1–U101.12": {
+          "net": "/5.137 V buck-boost and output filter/BB_RAW_5V",
+          "connected": true,
+          "length_mm": 16.535
+        }
+      },
+      "C109_ground_vias_to_L2": [
+        {
+          "xy_mm": [
+            125.72835,
+            77.67985
+          ],
+          "diameter_mm": 0.6,
+          "drill_mm": 0.3
+        },
+        {
+          "xy_mm": [
+            124.77165,
+            77.67985
+          ],
+          "diameter_mm": 0.6,
+          "drill_mm": 0.3
+        }
+      ],
+      "C143_ground_vias_to_L2": [
+        {
+          "xy_mm": [
+            126.77165,
+            82.67985
+          ],
+          "diameter_mm": 0.6,
+          "drill_mm": 0.3
+        },
+        {
+          "xy_mm": [
+            127.72835,
+            82.67985
+          ],
+          "diameter_mm": 0.6,
+          "drill_mm": 0.3
+        }
+      ],
+      "redundant_copper_removed_before_new_routes": {
+        "nets": 34,
+        "track_length_mm": 132.199,
+        "vias": 13
+      },
+      "drc": {
+        "unconnected": 17,
+        "other_errors": 0,
+        "warnings": {
+          "track_dangling": 15,
+          "via_dangling": 2,
+          "lib_footprint_mismatch": 105
+        },
+        "schematic_parity": 0,
+        "erc_errors": 0
+      }
+    },
+    "Addon": {
+      "original_non_ground_pad_groups_preserved": 133,
+      "pads_checked": 311,
+      "continuity": {
+        "R221.1–Q201.2": {
+          "net": "5V_CAN",
+          "connected": true,
+          "length_mm": 3.607
+        },
+        "R221.2–Q203.1": {
+          "net": "/Add-on {slash} FT independent sleep-mode control/FT_EN_PNP_B",
+          "connected": true,
+          "length_mm": 8.363
+        },
+        "R221.2–R222.1": {
+          "net": "/Add-on {slash} FT independent sleep-mode control/FT_EN_PNP_B",
+          "connected": true,
+          "length_mm": 1.747
+        },
+        "C204.1–U201.20": {
+          "net": "/VDDA_REF",
+          "connected": true,
+          "length_mm": 2.003
+        }
+      },
+      "redundant_copper_removed_before_new_routes": {
+        "nets": 28,
+        "track_length_mm": 57.666,
+        "vias": 6
+      },
+      "drc": {
+        "unconnected": 34,
+        "other_errors": 0,
+        "warnings": {
+          "track_dangling": 5,
+          "lib_footprint_mismatch": 95
+        },
+        "schematic_parity": 0,
+        "erc_errors": 0
+      },
+      "C204_ground": {
+        "ref": "C204.2",
+        "connected": true,
+        "copper_to_l2": [
+          {
+            "kind": "pad",
+            "position_mm": [
+              98.407,
+              91.055
+            ]
+          },
+          {
+            "kind": "zone",
+            "position_mm": null
+          },
+          {
+            "kind": "via",
+            "position_mm": [
+              98.163,
+              89.729
+            ]
+          },
+          {
+            "kind": "zone",
+            "position_mm": null
+          }
+        ]
+      }
+    }
+  },
+  "mezzanine_and_control_routing": {
+    "Base": {
+      "previous_unconnected": 17,
+      "unconnected": 13,
+      "other_drc_errors": 0,
+      "drc_warnings_by_type": {
+        "lib_footprint_mismatch": 105,
+        "track_dangling": 14,
+        "via_dangling": 2
+      },
+      "schematic_parity_items": 0,
+      "erc_errors": 0,
+      "l2_ground_filled_outlines": 1,
+      "previous_non_ground_pad_groups_preserved": 124,
+      "previous_non_ground_pads_checked": 347
+    },
+    "Addon": {
+      "previous_unconnected": 34,
+      "unconnected": 29,
+      "other_drc_errors": 0,
+      "drc_warnings_by_type": {
+        "lib_footprint_mismatch": 95,
+        "track_dangling": 5
+      },
+      "schematic_parity_items": 0,
+      "erc_errors": 0,
+      "l2_ground_filled_outlines": 1,
+      "previous_non_ground_pad_groups_preserved": 131,
+      "previous_non_ground_pads_checked": 311,
+      "analog_supply_source": {
+        "ref": "R203.1",
+        "connected": true,
+        "copper_to_in2": [
+          {
+            "kind": "pad",
+            "position_mm": [
+              100.445,
+              87.875
+            ]
+          },
+          {
+            "kind": "track",
+            "position_mm": [
+              100.445,
+              87.875
+            ]
+          },
+          {
+            "kind": "track",
+            "position_mm": [
+              101.455,
+              88.105
+            ]
+          },
+          {
+            "kind": "via",
+            "position_mm": [
+              103.95,
+              88.275
+            ]
+          },
+          {
+            "kind": "zone",
+            "position_mm": null
+          }
+        ]
+      },
+      "C205_ground": {
+        "ref": "C205.2",
+        "connected": true,
+        "copper_to_l2": [
+          {
+            "kind": "pad",
+            "position_mm": [
+              96.67,
+              88.3
+            ]
+          },
+          {
+            "kind": "track",
+            "position_mm": [
+              96.67,
+              88.3
+            ]
+          },
+          {
+            "kind": "track",
+            "position_mm": [
+              96.095,
+              88.095
+            ]
+          },
+          {
+            "kind": "track",
+            "position_mm": [
+              95.87,
+              88.095
+            ]
+          },
+          {
+            "kind": "zone",
+            "position_mm": null
+          },
+          {
+            "kind": "via",
+            "position_mm": [
+              95.3,
+              89.375
+            ]
+          },
+          {
+            "kind": "zone",
+            "position_mm": null
+          }
+        ]
+      },
+      "3V3_SYS_after_refill": {
+        "method": "Intersecting same-net filled copper, tracks and pads on each layer, with through vias joining layers.",
+        "source": "R203.1",
+        "total_pads": 51,
+        "reachable_pads": [
+          "C206.1",
+          "C207.1",
+          "C208.1",
+          "C209.1",
+          "C212.1",
+          "C216.1",
+          "C220.1",
+          "C221.1",
+          "C222.1",
+          "C223.1",
+          "C224.1",
+          "C226.1",
+          "C228.1",
+          "C230.1",
+          "C231.1",
+          "C233.1",
+          "J201.3",
+          "J201.4",
+          "J202.2",
+          "R201.1",
+          "R203.1",
+          "R204.1",
+          "R205.1",
+          "R206.1",
+          "R207.1",
+          "R240.1",
+          "R241.1",
+          "R242.1",
+          "R248.1",
+          "R254.1",
+          "U201.1",
+          "U201.23",
+          "U201.35",
+          "U201.48",
+          "U202.5",
+          "U204.5",
+          "U208.1",
+          "U208.6",
+          "U209.1",
+          "U209.6",
+          "U210.1",
+          "U211.4",
+          "U212.3",
+          "U212.4",
+          "U213.10",
+          "U213.14",
+          "U213.4",
+          "U214.10",
+          "U214.14",
+          "U214.4",
+          "U215.5"
+        ],
+        "example_paths": {
+          "J201.3": [
+            [
+              "pad",
+              "R203.1"
+            ],
+            [
+              "track",
+              [
+                100.445,
+                87.875
+              ]
+            ],
+            [
+              "track",
+              [
+                101.455,
+                88.105
+              ]
+            ],
+            [
+              "via",
+              [
+                103.95,
+                88.275
+              ]
+            ],
+            [
+              "zone",
+              "In2.Cu fill 17"
+            ],
+            [
+              "via",
+              [
+                90.156119,
+                86.308308
+              ]
+            ],
+            [
+              "track",
+              [
+                90.08,
+                86.705
+              ]
+            ],
+            [
+              "track",
+              [
+                90.08,
+                87.685
+              ]
+            ],
+            [
+              "track",
+              [
+                90.01,
+                88.07
+              ]
+            ],
+            [
+              "track",
+              [
+                90.43,
+                88.525
+              ]
+            ],
+            [
+              "via",
+              [
+                90.575,
+                88.524999
+              ]
+            ],
+            [
+              "zone",
+              "In2.Cu fill 5"
+            ],
+            [
+              "via",
+              [
+                97.072,
+                91.44
+              ]
+            ],
+            [
+              "track",
+              [
+                97.626,
+                91.285
+              ]
+            ],
+            [
+              "track",
+              [
+                96.6,
+                92.895
+              ]
+            ],
+            [
+              "pad",
+              "J201.3"
+            ]
+          ],
+          "U201.23": [
+            [
+              "pad",
+              "R203.1"
+            ],
+            [
+              "track",
+              [
+                100.445,
+                87.875
+              ]
+            ],
+            [
+              "track",
+              [
+                101.455,
+                88.105
+              ]
+            ],
+            [
+              "via",
+              [
+                103.95,
+                88.275
+              ]
+            ],
+            [
+              "zone",
+              "In2.Cu fill 17"
+            ],
+            [
+              "via",
+              [
+                90.156119,
+                86.308308
+              ]
+            ],
+            [
+              "track",
+              [
+                90.08,
+                86.705
+              ]
+            ],
+            [
+              "track",
+              [
+                90.08,
+                87.685
+              ]
+            ],
+            [
+              "track",
+              [
+                90.01,
+                88.07
+              ]
+            ],
+            [
+              "track",
+              [
+                90.43,
+                88.525
+              ]
+            ],
+            [
+              "via",
+              [
+                90.575,
+                88.524999
+              ]
+            ],
+            [
+              "zone",
+              "In2.Cu fill 5"
+            ],
+            [
+              "via",
+              [
+                97.072,
+                91.44
+              ]
+            ],
+            [
+              "pad",
+              "U201.23"
+            ]
+          ]
+        }
+      }
+    },
+    "snapshot": "Before the J102.4 supply, ADC_NCOL, FT_ERR_5V and FT_PRESENT_N changes."
+  },
+  "slot_power_adc_and_ft_status": {
+    "Base": {
+      "previous_unconnected": 13,
+      "unconnected": 11,
+      "other_drc_errors": 0,
+      "schematic_parity_items": 0,
+      "erc_errors": 0,
+      "warnings_by_type": {
+        "lib_footprint_mismatch": 105,
+        "track_dangling": 8
+      },
+      "ground_plane_outlines": 1,
+      "previous_non_ground_pad_groups_preserved": 120,
+      "previous_non_ground_pads_checked": 347,
+      "GND": {
+        "reference": "J102.6",
+        "reachable_pads": 112,
+        "total_pads": 112,
+        "method": "Same-net filled copper, plated vias, pads and traces were followed across the populated layers."
+      },
+      "3V3_SYS": {
+        "reference": "J102.3",
+        "reachable_pads": 27,
+        "total_pads": 27,
+        "method": "Same-net filled copper, plated vias, pads and traces were followed across the populated layers.",
+        "to_J102.4": [
+          [
+            "pad",
+            "J102.3"
+          ],
+          [
+            "track",
+            [
+              111.6174,
+              92.0445
+            ]
+          ],
+          [
+            "track",
+            [
+              111.5824,
+              92.0095
+            ]
+          ],
+          [
+            "track",
+            [
+              111.481999,
+              90.27
+            ]
+          ],
+          [
+            "track",
+            [
+              111.427999,
+              90.108
+            ]
+          ],
+          [
+            "track",
+            [
+              111.427999,
+              89.946
+            ]
+          ],
+          [
+            "track",
+            [
+              111.481999,
+              89.784
+            ]
+          ],
+          [
+            "track",
+            [
+              112.345999,
+              88.866
+            ]
+          ],
+          [
+            "track",
+            [
+              112.345999,
+              88.704
+            ]
+          ],
+          [
+            "track",
+            [
+              112.561999,
+              88.488
+            ]
+          ],
+          [
+            "track",
+            [
+              112.723999,
+              88.434
+            ]
+          ],
+          [
+            "track",
+            [
+              113.479999,
+              87.786
+            ]
+          ],
+          [
+            "track",
+            [
+              113.695999,
+              87.624
+            ]
+          ],
+          [
+            "track",
+            [
+              114.127999,
+              87.246
+            ]
+          ],
+          [
+            "track",
+            [
+              114.12,
+              86.83
+            ]
+          ],
+          [
+            "track",
+            [
+              114.12,
+              86.83
+            ]
+          ],
+          [
+            "track",
+            [
+              114.12,
+              86.5774
+            ]
+          ],
+          [
+            "via",
+            [
+              113.363,
+              85.8208
+            ]
+          ],
+          [
+            "track",
+            [
+              113.363,
+              85.8208
+            ]
+          ],
+          [
+            "track",
+            [
+              112.329,
+              85.8208
+            ]
+          ],
+          [
+            "track",
+            [
+              111.526,
+              85.018
+            ]
+          ],
+          [
+            "track",
+            [
+              111.526,
+              82.4314
+            ]
+          ],
+          [
+            "track",
+            [
+              111.649,
+              82.3092
+            ]
+          ],
+          [
+            "track",
+            [
+              111.649,
+              80.9435
+            ]
+          ],
+          [
+            "track",
+            [
+              111.794,
+              80.432
+            ]
+          ],
+          [
+            "via",
+            [
+              111.794,
+              80.432
+            ]
+          ],
+          [
+            "zone",
+            "In2.Cu fill 5"
+          ],
+          [
+            "track",
+            [
+              105.7402,
+              71.5847
+            ]
+          ],
+          [
+            "track",
+            [
+              103.6799,
+              73.645
+            ]
+          ],
+          [
+            "zone",
+            "In2.Cu fill 10"
+          ],
+          [
+            "via",
+            [
+              108.35,
+              90.62
+            ]
+          ],
+          [
+            "track",
+            [
+              108.1,
+              90.87
+            ]
+          ],
+          [
+            "track",
+            [
+              108.1,
+              92.67
+            ]
+          ],
+          [
+            "track",
+            [
+              108.0,
+              94.62
+            ]
+          ],
+          [
+            "via",
+            [
+              108.022,
+              94.658
+            ]
+          ],
+          [
+            "track",
+            [
+              108.382,
+              95.162
+            ]
+          ],
+          [
+            "track",
+            [
+              110.866,
+              96.098
+            ]
+          ],
+          [
+            "track",
+            [
+              111.334,
+              96.098
+            ]
+          ],
+          [
+            "track",
+            [
+              111.55,
+              95.828
+            ]
+          ],
+          [
+            "pad",
+            "J102.4"
+          ]
+        ]
+      },
+      "local_ground_return": {
+        "pad": "C113.2",
+        "layer": "F.Cu",
+        "via_xy_mm": [
+          87.68,
+          79.305
+        ],
+        "drill_mm": 0.2,
+        "diameter_mm": 0.42,
+        "pad_center_to_via_mm": 0.802,
+        "trace_width_mm": 0.155,
+        "directly_connected_to_filled_L2": true
+      }
+    },
+    "Addon": {
+      "previous_unconnected": 29,
+      "unconnected": 26,
+      "other_drc_errors": 0,
+      "schematic_parity_items": 0,
+      "erc_errors": 0,
+      "warnings_by_type": {
+        "lib_footprint_mismatch": 95,
+        "track_dangling": 2
+      },
+      "ground_plane_outlines": 1,
+      "previous_non_ground_pad_groups_preserved": 127,
+      "previous_non_ground_pads_checked": 311,
+      "GND": {
+        "reference": "J201.5",
+        "reachable_pads": 77,
+        "total_pads": 77,
+        "method": "Same-net filled copper, plated vias, pads and traces were followed across the populated layers."
+      },
+      "3V3_SYS": {
+        "reference": "R203.1",
+        "reachable_pads": 51,
+        "total_pads": 51,
+        "method": "Same-net filled copper, plated vias, pads and traces were followed across the populated layers."
+      },
+      "local_ground_return": {
+        "pad": "C234.2",
+        "layer": "B.Cu",
+        "via_xy_mm": [
+          87.312,
+          100.036
+        ],
+        "drill_mm": 0.3,
+        "diameter_mm": 0.52,
+        "pad_center_to_via_mm": 0.638,
+        "trace_width_mm": 0.155,
+        "directly_connected_to_filled_L2": true
+      }
+    }
+  },
+  "protected_input_and_hs2_transmit_routing": {
+    "Base": {
+      "previous_unconnected": 11,
+      "unconnected": 8,
+      "other_drc_errors": 0,
+      "warnings_by_type": {
+        "track_dangling": 8,
+        "lib_footprint_mismatch": 105
+      },
+      "schematic_parity_items": 0,
+      "erc_errors": 0,
+      "ground_plane_outlines": 1,
+      "previous_physical_pad_groups_preserved": 118,
+      "physical_pads_checked_including_duplicate_pad_numbers": 470,
+      "newly_joined_groups": [
+        [
+          "A_FT_INH",
+          2,
+          1
+        ],
+        [
+          "VIN_PROT",
+          2,
+          1
+        ],
+        [
+          "B_HOST_RX",
+          2,
+          1
+        ]
+      ],
+      "filled_rail_checks": {
+        "GND": {
+          "reference": "J102.6",
+          "connected_numbered_pads": 112,
+          "paths": {
+            "J102.20": [
+              [
+                "pad",
+                "J102.6"
+              ],
+              [
+                "track",
+                [
+                  111.958,
+                  95.836
+                ]
+              ],
+              [
+                "zone",
+                "F.Cu fill 1"
+              ],
+              [
+                "via",
+                [
+                  110.495,
+                  98.285
+                ]
+              ],
+              [
+                "zone",
+                "In1.Cu fill 0"
+              ],
+              [
+                "via",
+                [
+                  114.94,
+                  95.53
+                ]
+              ],
+              [
+                "pad",
+                "J102.20"
+              ]
+            ],
+            "R146.2": [
+              [
+                "pad",
+                "J102.6"
+              ],
+              [
+                "track",
+                [
+                  111.958,
+                  95.836
+                ]
+              ],
+              [
+                "zone",
+                "F.Cu fill 1"
+              ],
+              [
+                "via",
+                [
+                  110.495,
+                  98.285
+                ]
+              ],
+              [
+                "zone",
+                "In1.Cu fill 0"
+              ],
+              [
+                "via",
+                [
+                  118.3851,
+                  86.850799
+                ]
+              ],
+              [
+                "zone",
+                "F.Cu fill 27"
+              ],
+              [
+                "pad",
+                "R146.2"
+              ]
+            ]
+          }
+        },
+        "3V3_SYS": {
+          "reference": "J102.4",
+          "connected_numbered_pads": 27,
+          "paths": {
+            "U105.5": [
+              [
+                "pad",
+                "J102.4"
+              ],
+              [
+                "track",
+                [
+                  111.55,
+                  95.828
+                ]
+              ],
+              [
+                "track",
+                [
+                  111.334,
+                  96.098
+                ]
+              ],
+              [
+                "track",
+                [
+                  110.866,
+                  96.098
+                ]
+              ],
+              [
+                "track",
+                [
+                  108.382,
+                  95.162
+                ]
+              ],
+              [
+                "via",
+                [
+                  108.022,
+                  94.658
+                ]
+              ],
+              [
+                "track",
+                [
+                  108.0,
+                  94.62
+                ]
+              ],
+              [
+                "track",
+                [
+                  108.1,
+                  92.67
+                ]
+              ],
+              [
+                "track",
+                [
+                  108.1,
+                  90.87
+                ]
+              ],
+              [
+                "via",
+                [
+                  108.35,
+                  90.62
+                ]
+              ],
+              [
+                "zone",
+                "In2.Cu fill 11"
+              ],
+              [
+                "via",
+                [
+                  117.17,
+                  74.215
+                ]
+              ],
+              [
+                "track",
+                [
+                  117.17,
+                  75.05
+                ]
+              ],
+              [
+                "track",
+                [
+                  117.17,
+                  75.1572
+                ]
+              ],
+              [
+                "track",
+                [
+                  118.004,
+                  78.8332
+                ]
+              ],
+              [
+                "track",
+                [
+                  118.004,
+                  79.2707
+                ]
+              ],
+              [
+                "track",
+                [
+                  117.65,
+                  79.6244
+                ]
+              ],
+              [
+                "track",
+                [
+                  117.65,
+                  80.0912
+                ]
+              ],
+              [
+                "track",
+                [
+                  116.85,
+                  80.8915
+                ]
+              ],
+              [
+                "track",
+                [
+                  116.85,
+                  80.9021
+                ]
+              ],
+              [
+                "pad",
+                "L103.2"
+              ],
+              [
+                "track",
+                [
+                  113.863,
+                  79.3834
+                ]
+              ],
+              [
+                "track",
+                [
+                  113.58,
+                  79.6673
+                ]
+              ],
+              [
+                "track",
+                [
+                  113.58,
+                  80.0345
+                ]
+              ],
+              [
+                "track",
+                [
+                  112.8658,
+                  80.7487
+                ]
+              ],
+              [
+                "track",
+                [
+                  111.843,
+                  80.7487
+                ]
+              ],
+              [
+                "track",
+                [
+                  111.649,
+                  80.9435
+                ]
+              ],
+              [
+                "track",
+                [
+                  111.649,
+                  82.3092
+                ]
+              ],
+              [
+                "track",
+                [
+                  111.526,
+                  82.4314
+                ]
+              ],
+              [
+                "track",
+                [
+                  111.526,
+                  85.018
+                ]
+              ],
+              [
+                "track",
+                [
+                  112.329,
+                  85.8208
+                ]
+              ],
+              [
+                "track",
+                [
+                  113.363,
+                  85.8208
+                ]
+              ],
+              [
+                "via",
+                [
+                  113.363,
+                  85.8208
+                ]
+              ],
+              [
+                "track",
+                [
+                  114.12,
+                  86.5774
+                ]
+              ],
+              [
+                "pad",
+                "U105.5"
+              ]
+            ],
+            "J103.3": [
+              [
+                "pad",
+                "J102.4"
+              ],
+              [
+                "track",
+                [
+                  111.55,
+                  95.828
+                ]
+              ],
+              [
+                "track",
+                [
+                  111.334,
+                  96.098
+                ]
+              ],
+              [
+                "track",
+                [
+                  110.866,
+                  96.098
+                ]
+              ],
+              [
+                "track",
+                [
+                  108.382,
+                  95.162
+                ]
+              ],
+              [
+                "via",
+                [
+                  108.022,
+                  94.658
+                ]
+              ],
+              [
+                "track",
+                [
+                  108.0,
+                  94.62
+                ]
+              ],
+              [
+                "track",
+                [
+                  108.1,
+                  92.67
+                ]
+              ],
+              [
+                "track",
+                [
+                  108.1,
+                  90.87
+                ]
+              ],
+              [
+                "via",
+                [
+                  108.35,
+                  90.62
+                ]
+              ],
+              [
+                "zone",
+                "In2.Cu fill 11"
+              ],
+              [
+                "via",
+                [
+                  117.17,
+                  74.215
+                ]
+              ],
+              [
+                "track",
+                [
+                  117.17,
+                  75.05
+                ]
+              ],
+              [
+                "track",
+                [
+                  117.17,
+                  75.1572
+                ]
+              ],
+              [
+                "track",
+                [
+                  118.004,
+                  78.8332
+                ]
+              ],
+              [
+                "track",
+                [
+                  118.004,
+                  79.2707
+                ]
+              ],
+              [
+                "track",
+                [
+                  117.65,
+                  79.6244
+                ]
+              ],
+              [
+                "track",
+                [
+                  117.65,
+                  80.0912
+                ]
+              ],
+              [
+                "track",
+                [
+                  116.85,
+                  80.8915
+                ]
+              ],
+              [
+                "track",
+                [
+                  116.85,
+                  80.9021
+                ]
+              ],
+              [
+                "pad",
+                "L103.2"
+              ],
+              [
+                "track",
+                [
+                  113.863,
+                  79.3834
+                ]
+              ],
+              [
+                "track",
+                [
+                  113.58,
+                  79.6673
+                ]
+              ],
+              [
+                "track",
+                [
+                  113.58,
+                  80.0345
+                ]
+              ],
+              [
+                "track",
+                [
+                  112.8658,
+                  80.7487
+                ]
+              ],
+              [
+                "track",
+                [
+                  111.843,
+                  80.7487
+                ]
+              ],
+              [
+                "track",
+                [
+                  111.794,
+                  80.432
+                ]
+              ],
+              [
+                "via",
+                [
+                  111.794,
+                  80.432
+                ]
+              ],
+              [
+                "zone",
+                "In2.Cu fill 5"
+              ],
+              [
+                "via",
+                [
+                  112.14,
+                  72.03
+                ]
+              ],
+              [
+                "track",
+                [
+                  111.54,
+                  71.43
+                ]
+              ],
+              [
+                "track",
+                [
+                  111.54,
+                  69.13
+                ]
+              ],
+              [
+                "track",
+                [
+                  111.578,
+                  67.87
+                ]
+              ],
+              [
+                "pad",
+                "J103.4"
+              ],
+              [
+                "track",
+                [
+                  111.504,
+                  67.154
+                ]
+              ],
+              [
+                "track",
+                [
+                  111.144,
+                  66.812
+                ]
+              ],
+              [
+                "track",
+                [
+                  111.054,
+                  66.56
+                ]
+              ],
+              [
+                "track",
+                [
+                  111.108,
+                  66.326
+                ]
+              ],
+              [
+                "track",
+                [
+                  111.396,
+                  66.02
+                ]
+              ],
+              [
+                "track",
+                [
+                  111.558,
+                  65.696
+                ]
+              ],
+              [
+                "pad",
+                "J103.3"
+              ]
+            ],
+            "J103.4": [
+              [
+                "pad",
+                "J102.4"
+              ],
+              [
+                "track",
+                [
+                  111.55,
+                  95.828
+                ]
+              ],
+              [
+                "track",
+                [
+                  111.334,
+                  96.098
+                ]
+              ],
+              [
+                "track",
+                [
+                  110.866,
+                  96.098
+                ]
+              ],
+              [
+                "track",
+                [
+                  108.382,
+                  95.162
+                ]
+              ],
+              [
+                "via",
+                [
+                  108.022,
+                  94.658
+                ]
+              ],
+              [
+                "track",
+                [
+                  108.0,
+                  94.62
+                ]
+              ],
+              [
+                "track",
+                [
+                  108.1,
+                  92.67
+                ]
+              ],
+              [
+                "track",
+                [
+                  108.1,
+                  90.87
+                ]
+              ],
+              [
+                "via",
+                [
+                  108.35,
+                  90.62
+                ]
+              ],
+              [
+                "zone",
+                "In2.Cu fill 11"
+              ],
+              [
+                "via",
+                [
+                  117.17,
+                  74.215
+                ]
+              ],
+              [
+                "track",
+                [
+                  117.17,
+                  75.05
+                ]
+              ],
+              [
+                "track",
+                [
+                  117.17,
+                  75.1572
+                ]
+              ],
+              [
+                "track",
+                [
+                  118.004,
+                  78.8332
+                ]
+              ],
+              [
+                "track",
+                [
+                  118.004,
+                  79.2707
+                ]
+              ],
+              [
+                "track",
+                [
+                  117.65,
+                  79.6244
+                ]
+              ],
+              [
+                "track",
+                [
+                  117.65,
+                  80.0912
+                ]
+              ],
+              [
+                "track",
+                [
+                  116.85,
+                  80.8915
+                ]
+              ],
+              [
+                "track",
+                [
+                  116.85,
+                  80.9021
+                ]
+              ],
+              [
+                "pad",
+                "L103.2"
+              ],
+              [
+                "track",
+                [
+                  113.863,
+                  79.3834
+                ]
+              ],
+              [
+                "track",
+                [
+                  113.58,
+                  79.6673
+                ]
+              ],
+              [
+                "track",
+                [
+                  113.58,
+                  80.0345
+                ]
+              ],
+              [
+                "track",
+                [
+                  112.8658,
+                  80.7487
+                ]
+              ],
+              [
+                "track",
+                [
+                  111.843,
+                  80.7487
+                ]
+              ],
+              [
+                "track",
+                [
+                  111.794,
+                  80.432
+                ]
+              ],
+              [
+                "via",
+                [
+                  111.794,
+                  80.432
+                ]
+              ],
+              [
+                "zone",
+                "In2.Cu fill 5"
+              ],
+              [
+                "via",
+                [
+                  112.14,
+                  72.03
+                ]
+              ],
+              [
+                "track",
+                [
+                  111.54,
+                  71.43
+                ]
+              ],
+              [
+                "track",
+                [
+                  111.54,
+                  69.13
+                ]
+              ],
+              [
+                "track",
+                [
+                  111.578,
+                  67.87
+                ]
+              ],
+              [
+                "pad",
+                "J103.4"
+              ]
+            ]
+          }
+        }
+      },
+      "paths": {
+        "C144.1–U101.7": {
+          "net": "VIN_PROT",
+          "connected": true,
+          "length_mm": 14.129
+        },
+        "C144.1–Q106.1": {
+          "net": "VIN_PROT",
+          "connected": true,
+          "length_mm": 19.145
+        },
+        "R146.1–R145.2": {
+          "net": "/3.36 V buck and sequenced enable/BUCK_FB",
+          "connected": true,
+          "length_mm": 1.916
+        },
+        "R146.1–U102.5": {
+          "net": "/3.36 V buck and sequenced enable/BUCK_FB",
+          "connected": true,
+          "length_mm": 3.174
+        },
+        "J102.12–D106.2": {
+          "net": "A_FT_INH",
+          "connected": true,
+          "length_mm": 34.612
+        },
+        "J103.7–U104.27": {
+          "net": "B_HOST_RX",
+          "connected": true,
+          "length_mm": 14.018
+        },
+        "C107.1–U101.19": {
+          "net": "/5.137 V buck-boost and output filter/BB_BOOT2",
+          "connected": true,
+          "length_mm": 1.06
+        },
+        "C107.2–U101.10": {
+          "net": "/5.137 V buck-boost and output filter/BB_SW2",
+          "connected": true,
+          "length_mm": 2.46
+        }
+      },
+      "relocated": {
+        "R146": {
+          "side": "F.Cu",
+          "xy_mm": [
+            116.775,
+            85.925
+          ],
+          "rotation_deg": -90
+        },
+        "C107": {
+          "side": "B.Cu",
+          "xy_mm": [
+            115.97,
+            96.525
+          ],
+          "rotation_deg": 180,
+          "translation_mm": [
+            0.03,
+            0.165
+          ]
+        }
+      },
+      "C144_input_branch": {
+        "width_mm": 0.33,
+        "via_diameter_mm": 0.52,
+        "via_drill_mm": 0.3
+      },
+      "J102_escape_trial": {
+        "applied_net": "A_FT_INH",
+        "alternative_nets_tested": [
+          "A_HOST_TX",
+          "A_HOST_RTS_N"
+        ],
+        "constraints": "The tested alternative breakouts use the same via pocket opened by shifting C107. They were evaluated separately."
+      }
+    },
+    "Addon": {
+      "previous_unconnected": 26,
+      "unconnected": 23,
+      "other_drc_errors": 0,
+      "warnings_by_type": {
+        "track_dangling": 2,
+        "lib_footprint_mismatch": 95
+      },
+      "schematic_parity_items": 0,
+      "erc_errors": 0,
+      "ground_plane_outlines": 1,
+      "previous_physical_pad_groups_preserved": 123,
+      "physical_pads_checked_including_duplicate_pad_numbers": 390,
+      "newly_joined_groups": [
+        [
+          "HS2_TX_REQ",
+          2,
+          1
+        ],
+        [
+          "HS2_TX_PHY",
+          3,
+          1
+        ]
+      ],
+      "filled_rail_checks": {
+        "GND": {
+          "reference": "J201.5",
+          "connected_numbered_pads": 77,
+          "paths": {
+            "C226.2": [
+              [
+                "pad",
+                "J201.5"
+              ],
+              [
+                "track",
+                [
+                  97.025,
+                  93.3
+                ]
+              ],
+              [
+                "zone",
+                "B.Cu fill 18"
+              ],
+              [
+                "via",
+                [
+                  98.844,
+                  93.921
+                ]
+              ],
+              [
+                "zone",
+                "In1.Cu fill 0"
+              ],
+              [
+                "via",
+                [
+                  112.744,
+                  91.397
+                ]
+              ],
+              [
+                "zone",
+                "B.Cu fill 0"
+              ],
+              [
+                "pad",
+                "C226.2"
+              ]
+            ],
+            "U211.2": [
+              [
+                "pad",
+                "J201.5"
+              ],
+              [
+                "track",
+                [
+                  97.025,
+                  93.3
+                ]
+              ],
+              [
+                "zone",
+                "B.Cu fill 18"
+              ],
+              [
+                "via",
+                [
+                  98.844,
+                  93.921
+                ]
+              ],
+              [
+                "zone",
+                "In1.Cu fill 0"
+              ],
+              [
+                "via",
+                [
+                  100.406,
+                  97.705
+                ]
+              ],
+              [
+                "pad",
+                "U211.2"
+              ]
+            ],
+            "U204.2": [
+              [
+                "pad",
+                "J201.5"
+              ],
+              [
+                "track",
+                [
+                  97.025,
+                  93.3
+                ]
+              ],
+              [
+                "zone",
+                "B.Cu fill 18"
+              ],
+              [
+                "via",
+                [
+                  98.844,
+                  93.921
+                ]
+              ],
+              [
+                "zone",
+                "In1.Cu fill 0"
+              ],
+              [
+                "via",
+                [
+                  86.319,
+                  89.657
+                ]
+              ],
+              [
+                "track",
+                [
+                  85.238,
+                  89.671
+                ]
+              ],
+              [
+                "zone",
+                "B.Cu fill 31"
+              ],
+              [
+                "pad",
+                "U204.2"
+              ]
+            ]
+          }
+        },
+        "3V3_SYS": {
+          "reference": "U211.4",
+          "connected_numbered_pads": 51,
+          "paths": {
+            "C226.1": [
+              [
+                "pad",
+                "U211.4"
+              ],
+              [
+                "track",
+                [
+                  97.415,
+                  97.725
+                ]
+              ],
+              [
+                "track",
+                [
+                  97.1,
+                  97.68
+                ]
+              ],
+              [
+                "track",
+                [
+                  95.93,
+                  97.635
+                ]
+              ],
+              [
+                "track",
+                [
+                  95.84,
+                  96.6
+                ]
+              ],
+              [
+                "track",
+                [
+                  95.3,
+                  96.06
+                ]
+              ],
+              [
+                "track",
+                [
+                  95.3,
+                  95.16
+                ]
+              ],
+              [
+                "track",
+                [
+                  95.4,
+                  95.07
+                ]
+              ],
+              [
+                "track",
+                [
+                  95.425,
+                  95.024999
+                ]
+              ],
+              [
+                "track",
+                [
+                  95.425,
+                  94.425
+                ]
+              ],
+              [
+                "track",
+                [
+                  95.275,
+                  94.274999
+                ]
+              ],
+              [
+                "track",
+                [
+                  95.325,
+                  92.425
+                ]
+              ],
+              [
+                "track",
+                [
+                  96.611,
+                  92.3
+                ]
+              ],
+              [
+                "track",
+                [
+                  97.626,
+                  91.285
+                ]
+              ],
+              [
+                "track",
+                [
+                  97.8875,
+                  91.057
+                ]
+              ],
+              [
+                "track",
+                [
+                  98.44375,
+                  91.057
+                ]
+              ],
+              [
+                "track",
+                [
+                  98.3975,
+                  90.95
+                ]
+              ],
+              [
+                "track",
+                [
+                  98.4475,
+                  90.2
+                ]
+              ],
+              [
+                "track",
+                [
+                  98.6475,
+                  90.0
+                ]
+              ],
+              [
+                "track",
+                [
+                  98.6975,
+                  89.6
+                ]
+              ],
+              [
+                "via",
+                [
+                  98.8975,
+                  89.3
+                ]
+              ],
+              [
+                "zone",
+                "In2.Cu fill 11"
+              ],
+              [
+                "via",
+                [
+                  103.644,
+                  92.366
+                ]
+              ],
+              [
+                "track",
+                [
+                  102.82,
+                  93.318
+                ]
+              ],
+              [
+                "track",
+                [
+                  101.105,
+                  93.305
+                ]
+              ],
+              [
+                "track",
+                [
+                  101.035,
+                  91.519
+                ]
+              ],
+              [
+                "track",
+                [
+                  101.251,
+                  91.303
+                ]
+              ],
+              [
+                "track",
+                [
+                  101.251,
+                  91.087
+                ]
+              ],
+              [
+                "track",
+                [
+                  102.007,
+                  90.277
+                ]
+              ],
+              [
+                "track",
+                [
+                  102.007,
+                  88.873
+                ]
+              ],
+              [
+                "via",
+                [
+                  102.007,
+                  88.873
+                ]
+              ],
+              [
+                "zone",
+                "In2.Cu fill 19"
+              ],
+              [
+                "via",
+                [
+                  100.8,
+                  102.45
+                ]
+              ],
+              [
+                "track",
+                [
+                  100.32,
+                  101.95
+                ]
+              ],
+              [
+                "pad",
+                "C226.1"
+              ]
+            ],
+            "C228.1": [
+              [
+                "pad",
+                "U211.4"
+              ],
+              [
+                "track",
+                [
+                  97.415,
+                  97.725
+                ]
+              ],
+              [
+                "track",
+                [
+                  97.1,
+                  97.68
+                ]
+              ],
+              [
+                "track",
+                [
+                  95.93,
+                  97.635
+                ]
+              ],
+              [
+                "track",
+                [
+                  95.84,
+                  96.6
+                ]
+              ],
+              [
+                "track",
+                [
+                  95.3,
+                  96.06
+                ]
+              ],
+              [
+                "track",
+                [
+                  95.3,
+                  95.16
+                ]
+              ],
+              [
+                "track",
+                [
+                  95.4,
+                  95.07
+                ]
+              ],
+              [
+                "track",
+                [
+                  95.425,
+                  95.024999
+                ]
+              ],
+              [
+                "track",
+                [
+                  95.425,
+                  94.425
+                ]
+              ],
+              [
+                "track",
+                [
+                  95.275,
+                  94.274999
+                ]
+              ],
+              [
+                "track",
+                [
+                  95.325,
+                  92.425
+                ]
+              ],
+              [
+                "track",
+                [
+                  96.611,
+                  92.3
+                ]
+              ],
+              [
+                "track",
+                [
+                  97.072,
+                  91.548
+                ]
+              ],
+              [
+                "via",
+                [
+                  97.072,
+                  91.44
+                ]
+              ],
+              [
+                "zone",
+                "In2.Cu fill 6"
+              ],
+              [
+                "via",
+                [
+                  88.897,
+                  95.814
+                ]
+              ],
+              [
+                "track",
+                [
+                  88.897,
+                  95.814
+                ]
+              ],
+              [
+                "track",
+                [
+                  88.75,
+                  97.25
+                ]
+              ],
+              [
+                "track",
+                [
+                  88.757,
+                  97.41
+                ]
+              ],
+              [
+                "via",
+                [
+                  88.309,
+                  97.858
+                ]
+              ],
+              [
+                "track",
+                [
+                  88.309,
+                  97.858
+                ]
+              ],
+              [
+                "track",
+                [
+                  88.75,
+                  97.399999
+                ]
+              ],
+              [
+                "track",
+                [
+                  89.0,
+                  98.399999
+                ]
+              ],
+              [
+                "track",
+                [
+                  89.225,
+                  98.625
+                ]
+              ],
+              [
+                "track",
+                [
+                  89.274999,
+                  99.324999
+                ]
+              ],
+              [
+                "track",
+                [
+                  89.274999,
+                  99.55
+                ]
+              ],
+              [
+                "track",
+                [
+                  89.5,
+                  99.824999
+                ]
+              ],
+              [
+                "via",
+                [
+                  89.399999,
+                  100.5
+                ]
+              ],
+              [
+                "track",
+                [
+                  90.696,
+                  100.944
+                ]
+              ],
+              [
+                "track",
+                [
+                  91.506,
+                  100.962
+                ]
+              ],
+              [
+                "track",
+                [
+                  91.686,
+                  100.944
+                ]
+              ],
+              [
+                "track",
+                [
+                  91.866,
+                  100.818
+                ]
+              ],
+              [
+                "track",
+                [
+                  91.92,
+                  100.638
+                ]
+              ],
+              [
+                "via",
+                [
+                  92.074999,
+                  100.5
+                ]
+              ],
+              [
+                "track",
+                [
+                  92.83,
+                  101.210292
+                ]
+              ],
+              [
+                "track",
+                [
+                  96.47,
+                  101.210292
+                ]
+              ],
+              [
+                "track",
+                [
+                  96.63,
+                  101.050292
+                ]
+              ],
+              [
+                "track",
+                [
+                  96.63,
+                  100.850292
+                ]
+              ],
+              [
+                "pad",
+                "U215.5"
+              ],
+              [
+                "via",
+                [
+                  97.578,
+                  100.765
+                ]
+              ],
+              [
+                "track",
+                [
+                  97.275,
+                  100.642
+                ]
+              ],
+              [
+                "pad",
+                "C228.1"
+              ]
+            ],
+            "U215.5": [
+              [
+                "pad",
+                "U211.4"
+              ],
+              [
+                "track",
+                [
+                  97.415,
+                  97.725
+                ]
+              ],
+              [
+                "track",
+                [
+                  97.1,
+                  97.68
+                ]
+              ],
+              [
+                "track",
+                [
+                  95.93,
+                  97.635
+                ]
+              ],
+              [
+                "track",
+                [
+                  95.84,
+                  96.6
+                ]
+              ],
+              [
+                "track",
+                [
+                  95.3,
+                  96.06
+                ]
+              ],
+              [
+                "track",
+                [
+                  95.3,
+                  95.16
+                ]
+              ],
+              [
+                "track",
+                [
+                  95.4,
+                  95.07
+                ]
+              ],
+              [
+                "track",
+                [
+                  95.425,
+                  95.024999
+                ]
+              ],
+              [
+                "track",
+                [
+                  95.425,
+                  94.425
+                ]
+              ],
+              [
+                "track",
+                [
+                  95.275,
+                  94.274999
+                ]
+              ],
+              [
+                "track",
+                [
+                  95.325,
+                  92.425
+                ]
+              ],
+              [
+                "track",
+                [
+                  96.611,
+                  92.3
+                ]
+              ],
+              [
+                "track",
+                [
+                  97.072,
+                  91.548
+                ]
+              ],
+              [
+                "via",
+                [
+                  97.072,
+                  91.44
+                ]
+              ],
+              [
+                "zone",
+                "In2.Cu fill 6"
+              ],
+              [
+                "via",
+                [
+                  88.897,
+                  95.814
+                ]
+              ],
+              [
+                "track",
+                [
+                  88.897,
+                  95.814
+                ]
+              ],
+              [
+                "track",
+                [
+                  88.75,
+                  97.25
+                ]
+              ],
+              [
+                "track",
+                [
+                  88.757,
+                  97.41
+                ]
+              ],
+              [
+                "via",
+                [
+                  88.309,
+                  97.858
+                ]
+              ],
+              [
+                "track",
+                [
+                  88.309,
+                  97.858
+                ]
+              ],
+              [
+                "track",
+                [
+                  88.75,
+                  97.399999
+                ]
+              ],
+              [
+                "track",
+                [
+                  89.0,
+                  98.399999
+                ]
+              ],
+              [
+                "track",
+                [
+                  89.225,
+                  98.625
+                ]
+              ],
+              [
+                "track",
+                [
+                  89.274999,
+                  99.324999
+                ]
+              ],
+              [
+                "track",
+                [
+                  89.274999,
+                  99.55
+                ]
+              ],
+              [
+                "track",
+                [
+                  89.5,
+                  99.824999
+                ]
+              ],
+              [
+                "via",
+                [
+                  89.399999,
+                  100.5
+                ]
+              ],
+              [
+                "track",
+                [
+                  90.696,
+                  100.944
+                ]
+              ],
+              [
+                "track",
+                [
+                  91.506,
+                  100.962
+                ]
+              ],
+              [
+                "track",
+                [
+                  91.686,
+                  100.944
+                ]
+              ],
+              [
+                "track",
+                [
+                  91.866,
+                  100.818
+                ]
+              ],
+              [
+                "track",
+                [
+                  91.92,
+                  100.638
+                ]
+              ],
+              [
+                "via",
+                [
+                  92.074999,
+                  100.5
+                ]
+              ],
+              [
+                "track",
+                [
+                  92.83,
+                  101.210292
+                ]
+              ],
+              [
+                "track",
+                [
+                  96.47,
+                  101.210292
+                ]
+              ],
+              [
+                "track",
+                [
+                  96.63,
+                  101.050292
+                ]
+              ],
+              [
+                "track",
+                [
+                  96.63,
+                  100.850292
+                ]
+              ],
+              [
+                "pad",
+                "U215.5"
+              ]
+            ],
+            "R206.1": [
+              [
+                "pad",
+                "U211.4"
+              ],
+              [
+                "track",
+                [
+                  97.415,
+                  97.725
+                ]
+              ],
+              [
+                "track",
+                [
+                  97.1,
+                  97.68
+                ]
+              ],
+              [
+                "track",
+                [
+                  95.93,
+                  97.635
+                ]
+              ],
+              [
+                "track",
+                [
+                  95.84,
+                  96.6
+                ]
+              ],
+              [
+                "track",
+                [
+                  95.3,
+                  96.06
+                ]
+              ],
+              [
+                "track",
+                [
+                  95.3,
+                  95.16
+                ]
+              ],
+              [
+                "track",
+                [
+                  95.4,
+                  95.07
+                ]
+              ],
+              [
+                "track",
+                [
+                  95.425,
+                  95.024999
+                ]
+              ],
+              [
+                "track",
+                [
+                  95.425,
+                  94.425
+                ]
+              ],
+              [
+                "track",
+                [
+                  95.275,
+                  94.274999
+                ]
+              ],
+              [
+                "track",
+                [
+                  95.325,
+                  92.425
+                ]
+              ],
+              [
+                "track",
+                [
+                  96.611,
+                  92.3
+                ]
+              ],
+              [
+                "track",
+                [
+                  97.072,
+                  91.548
+                ]
+              ],
+              [
+                "via",
+                [
+                  97.072,
+                  91.44
+                ]
+              ],
+              [
+                "zone",
+                "In2.Cu fill 6"
+              ],
+              [
+                "via",
+                [
+                  88.897,
+                  95.814
+                ]
+              ],
+              [
+                "track",
+                [
+                  88.897,
+                  95.814
+                ]
+              ],
+              [
+                "track",
+                [
+                  88.824999,
+                  97.149999
+                ]
+              ],
+              [
+                "track",
+                [
+                  88.675,
+                  97.3
+                ]
+              ],
+              [
+                "track",
+                [
+                  87.8,
+                  98.0
+                ]
+              ],
+              [
+                "track",
+                [
+                  87.425,
+                  98.0
+                ]
+              ],
+              [
+                "track",
+                [
+                  87.332,
+                  98.009
+                ]
+              ],
+              [
+                "track",
+                [
+                  87.0,
+                  98.3
+                ]
+              ],
+              [
+                "track",
+                [
+                  86.632,
+                  98.289
+                ]
+              ],
+              [
+                "track",
+                [
+                  86.408,
+                  98.429
+                ]
+              ],
+              [
+                "track",
+                [
+                  86.35,
+                  99.699999
+                ]
+              ],
+              [
+                "track",
+                [
+                  87.08,
+                  100.501
+                ]
+              ],
+              [
+                "track",
+                [
+                  87.274999,
+                  100.824999
+                ]
+              ],
+              [
+                "track",
+                [
+                  88.699999,
+                  100.85
+                ]
+              ],
+              [
+                "track",
+                [
+                  88.48,
+                  101.4
+                ]
+              ],
+              [
+                "pad",
+                "R206.1"
+              ]
+            ]
+          }
+        },
+        "5V_CAN": {
+          "reference": "J201.1",
+          "connected_numbered_pads": 19,
+          "paths": {
+            "U203.10": [
+              [
+                "pad",
+                "J201.1"
+              ],
+              [
+                "track",
+                [
+                  96.2,
+                  92.895
+                ]
+              ],
+              [
+                "pad",
+                "J201.2"
+              ],
+              [
+                "track",
+                [
+                  96.21,
+                  95.795
+                ]
+              ],
+              [
+                "track",
+                [
+                  96.255,
+                  96.065
+                ]
+              ],
+              [
+                "track",
+                [
+                  96.75,
+                  96.605
+                ]
+              ],
+              [
+                "track",
+                [
+                  96.97,
+                  96.735
+                ]
+              ],
+              [
+                "track",
+                [
+                  97.325,
+                  97.1
+                ]
+              ],
+              [
+                "via",
+                [
+                  96.925,
+                  97.225
+                ]
+              ],
+              [
+                "zone",
+                "In2.Cu fill 0"
+              ],
+              [
+                "via",
+                [
+                  84.8697,
+                  97.1037
+                ]
+              ],
+              [
+                "track",
+                [
+                  84.8697,
+                  97.1037
+                ]
+              ],
+              [
+                "track",
+                [
+                  83.9661,
+                  97.1037
+                ]
+              ],
+              [
+                "track",
+                [
+                  83.4498,
+                  96.6748
+                ]
+              ],
+              [
+                "track",
+                [
+                  82.4,
+                  95.625
+                ]
+              ],
+              [
+                "track",
+                [
+                  81.6,
+                  94.824999
+                ]
+              ],
+              [
+                "track",
+                [
+                  81.6,
+                  93.949999
+                ]
+              ],
+              [
+                "via",
+                [
+                  81.6,
+                  93.949999
+                ]
+              ],
+              [
+                "track",
+                [
+                  82.5,
+                  93.05
+                ]
+              ],
+              [
+                "track",
+                [
+                  82.5,
+                  92.8
+                ]
+              ],
+              [
+                "track",
+                [
+                  82.55,
+                  92.649999
+                ]
+              ],
+              [
+                "track",
+                [
+                  82.75,
+                  92.399999
+                ]
+              ],
+              [
+                "track",
+                [
+                  82.75,
+                  91.675
+                ]
+              ],
+              [
+                "track",
+                [
+                  82.825,
+                  91.524999
+                ]
+              ],
+              [
+                "track",
+                [
+                  83.75,
+                  90.574999
+                ]
+              ],
+              [
+                "track",
+                [
+                  83.75,
+                  90.324999
+                ]
+              ],
+              [
+                "track",
+                [
+                  83.825,
+                  90.175
+                ]
+              ],
+              [
+                "track",
+                [
+                  83.875,
+                  90.0
+                ]
+              ],
+              [
+                "track",
+                [
+                  84.35,
+                  89.5
+                ]
+              ],
+              [
+                "track",
+                [
+                  84.35,
+                  88.8
+                ]
+              ],
+              [
+                "track",
+                [
+                  84.425,
+                  88.649999
+                ]
+              ],
+              [
+                "track",
+                [
+                  85.175,
+                  87.875
+                ]
+              ],
+              [
+                "via",
+                [
+                  85.325,
+                  87.699999
+                ]
+              ],
+              [
+                "track",
+                [
+                  85.8,
+                  87.75
+                ]
+              ],
+              [
+                "track",
+                [
+                  85.875,
+                  87.774999
+                ]
+              ],
+              [
+                "track",
+                [
+                  86.325,
+                  88.149999
+                ]
+              ],
+              [
+                "track",
+                [
+                  88.35,
+                  86.25
+                ]
+              ],
+              [
+                "pad",
+                "Q201.2"
+              ],
+              [
+                "via",
+                [
+                  88.55,
+                  85.85
+                ]
+              ],
+              [
+                "track",
+                [
+                  88.55,
+                  85.85
+                ]
+              ],
+              [
+                "track",
+                [
+                  88.8,
+                  85.6
+                ]
+              ],
+              [
+                "track",
+                [
+                  88.8,
+                  84.5
+                ]
+              ],
+              [
+                "track",
+                [
+                  89.05,
+                  84.25
+                ]
+              ],
+              [
+                "track",
+                [
+                  90.4,
+                  84.25
+                ]
+              ],
+              [
+                "track",
+                [
+                  91.05,
+                  84.9
+                ]
+              ],
+              [
+                "via",
+                [
+                  97.65,
+                  84.9
+                ]
+              ],
+              [
+                "track",
+                [
+                  97.65,
+                  84.9
+                ]
+              ],
+              [
+                "track",
+                [
+                  100.75,
+                  88.0
+                ]
+              ],
+              [
+                "track",
+                [
+                  100.75,
+                  89.8
+                ]
+              ],
+              [
+                "via",
+                [
+                  99.495,
+                  91.095
+                ]
+              ],
+              [
+                "track",
+                [
+                  99.56,
+                  91.645
+                ]
+              ],
+              [
+                "track",
+                [
+                  99.61,
+                  91.735
+                ]
+              ],
+              [
+                "track",
+                [
+                  99.74,
+                  93.04
+                ]
+              ],
+              [
+                "pad",
+                "C210.1"
+              ],
+              [
+                "track",
+                [
+                  100.511,
+                  93.824
+                ]
+              ],
+              [
+                "track",
+                [
+                  101.915,
+                  93.824
+                ]
+              ],
+              [
+                "track",
+                [
+                  103.481,
+                  93.932
+                ]
+              ],
+              [
+                "track",
+                [
+                  104.129,
+                  94.58
+                ]
+              ],
+              [
+                "via",
+                [
+                  104.129,
+                  94.58
+                ]
+              ],
+              [
+                "track",
+                [
+                  105.101,
+                  95.552
+                ]
+              ],
+              [
+                "track",
+                [
+                  105.695,
+                  96.092
+                ]
+              ],
+              [
+                "track",
+                [
+                  106.019,
+                  96.308
+                ]
+              ],
+              [
+                "track",
+                [
+                  106.397,
+                  96.308
+                ]
+              ],
+              [
+                "pad",
+                "C225.1"
+              ],
+              [
+                "track",
+                [
+                  106.74,
+                  96.3
+                ]
+              ],
+              [
+                "track",
+                [
+                  107.1,
+                  95.85
+                ]
+              ],
+              [
+                "track",
+                [
+                  107.73,
+                  95.085
+                ]
+              ],
+              [
+                "track",
+                [
+                  107.775,
+                  95.04
+                ]
+              ],
+              [
+                "track",
+                [
+                  107.82,
+                  94.77
+                ]
+              ],
+              [
+                "track",
+                [
+                  107.865,
+                  94.32
+                ]
+              ],
+              [
+                "track",
+                [
+                  107.955,
+                  93.915
+                ]
+              ],
+              [
+                "track",
+                [
+                  108.0,
+                  90.99
+                ]
+              ],
+              [
+                "via",
+                [
+                  108.4,
+                  90.574999
+                ]
+              ],
+              [
+                "track",
+                [
+                  108.415,
+                  98.278
+                ]
+              ],
+              [
+                "via",
+                [
+                  108.415,
+                  98.278
+                ]
+              ],
+              [
+                "pad",
+                "U203.10"
+              ]
+            ]
+          }
+        }
+      },
+      "paths": {
+        "U201.18–JP202.1": {
+          "net": "HS2_TX_REQ",
+          "connected": true,
+          "length_mm": 11.151
+        },
+        "U209.4–U215.1": {
+          "net": "HS2_TX_PHY",
+          "connected": true,
+          "length_mm": 26.526
+        },
+        "R206.2–U215.1": {
+          "net": "HS2_TX_PHY",
+          "connected": true,
+          "length_mm": 6.07
+        },
+        "U201.41–U204.6": {
+          "net": "FT_RXD",
+          "connected": true,
+          "length_mm": 6.503
+        },
+        "U201.42–U210.2": {
+          "net": "FT_TX_MCU",
+          "connected": true,
+          "length_mm": 3.907
+        },
+        "U210.4–U203.2": {
+          "net": "FT_TX_PHY",
+          "connected": true,
+          "length_mm": 19.337
+        }
+      },
+      "relocated": {
+        "C226": {
+          "side": "B.Cu",
+          "xy_mm": [
+            100,
+            101.95
+          ],
+          "rotation_deg": 180
+        },
+        "R206": {
+          "side": "B.Cu",
+          "xy_mm": [
+            88.8,
+            101.4
+          ],
+          "rotation_deg": 0
+        }
+      },
+      "rerouted_5V_CAN_widths_mm": [
+        0.18,
+        0.21,
+        0.25
+      ],
+      "U213_clear_and_supply_escape_trial": {
+        "applied": false,
+        "pad_groups": [
+          "U213.1/U213.13 TX_READY_NCLR",
+          "U213.14 3V3_SYS"
+        ],
+        "scope": "Local B.Cu breakout on the current footprint location, after lifting the overlapping 3V3 via and its local copper. Grid 0.012 mm within 2.5 mm of each pad.",
+        "via_diameter_mm": 0.42,
+        "required_copper_clearance_mm": 0.115,
+        "required_via_center_spacing_mm": 0.535,
+        "candidate_sites_by_pad": [
+          7,
+          97
+        ],
+        "maximum_sampled_pair_spacing_mm": 0.389,
+        "mutually_clear_pairs": 0
+      }
+    }
+  },
+  "R229_placement_and_route_cleanup": {
+    "boards": {
+      "Base": {
+        "before": {
+          "track_segments": 4358,
+          "vias": 466
+        },
+        "after": {
+          "track_segments": 4307,
+          "vias": 466
+        },
+        "unconnected": 8,
+        "other_drc_errors": 0,
+        "drc_warnings": {
+          "track_dangling": 8,
+          "lib_footprint_mismatch": 105
+        },
+        "schematic_parity": 0,
+        "erc_errors": 0,
+        "broken_physical_pad_groups": [],
+        "physical_pad_count": 470,
+        "L2_ground_outlines": 1
+      },
+      "Addon": {
+        "before": {
+          "track_segments": 3588,
+          "vias": 277
+        },
+        "after": {
+          "track_segments": 3561,
+          "vias": 275
+        },
+        "unconnected": 23,
+        "other_drc_errors": 0,
+        "drc_warnings": {
+          "track_dangling": 2,
+          "lib_footprint_mismatch": 95
+        },
+        "schematic_parity": 0,
+        "erc_errors": 0,
+        "broken_physical_pad_groups": [],
+        "physical_pad_count": 390,
+        "L2_ground_outlines": 1
+      }
+    },
+    "R229": {
+      "before": {
+        "side": "B.Cu",
+        "xy_mm": [
+          80.72,
+          91.23
+        ]
+      },
+      "after": {
+        "side": "F.Cu",
+        "xy_mm": [
+          104.8,
+          91.84
+        ]
+      },
+      "HS1_L_connected_pads": [
+        "D201.2",
+        "J203.3",
+        "R229.1",
+        "U202.6"
+      ],
+      "LEG_HS1_L_open": [
+        "R229.2",
+        "J201.14"
+      ],
+      "HS1_L_before": {
+        "active_copper_mm": 42.4826,
+        "via_count": 3,
+        "open_pad_center_distance_mm": 18.5353
+      },
+      "HS1_L_after": {
+        "active_copper_mm": 10.6695,
+        "via_count": 1,
+        "open_pad_center_distance_mm": 7.6941
+      }
+    }
+  },
+  "addon_tx_sense3_routing": {
+    "board_sha256": "ec2e5abc32065be82c270f284edd23fcd66f538ef44ad396fc24cf0de452a054",
+    "unconnected_before": 23,
+    "unconnected_after": 22,
+    "other_drc_errors": 0,
+    "warnings_before": {
+      "track_dangling": 2,
+      "lib_footprint_mismatch": 95
+    },
+    "warnings_after": {
+      "track_dangling": 2,
+      "via_dangling": 1,
+      "lib_footprint_mismatch": 95
+    },
+    "erc_errors": 0,
+    "schematic_parity_items": 0,
+    "pad_group_comparison": {
+      "source_pad_groups": 120,
+      "pad_count": 390,
+      "broken_pad_groups": [],
+      "newly_joined_groups": [
+        [
+          "/Add-on {slash} TX gates and voltage supervisors/TX_SENSE3",
+          2,
+          1
+        ]
+      ],
+      "rail_pad_groups": {
+        "GND": [
+          79
+        ],
+        "3V3_SYS": [
+          51
+        ],
+        "5V_CAN": [
+          19
+        ]
+      },
+      "L2_GND_fill_count": 1
+    },
+    "verified_paths": {
+      "R254.2–U211.1": {
+        "net": "/Add-on {slash} TX gates and voltage supervisors/TX_SENSE3",
+        "connected": true,
+        "length_mm": 29.135
+      },
+      "R255.1–U211.1": {
+        "net": "/Add-on {slash} TX gates and voltage supervisors/TX_SENSE3",
+        "connected": true,
+        "length_mm": 25.342
+      },
+      "U210.4–U203.2": {
+        "net": "FT_TX_PHY",
+        "connected": true,
+        "length_mm": 14.447
+      },
+      "U201.41–U204.6": {
+        "net": "FT_RXD",
+        "connected": true,
+        "length_mm": 6.503
+      },
+      "U201.42–U210.2": {
+        "net": "FT_TX_MCU",
+        "connected": true,
+        "length_mm": 3.907
+      },
+      "U201.25–U211.6": {
+        "net": "TX_READY_NCLR",
+        "connected": true,
+        "length_mm": 42.572
+      }
+    },
+    "open_path": [
+      "J201.14",
+      "R229.2"
+    ],
+    "before": {
+      "TX_SENSE3": {
+        "total_track_length_mm": 4.1,
+        "vias": 1
+      },
+      "FT_TX_PHY": {
+        "total_track_length_mm": 23.634,
+        "vias": 3
+      }
+    },
+    "after": {
+      "TX_SENSE3": {
+        "total_track_length_mm": 29.85,
+        "vias": 4
+      },
+      "FT_TX_PHY": {
+        "total_track_length_mm": 20.472,
+        "vias": 4
+      }
+    },
+    "J201_14_breakout": {
+      "net": "LEG_HS1_L",
+      "side": "B.Cu",
+      "copper_length_mm": 2.579,
+      "widths_mm": [
+        0.21
+      ],
+      "via_center_mm": [
+        100.908,
+        95.105
+      ],
+      "via_diameter_mm": 0.52,
+      "via_drill_mm": 0.3,
+      "remaining_to": "R229.2",
+      "via_to_pad_center_mm": 5.481,
+      "ground_reconnected": [
+        "J201.20",
+        "C227.2"
+      ],
+      "open_via_warning": true
+    }
+  },
+  "base_routing_closure_report": "Base-routing.json"
 }

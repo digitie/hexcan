@@ -1,2 +1,8 @@
 *.pdf binary
 *.docx binary
+
+# Preserve the byte hashes recorded by the manufacturing checks.
+hardware/Gateway_Base/Gateway_Base.kicad_pcb -text
+hardware/Gateway_Addon/Gateway_Addon.kicad_pcb -text
+hardware/verification/Base-netlist.xml text eol=lf
+hardware/verification/Addon-netlist.xml text eol=lf

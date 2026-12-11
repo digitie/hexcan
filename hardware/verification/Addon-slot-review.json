@@ -1,0 +1,481 @@
+{
+  "source": "hardware/Gateway_Addon/Gateway_Addon.kicad_pcb",
+  "configuration": "2 identical PCBs",
+  "size_mm": [
+    50.2,
+    23.0
+  ],
+  "area_per_board_mm2": 1154.6,
+  "slots": {
+    "A": {
+      "mezzanine": "J102",
+      "translation_mm": [
+        15.0,
+        -0.25
+      ],
+      "outline_mm": [
+        [
+          129.55,
+          82.5
+        ],
+        [
+          79.35,
+          82.5
+        ],
+        [
+          79.35,
+          105.5
+        ],
+        [
+          129.55,
+          105.5
+        ]
+      ],
+      "holes_mm": [
+        [
+          81.2,
+          95.1
+        ],
+        [
+          120.45,
+          88.65
+        ]
+      ],
+      "hole_offsets_mm": [
+        0.0,
+        0.0
+      ],
+      "pin_offsets_mm": [
+        0.035,
+        0.035,
+        0.035,
+        0.035,
+        0.035,
+        0.035,
+        0.035,
+        0.035,
+        0.035,
+        0.035,
+        0.035,
+        0.035,
+        0.035,
+        0.035,
+        0.035,
+        0.035,
+        0.035,
+        0.035,
+        0.035,
+        0.035
+      ],
+      "external_J203_mm": [
+        126.4,
+        94.0
+      ],
+      "opposed_component_envelope_overlaps": [],
+      "reset_center_to_edge_mm": 8.171,
+      "pins_equivalent_to_integrated_bank": 388,
+      "connector_net_pairs": [
+        [
+          1,
+          "5V_CAN",
+          "5V_CAN"
+        ],
+        [
+          2,
+          "5V_CAN",
+          "5V_CAN"
+        ],
+        [
+          3,
+          "3V3_SYS",
+          "3V3_SYS"
+        ],
+        [
+          4,
+          "3V3_SYS",
+          "3V3_SYS"
+        ],
+        [
+          5,
+          "GND",
+          "GND"
+        ],
+        [
+          6,
+          "GND",
+          "GND"
+        ],
+        [
+          7,
+          "/MOD_TXD",
+          "A_HOST_RX"
+        ],
+        [
+          8,
+          "/MOD_RXD",
+          "A_HOST_TX"
+        ],
+        [
+          9,
+          "/MOD_RTS_N",
+          "A_HOST_CTS_N"
+        ],
+        [
+          10,
+          "/MOD_CTS_N",
+          "A_HOST_RTS_N"
+        ],
+        [
+          11,
+          "MCU_NRST",
+          "A_NRST"
+        ],
+        [
+          12,
+          "FT_INH",
+          "A_FT_INH"
+        ],
+        [
+          13,
+          "LEG_HS1_H",
+          "/Vehicle interface and mezzanine sockets/A_HS1_H"
+        ],
+        [
+          14,
+          "LEG_HS1_L",
+          "/Vehicle interface and mezzanine sockets/A_HS1_L"
+        ],
+        [
+          15,
+          "LEG_HS2_H",
+          "/Vehicle interface and mezzanine sockets/A_HS2_H"
+        ],
+        [
+          16,
+          "LEG_HS2_L",
+          "/Vehicle interface and mezzanine sockets/A_HS2_L"
+        ],
+        [
+          17,
+          "LEG_FT_H",
+          "/Vehicle interface and mezzanine sockets/A_FT_H"
+        ],
+        [
+          18,
+          "LEG_FT_L",
+          "/Vehicle interface and mezzanine sockets/A_FT_L"
+        ],
+        [
+          19,
+          "FT_BAT_AON",
+          "FT_BAT_AON"
+        ],
+        [
+          20,
+          "GND",
+          "GND"
+        ]
+      ]
+    },
+    "B": {
+      "mezzanine": "J103",
+      "translation_mm": [
+        15.0,
+        -27.75
+      ],
+      "outline_mm": [
+        [
+          129.55,
+          55.0
+        ],
+        [
+          79.35,
+          55.0
+        ],
+        [
+          79.35,
+          78.0
+        ],
+        [
+          129.55,
+          78.0
+        ]
+      ],
+      "holes_mm": [
+        [
+          81.2,
+          67.6
+        ],
+        [
+          120.45,
+          61.15
+        ]
+      ],
+      "hole_offsets_mm": [
+        0.0,
+        0.0
+      ],
+      "pin_offsets_mm": [
+        0.035,
+        0.035,
+        0.035,
+        0.035,
+        0.035,
+        0.035,
+        0.035,
+        0.035,
+        0.035,
+        0.035,
+        0.035,
+        0.035,
+        0.035,
+        0.035,
+        0.035,
+        0.035,
+        0.035,
+        0.035,
+        0.035,
+        0.035
+      ],
+      "external_J203_mm": [
+        126.4,
+        66.5
+      ],
+      "opposed_component_envelope_overlaps": [],
+      "reset_center_to_edge_mm": 7.747,
+      "pins_equivalent_to_integrated_bank": 388,
+      "connector_net_pairs": [
+        [
+          1,
+          "5V_CAN",
+          "5V_CAN"
+        ],
+        [
+          2,
+          "5V_CAN",
+          "5V_CAN"
+        ],
+        [
+          3,
+          "3V3_SYS",
+          "3V3_SYS"
+        ],
+        [
+          4,
+          "3V3_SYS",
+          "3V3_SYS"
+        ],
+        [
+          5,
+          "GND",
+          "GND"
+        ],
+        [
+          6,
+          "GND",
+          "GND"
+        ],
+        [
+          7,
+          "/MOD_TXD",
+          "B_HOST_RX"
+        ],
+        [
+          8,
+          "/MOD_RXD",
+          "B_HOST_TX"
+        ],
+        [
+          9,
+          "/MOD_RTS_N",
+          "B_HOST_CTS_N"
+        ],
+        [
+          10,
+          "/MOD_CTS_N",
+          "B_HOST_RTS_N"
+        ],
+        [
+          11,
+          "MCU_NRST",
+          "B_NRST"
+        ],
+        [
+          12,
+          "FT_INH",
+          "B_FT_INH"
+        ],
+        [
+          13,
+          "LEG_HS1_H",
+          "/Vehicle interface and mezzanine sockets/B_HS1_H"
+        ],
+        [
+          14,
+          "LEG_HS1_L",
+          "/Vehicle interface and mezzanine sockets/B_HS1_L"
+        ],
+        [
+          15,
+          "LEG_HS2_H",
+          "/Vehicle interface and mezzanine sockets/B_HS2_H"
+        ],
+        [
+          16,
+          "LEG_HS2_L",
+          "/Vehicle interface and mezzanine sockets/B_HS2_L"
+        ],
+        [
+          17,
+          "LEG_FT_H",
+          "/Vehicle interface and mezzanine sockets/B_FT_H"
+        ],
+        [
+          18,
+          "LEG_FT_L",
+          "/Vehicle interface and mezzanine sockets/B_FT_L"
+        ],
+        [
+          19,
+          "FT_BAT_AON",
+          "FT_BAT_AON"
+        ],
+        [
+          20,
+          "GND",
+          "GND"
+        ]
+      ]
+    }
+  },
+  "ground_pad_groups": {
+    "GND": [
+      79
+    ],
+    "3V3_SYS": [
+      51
+    ],
+    "5V_CAN": [
+      19
+    ]
+  },
+  "split_copper_nets": {},
+  "signal_paths_verified_on_copper": {
+    "FT_RX": [
+      "U201.41",
+      "U204.6"
+    ],
+    "FT_TX_MCU": [
+      "U201.42",
+      "U210.2"
+    ],
+    "FT_TX_PHY": [
+      "U210.4",
+      "U203.2"
+    ],
+    "HS1_H": [
+      "J203.2",
+      "D201.1",
+      "U202.7"
+    ],
+    "HS1_L": [
+      "J203.3",
+      "D201.2",
+      "U202.6"
+    ],
+    "HS2_H": [
+      "J203.4",
+      "D202.1",
+      "U215.7"
+    ],
+    "HS2_L": [
+      "J203.5",
+      "D202.2",
+      "U215.6"
+    ],
+    "FT_H": [
+      "J203.6",
+      "D203.1",
+      "U203.11"
+    ],
+    "FT_L": [
+      "J203.7",
+      "D203.2",
+      "U203.12"
+    ]
+  },
+  "L2_ground_polygon_count": 1,
+  "exposed_pad_ground_vias": [
+    [
+      79.31031,
+      93.85
+    ],
+    [
+      76.8,
+      92.16031
+    ]
+  ],
+  "board_to_board_gap_mm": 4.5,
+  "testpads_clear_of_both": [
+    "TP101"
+  ],
+  "nominal_step": {
+    "model": "docs/mechanical/RT6080-assembly.step",
+    "substrate_gap_z_mm": 1.5,
+    "reset_tool_diameter_mm": 6.0,
+    "intersection_volumes_mm3": {
+      "Base/case extrusion": 0.0,
+      "Base/front panel": 0.0,
+      "Base/rear panel": 0.0,
+      "SlotA/case extrusion": 0.0,
+      "SlotA/front panel": 0.0,
+      "SlotA/rear panel": 0.0,
+      "SlotB/case extrusion": 0.0,
+      "SlotB/front panel": 0.0,
+      "SlotB/rear panel": 0.0,
+      "Front J106/case extrusion": 0.0,
+      "Front J106/front panel": 0.0,
+      "Front J106/rear panel": 0.0,
+      "Back J203 A/case extrusion": 0.0,
+      "Back J203 A/front panel": 0.0,
+      "Back J203 A/rear panel": 0.0,
+      "Back J203 B/case extrusion": 0.0,
+      "Back J203 B/front panel": 0.0,
+      "Back J203 B/rear panel": 0.0,
+      "Back J203 A/Base": 0.0,
+      "Back J203 B/Base": 0.0,
+      "power plug envelope/case extrusion": 0.0,
+      "power plug envelope/front panel": 0.0,
+      "power plug envelope/rear panel": 0.0,
+      "CAN A plug envelope/case extrusion": 0.0,
+      "CAN A plug envelope/front panel": 0.0,
+      "CAN A plug envelope/rear panel": 0.0,
+      "CAN B plug envelope/case extrusion": 0.0,
+      "CAN B plug envelope/front panel": 0.0,
+      "CAN B plug envelope/rear panel": 0.0,
+      "SW101 service path/SlotA": 0.0,
+      "SW101 service path/SlotB": 0.0,
+      "A PCB/B PCB": 0.0,
+      "Insulated spacer A1/Base": 0.0,
+      "Insulated spacer A1/SlotA": 0.0,
+      "Insulated spacer A1/SlotB": 0.0,
+      "Insulated spacer A2/Base": 0.0,
+      "Insulated spacer A2/SlotA": 0.0,
+      "Insulated spacer A2/SlotB": 0.0,
+      "Insulated spacer B1/Base": 0.0,
+      "Insulated spacer B1/SlotA": 0.0,
+      "Insulated spacer B1/SlotB": 0.0,
+      "Insulated spacer B2/Base": 0.0,
+      "Insulated spacer B2/SlotA": 0.0,
+      "Insulated spacer B2/SlotB": 0.0
+    },
+    "solids_reimported": 14
+  },
+  "source_pcb_sha256": "6ee1f0804f1cc89e00673712e1ea9f609642d6b562c908fffdc9607deaf27b83",
+  "comparison": {
+    "integrated_area_mm2": 2535.1,
+    "split_total_area_mm2": 2309.2,
+    "area_removed_mm2": 225.9
+  },
+  "base_pcb_sha256": "a02b5dcc9471e59cde0f83f7a321f0f130ee3e63ddd343b5d2736548b8d8cbf5"
+}

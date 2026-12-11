@@ -29,7 +29,7 @@
 (text "Slot A / HS build: HS1 vehicle tap, HS2 private bus" (at 218.44 55.88 0) (effects (font (size 1.27 1.27)) (justify left)) (uuid 138a5a18-39a3-5615-8965-cc113f857734))
 (text "Slot B / FT build: FT vehicle tap, Classical CAN only" (at 218.44 63.5 0) (effects (font (size 1.27 1.27)) (justify left)) (uuid 66f4e10f-b422-54ff-876f-024e296b08d3))
 (text "A_HS1 and B_FT use FDCAN Bus Monitoring mode." (at 218.44 71.12 0) (effects (font (size 1.27 1.27)) (justify left)) (uuid 29c239a7-e4e2-5119-b330-8a48f372948a))
-(text "UART A and B carry timestamped batches independently." (at 218.44 78.74 0) (effects (font (size 1.27 1.27)) (justify left)) (uuid eaccffc1-26fc-5908-a11a-5a4e065d71a3))
+(text "C6 SPI2 transfers timestamped batches to one slot at a time." (at 218.44 78.74 0) (effects (font (size 1.27 1.27)) (justify left)) (uuid eaccffc1-26fc-5908-a11a-5a4e065d71a3))
 (text "RF outputs telemetry and local UI configuration only." (at 218.44 86.36 0) (effects (font (size 1.27 1.27)) (justify left)) (uuid 72b6d66b-4198-53c3-a556-046745c0156a))
 (text "Open Gateway_Addon separately for the shared PCB circuit." (at 218.44 93.98 0) (effects (font (size 1.27 1.27)) (justify left)) (uuid feb74460-bfed-54f3-9625-febe0f5cca01))
 (text "Rear side-by-side modules. Both share the same X extent." (at 218.44 101.6 0) (effects (font (size 1.27 1.27)) (justify left)) (uuid 2874c18b-3104-51b6-94e9-3534d08c554c))

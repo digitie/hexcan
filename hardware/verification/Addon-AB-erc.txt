@@ -1,0 +1,136 @@
+ERC report (2026-12-04T10:11:22, Encoding UTF8)
+Report includes: Errors, Warnings, Exclusions
+
+***** Sheet /
+[lib_symbol_mismatch]: 심볼 'Crystal_GND24'가 라이브러리 'Device'의 복사본과 일치하지 않음
+    ; warning
+    @(71.12 mm, 165.10 mm): Symbol Y201 [Crystal_GND24]
+[lib_symbol_mismatch]: 심볼 'SolderJumper_2_Open'가 라이브러리 'Jumper'의 복사본과 일치하지 않음
+    ; warning
+    @(62.23 mm, 59.69 mm): Symbol JP201 [SolderJumper_2_Open]
+[lib_symbol_mismatch]: 심볼 '74HC74'가 라이브러리 '74xx'의 복사본과 일치하지 않음
+    ; warning
+    @(86.36 mm, 105.41 mm): Symbol U213 [74HC74]
+[lib_symbol_mismatch]: 심볼 '74HC74'가 라이브러리 '74xx'의 복사본과 일치하지 않음
+    ; warning
+    @(119.38 mm, 181.61 mm): Symbol U214 [74HC74]
+[lib_symbol_mismatch]: 심볼 'SolderJumper_2_Open'가 라이브러리 'Jumper'의 복사본과 일치하지 않음
+    ; warning
+    @(176.53 mm, 59.69 mm): Symbol JP202 [SolderJumper_2_Open]
+[lib_symbol_mismatch]: 심볼 '74HC74'가 라이브러리 '74xx'의 복사본과 일치하지 않음
+    ; warning
+    @(200.66 mm, 105.41 mm): Symbol U213 [74HC74]
+[lib_symbol_mismatch]: 심볼 '74HC74'가 라이브러리 '74xx'의 복사본과 일치하지 않음
+    ; warning
+    @(213.36 mm, 180.34 mm): Symbol U213 [74HC74]
+[lib_symbol_mismatch]: 심볼 'SolderJumper_2_Open'가 라이브러리 'Jumper'의 복사본과 일치하지 않음
+    ; warning
+    @(290.83 mm, 59.69 mm): Symbol JP203 [SolderJumper_2_Open]
+[lib_symbol_mismatch]: 심볼 '74HC74'가 라이브러리 '74xx'의 복사본과 일치하지 않음
+    ; warning
+    @(306.07 mm, 180.34 mm): Symbol U214 [74HC74]
+[lib_symbol_mismatch]: 심볼 '74HC74'가 라이브러리 '74xx'의 복사본과 일치하지 않음
+    ; warning
+    @(314.96 mm, 105.41 mm): Symbol U214 [74HC74]
+[lib_symbol_mismatch]: 심볼 'Q_PNP_BEC'가 라이브러리 'Transistor_BJT'의 복사본과 일치하지 않음
+    ; warning
+    @(102.87 mm, 85.09 mm): Symbol Q203 [Q_PNP_BEC]
+[lib_symbol_mismatch]: 심볼 'Q_NPN_BEC'가 라이브러리 'Transistor_BJT'의 복사본과 일치하지 않음
+    ; warning
+    @(102.87 mm, 153.67 mm): Symbol Q204 [Q_NPN_BEC]
+[lib_symbol_mismatch]: 심볼 'TJA1042TK-3'가 라이브러리 'Interface_CAN_LIN'의 복사본과 일치하지 않음
+    ; warning
+    @(55.88 mm, 71.12 mm): Symbol U202 [TJA1042TK-3]
+[lib_symbol_mismatch]: 심볼 'TJA1042TK-3'가 라이브러리 'Interface_CAN_LIN'의 복사본과 일치하지 않음
+    ; warning
+    @(124.46 mm, 71.12 mm): Symbol U215 [TJA1042TK-3]
+[lib_symbol_mismatch]: 심볼 'Q_NPN_BEC'가 라이브러리 'Transistor_BJT'의 복사본과 일치하지 않음
+    ; warning
+    @(215.90 mm, 226.06 mm): Symbol Q202 [Q_NPN_BEC]
+[lib_symbol_mismatch]: 심볼 'Q_PNP_BEC'가 라이브러리 'Transistor_BJT'의 복사본과 일치하지 않음
+    ; warning
+    @(251.46 mm, 176.53 mm): Symbol Q201 [Q_PNP_BEC]
+[lib_symbol_mismatch]: 심볼 'Crystal_GND24'가 라이브러리 'Device'의 복사본과 일치하지 않음
+    ; warning
+    @(71.12 mm, 165.10 mm): Symbol Y301 [Crystal_GND24]
+[lib_symbol_mismatch]: 심볼 'SolderJumper_2_Open'가 라이브러리 'Jumper'의 복사본과 일치하지 않음
+    ; warning
+    @(62.23 mm, 59.69 mm): Symbol JP301 [SolderJumper_2_Open]
+[lib_symbol_mismatch]: 심볼 '74HC74'가 라이브러리 '74xx'의 복사본과 일치하지 않음
+    ; warning
+    @(86.36 mm, 105.41 mm): Symbol U313 [74HC74]
+[lib_symbol_mismatch]: 심볼 '74HC74'가 라이브러리 '74xx'의 복사본과 일치하지 않음
+    ; warning
+    @(119.38 mm, 181.61 mm): Symbol U314 [74HC74]
+[lib_symbol_mismatch]: 심볼 'SolderJumper_2_Open'가 라이브러리 'Jumper'의 복사본과 일치하지 않음
+    ; warning
+    @(176.53 mm, 59.69 mm): Symbol JP302 [SolderJumper_2_Open]
+[lib_symbol_mismatch]: 심볼 '74HC74'가 라이브러리 '74xx'의 복사본과 일치하지 않음
+    ; warning
+    @(200.66 mm, 105.41 mm): Symbol U313 [74HC74]
+[lib_symbol_mismatch]: 심볼 '74HC74'가 라이브러리 '74xx'의 복사본과 일치하지 않음
+    ; warning
+    @(213.36 mm, 180.34 mm): Symbol U313 [74HC74]
+[lib_symbol_mismatch]: 심볼 'SolderJumper_2_Open'가 라이브러리 'Jumper'의 복사본과 일치하지 않음
+    ; warning
+    @(290.83 mm, 59.69 mm): Symbol JP303 [SolderJumper_2_Open]
+[lib_symbol_mismatch]: 심볼 '74HC74'가 라이브러리 '74xx'의 복사본과 일치하지 않음
+    ; warning
+    @(306.07 mm, 180.34 mm): Symbol U314 [74HC74]
+[lib_symbol_mismatch]: 심볼 '74HC74'가 라이브러리 '74xx'의 복사본과 일치하지 않음
+    ; warning
+    @(314.96 mm, 105.41 mm): Symbol U314 [74HC74]
+[lib_symbol_mismatch]: 심볼 'Q_PNP_BEC'가 라이브러리 'Transistor_BJT'의 복사본과 일치하지 않음
+    ; warning
+    @(102.87 mm, 85.09 mm): Symbol Q303 [Q_PNP_BEC]
+[lib_symbol_mismatch]: 심볼 'Q_NPN_BEC'가 라이브러리 'Transistor_BJT'의 복사본과 일치하지 않음
+    ; warning
+    @(102.87 mm, 153.67 mm): Symbol Q304 [Q_NPN_BEC]
+[lib_symbol_mismatch]: 심볼 'TJA1042TK-3'가 라이브러리 'Interface_CAN_LIN'의 복사본과 일치하지 않음
+    ; warning
+    @(55.88 mm, 71.12 mm): Symbol U302 [TJA1042TK-3]
+[lib_symbol_mismatch]: 심볼 'TJA1042TK-3'가 라이브러리 'Interface_CAN_LIN'의 복사본과 일치하지 않음
+    ; warning
+    @(124.46 mm, 71.12 mm): Symbol U315 [TJA1042TK-3]
+[lib_symbol_mismatch]: 심볼 'Q_NPN_BEC'가 라이브러리 'Transistor_BJT'의 복사본과 일치하지 않음
+    ; warning
+    @(215.90 mm, 226.06 mm): Symbol Q302 [Q_NPN_BEC]
+[lib_symbol_mismatch]: 심볼 'Q_PNP_BEC'가 라이브러리 'Transistor_BJT'의 복사본과 일치하지 않음
+    ; warning
+    @(251.46 mm, 176.53 mm): Symbol Q301 [Q_PNP_BEC]
+
+***** Sheet /A/
+
+***** Sheet /A/Add-on / dual HS and fault-tolerant PHY/
+
+***** Sheet /A/Add-on / FT independent sleep-mode control/
+
+***** Sheet /A/Add-on / external CAN and legacy selection/
+
+***** Sheet /A/HS2 / internal manual termination DIP/
+
+***** Sheet /A/Add-on / TX gates and voltage supervisors/
+
+***** Sheet /A/Add-on / TX arm and hardware latch/
+
+***** Sheet /B/
+
+***** Sheet /B/Add-on / dual HS and fault-tolerant PHY/
+
+***** Sheet /B/Add-on / FT independent sleep-mode control/
+
+***** Sheet /B/Add-on / external CAN and legacy selection/
+
+***** Sheet /B/HS2 / internal manual termination DIP/
+
+***** Sheet /B/Add-on / TX gates and voltage supervisors/
+
+***** Sheet /B/Add-on / TX arm and hardware latch/
+
+ ** ERC messages: 32  Errors 0  Warnings 32
+
+ ** Ignored checks:
+    - Global label only appears once in the schematic
+    - Four connection points are joined together
+    - SPICE model issue
+    - Assigned footprint doesn't match footprint filters

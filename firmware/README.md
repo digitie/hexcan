@@ -1,5 +1,30 @@
 # HexCAN 펌웨어
 
+Add-on의 STM32G473CEU6은 TP202·TP203에서 ROM USART3로 플래시하고 J202에서 SWD로 디버그한다. [서비스 핀맵과 플래시 절차](../docs/stm32-programming.md)
+
+Base–Add-on의 프레임 전송은 C6 SPI2 호스트와 STM32 SPI1 타깃으로 설계했다. A/B를 교대로 사용하는 슬롯 드라이버와 STM32 SPI 플래셔는 미구현이다. ROM은 최대 8 MHz이며 앱 운용 속도는 실물 측정으로 결정한다. [핀 할당과 타이밍 예산](../docs/slot-spi.md)
+
+## HexCAN Base 부팅 검증 펌웨어
+
+`hexcan-base`는 Base U104(ESP32-C6-MINI-1U-H4, 플래시 4 MB)용이다. 전원을 켜면 C6가 두 SPI 슬롯을 선택 해제하고 U111에 두 STM32의 리셋을 요청한다. USB Serial/JTAG 콘솔에서 `U111 verified`는 출력 래치·반전·방향 레지스터와 U111 포트까지 확인했다는 뜻이다. 이 이미지는 측정을 위해 두 슬롯을 리셋 상태로 유지한다. `U111 state unknown`이면 J201.11의 실제 전압은 알 수 없으며, Base EN을 리셋해 재검사한다. [진입점](hexcan-base/app/startup.c) · [측정 핀과 고장별 판정](../docs/slot-boot.md)
+
+ESP-IDF v6.1.1 PowerShell에서 다음과 같이 빌드한다. 쓰기 대상은 HexCAN Base의 USB Serial/JTAG 포트다. 아래 Waveshare 보드와 핀맵이 다르다.
+
+```powershell
+Set-Location F:/dev/hexcan/firmware/hexcan-base
+idf.py build
+# 연결된 HexCAN Base의 실제 포트 번호로 PORT를 바꾼다.
+idf.py -p PORT flash monitor
+```
+
+호스트의 C 컴파일러와 CMake로 레지스터 모델 및 I²C 파형 시험을 실행할 수 있다. 저장소 루트에서 실행한다.
+
+```sh
+cmake -S firmware/tests/slot_boot -B /tmp/hexcan-slot-boot-tests
+cmake --build /tmp/hexcan-slot-boot-tests
+ctest --test-dir /tmp/hexcan-slot-boot-tests --output-on-failure
+```
+
 ## Waveshare 개발 환경
 
 뷰어 앞·뒤 차축의 냉간 권장압 설정과 수신 로그에서 도너 진단 형식을 구분하는 방법은 [2W200 표시 설계](../docs/2w200-pdf-design.md)를 참조한다.

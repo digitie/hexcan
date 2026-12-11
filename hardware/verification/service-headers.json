@@ -1,0 +1,1169 @@
+{
+  "component": {
+    "componentCode": "C54930135",
+    "componentModelEn": "254PZ-2x3P-SMT-H2.5-PA6.0",
+    "componentBrandEn": "LXWCONN",
+    "componentSpecificationEn": "SMD,P=2.54mm",
+    "overseasStockCount": 250,
+    "canPresaleNumber": 249,
+    "componentLibraryType": "expand",
+    "isBuyComponent": "1",
+    "lossNumber": 0,
+    "leastPatchNumber": 2,
+    "description": "SMD,P=2.54mm Pin Headers ROHS"
+  },
+  "stock_checked_kst": "2026-12-10T07:22:00+09:00",
+  "components_per_set": 3,
+  "manufacturer_drawing": "https://datasheet.lcsc.com/datasheet/pdf/4e2e4f290397f3a6d399c6d5ab4ff42c.pdf",
+  "mechanical": {
+    "Base": {
+      "center_base_xy_mm": [
+        64.0,
+        75.0
+      ],
+      "pcb_top_z_mm": 9.45,
+      "ceiling_z_mm": 28.0,
+      "ceiling_from_pcb_mm": 18.55,
+      "nominal_tip_to_ceiling_mm": 9.35,
+      "worst_height_tip_to_ceiling_mm": 8.95,
+      "max_envelope_distance_to_extrusion_mm": 7.45,
+      "interference_existing_solids_mm3": 0.0,
+      "reset_tool_overlap_mm3": 0.0,
+      "example_8x6_plug_14p5_height_extrusion_overlap_mm3": 0.0
+    },
+    "Addon A": {
+      "center_base_xy_mm": [
+        109.625,
+        93.35
+      ],
+      "pcb_top_z_mm": 11.95,
+      "ceiling_z_mm": 28.0,
+      "ceiling_from_pcb_mm": 16.05,
+      "nominal_tip_to_ceiling_mm": 6.85,
+      "worst_height_tip_to_ceiling_mm": 6.45,
+      "max_envelope_distance_to_extrusion_mm": 6.45,
+      "interference_existing_solids_mm3": 0.0,
+      "reset_tool_overlap_mm3": 0.0,
+      "example_8x6_plug_14p5_height_extrusion_overlap_mm3": 0.0,
+      "side_rail_clearance_at_max_header_mm": 7.1966,
+      "previous_side_rail_clearance_mm": 0.3966
+    },
+    "Addon B": {
+      "center_base_xy_mm": [
+        109.625,
+        65.85
+      ],
+      "pcb_top_z_mm": 11.95,
+      "ceiling_z_mm": 28.0,
+      "ceiling_from_pcb_mm": 16.05,
+      "nominal_tip_to_ceiling_mm": 6.85,
+      "worst_height_tip_to_ceiling_mm": 6.45,
+      "max_envelope_distance_to_extrusion_mm": 5.8965,
+      "interference_existing_solids_mm3": 0.0,
+      "reset_tool_overlap_mm3": 0.0,
+      "example_8x6_plug_14p5_height_extrusion_overlap_mm3": 0.0,
+      "side_rail_clearance_at_max_header_mm": 5.8965,
+      "previous_side_rail_clearance_mm": 12.6965
+    }
+  },
+  "boards": {
+    "Base": {
+      "pcb": "Gateway_Base.kicad_pcb",
+      "pcb_sha256": "90c427848c9fbe82067d4457ac7f41923686bbacd639e3f68d5109600c375d12",
+      "schematic": "Base_RF.kicad_sch",
+      "schematic_sha256": "3d834b1e45616d29a9f7bff2d5e1be7c010d6527af8ab857e8fd74a248345d3a",
+      "reference": "J105",
+      "footprint": "Gateway:LXWCONN_254PZ-2x3P-SMT-H2.5-PA6.0",
+      "pins": {
+        "1": {
+          "net": "GND",
+          "solder_land_xy_mm": [
+            66.7,
+            77.54
+          ]
+        },
+        "2": {
+          "net": "3V3_SYS",
+          "solder_land_xy_mm": [
+            61.3,
+            77.54
+          ]
+        },
+        "3": {
+          "net": "/ESP32-C6 radio, reset and service interface/ESP_U0TXD",
+          "solder_land_xy_mm": [
+            66.7,
+            75.0
+          ]
+        },
+        "4": {
+          "net": "/ESP32-C6 radio, reset and service interface/ESP_U0RXD",
+          "solder_land_xy_mm": [
+            61.3,
+            75.0
+          ]
+        },
+        "5": {
+          "net": "/ESP32-C6 radio, reset and service interface/ESP_EN",
+          "solder_land_xy_mm": [
+            66.7,
+            72.46
+          ]
+        },
+        "6": {
+          "net": "/ESP32-C6 radio, reset and service interface/ESP_BOOT_N",
+          "solder_land_xy_mm": [
+            61.3,
+            72.46
+          ]
+        }
+      },
+      "moved": {
+        "J105": {
+          "before": [
+            [
+              70.5,
+              71.5
+            ],
+            90.0,
+            "F.Cu"
+          ],
+          "after": [
+            [
+              64.0,
+              75.0
+            ],
+            90.0,
+            "F.Cu"
+          ]
+        }
+      },
+      "unchanged_schematic_pin_net_assignments": 459,
+      "unchanged_track_geometry": [
+        "USB_DM",
+        "USB_DP",
+        "USB_DM_RAW",
+        "USB_DP_RAW"
+      ],
+      "copper_paths": [
+        {
+          "pins": [
+            "J105.3",
+            "U104.31"
+          ],
+          "net": "ESP_U0TXD",
+          "xy": 38.302,
+          "mm": 49.64,
+          "vias": 6,
+          "widths": [
+            0.125,
+            0.15,
+            0.165
+          ],
+          "layers": {
+            "F.Cu": 17.39,
+            "In2.Cu": 18.839,
+            "B.Cu": 13.412
+          }
+        },
+        {
+          "pins": [
+            "J105.4",
+            "U104.30"
+          ],
+          "net": "ESP_U0RXD",
+          "xy": 42.901,
+          "mm": 50.913,
+          "vias": 4,
+          "widths": [
+            0.125,
+            0.15
+          ],
+          "layers": {
+            "F.Cu": 38.761,
+            "B.Cu": 7.442,
+            "In2.Cu": 4.71
+          }
+        },
+        {
+          "pins": [
+            "J105.5",
+            "U104.8"
+          ],
+          "net": "ESP_EN",
+          "xy": 38.533,
+          "mm": 53.038,
+          "vias": 1,
+          "widths": [
+            0.125,
+            0.15,
+            0.165
+          ],
+          "layers": {
+            "F.Cu": 51.322,
+            "B.Cu": 1.716
+          }
+        },
+        {
+          "pins": [
+            "J105.6",
+            "U104.23"
+          ],
+          "net": "ESP_BOOT_N",
+          "xy": 38.221,
+          "mm": 51.223,
+          "vias": 2,
+          "widths": [
+            0.125,
+            0.15
+          ],
+          "layers": {
+            "F.Cu": 38.599,
+            "In2.Cu": 12.624
+          }
+        }
+      ],
+      "connected_supply_pad_counts": {
+        "3V3_SYS": 27,
+        "GND": 129
+      },
+      "drc": 0,
+      "unconnected": 0,
+      "schematic_parity": 0,
+      "erc_errors": 0,
+      "erc_existing_warnings": 3,
+      "gerber_ipcd356": [
+        "pads and vias in the netlist 1004, on copper 1004; plated hits touching < 2 layers 0",
+        "SUMMARY shorts 0, opens 0, pads without copper 0, undrilled 0"
+      ]
+    },
+    "Addon": {
+      "pcb": "Gateway_Addon.kicad_pcb",
+      "pcb_sha256": "5e3732d4ef8fbc455bf558de9cd16e4f3dd24a7aa38881bd9fe75bf3e06af04a",
+      "schematic": "Gateway_Addon.kicad_sch",
+      "schematic_sha256": "d59be144645c78def6cfa7bca695a8ae03f3ab9bd1071338c50c1bb8f8d3c63f",
+      "reference": "J202",
+      "footprint": "Gateway:LXWCONN_254PZ-2x3P-SMT-H2.5-PA6.0",
+      "pins": {
+        "1": {
+          "net": "GND",
+          "solder_land_xy_mm": [
+            97.325,
+            96.14
+          ]
+        },
+        "2": {
+          "net": "3V3_SYS",
+          "solder_land_xy_mm": [
+            91.925,
+            96.14
+          ]
+        },
+        "3": {
+          "net": "/SWDIO",
+          "solder_land_xy_mm": [
+            97.325,
+            93.6
+          ]
+        },
+        "4": {
+          "net": "/SWCLK",
+          "solder_land_xy_mm": [
+            91.925,
+            93.6
+          ]
+        },
+        "5": {
+          "net": "MCU_NRST",
+          "solder_land_xy_mm": [
+            97.325,
+            91.06
+          ]
+        },
+        "6": {
+          "net": "/BOOT0",
+          "solder_land_xy_mm": [
+            91.925,
+            91.06
+          ]
+        }
+      },
+      "moved": {
+        "C214": {
+          "before": [
+            [
+              99.226,
+              96.96
+            ],
+            90.0,
+            "F.Cu"
+          ],
+          "after": [
+            [
+              101.25,
+              103.5
+            ],
+            -90.0,
+            "F.Cu"
+          ]
+        },
+        "J202": {
+          "before": [
+            [
+              70.8,
+              100.4
+            ],
+            90.0,
+            "F.Cu"
+          ],
+          "after": [
+            [
+              94.625,
+              93.6
+            ],
+            90.0,
+            "F.Cu"
+          ]
+        },
+        "R251": {
+          "before": [
+            [
+              92.665,
+              92.442
+            ],
+            0.0,
+            "F.Cu"
+          ],
+          "after": [
+            [
+              96.25,
+              87.375
+            ],
+            90.0,
+            "F.Cu"
+          ]
+        },
+        "R215": {
+          "before": [
+            [
+              92.276,
+              90.529
+            ],
+            180.0,
+            "F.Cu"
+          ],
+          "after": [
+            [
+              88.25,
+              96.75
+            ],
+            180.0,
+            "F.Cu"
+          ]
+        },
+        "R244": {
+          "before": [
+            [
+              92.5,
+              97.66
+            ],
+            90.0,
+            "F.Cu"
+          ],
+          "after": [
+            [
+              94.5,
+              100.375
+            ],
+            -90.0,
+            "F.Cu"
+          ]
+        },
+        "C210": {
+          "before": [
+            [
+              98.67,
+              93.165
+            ],
+            -90.0,
+            "F.Cu"
+          ],
+          "after": [
+            [
+              104.5,
+              91.5
+            ],
+            180.0,
+            "F.Cu"
+          ]
+        },
+        "R214": {
+          "before": [
+            [
+              89.868,
+              90.634
+            ],
+            90.0,
+            "F.Cu"
+          ],
+          "after": [
+            [
+              89.5,
+              90.75
+            ],
+            90.0,
+            "F.Cu"
+          ]
+        }
+      },
+      "unchanged_schematic_pin_net_assignments": 390,
+      "unchanged_track_geometry": [
+        "HS1_H",
+        "HS1_L",
+        "HS2_H",
+        "HS2_L",
+        "FT_H",
+        "FT_L",
+        "HSE_IN",
+        "HSE_OUT",
+        "LSE_IN",
+        "LSE_OUT"
+      ],
+      "copper_paths": [
+        {
+          "pins": [
+            "J202.3",
+            "U201.36"
+          ],
+          "net": "SWDIO",
+          "xy": 22.351,
+          "mm": 25.764,
+          "vias": 2,
+          "widths": [
+            0.125,
+            0.15
+          ],
+          "layers": {
+            "F.Cu": 14.794,
+            "B.Cu": 10.97
+          }
+        },
+        {
+          "pins": [
+            "J202.4",
+            "U201.37"
+          ],
+          "net": "SWCLK",
+          "xy": 17.6,
+          "mm": 26.006,
+          "vias": 4,
+          "widths": [
+            0.15
+          ],
+          "layers": {
+            "F.Cu": 10.548,
+            "In1.Cu": 3.465,
+            "B.Cu": 11.994
+          }
+        },
+        {
+          "pins": [
+            "J202.5",
+            "U201.7"
+          ],
+          "net": "MCU_NRST",
+          "xy": 19.483,
+          "mm": 48.553,
+          "vias": 4,
+          "widths": [
+            0.125,
+            0.15
+          ],
+          "layers": {
+            "F.Cu": 1.23,
+            "B.Cu": 19.156,
+            "In2.Cu": 28.167
+          }
+        },
+        {
+          "pins": [
+            "J202.6",
+            "U201.46"
+          ],
+          "net": "BOOT0",
+          "xy": 17.447,
+          "mm": 38.516,
+          "vias": 7,
+          "widths": [
+            0.125,
+            0.15
+          ],
+          "layers": {
+            "In1.Cu": 11.425,
+            "In2.Cu": 7.77,
+            "F.Cu": 19.321
+          }
+        },
+        {
+          "pins": [
+            "TP202.1",
+            "U201.39"
+          ],
+          "net": "BOOT_UART3_TX",
+          "xy": 5.562,
+          "mm": 6.975,
+          "vias": 2,
+          "widths": [
+            0.125
+          ],
+          "layers": {
+            "F.Cu": 3.95,
+            "In2.Cu": 3.024
+          }
+        },
+        {
+          "pins": [
+            "TP203.1",
+            "U201.40"
+          ],
+          "net": "BOOT_UART3_RX",
+          "xy": 7.91,
+          "mm": 9.997,
+          "vias": 2,
+          "widths": [
+            0.125
+          ],
+          "layers": {
+            "F.Cu": 0.212,
+            "In2.Cu": 9.785
+          }
+        },
+        {
+          "pins": [
+            "R225.1",
+            "U201.2"
+          ],
+          "net": "FT_PRESENT_N",
+          "xy": 0.513,
+          "mm": 0.513,
+          "vias": 1,
+          "widths": [
+            0.125
+          ],
+          "layers": {
+            "B.Cu": 0.513
+          }
+        },
+        {
+          "pins": [
+            "U201.3",
+            "Y202.1"
+          ],
+          "net": "LSE_IN",
+          "xy": 4.381,
+          "mm": 4.588,
+          "vias": 0,
+          "widths": [
+            0.125
+          ],
+          "layers": {
+            "F.Cu": 4.588
+          }
+        },
+        {
+          "pins": [
+            "U201.4",
+            "Y202.2"
+          ],
+          "net": "LSE_OUT",
+          "xy": 6.256,
+          "mm": 6.766,
+          "vias": 0,
+          "widths": [
+            0.125
+          ],
+          "layers": {
+            "F.Cu": 6.766
+          }
+        },
+        {
+          "pins": [
+            "Y202.1",
+            "C234.1"
+          ],
+          "net": "LSE_IN",
+          "xy": 1.252,
+          "mm": 0.8,
+          "vias": 0,
+          "widths": [
+            0.125
+          ],
+          "layers": {
+            "F.Cu": 0.8
+          }
+        },
+        {
+          "pins": [
+            "Y202.2",
+            "C235.1"
+          ],
+          "net": "LSE_OUT",
+          "xy": 1.252,
+          "mm": 0.95,
+          "vias": 0,
+          "widths": [
+            0.125
+          ],
+          "layers": {
+            "F.Cu": 0.95
+          }
+        },
+        {
+          "pins": [
+            "U204.1",
+            "U203.3"
+          ],
+          "net": "FT_RX_5V",
+          "xy": 31.839,
+          "mm": 40.117,
+          "vias": 2,
+          "widths": [
+            0.125,
+            0.15
+          ],
+          "layers": {
+            "B.Cu": 4.765,
+            "In1.Cu": 20.756,
+            "F.Cu": 14.595
+          }
+        },
+        {
+          "pins": [
+            "J201.7",
+            "U201.10"
+          ],
+          "net": "MOD_TXD",
+          "xy": 17.705,
+          "mm": 39.676,
+          "vias": 6,
+          "widths": [
+            0.125
+          ],
+          "layers": {
+            "B.Cu": 1.125,
+            "In2.Cu": 15.76,
+            "In1.Cu": 17.61,
+            "F.Cu": 5.18
+          }
+        },
+        {
+          "pins": [
+            "J201.9",
+            "U201.9"
+          ],
+          "net": "MOD_RTS_N",
+          "xy": 18.592,
+          "mm": 31.489,
+          "vias": 3,
+          "widths": [
+            0.125,
+            0.15
+          ],
+          "layers": {
+            "B.Cu": 2.062,
+            "F.Cu": 7.968,
+            "In1.Cu": 21.46
+          }
+        },
+        {
+          "pins": [
+            "J203.2",
+            "U202.7"
+          ],
+          "net": "HS1_H",
+          "xy": 7.937,
+          "mm": 8.149,
+          "vias": 1,
+          "widths": [
+            0.21
+          ],
+          "layers": {
+            "B.Cu": 8.149
+          }
+        },
+        {
+          "pins": [
+            "J203.3",
+            "U202.6"
+          ],
+          "net": "HS1_L",
+          "xy": 8.126,
+          "mm": 8.739,
+          "vias": 1,
+          "widths": [
+            0.21
+          ],
+          "layers": {
+            "B.Cu": 8.739
+          }
+        },
+        {
+          "pins": [
+            "J203.4",
+            "U215.7"
+          ],
+          "net": "HS2_H",
+          "xy": 11.832,
+          "mm": 12.697,
+          "vias": 2,
+          "widths": [
+            0.21
+          ],
+          "layers": {
+            "In2.Cu": 11.927,
+            "F.Cu": 0.77
+          }
+        },
+        {
+          "pins": [
+            "J203.5",
+            "U215.6"
+          ],
+          "net": "HS2_L",
+          "xy": 11.649,
+          "mm": 12.697,
+          "vias": 2,
+          "widths": [
+            0.21
+          ],
+          "layers": {
+            "In2.Cu": 11.927,
+            "F.Cu": 0.77
+          }
+        },
+        {
+          "pins": [
+            "J203.6",
+            "U203.11"
+          ],
+          "net": "FT_H",
+          "xy": 2.682,
+          "mm": 4.14,
+          "vias": 1,
+          "widths": [
+            0.21
+          ],
+          "layers": {
+            "F.Cu": 4.14
+          }
+        },
+        {
+          "pins": [
+            "J203.7",
+            "U203.12"
+          ],
+          "net": "FT_L",
+          "xy": 2.99,
+          "mm": 2.66,
+          "vias": 1,
+          "widths": [
+            0.21
+          ],
+          "layers": {
+            "B.Cu": 1.041,
+            "F.Cu": 1.619
+          }
+        },
+        {
+          "pins": [
+            "J201.13",
+            "R228.2"
+          ],
+          "net": "LEG_HS1_H",
+          "xy": 7.194,
+          "mm": 10.63,
+          "vias": 0,
+          "widths": [
+            0.21
+          ],
+          "layers": {
+            "B.Cu": 10.63
+          }
+        },
+        {
+          "pins": [
+            "J201.14",
+            "R229.2"
+          ],
+          "net": "LEG_HS1_L",
+          "xy": 5.279,
+          "mm": 7.969,
+          "vias": 2,
+          "widths": [
+            0.21
+          ],
+          "layers": {
+            "B.Cu": 0.54,
+            "In2.Cu": 5.644,
+            "F.Cu": 1.785
+          }
+        }
+      ],
+      "connected_supply_pad_counts": {
+        "3V3_SYS": 51,
+        "GND": 79,
+        "5V_CAN": 19
+      },
+      "drc": 0,
+      "unconnected": 0,
+      "schematic_parity": 0,
+      "erc_errors": 0,
+      "erc_existing_warnings": 16,
+      "gerber_ipcd356": [
+        "pads and vias in the netlist 677, on copper 677; plated hits touching < 2 layers 0",
+        "SUMMARY shorts 0, opens 0, pads without copper 0, undrilled 0"
+      ],
+      "connector_checks": {
+        "J201": {
+          "1": {
+            "net": "5V_CAN",
+            "all_schematic_nodes_on_copper": true
+          },
+          "2": {
+            "net": "5V_CAN",
+            "all_schematic_nodes_on_copper": true
+          },
+          "3": {
+            "net": "3V3_SYS",
+            "all_schematic_nodes_on_copper": true
+          },
+          "4": {
+            "net": "3V3_SYS",
+            "all_schematic_nodes_on_copper": true
+          },
+          "5": {
+            "net": "GND",
+            "all_schematic_nodes_on_copper": true
+          },
+          "6": {
+            "net": "GND",
+            "all_schematic_nodes_on_copper": true
+          },
+          "7": {
+            "net": "/MOD_TXD",
+            "all_schematic_nodes_on_copper": true
+          },
+          "8": {
+            "net": "/MOD_RXD",
+            "all_schematic_nodes_on_copper": true
+          },
+          "9": {
+            "net": "/MOD_RTS_N",
+            "all_schematic_nodes_on_copper": true
+          },
+          "10": {
+            "net": "/MOD_CTS_N",
+            "all_schematic_nodes_on_copper": true
+          },
+          "11": {
+            "net": "MCU_NRST",
+            "all_schematic_nodes_on_copper": true
+          },
+          "12": {
+            "net": "FT_INH",
+            "all_schematic_nodes_on_copper": true
+          },
+          "13": {
+            "net": "LEG_HS1_H",
+            "all_schematic_nodes_on_copper": true
+          },
+          "14": {
+            "net": "LEG_HS1_L",
+            "all_schematic_nodes_on_copper": true
+          },
+          "15": {
+            "net": "LEG_HS2_H",
+            "all_schematic_nodes_on_copper": true
+          },
+          "16": {
+            "net": "LEG_HS2_L",
+            "all_schematic_nodes_on_copper": true
+          },
+          "17": {
+            "net": "LEG_FT_H",
+            "all_schematic_nodes_on_copper": true
+          },
+          "18": {
+            "net": "LEG_FT_L",
+            "all_schematic_nodes_on_copper": true
+          },
+          "19": {
+            "net": "FT_BAT_AON",
+            "all_schematic_nodes_on_copper": true
+          },
+          "20": {
+            "net": "GND",
+            "all_schematic_nodes_on_copper": true
+          }
+        },
+        "J203": {
+          "1": {
+            "net": "GND",
+            "all_schematic_nodes_on_copper": true
+          },
+          "2": {
+            "net": "HS1_H",
+            "all_schematic_nodes_on_copper": true
+          },
+          "3": {
+            "net": "HS1_L",
+            "all_schematic_nodes_on_copper": true
+          },
+          "4": {
+            "net": "HS2_H",
+            "all_schematic_nodes_on_copper": true
+          },
+          "5": {
+            "net": "HS2_L",
+            "all_schematic_nodes_on_copper": true
+          },
+          "6": {
+            "net": "FT_H",
+            "all_schematic_nodes_on_copper": true
+          },
+          "7": {
+            "net": "FT_L",
+            "all_schematic_nodes_on_copper": true
+          }
+        },
+        "J102": {
+          "1": {
+            "net": "5V_CAN",
+            "all_schematic_nodes_on_copper": true
+          },
+          "2": {
+            "net": "5V_CAN",
+            "all_schematic_nodes_on_copper": true
+          },
+          "3": {
+            "net": "3V3_SYS",
+            "all_schematic_nodes_on_copper": true
+          },
+          "4": {
+            "net": "3V3_SYS",
+            "all_schematic_nodes_on_copper": true
+          },
+          "5": {
+            "net": "GND",
+            "all_schematic_nodes_on_copper": true
+          },
+          "6": {
+            "net": "GND",
+            "all_schematic_nodes_on_copper": true
+          },
+          "7": {
+            "net": "A_HOST_RX",
+            "all_schematic_nodes_on_copper": true
+          },
+          "8": {
+            "net": "A_HOST_TX",
+            "all_schematic_nodes_on_copper": true
+          },
+          "9": {
+            "net": "A_HOST_CTS_N",
+            "all_schematic_nodes_on_copper": true
+          },
+          "10": {
+            "net": "A_HOST_RTS_N",
+            "all_schematic_nodes_on_copper": true
+          },
+          "11": {
+            "net": "A_NRST",
+            "all_schematic_nodes_on_copper": true
+          },
+          "12": {
+            "net": "A_FT_INH",
+            "all_schematic_nodes_on_copper": true
+          },
+          "13": {
+            "net": "/Vehicle interface and mezzanine sockets/A_HS1_H",
+            "all_schematic_nodes_on_copper": true
+          },
+          "14": {
+            "net": "/Vehicle interface and mezzanine sockets/A_HS1_L",
+            "all_schematic_nodes_on_copper": true
+          },
+          "15": {
+            "net": "/Vehicle interface and mezzanine sockets/A_HS2_H",
+            "all_schematic_nodes_on_copper": true
+          },
+          "16": {
+            "net": "/Vehicle interface and mezzanine sockets/A_HS2_L",
+            "all_schematic_nodes_on_copper": true
+          },
+          "17": {
+            "net": "/Vehicle interface and mezzanine sockets/A_FT_H",
+            "all_schematic_nodes_on_copper": true
+          },
+          "18": {
+            "net": "/Vehicle interface and mezzanine sockets/A_FT_L",
+            "all_schematic_nodes_on_copper": true
+          },
+          "19": {
+            "net": "FT_BAT_AON",
+            "all_schematic_nodes_on_copper": true
+          },
+          "20": {
+            "net": "GND",
+            "all_schematic_nodes_on_copper": true
+          }
+        },
+        "J103": {
+          "1": {
+            "net": "5V_CAN",
+            "all_schematic_nodes_on_copper": true
+          },
+          "2": {
+            "net": "5V_CAN",
+            "all_schematic_nodes_on_copper": true
+          },
+          "3": {
+            "net": "3V3_SYS",
+            "all_schematic_nodes_on_copper": true
+          },
+          "4": {
+            "net": "3V3_SYS",
+            "all_schematic_nodes_on_copper": true
+          },
+          "5": {
+            "net": "GND",
+            "all_schematic_nodes_on_copper": true
+          },
+          "6": {
+            "net": "GND",
+            "all_schematic_nodes_on_copper": true
+          },
+          "7": {
+            "net": "B_HOST_RX",
+            "all_schematic_nodes_on_copper": true
+          },
+          "8": {
+            "net": "B_HOST_TX",
+            "all_schematic_nodes_on_copper": true
+          },
+          "9": {
+            "net": "B_HOST_CTS_N",
+            "all_schematic_nodes_on_copper": true
+          },
+          "10": {
+            "net": "B_HOST_RTS_N",
+            "all_schematic_nodes_on_copper": true
+          },
+          "11": {
+            "net": "B_NRST",
+            "all_schematic_nodes_on_copper": true
+          },
+          "12": {
+            "net": "B_FT_INH",
+            "all_schematic_nodes_on_copper": true
+          },
+          "13": {
+            "net": "/Vehicle interface and mezzanine sockets/B_HS1_H",
+            "all_schematic_nodes_on_copper": true
+          },
+          "14": {
+            "net": "/Vehicle interface and mezzanine sockets/B_HS1_L",
+            "all_schematic_nodes_on_copper": true
+          },
+          "15": {
+            "net": "/Vehicle interface and mezzanine sockets/B_HS2_H",
+            "all_schematic_nodes_on_copper": true
+          },
+          "16": {
+            "net": "/Vehicle interface and mezzanine sockets/B_HS2_L",
+            "all_schematic_nodes_on_copper": true
+          },
+          "17": {
+            "net": "/Vehicle interface and mezzanine sockets/B_FT_H",
+            "all_schematic_nodes_on_copper": true
+          },
+          "18": {
+            "net": "/Vehicle interface and mezzanine sockets/B_FT_L",
+            "all_schematic_nodes_on_copper": true
+          },
+          "19": {
+            "net": "FT_BAT_AON",
+            "all_schematic_nodes_on_copper": true
+          },
+          "20": {
+            "net": "GND",
+            "all_schematic_nodes_on_copper": true
+          }
+        }
+      },
+      "F_Cu_centerline_length_outside_L2_GND_mm": {
+        "before": {
+          "HS2_H": 1.813,
+          "HS2_L": 1.058,
+          "HSE_IN": 3.311,
+          "HSE_OUT": 0.472
+        },
+        "after": {
+          "HS2_H": 1.813,
+          "HS2_L": 1.058,
+          "HSE_IN": 3.051,
+          "HSE_OUT": 0.472
+        }
+      },
+      "new_drills_overlapping_SMD_pads": [
+        [
+          "J202.2",
+          [
+            92.93,
+            96.42
+          ]
+        ],
+        [
+          "R251.1",
+          [
+            96.375,
+            87.7
+          ]
+        ],
+        [
+          "C203.2",
+          [
+            82.450889,
+            97.036025
+          ]
+        ],
+        [
+          "C210.2",
+          [
+            103.55,
+            91.77
+          ]
+        ],
+        [
+          "U203.1",
+          [
+            102.6125,
+            93.123
+          ]
+        ],
+        [
+          "C226.2",
+          [
+            94.291847,
+            91.888563
+          ]
+        ]
+      ]
+    }
+  },
+  "unverified": [
+    "physical enclosure tolerances and cable fit",
+    "UART flash, SWD session and 32.768 kHz oscillator startup on assembled hardware",
+    "JLCPCB order-specific process for filled and capped via-in-pad locations on the Add-on"
+  ]
+}

@@ -1,0 +1,34 @@
+{
+  "boards": {
+    "Base": {
+      "pcb_sha256": "4f32ee016b1f197f9b28d3b74cd7baacd4c88d5fc5b46f6b623efc83e8a79ecb",
+      "unconnected": 0,
+      "drc": 0,
+      "schematic_parity": 0,
+      "erc_errors": 0,
+      "erc_warnings": 3,
+      "cam_pads_vias": 951,
+      "cam_shorts": 0,
+      "cam_opens": 0
+    },
+    "Addon": {
+      "pcb_sha256": "e58cc95841d0ff28777ee83bb3b0decb5fb83292d8f1241a750b43f2c17c3e71",
+      "unconnected": 0,
+      "drc": 0,
+      "schematic_parity": 0,
+      "erc_errors": 0,
+      "erc_warnings": 16,
+      "cam_pads_vias": 661,
+      "cam_shorts": 0,
+      "cam_opens": 0
+    }
+  },
+  "slot_pin_13": "BOOT0",
+  "slot_pins_14_to_18": "NC",
+  "J101_pins_5_to_16": "NC",
+  "external_can": "J203 only",
+  "A": "GPIO8 / Q110",
+  "B": "GPIO15 / Q111",
+  "active_request": "low",
+  "physical_test": false
+}

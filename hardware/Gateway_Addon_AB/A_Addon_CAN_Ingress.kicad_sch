@@ -1,0 +1,852 @@
+(kicad_sch (version 20250114) (generator "eeschema") (generator_version "9.0")
+(uuid bcf8f51e-a75c-5b94-b536-d05ed36fa5af) (paper "A3")
+(title_block (title "A - Add-on / external CAN and legacy selection") (date "2026-12-04") (rev "1") (company "CAN / ESP-NOW Gateway") (comment 1 "Engineering prototype"))
+(lib_symbols
+(symbol "Connector_Generic:Conn_01x07"
+		(pin_names
+			(offset 1.016)
+			(hide yes)
+		)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(property "Reference" "J"
+			(at 0 10.16 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "Conn_01x07"
+			(at 0 -10.16 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 0 0 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" "~"
+			(at 0 0 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" "Generic connector, single row, 01x07, script generated (kicad-library-utils/schlib/autogen/connector/)"
+			(at 0 0 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "ki_keywords" "connector"
+			(at 0 0 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "ki_fp_filters" "Connector*:*_1x??_*"
+			(at 0 0 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(symbol "Conn_01x07_1_1"
+			(rectangle
+				(start -1.27 8.89)
+				(end 1.27 -8.89)
+				(stroke
+					(width 0.254)
+					(type default)
+				)
+				(fill
+					(type background)
+				)
+			)
+			(rectangle
+				(start -1.27 7.747)
+				(end 0 7.493)
+				(stroke
+					(width 0.1524)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+			(rectangle
+				(start -1.27 5.207)
+				(end 0 4.953)
+				(stroke
+					(width 0.1524)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+			(rectangle
+				(start -1.27 2.667)
+				(end 0 2.413)
+				(stroke
+					(width 0.1524)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+			(rectangle
+				(start -1.27 0.127)
+				(end 0 -0.127)
+				(stroke
+					(width 0.1524)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+			(rectangle
+				(start -1.27 -2.413)
+				(end 0 -2.667)
+				(stroke
+					(width 0.1524)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+			(rectangle
+				(start -1.27 -4.953)
+				(end 0 -5.207)
+				(stroke
+					(width 0.1524)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+			(rectangle
+				(start -1.27 -7.493)
+				(end 0 -7.747)
+				(stroke
+					(width 0.1524)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+			(pin passive line
+				(at -5.08 7.62 0)
+				(length 3.81)
+				(name "Pin_1"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "1"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+			(pin passive line
+				(at -5.08 5.08 0)
+				(length 3.81)
+				(name "Pin_2"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "2"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+			(pin passive line
+				(at -5.08 2.54 0)
+				(length 3.81)
+				(name "Pin_3"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "3"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+			(pin passive line
+				(at -5.08 0 0)
+				(length 3.81)
+				(name "Pin_4"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "4"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+			(pin passive line
+				(at -5.08 -2.54 0)
+				(length 3.81)
+				(name "Pin_5"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "5"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+			(pin passive line
+				(at -5.08 -5.08 0)
+				(length 3.81)
+				(name "Pin_6"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "6"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+			(pin passive line
+				(at -5.08 -7.62 0)
+				(length 3.81)
+				(name "Pin_7"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "7"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+		)
+		(embedded_fonts no)
+	)
+(symbol "Power_Protection:NUP2105L"
+		(pin_names
+			(hide yes)
+		)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(property "Reference" "D"
+			(at 5.715 2.54 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "NUP2105L"
+			(at 5.715 0.635 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" "Package_TO_SOT_SMD:SOT-23"
+			(at 5.715 -1.27 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" "https://www.onsemi.com/pub_link/Collateral/NUP2105L-D.PDF"
+			(at 3.175 3.175 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" "Dual Line CAN Bus Protector, 24Vrwm"
+			(at 0 0 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "ki_keywords" "can esd protection suppression transient"
+			(at 0 0 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "ki_fp_filters" "SOT?23*"
+			(at 0 0 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(symbol "NUP2105L_0_0"
+			(pin passive line
+				(at 0 -5.08 90)
+				(length 2.54)
+				(name "A"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "3"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+		)
+		(symbol "NUP2105L_0_1"
+			(rectangle
+				(start -4.445 2.54)
+				(end 4.445 -2.54)
+				(stroke
+					(width 0.254)
+					(type default)
+				)
+				(fill
+					(type background)
+				)
+			)
+			(polyline
+				(pts
+					(xy -3.81 1.27) (xy -3.175 0.635) (xy -1.905 0.635) (xy -1.27 0)
+				)
+				(stroke
+					(width 0)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+			(polyline
+				(pts
+					(xy -2.54 2.54) (xy -2.54 0.635)
+				)
+				(stroke
+					(width 0)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+			(polyline
+				(pts
+					(xy -2.54 0.635) (xy -2.54 -1.27) (xy 2.54 -1.27) (xy 2.54 0.635)
+				)
+				(stroke
+					(width 0)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+			(polyline
+				(pts
+					(xy -2.54 0.635) (xy -1.905 -0.635) (xy -3.175 -0.635) (xy -2.54 0.635)
+				)
+				(stroke
+					(width 0)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+			(polyline
+				(pts
+					(xy -2.54 0.635) (xy -3.175 1.905) (xy -1.905 1.905) (xy -2.54 0.635) (xy -2.54 1.27)
+				)
+				(stroke
+					(width 0)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+			(polyline
+				(pts
+					(xy 0 -1.27) (xy 0 -2.54)
+				)
+				(stroke
+					(width 0)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+			(polyline
+				(pts
+					(xy 1.27 1.27) (xy 1.905 0.635) (xy 2.54 0.635) (xy 3.175 0.635) (xy 3.81 0)
+				)
+				(stroke
+					(width 0)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+			(polyline
+				(pts
+					(xy 2.54 2.54) (xy 2.54 0.635)
+				)
+				(stroke
+					(width 0)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+			(polyline
+				(pts
+					(xy 2.54 0.635) (xy 1.905 -0.635) (xy 3.175 -0.635) (xy 2.54 0.635)
+				)
+				(stroke
+					(width 0)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+			(polyline
+				(pts
+					(xy 2.54 0.635) (xy 3.175 1.905) (xy 1.905 1.905) (xy 2.54 0.635)
+				)
+				(stroke
+					(width 0)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+		)
+		(symbol "NUP2105L_1_1"
+			(pin passive line
+				(at -2.54 5.08 270)
+				(length 2.54)
+				(name "K"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "1"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+			(pin passive line
+				(at 2.54 5.08 270)
+				(length 2.54)
+				(name "K"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "2"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+		)
+		(embedded_fonts no)
+	)
+(symbol "Device:R"
+		(pin_numbers
+			(hide yes)
+		)
+		(pin_names
+			(offset 0)
+		)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(property "Reference" "R"
+			(at 2.032 0 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "R"
+			(at 0 0 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at -1.778 0 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" "~"
+			(at 0 0 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" "Resistor"
+			(at 0 0 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "ki_keywords" "R res resistor"
+			(at 0 0 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "ki_fp_filters" "R_*"
+			(at 0 0 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(symbol "R_0_1"
+			(rectangle
+				(start -1.016 -2.54)
+				(end 1.016 2.54)
+				(stroke
+					(width 0.254)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+		)
+		(symbol "R_1_1"
+			(pin passive line
+				(at 0 3.81 270)
+				(length 1.27)
+				(name "~"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "1"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+			(pin passive line
+				(at 0 -3.81 90)
+				(length 1.27)
+				(name "~"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "2"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+		)
+		(embedded_fonts no)
+	)
+)
+(text "Add-on / external CAN and legacy selection" (at 15.24 15.24 0) (effects (font (size 2.55 2.55) (bold yes)) (justify left)) (uuid b08818b2-7745-59a1-86f9-b7a5dfc3832c))
+(text "J203: rear panel direct mate  |  R228-R233: legacy J101 path  |  ESD at the active ingress" (at 15.24 22.86 0) (effects (font (size 1.25 1.25)) (justify left)) (uuid a42691f6-49f6-5b28-b586-c1390fbddca2))
+(text "01  External twisted pairs / J203" (at 25 37 0) (effects (font (size 1.62 1.62) (bold yes)) (justify left)) (uuid 7cb1a92f-c47f-5d38-9d36-0f33a6cabac4))
+(text "02  Local CAN line clamps" (at 140 37 0) (effects (font (size 1.62 1.62) (bold yes)) (justify left)) (uuid b24984a5-c920-567f-b0d0-bf9073292eae))
+(text "03  Links to the legacy base harness" (at 254 37 0) (effects (font (size 1.62 1.62) (bold yes)) (justify left)) (uuid f086d80c-e905-5dab-b33b-edca6d2d8100))
+(text "J203 pin 1: signal GND. Pins 2/3: HS1 H/L. Pins 4/5: HS2 H/L." (at 25 128 0) (effects (font (size 1.26 1.26)) (justify left)) (uuid 4439972d-baa0-57d5-9b12-6f509152b3a3))
+(text "Pins 6/7: FT H/L. Leave unused pair cavities empty." (at 25 134 0) (effects (font (size 1.26 1.26)) (justify left)) (uuid ce611639-0ac7-517a-8965-5a24835cbeb9))
+(text "The SH header is on B.Cu. Mate directly from the rear (+X) and install the plug retainer." (at 25 155 0) (effects (font (size 1.26 1.26)) (justify left)) (uuid 2c4abfba-fdca-52b9-bf2a-66e0b95685dc))
+(text "Use SHR-07V-S-B and SSH-003T-P0.2-H contacts with AWG28 wire." (at 25 161 0) (effects (font (size 1.26 1.26)) (justify left)) (uuid 6f1594f5-8858-5f52-bada-ecfc4f8bc263))
+(text "DIRECT: fit J203 and all three ESD devices. Leave R228-R233 and base D107-D112 DNP." (at 25 190 0) (effects (font (size 1.26 1.26)) (justify left)) (uuid 884b8c65-e5ea-583a-9f7d-e97a35165924))
+(text "LEGACY: omit J203 and local ESD; fit both links for each active pair and corresponding base ESD." (at 25 197 0) (effects (font (size 1.26 1.26)) (justify left)) (uuid 544d43a6-4c4a-5754-aa0d-708fe3d262f8))
+(text "Use one ingress for each CAN pair. J201 maintains power, control, UART and FT wake in either build." (at 25 204 0) (effects (font (size 1.26 1.26)) (justify left)) (uuid 27bef323-67d8-5f0e-8256-c20ef6ccfc40))
+(text "A5: SW202 terminates local HS2 on J203.4/5. All three channels start receive-only via A6/A7." (at 25 211 0) (effects (font (size 1.26 1.26)) (justify left)) (uuid e645bdc5-d6e0-5f80-b57c-63554202e6cc))
+(symbol (lib_id "Connector_Generic:Conn_01x07") (at 76.2 73.66 0) (unit 1) (in_bom yes) (on_board yes) (dnp no) (uuid f1da3e95-0124-53f4-9273-33474ae59a0d)
+(property "Reference" "J203" (at 76.2 62.64 0) (effects (font (size 1.13 1.13))))
+(property "Value" "SM07B-SRSS-TB(LF)(SN)" (at 76.2 60.24 0) (effects (font (size 1.13 1.13))))
+(property "Footprint" "HexCAN_KiCad9:JST_SH_SM07B-SRSS-TB_1x07-1MP_P1.00mm_Horizontal" (at 76.2 73.66 0) (effects (font (size 1.27 1.27)) (hide yes)))
+(property "Datasheet" "https://www.jst.com/wp-content/uploads/2021/01/eSH.pdf" (at 76.2 73.66 0) (effects (font (size 1.27 1.27)) (hide yes)))
+(pin "1" (uuid 249313e3-94a3-53d6-a09c-72d8508cf8be))
+(pin "2" (uuid ec9403d8-6fce-559c-9a6d-415b4f3db3ff))
+(pin "3" (uuid b3f547f2-5928-5eb4-913e-81f8028eb44f))
+(pin "4" (uuid 7b7dcb46-4431-5e3c-b904-592a405320b0))
+(pin "5" (uuid 532e436c-fbaf-5922-9963-fa8b66d802fd))
+(pin "6" (uuid fe4c74a6-22d6-5f89-b713-8ebf804c3e74))
+(pin "7" (uuid 2f36af0a-a187-5cf8-8b91-03b4a5a0313e))
+(property "LCSC" "C160406" (at 76.2 73.66 0) (effects (font (size 1.27 1.27)) (hide yes)))
+(instances (project "Gateway_Addon_AB" (path "/4ad46281-2ae3-53b0-823e-8763048a9c60/0baa7c6e-6a8e-56a5-863e-2c89c9093e0e/b32dee22-16f1-55ec-bddb-12e5f7e194bf" (reference "J203") (unit 1)))))
+(wire (pts (xy 71.12 66.04) (xy 67.31 66.04)) (stroke (width 0) (type default)) (uuid cbeb7f42-12b8-5b7a-b600-e2f731051d2f))
+(global_label "GND" (shape passive) (at 67.31 66.04 180) (effects (font (size 0.95 0.95)) (justify right)) (uuid 3deb0503-53d6-56db-a0ab-fc6a2288cb6c) (property "Intersheetrefs" "${INTERSHEET_REFS}" (at 67.31 66.04 0) (effects (font (size 0.95 0.95)) (hide yes))))
+(wire (pts (xy 71.12 68.58) (xy 67.31 68.58)) (stroke (width 0) (type default)) (uuid 2a1c6bdd-c462-57ec-a38b-7c1176aad393))
+(global_label "A_HS1_H" (shape passive) (at 67.31 68.58 180) (effects (font (size 0.95 0.95)) (justify right)) (uuid 373422d2-0cff-5014-bc09-0377e2dc8f35) (property "Intersheetrefs" "${INTERSHEET_REFS}" (at 67.31 68.58 0) (effects (font (size 0.95 0.95)) (hide yes))))
+(wire (pts (xy 71.12 71.12) (xy 67.31 71.12)) (stroke (width 0) (type default)) (uuid e7d9d0ba-9b55-5d92-b676-d1c4acf7c55c))
+(global_label "A_HS1_L" (shape passive) (at 67.31 71.12 180) (effects (font (size 0.95 0.95)) (justify right)) (uuid 3964cf86-bbcb-516a-9ac6-657ec6bdd98c) (property "Intersheetrefs" "${INTERSHEET_REFS}" (at 67.31 71.12 0) (effects (font (size 0.95 0.95)) (hide yes))))
+(wire (pts (xy 71.12 73.66) (xy 67.31 73.66)) (stroke (width 0) (type default)) (uuid 1042d7ec-77ff-59ec-a234-ddaa307432ff))
+(global_label "A_HS2_H" (shape passive) (at 67.31 73.66 180) (effects (font (size 0.95 0.95)) (justify right)) (uuid 009c208e-52ff-5a84-aa5f-04618240aafc) (property "Intersheetrefs" "${INTERSHEET_REFS}" (at 67.31 73.66 0) (effects (font (size 0.95 0.95)) (hide yes))))
+(wire (pts (xy 71.12 76.2) (xy 67.31 76.2)) (stroke (width 0) (type default)) (uuid 0d54eade-5924-5855-82b3-0c7120cb17d7))
+(global_label "A_HS2_L" (shape passive) (at 67.31 76.2 180) (effects (font (size 0.95 0.95)) (justify right)) (uuid 001bcb2d-c90f-50ab-b75d-32b133e11534) (property "Intersheetrefs" "${INTERSHEET_REFS}" (at 67.31 76.2 0) (effects (font (size 0.95 0.95)) (hide yes))))
+(wire (pts (xy 71.12 78.74) (xy 67.31 78.74)) (stroke (width 0) (type default)) (uuid 4ebcdc74-2f0f-54a0-ab88-faade1244081))
+(global_label "A_FT_H" (shape passive) (at 67.31 78.74 180) (effects (font (size 0.95 0.95)) (justify right)) (uuid 286629ce-37ab-5f08-9dab-73e47218a8d1) (property "Intersheetrefs" "${INTERSHEET_REFS}" (at 67.31 78.74 0) (effects (font (size 0.95 0.95)) (hide yes))))
+(wire (pts (xy 71.12 81.28) (xy 67.31 81.28)) (stroke (width 0) (type default)) (uuid 72c1fd05-defe-54e8-8dce-06d83cb13665))
+(global_label "A_FT_L" (shape passive) (at 67.31 81.28 180) (effects (font (size 0.95 0.95)) (justify right)) (uuid e6044a95-ad81-5529-bf2f-67473cff9c90) (property "Intersheetrefs" "${INTERSHEET_REFS}" (at 67.31 81.28 0) (effects (font (size 0.95 0.95)) (hide yes))))
+(symbol (lib_id "Power_Protection:NUP2105L") (at 179.07 62.23 0) (unit 1) (in_bom yes) (on_board yes) (dnp no) (uuid d9889934-9436-5239-9c0a-54f029e28de9)
+(property "Reference" "D201" (at 187.96 60.96 0) (effects (font (size 1.13 1.13)) (justify left)))
+(property "Value" "ESD2CAN24DCKRQ1" (at 187.96 63.5 0) (effects (font (size 1.13 1.13)) (justify left)))
+(property "Footprint" "HexCAN_KiCad9:SOT-323_SC-70" (at 179.07 62.23 0) (effects (font (size 1.27 1.27)) (hide yes)))
+(property "Datasheet" "https://www.ti.com/lit/ds/symlink/esd2can24-q1.pdf" (at 179.07 62.23 0) (effects (font (size 1.27 1.27)) (hide yes)))
+(property "Assembly" "Both slots / direct three-channel CAN" (at 179.07 62.23 0) (effects (font (size 1.27 1.27)) (hide yes)))
+(pin "3" (uuid ab32dc67-d8b3-5013-bdd3-2ebb2d9a1078))
+(pin "1" (uuid 87abf094-7718-547b-b6b4-5ca27d794971))
+(pin "2" (uuid 4555481c-f796-5e38-b2a8-558c62633da0))
+(property "LCSC" "C7469913" (at 179.07 62.23 0) (effects (font (size 1.27 1.27)) (hide yes)))
+(instances (project "Gateway_Addon_AB" (path "/4ad46281-2ae3-53b0-823e-8763048a9c60/0baa7c6e-6a8e-56a5-863e-2c89c9093e0e/b32dee22-16f1-55ec-bddb-12e5f7e194bf" (reference "D201") (unit 1)))))
+(wire (pts (xy 179.07 67.31) (xy 179.07 71.12)) (stroke (width 0) (type default)) (uuid 5dd857e1-8be3-57e3-93dd-93a9c5800450))
+(global_label "GND" (shape passive) (at 179.07 71.12 270) (effects (font (size 0.95 0.95)) (justify right)) (uuid ac09e598-fb5c-56b3-aa58-ca6e54672065) (property "Intersheetrefs" "${INTERSHEET_REFS}" (at 179.07 71.12 0) (effects (font (size 0.95 0.95)) (hide yes))))
+(wire (pts (xy 176.53 57.15) (xy 176.53 53.34)) (stroke (width 0) (type default)) (uuid 487607ca-5742-5a19-b3b1-78379612e508))
+(global_label "A_HS1_H" (shape passive) (at 176.53 53.34 90) (effects (font (size 0.95 0.95)) (justify left)) (uuid 1e6e05d7-dd63-5516-a794-ec949473d439) (property "Intersheetrefs" "${INTERSHEET_REFS}" (at 176.53 53.34 0) (effects (font (size 0.95 0.95)) (hide yes))))
+(wire (pts (xy 181.61 57.15) (xy 181.61 53.34)) (stroke (width 0) (type default)) (uuid 70e363b6-9ee3-52e1-9cd4-573fff0b231c))
+(global_label "A_HS1_L" (shape passive) (at 181.61 53.34 90) (effects (font (size 0.95 0.95)) (justify left)) (uuid 8eb2a187-a5b3-54d7-aa62-5095f7362f79) (property "Intersheetrefs" "${INTERSHEET_REFS}" (at 181.61 53.34 0) (effects (font (size 0.95 0.95)) (hide yes))))
+(symbol (lib_id "Power_Protection:NUP2105L") (at 179.07 106.68 0) (unit 1) (in_bom yes) (on_board yes) (dnp no) (uuid 6a485ba2-d16a-5346-92ed-6936a0bbef31)
+(property "Reference" "D202" (at 187.96 105.41 0) (effects (font (size 1.13 1.13)) (justify left)))
+(property "Value" "ESD2CAN24DCKRQ1" (at 187.96 107.95 0) (effects (font (size 1.13 1.13)) (justify left)))
+(property "Footprint" "HexCAN_KiCad9:SOT-323_SC-70" (at 179.07 106.68 0) (effects (font (size 1.27 1.27)) (hide yes)))
+(property "Datasheet" "https://www.ti.com/lit/ds/symlink/esd2can24-q1.pdf" (at 179.07 106.68 0) (effects (font (size 1.27 1.27)) (hide yes)))
+(property "Assembly" "Both slots / direct three-channel CAN" (at 179.07 106.68 0) (effects (font (size 1.27 1.27)) (hide yes)))
+(pin "3" (uuid 77640572-e6fe-523c-b85a-734190a206a4))
+(pin "1" (uuid b8aeeefd-de5f-555d-827c-d45382377676))
+(pin "2" (uuid d099e4d6-4ec4-5d60-9019-7fb785ad07cd))
+(property "LCSC" "C7469913" (at 179.07 106.68 0) (effects (font (size 1.27 1.27)) (hide yes)))
+(instances (project "Gateway_Addon_AB" (path "/4ad46281-2ae3-53b0-823e-8763048a9c60/0baa7c6e-6a8e-56a5-863e-2c89c9093e0e/b32dee22-16f1-55ec-bddb-12e5f7e194bf" (reference "D202") (unit 1)))))
+(wire (pts (xy 179.07 111.76) (xy 179.07 115.57)) (stroke (width 0) (type default)) (uuid e3d69afa-9b6f-50c8-bde9-69d0f636b490))
+(global_label "GND" (shape passive) (at 179.07 115.57 270) (effects (font (size 0.95 0.95)) (justify right)) (uuid be47cdd4-891d-5174-8e69-09701efcee97) (property "Intersheetrefs" "${INTERSHEET_REFS}" (at 179.07 115.57 0) (effects (font (size 0.95 0.95)) (hide yes))))
+(wire (pts (xy 176.53 101.6) (xy 176.53 97.79)) (stroke (width 0) (type default)) (uuid cecec9af-364c-5c1f-820e-651f75ea6757))
+(global_label "A_HS2_H" (shape passive) (at 176.53 97.79 90) (effects (font (size 0.95 0.95)) (justify left)) (uuid 943b999e-d245-54e3-bc2a-5adf034538b9) (property "Intersheetrefs" "${INTERSHEET_REFS}" (at 176.53 97.79 0) (effects (font (size 0.95 0.95)) (hide yes))))
+(wire (pts (xy 181.61 101.6) (xy 181.61 97.79)) (stroke (width 0) (type default)) (uuid 5154fede-743b-5378-8454-c987cf0d60c6))
+(global_label "A_HS2_L" (shape passive) (at 181.61 97.79 90) (effects (font (size 0.95 0.95)) (justify left)) (uuid 4722739f-a147-51bf-881a-e75f2b6ce24a) (property "Intersheetrefs" "${INTERSHEET_REFS}" (at 181.61 97.79 0) (effects (font (size 0.95 0.95)) (hide yes))))
+(symbol (lib_id "Power_Protection:NUP2105L") (at 179.07 151.13 0) (unit 1) (in_bom yes) (on_board yes) (dnp no) (uuid 0389aaf8-1a39-57eb-844f-e3e5653f5d3d)
+(property "Reference" "D203" (at 187.96 149.86 0) (effects (font (size 1.13 1.13)) (justify left)))
+(property "Value" "ESD2CAN24DCKRQ1" (at 187.96 152.4 0) (effects (font (size 1.13 1.13)) (justify left)))
+(property "Footprint" "HexCAN_KiCad9:SOT-323_SC-70" (at 179.07 151.13 0) (effects (font (size 1.27 1.27)) (hide yes)))
+(property "Datasheet" "https://www.ti.com/lit/ds/symlink/esd2can24-q1.pdf" (at 179.07 151.13 0) (effects (font (size 1.27 1.27)) (hide yes)))
+(property "Assembly" "Both slots / direct three-channel CAN" (at 179.07 151.13 0) (effects (font (size 1.27 1.27)) (hide yes)))
+(pin "3" (uuid e3866029-2405-5fa3-81c1-150cdeaa452c))
+(pin "1" (uuid 20ac365a-e47f-559f-833b-aa23840d7422))
+(pin "2" (uuid 61f495fa-bc24-5a91-9463-695c6faa5a37))
+(property "LCSC" "C7469913" (at 179.07 151.13 0) (effects (font (size 1.27 1.27)) (hide yes)))
+(instances (project "Gateway_Addon_AB" (path "/4ad46281-2ae3-53b0-823e-8763048a9c60/0baa7c6e-6a8e-56a5-863e-2c89c9093e0e/b32dee22-16f1-55ec-bddb-12e5f7e194bf" (reference "D203") (unit 1)))))
+(wire (pts (xy 179.07 156.21) (xy 179.07 160.02)) (stroke (width 0) (type default)) (uuid 7b224b87-3d74-54b7-b470-266c71b6a667))
+(global_label "GND" (shape passive) (at 179.07 160.02 270) (effects (font (size 0.95 0.95)) (justify right)) (uuid 4b36e233-1a59-59ef-8bab-7caaa7d416d2) (property "Intersheetrefs" "${INTERSHEET_REFS}" (at 179.07 160.02 0) (effects (font (size 0.95 0.95)) (hide yes))))
+(wire (pts (xy 176.53 146.05) (xy 176.53 142.24)) (stroke (width 0) (type default)) (uuid 0b7dd618-439b-5d7a-8e4f-7bba7366a74c))
+(global_label "A_FT_H" (shape passive) (at 176.53 142.24 90) (effects (font (size 0.95 0.95)) (justify left)) (uuid 4b921763-782d-5f0e-8f0b-3d920884ed7f) (property "Intersheetrefs" "${INTERSHEET_REFS}" (at 176.53 142.24 0) (effects (font (size 0.95 0.95)) (hide yes))))
+(wire (pts (xy 181.61 146.05) (xy 181.61 142.24)) (stroke (width 0) (type default)) (uuid b4fcdf99-c7e7-5276-95bd-c44d184aa3a6))
+(global_label "A_FT_L" (shape passive) (at 181.61 142.24 90) (effects (font (size 0.95 0.95)) (justify left)) (uuid aaa8b41d-bba1-5fb1-9643-6e992ab218ca) (property "Intersheetrefs" "${INTERSHEET_REFS}" (at 181.61 142.24 0) (effects (font (size 0.95 0.95)) (hide yes))))
+(symbol (lib_id "Device:R") (at 309.88 55.88 90) (unit 1) (in_bom yes) (on_board yes) (dnp yes) (uuid 54664ac2-f968-5af9-93a0-59ce0a315df2)
+(property "Reference" "R228" (at 309.88 51.58 90) (effects (font (size 1.13 1.13))))
+(property "Value" "0R" (at 309.88 49.28 90) (effects (font (size 1.13 1.13))))
+(property "Footprint" "HexCAN_KiCad9:R_0402_1005Metric" (at 309.88 55.88 0) (effects (font (size 1.27 1.27)) (hide yes)))
+(property "Datasheet" "~" (at 309.88 55.88 0) (effects (font (size 1.27 1.27)) (hide yes)))
+(property "Assembly" "Legacy J101 only" (at 309.88 55.88 0) (effects (font (size 1.27 1.27)) (hide yes)))
+(pin "1" (uuid 7862867e-63b9-5433-9143-9245deb9b372))
+(pin "2" (uuid c134a26c-649a-5154-8074-9fd66c529b94))
+(instances (project "Gateway_Addon_AB" (path "/4ad46281-2ae3-53b0-823e-8763048a9c60/0baa7c6e-6a8e-56a5-863e-2c89c9093e0e/b32dee22-16f1-55ec-bddb-12e5f7e194bf" (reference "R228") (unit 1)))))
+(wire (pts (xy 306.07 55.88) (xy 302.26 55.88)) (stroke (width 0) (type default)) (uuid f7e44be6-c2b3-57cb-94bf-7d18d19fac75))
+(global_label "A_HS1_H" (shape passive) (at 302.26 55.88 180) (effects (font (size 0.95 0.95)) (justify right)) (uuid 005b00fe-3c35-587c-98ce-e80ff3bf4750) (property "Intersheetrefs" "${INTERSHEET_REFS}" (at 302.26 55.88 0) (effects (font (size 0.95 0.95)) (hide yes))))
+(wire (pts (xy 313.69 55.88) (xy 317.5 55.88)) (stroke (width 0) (type default)) (uuid 129b2f7d-dcab-519a-8ef1-384d21299704))
+(global_label "A_LEG_HS1_H" (shape passive) (at 317.5 55.88 0) (effects (font (size 0.95 0.95)) (justify left)) (uuid 2e8986b9-d347-5d72-9dcd-427a06bc7e1d) (property "Intersheetrefs" "${INTERSHEET_REFS}" (at 317.5 55.88 0) (effects (font (size 0.95 0.95)) (hide yes))))
+(symbol (lib_id "Device:R") (at 309.88 68.58 90) (unit 1) (in_bom yes) (on_board yes) (dnp yes) (uuid 7eb59221-9b15-588f-933a-f1b895343d5e)
+(property "Reference" "R229" (at 309.88 64.28 90) (effects (font (size 1.13 1.13))))
+(property "Value" "0R" (at 309.88 61.98 90) (effects (font (size 1.13 1.13))))
+(property "Footprint" "HexCAN_KiCad9:R_0402_1005Metric" (at 309.88 68.58 0) (effects (font (size 1.27 1.27)) (hide yes)))
+(property "Datasheet" "~" (at 309.88 68.58 0) (effects (font (size 1.27 1.27)) (hide yes)))
+(property "Assembly" "Legacy J101 only" (at 309.88 68.58 0) (effects (font (size 1.27 1.27)) (hide yes)))
+(pin "1" (uuid 902c3eba-7470-59c6-8479-d4917dcc6a54))
+(pin "2" (uuid 31021715-a641-5f4e-a619-a5a8a3231885))
+(instances (project "Gateway_Addon_AB" (path "/4ad46281-2ae3-53b0-823e-8763048a9c60/0baa7c6e-6a8e-56a5-863e-2c89c9093e0e/b32dee22-16f1-55ec-bddb-12e5f7e194bf" (reference "R229") (unit 1)))))
+(wire (pts (xy 306.07 68.58) (xy 302.26 68.58)) (stroke (width 0) (type default)) (uuid 4d2e6d17-8232-5f36-8637-f7d3c5c8466b))
+(global_label "A_HS1_L" (shape passive) (at 302.26 68.58 180) (effects (font (size 0.95 0.95)) (justify right)) (uuid 6c78065b-dbb8-5be1-8f45-f2b7d0e6fdee) (property "Intersheetrefs" "${INTERSHEET_REFS}" (at 302.26 68.58 0) (effects (font (size 0.95 0.95)) (hide yes))))
+(wire (pts (xy 313.69 68.58) (xy 317.5 68.58)) (stroke (width 0) (type default)) (uuid 4c8771f4-b960-5816-96ce-2c29c5615ee8))
+(global_label "A_LEG_HS1_L" (shape passive) (at 317.5 68.58 0) (effects (font (size 0.95 0.95)) (justify left)) (uuid 10ba8fec-8026-5c72-8bf1-c175c03c45e0) (property "Intersheetrefs" "${INTERSHEET_REFS}" (at 317.5 68.58 0) (effects (font (size 0.95 0.95)) (hide yes))))
+(symbol (lib_id "Device:R") (at 309.88 81.28 90) (unit 1) (in_bom yes) (on_board yes) (dnp yes) (uuid 44945f16-040c-545d-8456-c56c1f36b88b)
+(property "Reference" "R230" (at 309.88 76.98 90) (effects (font (size 1.13 1.13))))
+(property "Value" "0R" (at 309.88 74.68 90) (effects (font (size 1.13 1.13))))
+(property "Footprint" "HexCAN_KiCad9:R_0402_1005Metric" (at 309.88 81.28 0) (effects (font (size 1.27 1.27)) (hide yes)))
+(property "Datasheet" "~" (at 309.88 81.28 0) (effects (font (size 1.27 1.27)) (hide yes)))
+(property "Assembly" "Legacy J101 only" (at 309.88 81.28 0) (effects (font (size 1.27 1.27)) (hide yes)))
+(pin "1" (uuid b30e0c8e-50c9-556a-b431-bc285311abd5))
+(pin "2" (uuid 757acc88-d54a-5bee-a58e-e0b58b583114))
+(instances (project "Gateway_Addon_AB" (path "/4ad46281-2ae3-53b0-823e-8763048a9c60/0baa7c6e-6a8e-56a5-863e-2c89c9093e0e/b32dee22-16f1-55ec-bddb-12e5f7e194bf" (reference "R230") (unit 1)))))
+(wire (pts (xy 306.07 81.28) (xy 302.26 81.28)) (stroke (width 0) (type default)) (uuid 9044e1ec-a042-5225-9b39-7b992af41dd7))
+(global_label "A_HS2_H" (shape passive) (at 302.26 81.28 180) (effects (font (size 0.95 0.95)) (justify right)) (uuid 0216c45e-4feb-5eb6-ab51-de2429f98598) (property "Intersheetrefs" "${INTERSHEET_REFS}" (at 302.26 81.28 0) (effects (font (size 0.95 0.95)) (hide yes))))
+(wire (pts (xy 313.69 81.28) (xy 317.5 81.28)) (stroke (width 0) (type default)) (uuid 68f4907d-cab8-5cd1-bd33-0cc790c96578))
+(global_label "A_LEG_HS2_H" (shape passive) (at 317.5 81.28 0) (effects (font (size 0.95 0.95)) (justify left)) (uuid 40c9e3e7-d380-556e-9bfd-1f44c8174345) (property "Intersheetrefs" "${INTERSHEET_REFS}" (at 317.5 81.28 0) (effects (font (size 0.95 0.95)) (hide yes))))
+(symbol (lib_id "Device:R") (at 309.88 93.98 90) (unit 1) (in_bom yes) (on_board yes) (dnp yes) (uuid e8f2493b-ba1c-597a-8685-d45e3487b0d4)
+(property "Reference" "R231" (at 309.88 89.68 90) (effects (font (size 1.13 1.13))))
+(property "Value" "0R" (at 309.88 87.38 90) (effects (font (size 1.13 1.13))))
+(property "Footprint" "HexCAN_KiCad9:R_0402_1005Metric" (at 309.88 93.98 0) (effects (font (size 1.27 1.27)) (hide yes)))
+(property "Datasheet" "~" (at 309.88 93.98 0) (effects (font (size 1.27 1.27)) (hide yes)))
+(property "Assembly" "Legacy J101 only" (at 309.88 93.98 0) (effects (font (size 1.27 1.27)) (hide yes)))
+(pin "1" (uuid ffefd8e3-e7cc-5329-8ec3-16b7f1453d5a))
+(pin "2" (uuid b261f5bf-3241-5cca-b331-24bb12a5d0bd))
+(instances (project "Gateway_Addon_AB" (path "/4ad46281-2ae3-53b0-823e-8763048a9c60/0baa7c6e-6a8e-56a5-863e-2c89c9093e0e/b32dee22-16f1-55ec-bddb-12e5f7e194bf" (reference "R231") (unit 1)))))
+(wire (pts (xy 306.07 93.98) (xy 302.26 93.98)) (stroke (width 0) (type default)) (uuid 08c1d098-c456-527a-bdbd-4dd71adaf47c))
+(global_label "A_HS2_L" (shape passive) (at 302.26 93.98 180) (effects (font (size 0.95 0.95)) (justify right)) (uuid ee39fad2-8e07-54ca-8507-1aef56a0f8e6) (property "Intersheetrefs" "${INTERSHEET_REFS}" (at 302.26 93.98 0) (effects (font (size 0.95 0.95)) (hide yes))))
+(wire (pts (xy 313.69 93.98) (xy 317.5 93.98)) (stroke (width 0) (type default)) (uuid 3185054e-191b-5145-92df-16f808b8fdfb))
+(global_label "A_LEG_HS2_L" (shape passive) (at 317.5 93.98 0) (effects (font (size 0.95 0.95)) (justify left)) (uuid 16de62ce-38d0-5e6d-8bb0-260ba1902ef8) (property "Intersheetrefs" "${INTERSHEET_REFS}" (at 317.5 93.98 0) (effects (font (size 0.95 0.95)) (hide yes))))
+(symbol (lib_id "Device:R") (at 309.88 106.68 90) (unit 1) (in_bom yes) (on_board yes) (dnp yes) (uuid c45c6e9d-9e2e-511a-8a4f-22d3590c7642)
+(property "Reference" "R232" (at 309.88 102.38 90) (effects (font (size 1.13 1.13))))
+(property "Value" "0R" (at 309.88 100.08 90) (effects (font (size 1.13 1.13))))
+(property "Footprint" "HexCAN_KiCad9:R_0402_1005Metric" (at 309.88 106.68 0) (effects (font (size 1.27 1.27)) (hide yes)))
+(property "Datasheet" "~" (at 309.88 106.68 0) (effects (font (size 1.27 1.27)) (hide yes)))
+(property "Assembly" "Legacy J101 only" (at 309.88 106.68 0) (effects (font (size 1.27 1.27)) (hide yes)))
+(pin "1" (uuid 0fe89116-f40f-55c6-90b9-7e6e55396800))
+(pin "2" (uuid cedb290f-eaa2-5f1a-b16c-fffaf2d203d5))
+(instances (project "Gateway_Addon_AB" (path "/4ad46281-2ae3-53b0-823e-8763048a9c60/0baa7c6e-6a8e-56a5-863e-2c89c9093e0e/b32dee22-16f1-55ec-bddb-12e5f7e194bf" (reference "R232") (unit 1)))))
+(wire (pts (xy 306.07 106.68) (xy 302.26 106.68)) (stroke (width 0) (type default)) (uuid 2738878f-4c79-5ac7-abd6-569e152e579c))
+(global_label "A_FT_H" (shape passive) (at 302.26 106.68 180) (effects (font (size 0.95 0.95)) (justify right)) (uuid 123f43ad-0ded-506e-a70c-fcbeda3af685) (property "Intersheetrefs" "${INTERSHEET_REFS}" (at 302.26 106.68 0) (effects (font (size 0.95 0.95)) (hide yes))))
+(wire (pts (xy 313.69 106.68) (xy 317.5 106.68)) (stroke (width 0) (type default)) (uuid c0715ce9-2412-5eb2-8d76-6cb850ebe255))
+(global_label "A_LEG_FT_H" (shape passive) (at 317.5 106.68 0) (effects (font (size 0.95 0.95)) (justify left)) (uuid bf8631f2-2706-5a41-925e-5a057f4641c6) (property "Intersheetrefs" "${INTERSHEET_REFS}" (at 317.5 106.68 0) (effects (font (size 0.95 0.95)) (hide yes))))
+(symbol (lib_id "Device:R") (at 309.88 119.38 90) (unit 1) (in_bom yes) (on_board yes) (dnp yes) (uuid 99ed2f37-c789-58a6-9d01-3d46d97fd0f6)
+(property "Reference" "R233" (at 309.88 115.08 90) (effects (font (size 1.13 1.13))))
+(property "Value" "0R" (at 309.88 112.78 90) (effects (font (size 1.13 1.13))))
+(property "Footprint" "HexCAN_KiCad9:R_0402_1005Metric" (at 309.88 119.38 0) (effects (font (size 1.27 1.27)) (hide yes)))
+(property "Datasheet" "~" (at 309.88 119.38 0) (effects (font (size 1.27 1.27)) (hide yes)))
+(property "Assembly" "Legacy J101 only" (at 309.88 119.38 0) (effects (font (size 1.27 1.27)) (hide yes)))
+(pin "1" (uuid 3ceab1f9-47a8-54f5-8e64-d074d22cfb11))
+(pin "2" (uuid a58413a1-d1e7-5c31-9e8c-3017c908d370))
+(instances (project "Gateway_Addon_AB" (path "/4ad46281-2ae3-53b0-823e-8763048a9c60/0baa7c6e-6a8e-56a5-863e-2c89c9093e0e/b32dee22-16f1-55ec-bddb-12e5f7e194bf" (reference "R233") (unit 1)))))
+(wire (pts (xy 306.07 119.38) (xy 302.26 119.38)) (stroke (width 0) (type default)) (uuid dc37eea3-86c3-58de-8761-8db3e2b33751))
+(global_label "A_FT_L" (shape passive) (at 302.26 119.38 180) (effects (font (size 0.95 0.95)) (justify right)) (uuid cecb4943-164f-56a9-8b64-c8a454f65d16) (property "Intersheetrefs" "${INTERSHEET_REFS}" (at 302.26 119.38 0) (effects (font (size 0.95 0.95)) (hide yes))))
+(wire (pts (xy 313.69 119.38) (xy 317.5 119.38)) (stroke (width 0) (type default)) (uuid dd7aebad-8ed7-5f5c-af47-3792e1c56fef))
+(global_label "A_LEG_FT_L" (shape passive) (at 317.5 119.38 0) (effects (font (size 0.95 0.95)) (justify left)) (uuid cf3337a4-47b1-5846-b46a-cd73a008d224) (property "Intersheetrefs" "${INTERSHEET_REFS}" (at 317.5 119.38 0) (effects (font (size 0.95 0.95)) (hide yes))))
+(sheet_instances (path "/" (page "5")))
+(embedded_fonts no))

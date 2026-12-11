@@ -1,0 +1,497 @@
+(kicad_sch (version 20250114) (generator "eeschema") (generator_version "9.0")
+(uuid 749fb20c-965f-5805-8cff-8ff30e6760d4) (paper "A3")
+(title_block (title "A - HS2 / internal manual termination DIP") (date "2026-12-04") (rev "1") (company "CAN / ESP-NOW Gateway") (comment 1 "Engineering prototype"))
+(lib_symbols
+(symbol "Switch:SW_DPDT_x2"
+		(pin_names
+			(offset 0)
+			(hide yes)
+		)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(property "Reference" "SW"
+			(at 0 5.08 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "SW_DPDT_x2"
+			(at 0 -5.08 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 0 0 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" "~"
+			(at 0 0 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" "Switch, dual pole double throw, separate symbols"
+			(at 0 0 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "ki_keywords" "switch dual-pole double-throw DPDT spdt ON-ON"
+			(at 0 0 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "ki_fp_filters" "SW*DPDT*"
+			(at 0 0 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(symbol "SW_DPDT_x2_0_0"
+			(circle
+				(center -2.032 0)
+				(radius 0.508)
+				(stroke
+					(width 0)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+			(circle
+				(center 2.032 -2.54)
+				(radius 0.508)
+				(stroke
+					(width 0)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+		)
+		(symbol "SW_DPDT_x2_0_1"
+			(rectangle
+				(start -3.175 3.81)
+				(end 3.175 -3.81)
+				(stroke
+					(width 0.254)
+					(type default)
+				)
+				(fill
+					(type background)
+				)
+			)
+			(polyline
+				(pts
+					(xy -1.524 0.254) (xy 1.5748 2.286)
+				)
+				(stroke
+					(width 0)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+			(circle
+				(center 2.032 2.54)
+				(radius 0.508)
+				(stroke
+					(width 0)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+		)
+		(symbol "SW_DPDT_x2_1_1"
+			(pin passive line
+				(at -5.08 0 0)
+				(length 2.54)
+				(name "B"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "2"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+			(pin passive line
+				(at 5.08 2.54 180)
+				(length 2.54)
+				(name "A"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "1"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+			(pin passive line
+				(at 5.08 -2.54 180)
+				(length 2.54)
+				(name "C"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "3"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+		)
+		(symbol "SW_DPDT_x2_2_1"
+			(pin passive line
+				(at -5.08 0 0)
+				(length 2.54)
+				(name "B"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "5"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+			(pin passive line
+				(at 5.08 2.54 180)
+				(length 2.54)
+				(name "A"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "4"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+			(pin passive line
+				(at 5.08 -2.54 180)
+				(length 2.54)
+				(name "C"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "6"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+		)
+		(embedded_fonts no)
+	)
+(symbol "Device:R"
+		(pin_numbers
+			(hide yes)
+		)
+		(pin_names
+			(offset 0)
+		)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(property "Reference" "R"
+			(at 2.032 0 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "R"
+			(at 0 0 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at -1.778 0 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" "~"
+			(at 0 0 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" "Resistor"
+			(at 0 0 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "ki_keywords" "R res resistor"
+			(at 0 0 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "ki_fp_filters" "R_*"
+			(at 0 0 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(symbol "R_0_1"
+			(rectangle
+				(start -1.016 -2.54)
+				(end 1.016 2.54)
+				(stroke
+					(width 0.254)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+		)
+		(symbol "R_1_1"
+			(pin passive line
+				(at 0 3.81 270)
+				(length 1.27)
+				(name "~"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "1"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+			(pin passive line
+				(at 0 -3.81 90)
+				(length 1.27)
+				(name "~"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "2"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+		)
+		(embedded_fonts no)
+	)
+)
+(text "HS2 / internal manual termination DIP" (at 15.24 15.24 0) (effects (font (size 2.55 2.55) (bold yes)) (justify left)) (uuid e9f10f90-6d05-5f08-b681-ff978d1b165d))
+(text "Both slots   |   Open the case and de-energize the complete HS2 bus before adjusting SW202." (at 15.24 22.86 0) (effects (font (size 1.25 1.25)) (justify left)) (uuid 7ecdb7a8-fca4-5114-849c-164053c4d32c))
+(text "120-ohm-class termination: two 246.8-ohm branches in parallel" (at 25.4 43.18 0) (effects (font (size 1.62 1.62) (bold yes)) (justify left)) (uuid 14c234d7-a353-5858-aea8-a4538f9c729e))
+(text "Forward: TERM OFF (1-2 and 4-5). Rearward: TERM ON (2-3 and 5-6). Ship OFF." (at 25.4 190.5 0) (effects (font (size 1.27 1.27)) (justify left)) (uuid e041c988-9b8a-5c8d-b8b7-ed2b7a74ef85))
+(text "Verify DIP travel and continuity at the first assembly. J203 pin 4 is HS2_H; pin 5 is HS2_L." (at 25.4 200.66 0) (effects (font (size 1.27 1.27)) (justify left)) (uuid 3bfa90f0-9c26-58eb-8fc8-cde536996b14))
+(text "Equivalent 123.4 ohms nominal. Design current per closed contact at 24 V differential is below 100 mA." (at 25.4 210.82 0) (effects (font (size 1.27 1.27)) (justify left)) (uuid 1f1d4019-d416-580c-86cb-e1c7c94a496d))
+(text "24 V differential-fault thermal test and actual cover clearance are part of prototype validation." (at 25.4 220.98 0) (effects (font (size 1.27 1.27)) (justify left)) (uuid bd1ee872-a8e9-5e69-a891-a66c9defc73b))
+(symbol (lib_id "Switch:SW_DPDT_x2") (at 88.9 76.2 0) (unit 1) (in_bom yes) (on_board yes) (dnp no) (uuid 66be2834-0738-5c29-89d8-1e7eb6b2fea5)
+(property "Reference" "SW202" (at 88.9 71.9 0) (effects (font (size 1.13 1.13))))
+(property "Value" "CAS-220TB1" (at 88.9 69.6 0) (effects (font (size 1.13 1.13))))
+(property "Footprint" "Gateway:Nidec_CAS-220TB1" (at 88.9 76.2 0) (effects (font (size 1.27 1.27)) (hide yes)))
+(property "Datasheet" "https://www.nidec-components.com/e/catalog/switch/cas.pdf" (at 88.9 76.2 0) (effects (font (size 1.27 1.27)) (hide yes)))
+(property "Assembly" "Both slots / fit" (at 88.9 76.2 0) (effects (font (size 1.27 1.27)) (hide yes)))
+(pin "2" (uuid cbc325e9-6064-5ffe-b947-5ddcfcfcd85f))
+(pin "1" (uuid 37a8c865-a746-5a07-ad28-85f3c82cb3cb))
+(pin "3" (uuid 756f182c-abc6-57d2-8176-291410264688))
+(property "LCSC" "C2921541" (at 88.9 76.2 0) (effects (font (size 1.27 1.27)) (hide yes)))
+(instances (project "Gateway_Addon_AB" (path "/4ad46281-2ae3-53b0-823e-8763048a9c60/0baa7c6e-6a8e-56a5-863e-2c89c9093e0e/45542c65-16d1-55d9-b9f7-ca4c15ca85c7" (reference "SW202") (unit 1)))))
+(wire (pts (xy 83.82 76.2) (xy 80.01 76.2)) (stroke (width 0) (type default)) (uuid 20353701-d190-50fe-83c0-fa7c333450e4))
+(global_label "A_HS2_H" (shape passive) (at 80.01 76.2 180) (effects (font (size 0.95 0.95)) (justify right)) (uuid 08e9483f-092c-58a2-af79-8ef0144b2724) (property "Intersheetrefs" "${INTERSHEET_REFS}" (at 80.01 76.2 0) (effects (font (size 0.95 0.95)) (hide yes))))
+(no_connect (at 93.98 73.66) (uuid 6154430b-c6d7-5260-87ce-7ce3d936a072))
+(wire (pts (xy 93.98 78.74) (xy 97.79 78.74)) (stroke (width 0) (type default)) (uuid 2b136c26-6617-512f-b7c5-25d43676a73b))
+(label "TERM_A" (at 97.79 78.74 0) (effects (font (size 0.95 0.95)) (justify left bottom)) (uuid e96ebc05-e23d-586e-83bb-b344ebf6fbd7))
+(symbol (lib_id "Device:R") (at 143.51 78.74 90) (unit 1) (in_bom yes) (on_board yes) (dnp no) (uuid f5f08109-801f-5215-8b4c-b5ea8c67a00b)
+(property "Reference" "R260" (at 143.51 74.44 90) (effects (font (size 1.13 1.13))))
+(property "Value" "120R / 1% / 2W" (at 143.51 72.14 90) (effects (font (size 1.13 1.13))))
+(property "Footprint" "HexCAN_KiCad9:R_2512_6332Metric" (at 143.51 78.74 0) (effects (font (size 1.27 1.27)) (hide yes)))
+(property "Datasheet" "https://www.te.com/en/product-1-2176331-4.html" (at 143.51 78.74 0) (effects (font (size 1.27 1.27)) (hide yes)))
+(property "Assembly" "Both slots / fit" (at 143.51 78.74 0) (effects (font (size 1.27 1.27)) (hide yes)))
+(pin "1" (uuid e0e32b1c-0da4-58c2-9931-eb174f0bea89))
+(pin "2" (uuid 19b441b6-f75f-52db-a822-62a26f2ceee7))
+(property "LCSC" "C2076052" (at 143.51 78.74 0) (effects (font (size 1.27 1.27)) (hide yes)))
+(instances (project "Gateway_Addon_AB" (path "/4ad46281-2ae3-53b0-823e-8763048a9c60/0baa7c6e-6a8e-56a5-863e-2c89c9093e0e/45542c65-16d1-55d9-b9f7-ca4c15ca85c7" (reference "R260") (unit 1)))))
+(wire (pts (xy 139.7 78.74) (xy 135.89 78.74)) (stroke (width 0) (type default)) (uuid d5e04b8f-7e43-56a7-bcaa-fdac422d5bf5))
+(label "TERM_A" (at 135.89 78.74 0) (effects (font (size 0.95 0.95)) (justify right bottom)) (uuid f3d9e1fb-fbe6-57a5-b83a-70a3e6f8538c))
+(wire (pts (xy 147.32 78.74) (xy 151.13 78.74)) (stroke (width 0) (type default)) (uuid 2b5521ef-5716-5128-8ad1-3df0358bf76d))
+(label "TERM_A_MID" (at 151.13 78.74 0) (effects (font (size 0.95 0.95)) (justify left bottom)) (uuid 47bba586-6f27-5b61-a413-88d5251b2cae))
+(symbol (lib_id "Device:R") (at 208.28 78.74 90) (unit 1) (in_bom yes) (on_board yes) (dnp no) (uuid cef4d364-3fd5-5f27-b34f-9ea7f383d206)
+(property "Reference" "R261" (at 208.28 74.44 90) (effects (font (size 1.13 1.13))))
+(property "Value" "120R / 1% / 2W" (at 208.28 72.14 90) (effects (font (size 1.13 1.13))))
+(property "Footprint" "HexCAN_KiCad9:R_2512_6332Metric" (at 208.28 78.74 0) (effects (font (size 1.27 1.27)) (hide yes)))
+(property "Datasheet" "https://www.te.com/en/product-1-2176331-4.html" (at 208.28 78.74 0) (effects (font (size 1.27 1.27)) (hide yes)))
+(property "Assembly" "Both slots / fit" (at 208.28 78.74 0) (effects (font (size 1.27 1.27)) (hide yes)))
+(pin "1" (uuid 207b4dc5-f2a9-5d82-a0e9-6b5a5d5252e3))
+(pin "2" (uuid 82995122-5ffe-5abe-a804-562fac2cbc2a))
+(property "LCSC" "C2076052" (at 208.28 78.74 0) (effects (font (size 1.27 1.27)) (hide yes)))
+(instances (project "Gateway_Addon_AB" (path "/4ad46281-2ae3-53b0-823e-8763048a9c60/0baa7c6e-6a8e-56a5-863e-2c89c9093e0e/45542c65-16d1-55d9-b9f7-ca4c15ca85c7" (reference "R261") (unit 1)))))
+(wire (pts (xy 204.47 78.74) (xy 200.66 78.74)) (stroke (width 0) (type default)) (uuid 1c09b430-a67f-5c15-85f7-69340eac3281))
+(label "TERM_A_MID" (at 200.66 78.74 0) (effects (font (size 0.95 0.95)) (justify right bottom)) (uuid b0d89e7e-b76a-58f2-8b86-6c50f5304cf4))
+(wire (pts (xy 212.09 78.74) (xy 215.9 78.74)) (stroke (width 0) (type default)) (uuid b6ef2697-266a-5533-9680-e1c037c10d03))
+(label "TERM_A_TAIL" (at 215.9 78.74 0) (effects (font (size 0.95 0.95)) (justify left bottom)) (uuid 05e27f23-89bc-555a-ba18-6e9cc9598600))
+(symbol (lib_id "Device:R") (at 273.05 78.74 90) (unit 1) (in_bom yes) (on_board yes) (dnp no) (uuid 21f149bb-a1b0-57fb-9297-7f2199221625)
+(property "Reference" "R264" (at 273.05 74.44 90) (effects (font (size 1.13 1.13))))
+(property "Value" "6.8R / 1% / 0.1W" (at 273.05 72.14 90) (effects (font (size 1.13 1.13))))
+(property "Footprint" "HexCAN_KiCad9:R_0603_1608Metric" (at 273.05 78.74 0) (effects (font (size 1.27 1.27)) (hide yes)))
+(property "Datasheet" "https://yageogroup.com/component-documentation/download/specsheet/RC0603FR-076R8L" (at 273.05 78.74 0) (effects (font (size 1.27 1.27)) (hide yes)))
+(property "Assembly" "Both slots / fit" (at 273.05 78.74 0) (effects (font (size 1.27 1.27)) (hide yes)))
+(pin "1" (uuid 2b4fbe5e-cc28-50cd-b336-87d349d4630a))
+(pin "2" (uuid e207727d-84bf-5055-a19c-16704edc39c5))
+(property "LCSC" "C185313" (at 273.05 78.74 0) (effects (font (size 1.27 1.27)) (hide yes)))
+(instances (project "Gateway_Addon_AB" (path "/4ad46281-2ae3-53b0-823e-8763048a9c60/0baa7c6e-6a8e-56a5-863e-2c89c9093e0e/45542c65-16d1-55d9-b9f7-ca4c15ca85c7" (reference "R264") (unit 1)))))
+(wire (pts (xy 269.24 78.74) (xy 265.43 78.74)) (stroke (width 0) (type default)) (uuid 40de6948-75a8-507d-b89b-c767e2bc54f5))
+(label "TERM_A_TAIL" (at 265.43 78.74 0) (effects (font (size 0.95 0.95)) (justify right bottom)) (uuid a118d257-60eb-5385-b479-e8eb304ff982))
+(wire (pts (xy 276.86 78.74) (xy 280.67 78.74)) (stroke (width 0) (type default)) (uuid 9557b474-68cf-5286-87a7-9be0a53dcfa8))
+(global_label "A_HS2_L" (shape passive) (at 280.67 78.74 0) (effects (font (size 0.95 0.95)) (justify left)) (uuid 193c549a-a9e4-5485-bcb0-401ff85eb7ab) (property "Intersheetrefs" "${INTERSHEET_REFS}" (at 280.67 78.74 0) (effects (font (size 0.95 0.95)) (hide yes))))
+(symbol (lib_id "Switch:SW_DPDT_x2") (at 88.9 139.7 0) (unit 2) (in_bom yes) (on_board yes) (dnp no) (uuid 148a0195-a773-58c9-9797-cea1fbf36f70)
+(property "Reference" "SW202" (at 88.9 135.4 0) (effects (font (size 1.13 1.13))))
+(property "Value" "CAS-220TB1" (at 88.9 133.1 0) (effects (font (size 1.13 1.13)) (hide yes)))
+(property "Footprint" "Gateway:Nidec_CAS-220TB1" (at 88.9 139.7 0) (effects (font (size 1.27 1.27)) (hide yes)))
+(property "Datasheet" "https://www.nidec-components.com/e/catalog/switch/cas.pdf" (at 88.9 139.7 0) (effects (font (size 1.27 1.27)) (hide yes)))
+(property "Assembly" "Both slots / fit" (at 88.9 139.7 0) (effects (font (size 1.27 1.27)) (hide yes)))
+(pin "5" (uuid a144cb51-03a7-5098-a604-e3ca2c7a862e))
+(pin "4" (uuid 99d0c23b-ee9a-5aef-9035-f17db6980ab4))
+(pin "6" (uuid e10faa4a-954c-5355-a1a9-d0b0996bece7))
+(property "LCSC" "C2921541" (at 88.9 139.7 0) (effects (font (size 1.27 1.27)) (hide yes)))
+(instances (project "Gateway_Addon_AB" (path "/4ad46281-2ae3-53b0-823e-8763048a9c60/0baa7c6e-6a8e-56a5-863e-2c89c9093e0e/45542c65-16d1-55d9-b9f7-ca4c15ca85c7" (reference "SW202") (unit 2)))))
+(wire (pts (xy 83.82 139.7) (xy 80.01 139.7)) (stroke (width 0) (type default)) (uuid f564e7e2-e1ca-55a7-9f2e-70f10611a254))
+(global_label "A_HS2_H" (shape passive) (at 80.01 139.7 180) (effects (font (size 0.95 0.95)) (justify right)) (uuid 1620f62b-2420-5756-8af3-06114fa88e1a) (property "Intersheetrefs" "${INTERSHEET_REFS}" (at 80.01 139.7 0) (effects (font (size 0.95 0.95)) (hide yes))))
+(no_connect (at 93.98 137.16) (uuid 58e99a82-e84a-5d33-bef0-1b8db6185904))
+(wire (pts (xy 93.98 142.24) (xy 97.79 142.24)) (stroke (width 0) (type default)) (uuid f72d51c6-9e1d-58d7-86ed-ab40ffc34eeb))
+(label "TERM_B" (at 97.79 142.24 0) (effects (font (size 0.95 0.95)) (justify left bottom)) (uuid ca4af8c7-4310-56d8-b757-ba2392b94d7e))
+(symbol (lib_id "Device:R") (at 143.51 142.24 90) (unit 1) (in_bom yes) (on_board yes) (dnp no) (uuid 9480611f-f4e4-5e9e-b5bd-e002d90a2021)
+(property "Reference" "R262" (at 143.51 137.94 90) (effects (font (size 1.13 1.13))))
+(property "Value" "120R / 1% / 2W" (at 143.51 135.64 90) (effects (font (size 1.13 1.13))))
+(property "Footprint" "HexCAN_KiCad9:R_2512_6332Metric" (at 143.51 142.24 0) (effects (font (size 1.27 1.27)) (hide yes)))
+(property "Datasheet" "https://www.te.com/en/product-1-2176331-4.html" (at 143.51 142.24 0) (effects (font (size 1.27 1.27)) (hide yes)))
+(property "Assembly" "Both slots / fit" (at 143.51 142.24 0) (effects (font (size 1.27 1.27)) (hide yes)))
+(pin "1" (uuid ec8b9b44-6b26-5f6b-a78e-32cd114a7c11))
+(pin "2" (uuid ca0cae90-649c-59fc-aec2-910ef45fb14e))
+(property "LCSC" "C2076052" (at 143.51 142.24 0) (effects (font (size 1.27 1.27)) (hide yes)))
+(instances (project "Gateway_Addon_AB" (path "/4ad46281-2ae3-53b0-823e-8763048a9c60/0baa7c6e-6a8e-56a5-863e-2c89c9093e0e/45542c65-16d1-55d9-b9f7-ca4c15ca85c7" (reference "R262") (unit 1)))))
+(wire (pts (xy 139.7 142.24) (xy 135.89 142.24)) (stroke (width 0) (type default)) (uuid 7e656176-e66d-59c1-a9d2-9154c2f3af46))
+(label "TERM_B" (at 135.89 142.24 0) (effects (font (size 0.95 0.95)) (justify right bottom)) (uuid ecf8ecd6-5643-507e-80ff-5f241e21f45d))
+(wire (pts (xy 147.32 142.24) (xy 151.13 142.24)) (stroke (width 0) (type default)) (uuid 1068be76-1b33-5401-854f-94cad1c3106d))
+(label "TERM_B_MID" (at 151.13 142.24 0) (effects (font (size 0.95 0.95)) (justify left bottom)) (uuid 68067952-3df7-57b3-847f-114615e464b1))
+(symbol (lib_id "Device:R") (at 208.28 142.24 90) (unit 1) (in_bom yes) (on_board yes) (dnp no) (uuid 980451ef-d5ca-5d1d-8125-603123f6d71b)
+(property "Reference" "R263" (at 208.28 137.94 90) (effects (font (size 1.13 1.13))))
+(property "Value" "120R / 1% / 2W" (at 208.28 135.64 90) (effects (font (size 1.13 1.13))))
+(property "Footprint" "HexCAN_KiCad9:R_2512_6332Metric" (at 208.28 142.24 0) (effects (font (size 1.27 1.27)) (hide yes)))
+(property "Datasheet" "https://www.te.com/en/product-1-2176331-4.html" (at 208.28 142.24 0) (effects (font (size 1.27 1.27)) (hide yes)))
+(property "Assembly" "Both slots / fit" (at 208.28 142.24 0) (effects (font (size 1.27 1.27)) (hide yes)))
+(pin "1" (uuid 20737fe8-d78d-5cd7-9276-ab19e5cfe37b))
+(pin "2" (uuid bdb1f1d3-4056-5847-9bde-a99b16b7c6f7))
+(property "LCSC" "C2076052" (at 208.28 142.24 0) (effects (font (size 1.27 1.27)) (hide yes)))
+(instances (project "Gateway_Addon_AB" (path "/4ad46281-2ae3-53b0-823e-8763048a9c60/0baa7c6e-6a8e-56a5-863e-2c89c9093e0e/45542c65-16d1-55d9-b9f7-ca4c15ca85c7" (reference "R263") (unit 1)))))
+(wire (pts (xy 204.47 142.24) (xy 200.66 142.24)) (stroke (width 0) (type default)) (uuid 47d71e9b-1185-51c8-a15a-d442b057b72a))
+(label "TERM_B_MID" (at 200.66 142.24 0) (effects (font (size 0.95 0.95)) (justify right bottom)) (uuid 55f8f366-2141-5a71-a88c-0b27652548d0))
+(wire (pts (xy 212.09 142.24) (xy 215.9 142.24)) (stroke (width 0) (type default)) (uuid 9742583c-11c6-54da-b46d-66b086dfa059))
+(label "TERM_B_TAIL" (at 215.9 142.24 0) (effects (font (size 0.95 0.95)) (justify left bottom)) (uuid 47550029-c1cc-5445-9c03-02576954584f))
+(symbol (lib_id "Device:R") (at 273.05 142.24 90) (unit 1) (in_bom yes) (on_board yes) (dnp no) (uuid 5db46556-836b-5db1-b44d-5ef703282c26)
+(property "Reference" "R265" (at 273.05 137.94 90) (effects (font (size 1.13 1.13))))
+(property "Value" "6.8R / 1% / 0.1W" (at 273.05 135.64 90) (effects (font (size 1.13 1.13))))
+(property "Footprint" "HexCAN_KiCad9:R_0603_1608Metric" (at 273.05 142.24 0) (effects (font (size 1.27 1.27)) (hide yes)))
+(property "Datasheet" "https://yageogroup.com/component-documentation/download/specsheet/RC0603FR-076R8L" (at 273.05 142.24 0) (effects (font (size 1.27 1.27)) (hide yes)))
+(property "Assembly" "Both slots / fit" (at 273.05 142.24 0) (effects (font (size 1.27 1.27)) (hide yes)))
+(pin "1" (uuid dbfabe6b-741f-5611-9b59-307534a79a0d))
+(pin "2" (uuid 588fd0d3-35dc-5047-848a-89d2e0085748))
+(property "LCSC" "C185313" (at 273.05 142.24 0) (effects (font (size 1.27 1.27)) (hide yes)))
+(instances (project "Gateway_Addon_AB" (path "/4ad46281-2ae3-53b0-823e-8763048a9c60/0baa7c6e-6a8e-56a5-863e-2c89c9093e0e/45542c65-16d1-55d9-b9f7-ca4c15ca85c7" (reference "R265") (unit 1)))))
+(wire (pts (xy 269.24 142.24) (xy 265.43 142.24)) (stroke (width 0) (type default)) (uuid b3907ff2-deac-5455-8ee9-faf927df03a2))
+(label "TERM_B_TAIL" (at 265.43 142.24 0) (effects (font (size 0.95 0.95)) (justify right bottom)) (uuid 5b9e301d-257e-50a9-969a-2a298341f453))
+(wire (pts (xy 276.86 142.24) (xy 280.67 142.24)) (stroke (width 0) (type default)) (uuid 2c55e49b-e776-5906-88c7-9228cb4fb31f))
+(global_label "A_HS2_L" (shape passive) (at 280.67 142.24 0) (effects (font (size 0.95 0.95)) (justify left)) (uuid 1328cc6a-00f1-580f-bd8c-7b1778ea9c58) (property "Intersheetrefs" "${INTERSHEET_REFS}" (at 280.67 142.24 0) (effects (font (size 0.95 0.95)) (hide yes))))
+(sheet_instances (path "/" (page "6")))
+(embedded_fonts no))
