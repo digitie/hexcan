@@ -1,8 +1,14 @@
 # HexCAN 펌웨어
 
-Add-on의 STM32G473CEU6은 TP202·TP203에서 ROM USART3로 플래시하고 J202에서 SWD로 디버그한다. [서비스 핀맵과 플래시 절차](../docs/stm32-programming.md)
+[STM32G473 Add-on 빌드·설치](stm32-addon/README.md)와 [CAN·슬롯 SPI 설계](../docs/stm32-can-spi.md)는 Controller에 연결하는 6채널 RO/RW와 내부 루프백 타깃을 설명한다.
 
-Base–Add-on의 프레임 전송은 C6 SPI2 호스트와 STM32 SPI1 타깃으로 설계했다. A/B를 교대로 사용하는 슬롯 드라이버와 STM32 SPI 플래셔는 미구현이다. ROM은 최대 8 MHz이며 앱 운용 속도는 실물 측정으로 결정한다. [핀 할당과 타이밍 예산](../docs/slot-spi.md)
+두 슬롯의 Add-on 개수와 위치는 Controller에서 `CAN SLOTS`로 조회한다. 각 C6와 STM32의 정지 감지, 재부팅 후 CAN 상태, 벤치 시험 절차는 [워치독과 CAN 복구](../docs/watchdog-recovery.md)에 있다.
+
+[HexCAN Controller · Display · Debug의 ESP-NOW OTA, 로그 및 J105 서비스](../docs/c6-radio-update.md)에서 세 제품의 빌드·페어링·업데이트 방법을 확인할 수 있다.
+
+[Controller 6채널 게이트웨이·모니터 설정](../docs/controller-capabilities.md)과 [슬롯별 STM32 서명 업데이트](../docs/stm32-spi-ota.md)에서 포트별 라우팅·속도·캡처, 출고 준비, 유선·무선 설치 절차를 확인할 수 있다.
+
+Add-on의 직접 서비스 접점은 TP202·TP203(ROM USART3)과 J202(SWD)다. [서비스 핀맵과 플래시 절차](../docs/stm32-programming.md)
 
 ## HexCAN Base 부팅 검증 펌웨어
 

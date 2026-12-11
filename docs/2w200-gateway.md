@@ -8,7 +8,7 @@
 
 ```text
 캐스퍼 EV CAN ─ HS1 / U202 ─┐
-                           ├─ U201 STM32G473 → UART → Base U104 → ESP-NOW → COM4 표시
+                           ├─ U201 STM32G473 → SPI → Base U104 → ESP-NOW → COM4 표시
 2W200 전용 CAN ─ HS2 / U215 ─┘           │
                ↑                       │
                └─ 도너 전용 TX ARM ← 허용 목록 / 주기 생성기

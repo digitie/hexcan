@@ -1,5 +1,7 @@
 # Waveshare C6 두 보드의 서명 업데이트와 복구
 
+HexCAN Controller·Display의 버튼 없는 ESP-NOW 업데이트와 Seeed XIAO 기반 HexCAN Debug는 [제품별 무선 업데이트 절차](c6-radio-update.md)를 따른다. 아래는 기존 AP/HTTP 설치 및 서명 검증 기준이다.
+
 COM4 뷰어와 COM3 TPMS 송신기는 각각 자신의 Wi-Fi AP에서 CVOTA002 파일을 받는다. 서비스 모드에서는 TPMS 앱과 ESP-NOW를 시작하지 않는다. 정상 부팅에서는 업데이트 HTTP 서버를 열지 않는다. 개발 중 보드를 복구하는 마지막 수단은 두 보드의 USB Serial/JTAG와 최초 백업이다. [CANView wire 계약](canview-protocols.md) · [ESP-IDF v6.1.1 OTA](https://docs.espressif.com/projects/esp-idf/en/v6.1.1/esp32c6/api-reference/system/ota.html)
 
 ## 신뢰 기준과 플래시 배치
@@ -29,7 +31,7 @@ CVOTA의 Communicator는 ESP·STM ABI 조합을 요구한다. 이 제품의 두 
 2. 브라우저로 `http://192.168.4.1/`에 접속해 표시된 board ID를 확인하고 `.cvota` 파일을 선택한다. HTTP 요청은 `POST /update`, `Content-Type: application/octet-stream`, `X-HexCAN-Update: CVOTA002`를 사용한다. HTTP 태스크 하나가 한 번에 한 파일을 받는다. 외부 주소, 오프셋, 슬롯 이름 또는 키를 업로드에서 지정할 수 없다.
 3. 최대 약 16 KiB의 prefix를 조립한다. CANView C의 정규 CBOR, manifest P-256/SHA-256 서명, 역할·보드·레이아웃·키·epoch·ABI·설정 호환성과 길이 검사가 먼저 통과해야 `esp_ota_begin`을 호출한다. 쓰기 대상은 IDF가 반환한 비활성 OTA 슬롯으로 제한한다. 패키지 순번은 현재 실행 중인 signed sequence와 NVS에 보존한 하한 모두보다 커야 한다. 동일 버전 재설치도 거절한다.
 4. 2 KiB씩 순차 수신하며 CANView body API가 순서·길이·0 패딩·SHA-256을 검증한다. 네트워크 오류, 시간초과, 본문 변조 시 열린 쓰기 핸들을 중단한다. 끝에서 IDF가 RSA Secure Boot V2 이미지 서명을 검사하고, Flash에 기록된 전체 이미지의 digest·서명·SDK 버전·`CVIMG001`을 인증된 manifest와 다시 대조한다. 모두 일치한 뒤에만 `esp_ota_set_boot_partition`을 호출한다. [업로드 구현](../firmware/components/hexcan_ota/upload.c)
-5. 새 앱은 `PENDING_VERIFY`로 한 번 부팅한다. 뷰어는 로컬 디스플레이와 수신 라디오 초기화, 송신기는 로컬 라디오·peer 초기화 성공을 보고한다. 상대 보드가 보낸 데이터의 도착은 조건에 넣지 않는다. 초기화 실패, 30초 진단 제한 초과, 확정 전 리셋은 이전 슬롯으로 복귀한다. 로컬 초기화가 성공하면 2초간 시험 상태를 유지하고 보존된 NVS 하한을 읽고 커밋한 뒤 `esp_ota_mark_app_valid_cancel_rollback`으로 확정한다. trial에서 하한이 없거나 저장에 실패하면 롤백한다. 하한 커밋과 부팅 확정 사이에 전원이 끊기면 이전 앱을 실행할 수 있으며, 다음 설치에는 더 큰 순번이 필요하다. [부팅·복구 구현](../firmware/components/hexcan_ota/service.c)
+5. 새 앱은 `PENDING_VERIFY`로 한 번 부팅한다. 뷰어는 로컬 디스플레이와 수신 라디오 초기화, 송신기는 로컬 라디오·peer 초기화 성공을 보고한다. 상대 보드가 보낸 데이터의 도착은 조건에 넣지 않는다. 초기화 실패, 30초 진단 제한 초과, 확정 전 리셋은 이전 슬롯으로 복귀한다. 로컬 초기화가 성공하면 2초간 시험 상태를 유지하고 NVS 하한을 확인한 뒤 `esp_ota_mark_app_valid_cancel_rollback`으로 확정한다. trial에서 하한이 없거나 현재 릴리스보다 높으면 롤백한다. 확정 후 NVS 하한을 올린다. 이 사이에 전원이 끊기면 다음 기동 시 확정 이미지의 순번으로 NVS를 보정한다. 설치기는 실행 중인 서명 이미지 순번과 NVS 하한 중 큰 값을 적용한다. [부팅·복구 구현](../firmware/components/hexcan_ota/service.c)
 6. 기존 factory와 두 앱 모두 정상 부팅이 불가능하면 USB로 보관 중인 factory 빌드 또는 16 MiB 백업을 복원한다. 시험 보드의 무선 서명 검증은 `CONFIG_SECURE_SIGNED_APPS_NO_SECURE_BOOT`를 사용한다. RSA-3072 이미지 서명은 현재 앱의 신뢰 키에 대조하며 eFuse를 변경하지 않는다. 물리적인 USB 재기록까지 방어해야 하는 제품은 Secure Boot와 키 보관·회전·폐기 정책을 별도로 확정해야 한다. [ESP32-C6 Secure Boot V2](https://docs.espressif.com/projects/esp-idf/en/v6.1.1/esp32c6/security/secure-boot-v2.html)
 
 ## 서명 빌드와 작업대 재현

@@ -1,4 +1,5 @@
 #include "tpms_bench.h"
+#include "hexcan_watchdog.h"
 #include "donor_sample.h"
 #include "pair_radio.h"
 #include "esp_log.h"
@@ -30,6 +31,8 @@ static struct {
 static QueueHandle_t display_queue, raw_display_queue;
 static QueueHandle_t donor_queue, donor_raw_queue;
 static atomic_bool donor_mode = true;
+static atomic_bool sender_ready;
+static atomic_uint donor_epoch;
 
 static void put(uint8_t *dst, uint64_t value, size_t width)
 {
@@ -186,20 +189,22 @@ static void heartbeat(void)
 
 typedef struct {
     canview_wire_can_batch_t batch;
-    int64_t received_us;
+    uint32_t epoch;
 } donor_record_t;
 
 static void send_data(int64_t now)
 {
     canview_wire_can_batch_t batch = {.count = 1, .base_time_us = now};
-    if (donor_mode) {
-        donor_record_t donor;
+    donor_record_t donor;
+    bool is_donor = atomic_load(&donor_mode);
+    if (is_donor) {
         if ((xQueueReceive(donor_queue, &donor, 0) != pdTRUE &&
-             xQueueReceive(donor_raw_queue, &donor, 0) != pdTRUE) || now - donor.received_us > MAX_SAMPLE_AGE_US) {
+             xQueueReceive(donor_raw_queue, &donor, 0) != pdTRUE) ||
+            donor.epoch != atomic_load(&donor_epoch) ||
+            esp_timer_get_time() - (int64_t)donor.batch.base_time_us > MAX_SAMPLE_AGE_US) {
             return;
         }
         batch = donor.batch;
-        batch.base_time_us = donor.received_us;
     } else {
         if (now < link.next_data) {
             return;
@@ -217,9 +222,12 @@ static void send_data(int64_t now)
     if (canview_wire_can_batch_encode(&batch, payload, sizeof(payload), &size) != CANVIEW_OK) {
         return;
     }
+    if (is_donor != atomic_load(&donor_mode) || (is_donor && donor.epoch != atomic_load(&donor_epoch))) {
+        return;
+    }
     if (send_frame(CANVIEW_MSG_CAN_BATCH, 4, CANVIEW_LINK_ONLINE, payload, size)) {
         ESP_LOGI("mock", "TX step=%"PRIu32" seq=%"PRIu32" source=%s", link.step, link.sequence,
-                 donor_mode ? "donor" : "fixture");
+                 is_donor ? "donor" : "fixture");
         ++link.step;
         link.next_data = now + (link.step == 9 ? 12000000 : 1000000);
     }
@@ -352,12 +360,14 @@ static void receive_frame(const pair_frame_t *frame, int64_t now)
     link.last_peer = now;
     if (state != CANVIEW_LINK_ONLINE && candidate.state == CANVIEW_LINK_ONLINE) {
         ESP_LOGI("pair","CANView online session=%08"PRIx32" role=%u",link.sid,role(link.sender));
+        (void)pair_radio_log_text("CANView telemetry session online");
     }
 }
 
 static void run(void *unused)
 {
     (void)unused;
+    hexcan_watchdog_subscribe();
     esp_fill_random(&link.boot, sizeof(link.boot));
     reset_link(esp_timer_get_time());
     for (;;) {
@@ -390,6 +400,7 @@ static void run(void *unused)
         if (link.sender && link.sid && link.session.state == CANVIEW_LINK_ONLINE) {
             send_data(now);
         }
+        hexcan_watchdog_feed();
     }
 }
 
@@ -407,7 +418,9 @@ esp_err_t tpms_bench_start(bool sender)
     if (err != ESP_OK) {
         return err;
     }
-    return xTaskCreate(run, "tpms_link", 8192, NULL, 5, NULL) == pdPASS ? ESP_OK : ESP_ERR_NO_MEM;
+    if (xTaskCreate(run, "tpms_link", 8192, NULL, 5, NULL) != pdPASS) { return ESP_ERR_NO_MEM; }
+    atomic_store(&sender_ready, sender);
+    return ESP_OK;
 }
 
 bool tpms_bench_receive(tpms_bench_event_t *event)
@@ -421,19 +434,43 @@ void tpms_bench_source(bool donor)
     atomic_store(&donor_mode, donor);
 }
 
-bool tpms_bench_donor_records(const uint8_t *bytes, size_t length)
+void tpms_bench_donor_epoch(uint32_t epoch)
 {
-    if (!bytes || (length != 6 && length != 24) || !atomic_load(&donor_mode)) {
+    atomic_store(&donor_epoch, epoch);
+}
+
+bool tpms_bench_donor_publish(const canview_wire_can_batch_t *batch, uint32_t epoch)
+{
+    if (!batch || !atomic_load(&sender_ready) || !atomic_load(&donor_mode) ||
+        epoch != atomic_load(&donor_epoch)) {
         return false;
     }
-    donor_record_t sample = {.received_us=esp_timer_get_time()};
-    sample.batch.count = length == 6 ? 1 : 3;
-    for (unsigned i = 0; i < sample.batch.count; ++i) {
-        canview_wire_can_record_t *r = &sample.batch.records[i];
+    uint64_t now = (uint64_t)esp_timer_get_time();
+    if (batch->base_time_us > now || now - batch->base_time_us > MAX_SAMPLE_AGE_US) { return false; }
+    const canview_wire_can_record_t *first = &batch->records[0];
+    bool broadcast = batch->count == 1 && first->bus_id == 1 && first->can_id == 0x593 &&
+                     first->dlc == 6 && !first->flags && !first->delta_us;
+    if (!broadcast) {
+        uint16_t pressure[4];
+        int8_t temperature[4];
+        uint8_t missing;
+        if (!donor_sample_decode(batch, pressure, temperature, &missing)) { return false; }
+    }
+    donor_record_t sample = {.batch=*batch, .epoch=epoch};
+    return xQueueOverwrite(broadcast ? donor_raw_queue : donor_queue, &sample) == pdTRUE;
+}
+
+bool tpms_bench_donor_records(const uint8_t *bytes, size_t length)
+{
+    if (!bytes || (length != 6 && length != 24)) { return false; }
+    canview_wire_can_batch_t batch = {.count=length == 6 ? 1 : 3,
+                                      .base_time_us=(uint64_t)esp_timer_get_time()};
+    for (unsigned i = 0; i < batch.count; ++i) {
+        canview_wire_can_record_t *r = &batch.records[i];
         r->bus_id = 1;
         r->can_id = length == 6 ? 0x593 : 0x7de;
         r->dlc = length == 6 ? 6 : 8;
         memcpy(r->data, bytes + i * 8, r->dlc);
     }
-    return xQueueOverwrite(length == 6 ? donor_raw_queue : donor_queue, &sample) == pdTRUE;
+    return tpms_bench_donor_publish(&batch, 0);
 }

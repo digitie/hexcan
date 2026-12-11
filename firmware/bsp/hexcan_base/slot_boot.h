@@ -19,4 +19,9 @@ typedef struct {
  */
 bool slot_boot_hold_both(const slot_boot_bus_t *bus);
 
+/* Serialize calls across both slots. A false return from a bus transaction
+ * leaves the hardware state uncertain. BOOT0 changes require NRST held. */
+bool slot_boot_reset(const slot_boot_bus_t *bus, char slot, bool asserted);
+bool slot_boot_select_rom(const slot_boot_bus_t *bus, char slot, bool high);
+
 #endif

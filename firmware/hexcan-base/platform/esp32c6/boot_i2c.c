@@ -121,20 +121,37 @@ static bool boot_i2c_read_reg(void *context, uint8_t reg, uint8_t *value)
     return true;
 }
 
-bool boot_i2c_hold_slots(void)
+static const slot_boot_bus_t bus = {
+    .write_reg = boot_i2c_write_reg,
+    .read_reg = boot_i2c_read_reg,
+};
+
+static bool boot_i2c_idle(void)
 {
-    const slot_boot_bus_t bus = {
-        .write_reg = boot_i2c_write_reg,
-        .read_reg = boot_i2c_read_reg,
-    };
-    if (!boot_i2c_read_sda() || !boot_i2c_read_scl()) {
-        return false;
-    }
-    if (!slot_boot_hold_both(&bus)) {
+    return boot_i2c_read_sda() && boot_i2c_read_scl();
+}
+
+static bool boot_i2c_finish(bool ok)
+{
+    if (!ok) {
         /* Leave SCL as-is. Releasing a low SCL here could finish an
          * interrupted write. A common EN reset releases both pins. */
         (void)boot_i2c_sda(true);
-        return false;
     }
-    return true;
+    return ok;
+}
+
+bool boot_i2c_hold_slots(void)
+{
+    return boot_i2c_idle() && boot_i2c_finish(slot_boot_hold_both(&bus));
+}
+
+bool boot_i2c_reset_slot(char slot, bool asserted)
+{
+    return boot_i2c_idle() && boot_i2c_finish(slot_boot_reset(&bus, slot, asserted));
+}
+
+bool boot_i2c_select_rom(char slot, bool high)
+{
+    return boot_i2c_idle() && boot_i2c_finish(slot_boot_select_rom(&bus, slot, high));
 }

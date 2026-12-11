@@ -18,6 +18,42 @@ USB D+/D−는 7.110 / 7.110 mm, 기본 J203 HS2 H/L은 12.697 / 12.697 mm다. Y
 
 ## 2W200 도너 검증
 
+### HexCAN Controller 범용 펌웨어
+
+**6번 버튼 없는 STM32 업데이트**는 C6가 서명과 슬롯·UID를 확인하고 STM 내장 ROM을 통해 일반 앱을 직접 기록하는 구조다. 최신 Base의 TCA9538 A/B NRST·BOOT0 제어와 PC4 송신 준비 IRQ에 맞췄으며 실물 검증이 남아 있다. 최초 출고 준비, 운영 명령과 실물 인수 항목은 [STM32 설치·복구](stm32-spi-ota.md)에 있다.
+
+6채널의 포트별 RO/RW, 단·양방향 게이트웨이, HS CAN FD, 속도 감지, 자유 포트 매핑과 기록 도구는 [Controller 6채널 사용법·인수 기준](controller-capabilities.md)에 있다. Add-on 두 장과 독립 분석기로 처리량·무송신·FD 타이밍을 검증한다.
+
+STM32가 SPI 필터와 독립적으로 포트별 CAN ID를 RAM에 누적하고 C6가 필요할 때 조회하는 경로를 구현했다. [포트별 CAN ID 목록](controller-capabilities.md#포트별-can-id-목록)
+
+포트·ID별 SPI 필터를 구현했다. STM32가 모니터 큐에 넣기 전에 선별하며, 동일 STM32의 직접 전달과 활성 교차 슬롯 전달은 필터를 우회한다. 실물 혼합 부하 검증은 남아 있다. [필터 사용법과 검증 조건](controller-capabilities.md#spi로-내보낼-can-프레임-필터)
+
+### 2W200 설치 프로필
+
+TPMS 전용 기능의 추가 구현은 별도 지시가 있을 때 재개한다. 기존 TPMS 경로는 공통 필터를 검증하는 예제로 사용한다. 아래 1~5번은 캐스퍼 EV와 2W200을 사용하는 첫 설치 프로필의 기록과 후속 과제다. COM3·COM4 시험은 Display와 무선 경로의 벤치 근거다. [COM3·COM4 시험 기록](2w200-pdf-design.md)
+
+| 순서 | 추가 구현과 담당 | 완료 판정 |
+| --- | --- | --- |
+| 1. 실제 수신 경로 | **구현 완료.** 설치 프로필의 `GW DONOR`로 물리 슬롯·포트를 지정한다. 기본 설계 예는 한 Add-on의 HS1=차량, HS2=도너다. 호스트에서 동일 CAN ID의 다른 포트와 이전 세대, 잘못된 프레임 형식을 차단했다. [Controller 설정](controller-capabilities.md#tpms-수신-포트) | 실물에서 두 슬롯에 같은 ID를 재생해 선택한 출처만 Display에 도착하는지 확인한다. CAN 단선·슬롯 재시작·큐 포화 시 표시가 만료되고 양쪽 CAN의 송신이 0건인지 독립 분석기로 확인한다. |
+| 2. 압력·온도 | `0x593` 원시 방송과 `0x7DE` 진단 후보를 실제 Controller 수신 경로에 연결했다. 브로드캐스트에 온도는 없으며, 진단 후보는 선택한 물리 포트에서만 조립한다. [수신 경로와 검증 범위](2w200-pdf-design.md#controller의-수동-수신) | 실물에서 각 바퀴의 압력·온도를 두 기준점 이상에서 대조하고 센서 위치·단위·배율·결측 조건을 버전 있는 2W200 프로필로 확정한다. |
+| 3. 도너 구동 | **STM32 Add-on**의 도너 전용 송신 경로에 근거가 확보된 규칙을 연결한다. 기존 정책 모듈은 Classic 프레임 복사와 주기 상수를 다루며, 현재 STM 송신 목록은 벤치용 `0x321`이다. 휠 변환·생성 또는 온도 획득용 능동 진단은 실제 수신기가 요구한 기능만 추가한다. | 도너 접속점 전체 로그에서 `0x1F1/0x386/0x387`의 DLC·주기·방향·배율·체크섬을 대조하고, 입력 없음/속도만/펄스만/둘 다에서 등록 센서 수신과 신규 위치 학습을 각각 확인한다. 차량 HS1은 계속 RO이며, 입력 만료·오류·리셋 때 도너 송신이 중단된다. [기존 정책](../firmware/components/donor_gateway/donor_gateway.c) · [기본 송신 목록](../firmware/stm32-addon/app/bench_tx_rules.inc) · [현장 기록 도구](2w200-wheel-capture.md) |
+| 4. 캐스퍼 EV 표시 데이터 | **STM32·C6**에서 확인된 차량 신호를 해석해 출처·단위·유효 시각과 함께 Display로 보낸다. 표시 SOC, 팩 전압·전류로 구한 구동/회생 전력, 충전 상태·전력을 우선한다. Controller의 HS 포트는 Classic과 FD를 기록할 수 있다. | 장착 접속점에서 Classic/FD와 비트율을 먼저 확인한다. FD에서만 얻는 항목은 해당 신호의 출처와 디코더, Display 전달 계약을 정의한다. 클러스터·충전기 대조와 신호 유실·절전 복귀 재생시험을 통과한 값부터 공개한다. [EV 신호 제안](casper-ev-display-proposal.md) |
+| 5. 주차·기상 | **Controller·Add-on**에 차량 휴면, 도너 전원 유지·차단, PHY·무선 절전, 재기동 후 RO 복귀 정책을 적용한다. 전압과 유지 시간은 실제 하네스와 도너를 측정해 정한다. | B+/IGN 조합별 12 V 전체 분기 전류, 불필요한 차량 wake 유무, 기상 후 첫 유효 샘플까지 걸린 시간, 도너 센서 학습 유지 여부를 기록한다. [전원 시험 조건](2w200-pdf-design.md) |
+
+**차량 CAN 명령**은 위 TPMS 경로와 별도 확장이다. 실제 사용할 기능이 정해지면 차량 상태, 물리 송신 허가, 명령 만료와 응답 판정을 기능별로 정의한다. **Wi-Fi 병행·ESP-NOW v2 대용량 전송**도 기존 무선 OTA의 지연·처리량을 세 노드에서 측정한 뒤 도입 여부를 결정한다. [차량 명령 확장](casper-ev-display-proposal.md) · [무선 병행안](c6-radio-topology.md)
+
+1번과 2번의 호스트 시험은 기존 COM3·COM4 시험의 합성 입력 벡터를 사용했다. 실물이 오면 기존 PCAN/SocketCAN 수신 도구로 2W200 접속점의 전체 ID와 정비기 측정값을 함께 기록한다. Controller의 초당 요약 로그만으로는 주기나 유실을 판정하기 어렵다. [원본 기록 절차](2w200-wheel-capture.md)
+
+### 보드별 실물 인수와 후속 작업
+
+STM32G473 Add-on 입고 시 [여섯 CAN 채널의 실물 인수 절차](../firmware/stm32-addon/README.md)를 따른다. 기본 점퍼 OPEN에서 무송신과 RW 거절을 확인한 후, 격리 벤치에서 슬롯별·채널별 RW와 ACK, 두 슬롯 동시 부하·손실 및 전원 복귀를 확인한다. 도너용 메시지 규칙과 차량 DBC 연동은 별도 작업이다. [CAN·SPI 설계](stm32-can-spi.md)
+
+같은 지그에서 `CAN SLOTS`의 0장·A만·B만·2장 판정과 워치독 재기동 전후의 NRST·송신 허가 래치·오류 프레임을 대조한다. 호스트 시험으로 확인한 범위와 실물 측정 항목은 [워치독과 CAN 복구](watchdog-recovery.md)에 기록했다.
+
+HexCAN Debug는 순정 Seeed Studio XIAO ESP32C6를 사용한다. XIAO·Controller·Waveshare Display 실물이 모이면 세 보드를 등록하고, Debug 연결·분리와 대상별 OTA 중 양쪽 로그 및 TPMS 갱신 간격을 측정한다. Controller 실물에서는 J105 유선 업데이트도 확인한다. [무선 인수 조건](c6-radio-topology.md) · [펌웨어 설치·시험 기록](c6-radio-update.md)
+
+Add-on 실물에서 BOOT0·NRST로 진입하는 ROM 복구, A/B 슬롯 독립성, 차량 CAN 송신 차단 파형을 확인한다. [STM32 SPI 업데이트 설계](stm32-spi-ota.md)
+
 2W200 도너 입고 시 [압력·온도 검증 순서 및 로그 판독](2w200-pdf-design.md)을 사용한다.
 
 2W200 작업은 [도너 게이트웨이 인수 시험](2w200-gateway.md)을 따른다. 두 C6 벤치 다음 단계는 실물 도너 단독 CAN과 정비기 관측을 대조해 압력·온도와 꼭 필요한 입력을 확정하는 일이다. [캐스퍼 EV 신호 우선순위](casper-ev-display-proposal.md)

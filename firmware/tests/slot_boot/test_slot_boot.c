@@ -10,6 +10,7 @@ typedef struct {
     uint8_t fail_step;
     bool corrupt_read;
     bool pin_fault;
+    bool check_startup;
 } model_t;
 
 static const uint8_t sequence[] = {1, 1, 2, 2, 3, 3, 0};
@@ -17,8 +18,10 @@ static const uint8_t sequence[] = {1, 1, 2, 2, 3, 3, 0};
 static bool model_write(void *context, uint8_t reg, uint8_t value)
 {
     model_t *model = context;
-    assert(model->step < sizeof(sequence));
-    assert(reg == sequence[model->step]);
+    if (model->check_startup) {
+        assert(model->step < sizeof(sequence));
+        assert(reg == sequence[model->step]);
+    }
     if (++model->step == model->fail_step) {
         return false;
     }
@@ -32,8 +35,10 @@ static bool model_write(void *context, uint8_t reg, uint8_t value)
 static bool model_read(void *context, uint8_t reg, uint8_t *value)
 {
     model_t *model = context;
-    assert(model->step < sizeof(sequence));
-    assert(reg == sequence[model->step]);
+    if (model->check_startup) {
+        assert(model->step < sizeof(sequence));
+        assert(reg == sequence[model->step]);
+    }
     /* Inputs P0/P1 are pulled low and P2/P3 high by the board.
      * Model unused, undriven inputs high to catch incomplete configuration. */
     uint8_t direction = model->reg[3];
@@ -55,14 +60,14 @@ int main(void)
     slot_boot_bus_t bus = {&model, model_write, model_read};
     for (uint16_t latch = 0; latch <= UINT8_MAX; ++latch) {
         for (uint16_t direction = 0; direction <= UINT8_MAX; ++direction) {
-            model = (model_t){.reg = {0, (uint8_t)latch, 0xff, (uint8_t)direction}};
+            model = (model_t){.check_startup = true, .reg = {0, (uint8_t)latch, 0xff, (uint8_t)direction}};
             assert(slot_boot_hold_both(&bus));
             assert(model.reg[3] == 0 && model.reg[1] == 0x0c);
         }
     }
     for (uint8_t step = 1; step <= sizeof(sequence); ++step) {
         for (uint8_t corrupt = 0; corrupt < 2; ++corrupt) {
-            model = (model_t){.fail_step = step, .corrupt_read = corrupt != 0};
+            model = (model_t){.check_startup = true, .fail_step = step, .corrupt_read = corrupt != 0};
             assert(!slot_boot_hold_both(&bus));
             assert(model.step == step);
         }
@@ -70,5 +75,22 @@ int main(void)
     model = (model_t){.pin_fault = true};
     assert(!slot_boot_hold_both(&bus));
     assert(!slot_boot_hold_both(NULL));
+
+    model = (model_t){.reg = {0, 0xfe, 0, 0}};
+    assert(slot_boot_hold_both(&bus) && model.reg[1] == 0x0c);
+    assert(slot_boot_reset(&bus, 'B', false) && model.reg[1] == 0x0e);
+    assert(slot_boot_select_rom(&bus, 'A', true) && model.reg[1] == 0x0a);
+    assert(slot_boot_reset(&bus, 'A', false) && model.reg[1] == 0x0b);
+    assert(!slot_boot_select_rom(&bus, 'A', false) && model.reg[1] == 0x0b);
+    assert(slot_boot_reset(&bus, 'A', true) && slot_boot_select_rom(&bus, 'A', false));
+    assert(model.reg[1] == 0x0e);
+    assert(!slot_boot_reset(&bus, 'X', false) && model.reg[1] == 0x0e);
+    model.reg[3] = 0xff;
+    assert(!slot_boot_reset(&bus, 'A', false) && model.reg[1] == 0x0e);
+    for (uint8_t step = 1; step <= 6; ++step) {
+        model = (model_t){.reg = {0, 0x0e, 0, 0}, .fail_step=step};
+        assert(!slot_boot_reset(&bus, 'A', false));
+        assert((model.reg[1] & 0x0e) == 0x0e); /* The other slot stays released and in flash mode. */
+    }
     return 0;
 }

@@ -9,8 +9,9 @@ typedef struct {
     uint32_t seq;
 } mock_input_event_t;
 
-/** Start the receiver after display initialization. */
-bool mock_input_start(void);
+typedef enum { MOCK_INPUT_READY, MOCK_INPUT_UNAVAILABLE, MOCK_INPUT_NO_MEMORY } mock_input_status_t;
+/** Start the receiver after display initialization. Missing commissioning can require operator action. */
+mock_input_status_t mock_input_start(void);
 /** Wait up to 100 ms for the newest valid peer sample. */
 bool mock_input_next(mock_input_event_t *event);
 /** Receiver-local monotonic time in milliseconds. */

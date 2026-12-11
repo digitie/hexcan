@@ -1,0 +1,5 @@
+menu "HexCAN STM native image verification"
+    config HEXCAN_STM_NATIVE_ROOT
+        string "Trusted MCUboot P-256 uncompressed public point (hex)"
+        default ""
+endmenu

@@ -1,4 +1,5 @@
 #include "hexcan_ota.h"
+#include "hexcan_watchdog.h"
 #include "display.h"
 #include "mock_input.h"
 #include "esp_log.h"
@@ -11,13 +12,31 @@
 /** ESP-IDF entry point and single consumer of the mock receiver queue. */
 void app_main(void)
 {
-    if (hexcan_ota_boot()) { return; }
-    if (!display_start() || !mock_input_start()) {
-        hexcan_ota_health(false);
-        ESP_LOGE("tpms", "Display or radio startup failed");
+    hexcan_watchdog_start();
+    hexcan_watchdog_subscribe();
+    if (hexcan_ota_boot()) {
+        hexcan_watchdog_unsubscribe();
         return;
     }
-    hexcan_ota_health(true);
+    if (!display_start()) {
+        ESP_LOGE("tpms", "Display initialization failed; waiting for watchdog recovery");
+        hexcan_ota_health(false);
+        hexcan_watchdog_wait_for_reset();
+    }
+    mock_input_status_t input = mock_input_start();
+    if (input != MOCK_INPUT_READY) {
+        ESP_LOGE("tpms", "Radio initialization failed");
+        hexcan_ota_health(false);
+        if (input == MOCK_INPUT_NO_MEMORY) { hexcan_watchdog_wait_for_reset(); }
+        hexcan_watchdog_unsubscribe();
+        return;
+    }
+    bool services = hexcan_ota_display_start();
+    hexcan_ota_health(services);
+    if (!services) {
+        ESP_LOGE("tpms", "Display service task creation failed; waiting for watchdog recovery");
+        hexcan_watchdog_wait_for_reset();
+    }
     mock_input_event_t last = {0};
     mock_input_event_t raw = {0};
     bool have_raw = false;
@@ -25,6 +44,9 @@ void app_main(void)
     bool pending = false;
     uint8_t placard_low = 0U;
     for (;;) {
+        /* Both the receiver loop and LVGL must advance, even on the waiting screen.
+         * A pending update that continually fails to acquire the lock must time out. */
+        if (!pending && display_take_progress()) { hexcan_watchdog_feed(); }
         mock_input_event_t event;
         /* The raw and decoded queues can deliver captures out of time order.
          * At the same millisecond prefer the decoded measurement. */
@@ -71,7 +93,7 @@ void app_main(void)
         last.snapshot.placard_low_mask = placard_low;
         if (pending && display_update(&last.snapshot)) {
             const uint16_t *p = last.snapshot.tenth_psi;
-            ESP_LOGI("tpms", "UI seq=%u quality=%d age_ms=%" PRId64
+            hexcan_diag_info("tpms", "UI seq=%" PRIu32 " quality=%d age_ms=%" PRId64
                      " psi10=%u,%u,%u,%u warn=%u missing=%u temp=%d,%d,%d,%d raw=%d diag=%d placard=%u",
                      last.seq, quality, age, p[0], p[1], p[2], p[3],
                      last.snapshot.warning_mask, last.snapshot.unavailable_mask,

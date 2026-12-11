@@ -1,0 +1,2 @@
+# Overlay for both independent SPI sockets; J105 remains the UART0 service console.
+CONFIG_HEXCAN_SLOT_DUAL=y

@@ -30,3 +30,32 @@ set(viewer_module "../../tpms-viewer/module")
 add_executable(test_placard "../../tpms-viewer/tests/tpms_test.c" "${viewer_module}/tpms.c")
 target_include_directories(test_placard PRIVATE "${viewer_module}")
 add_test(NAME viewer-placard-hysteresis COMMAND test_placard)
+
+add_executable(test_stm_stage stm_stage/test_stage.c ../../components/hexcan_ota/stm_stage.c)
+target_include_directories(test_stm_stage PRIVATE stm_stage ../../components/hexcan_ota
+    ../../components/hexcan_ota/include ../../components/hexcan_stm_image/include)
+add_test(NAME controller-stm-stage-power-loss COMMAND test_stm_stage)
+
+add_executable(test_stm_floor stm_stage/test_floor.c ../../components/hexcan_ota/stm_floor.c)
+target_include_directories(test_stm_floor PRIVATE stm_stage ../../components/hexcan_ota)
+add_test(NAME controller-stm-floor-by-uid COMMAND test_stm_floor)
+
+add_subdirectory(../../components/hexcan_gateway/tests gateway-tests)
+
+add_executable(test_gateway_profile ../../base-c6/tests/test_gateway_profile.c
+    ../../base-c6/module/gateway_profile.c ../../components/hexcan_gateway/gateway.c
+    ../../components/hexcan_gateway/wire.c)
+target_include_directories(test_gateway_profile PRIVATE ../../base-c6/module ../../components/hexcan_gateway/include)
+target_link_libraries(test_gateway_profile PRIVATE canview_espnow)
+add_test(NAME controller-gateway-profile COMMAND test_gateway_profile)
+
+add_executable(test_donor_ingress ../../base-c6/tests/test_donor_ingress.c
+    ../../base-c6/module/donor_ingress.c "${bench}/donor_sample.c")
+target_include_directories(test_donor_ingress PRIVATE ../../base-c6/module
+    ../../components/hexcan_gateway/include "${bench}/include")
+target_link_libraries(test_donor_ingress PRIVATE canview_espnow)
+add_test(NAME controller-donor-ingress COMMAND test_donor_ingress)
+
+add_executable(test_spi_mailbox test_spi_mailbox.c)
+target_include_directories(test_spi_mailbox PRIVATE ../../components/hexcan_slot/include)
+add_test(NAME controller-spi-mailbox COMMAND test_spi_mailbox)

@@ -145,5 +145,19 @@ int main(void)
     idle_bus();
     scl_fault = true;
     assert(!boot_i2c_hold_slots() && next == 0);
+
+    length = 0;
+    expect_register(true, 3, 0x00);
+    expect_register(true, 1, 0x0e);
+    expect_register(true, 0, 0x0e);
+    expect_register(false, 1, 0x0a);
+    expect_register(true, 1, 0x0a);
+    expect_register(true, 0, 0x0a);
+    idle_bus();
+    assert(boot_i2c_select_rom('A', true) && next == length);
+
+    idle_bus();
+    scl_fault = true;
+    assert(!boot_i2c_reset_slot('A', false) && next == 0 && host_scl);
     return 0;
 }
