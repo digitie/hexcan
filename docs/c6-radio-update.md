@@ -4,7 +4,7 @@
 | --- | --- | --- | --- |
 | **HexCAN Controller** | Base PCB의 ESP32-C6-MINI-1U-H4, 4 MiB | 대시보드 내부. C6 서비스 이미지는 무선 수신과 J105에 응답한다. | 기본 서비스 설정은 두 Add-on을 리셋 상태에 유지한다. [슬롯 런타임](stm32-can-spi.md)을 선택한 빌드는 해당 슬롯과 통신한다. 활성 슬롯의 STM32는 서명된 Add-on 패키지로 갱신한다. |
 | **HexCAN Display** | Waveshare ESP32-C6-Touch-AMOLED-1.8, 16 MiB | TPMS 화면, Controller 텔레메트리 수신 | 서명 프로필로 기동하면 표시 중에도 Debug의 OTA 요청을 수신한다. 화면 터치나 부팅 시 USB 명령이 필요하지 않다. |
-| **HexCAN Debug** | **Seeed Studio XIAO ESP32C6**, 4 MiB | Controller와 Display의 진단 로그를 USB-C로 출력하고 선택한 한 대에 패키지를 전달 | 기본 세라믹 안테나 사용. BSP가 무선 시작 전 GPIO14를 Low로 선택하고 GPIO3을 Low로 설정해 RF 스위치를 켠다. PC가 패키지를 보관하므로 SD 카드·쉴드·외부 안테나가 필요하지 않다. [Seeed 보드 핀맵](https://wiki.seeedstudio.com/xiao_esp32c6_getting_started/) |
+| **HexCAN Debug** | Seeed Studio XIAO ESP32C6 또는 M5Stack NanoC6, 4 MiB | Controller와 Display의 진단 로그를 USB-C로 출력하고 선택한 한 대에 패키지를 전달 | XIAO BSP는 무선 시작 전 GPIO14와 GPIO3을 Low로 설정해 세라믹 안테나를 선택한다. NanoC6는 온보드 고정 안테나를 사용하고 이 GPIO 설정을 생략한다. [Seeed 보드 핀맵](https://wiki.seeedstudio.com/xiao_esp32c6_getting_started/) · [M5Stack NanoC6](https://docs.m5stack.com/en/core/NanoC6) |
 
 DUAL에서 두 Add-on은 슬롯 SPI로 통신한다. J105 UART0 또는 J104 USB Serial/JTAG를 C6 콘솔로 선택할 수 있다. [듀얼 슬롯 빌드](../firmware/stm32-addon/README.md)
 
@@ -12,7 +12,7 @@ DUAL에서 두 Add-on은 슬롯 SPI로 통신한다. J105 UART0 또는 J104 USB 
 
 ```mermaid
 flowchart LR
-  PC["PC · 로그 / 서명 패키지"] <-->|USB-C| DBG["HexCAN Debug · XIAO ESP32C6"]
+  PC["PC · 로그 / 서명 패키지"] <-->|USB-C| DBG["HexCAN Debug"]
   DBG <-->|"ESP-NOW · OTA / 로그"| C["HexCAN Controller"]
   DBG <-->|"ESP-NOW · OTA / 로그"| D["HexCAN Display"]
   C -->|"차량 데이터용 링크"| D
@@ -24,7 +24,7 @@ flowchart LR
 
 ### 최초 설치
 
-ESP-IDF v6.1.1 PowerShell에서 Controller는 `firmware/base-c6`, Display는 `firmware/tpms-viewer`, Debug는 `firmware/debug-c6` 프로젝트를 빌드한다. Debug는 XIAO USB-C의 네이티브 USB Serial/JTAG를 사용한다. 같은 USB로 최초 이미지를 설치한다. Controller는 조립 전 지그에서 J104 USB 또는 J105 서비스 패드로 최초 이미지를 기록하고 페어링을 마친다. J105.1은 GND, .3은 Controller TX, .4는 Controller RX이며 .5(EN)·.6(ESP BOOT_N)은 C6 초기 유선 설치용이다. 설치 후 J105의 실행 중 OTA는 3.3 V TX/RX와 공통 GND만 쓴다.
+ESP-IDF v6.1.1 PowerShell에서 Controller는 `firmware/base-c6`, Display는 `firmware/tpms-viewer`, Debug는 `firmware/debug-c6` 프로젝트를 빌드한다. Debug는 네이티브 USB Serial/JTAG를 사용한다. 같은 USB로 최초 이미지를 설치한다. Controller는 조립 전 지그에서 J104 USB 또는 J105 서비스 패드로 최초 이미지를 기록하고 페어링을 마친다. J105.1은 GND, .3은 Controller TX, .4는 Controller RX이며 .5(EN)·.6(ESP BOOT_N)은 C6 초기 유선 설치용이다. 설치 후 J105의 실행 중 OTA는 3.3 V TX/RX와 공통 GND만 쓴다.
 
 다음은 Controller의 서명 빌드 예다. `init`은 새 보드 키의 최초 생성 때만 실행한다. 같은 보드의 다음 릴리스에는 같은 키와 더 큰 sequence를 사용한다. `display`는 기존 `viewer`, `controller`는 기존 `base` 키 디렉터리를 참조한다.
 
@@ -51,6 +51,8 @@ idf.py -B $debugOut -D "SDKCONFIG=$debugOut/sdkconfig" -D "SDKCONFIG_DEFAULTS=sd
 idf.py -B $debugOut -p $debugPort flash
 ```
 
+NanoC6는 `--board debug-nanoc6`로 키와 서명 프로필을 만든다. 위 명령의 빌드 디렉터리를 NanoC6용으로 지정하고 `SDKCONFIG_DEFAULTS=sdkconfig.defaults;sdkconfig.defaults.nanoc6;$keys/debug-nanoc6/release-1.defaults`를 사용한다. 앱 식별자는 `hexcan-debug-m5stack-nanoc6`이고, HCP2의 Debug MAC에는 NanoC6의 실제 STA MAC을 넣는다.
+
 ```powershell
 # 각 값은 실제 장치의 station MAC. 출력 디렉터리는 저장소 밖의 새 비공개 경로.
 python "$fw/tools/commission_pair.py" $privatePairDir --controller-mac $controllerMac --display-mac $displayMac --debug-mac $debugMac
@@ -60,11 +62,11 @@ python $pt --port $displayPort --partition-name paircfg write_partition --input 
 python $pt --port $debugPort --partition-name paircfg write_partition --input "$privatePairDir/debug.bin"
 ```
 
-Controller·Debug의 4 MiB 표는 factory, ota_0, ota_1에 각각 `0x120000`바이트를 배정한다. Display는 각 4 MiB인 16 MiB 표를 유지한다. 두 레이아웃 모두 OTA에서 paircfg·NVS·factory를 보존한다. 서명된 앱 자체에도 보드 식별자와 레이아웃이 들어간다. Controller는 `hexcan-base-c6-h4-spi-irq`, Display는 `ws-c6-tpms-viewer-v2`, XIAO는 `hexcan-debug-xiao-esp32c6`다. C6 단일 이미지에는 기존 CVOTA 단일 ESP 계약을 사용한다. [Controller 파티션](../firmware/base-c6/partitions.csv) · [Display 파티션](../firmware/tpms-viewer/partitions.csv)
+Controller·Debug의 4 MiB 표는 factory, ota_0, ota_1에 각각 `0x120000`바이트를 배정한다. Display는 각 4 MiB인 16 MiB 표를 유지한다. 두 레이아웃 모두 OTA에서 paircfg·NVS·factory를 보존한다. 서명된 앱에는 보드 식별자와 레이아웃도 들어간다. Controller는 `hexcan-base-c6-h4-spi-irq`, Display는 `ws-c6-tpms-viewer-v2`, Debug는 XIAO와 NanoC6에 해당하는 별도 식별자를 사용한다. C6 단일 이미지에는 기존 CVOTA 단일 ESP 계약을 사용한다. [Controller 파티션](../firmware/base-c6/partitions.csv) · [Display 파티션](../firmware/tpms-viewer/partitions.csv)
 
 ### 로그 보기와 대상 선택
 
-XIAO에 연결된 포트를 115200으로 열면 `HXLOG Controller ...`와 `HXLOG Display ...`가 들어온다. 소스별 sequence·uptime, release heartbeat, 앱에서 선택한 텍스트 로그를 제공한다. Display는 TPMS UI 상태를, Controller는 현재 서비스 시작·OTA 상태를 기록한다. USB 부팅 ROM의 전체 출력, 서명키, AP 접속 암호는 무선 로그에 포함되지 않는다. 로그는 최대 길이가 있는 best-effort 메시지다. Debug를 분리한 동안의 로그는 재생되지 않는다.
+Debug에 연결된 포트를 115200으로 열면 `HXLOG Controller ...`와 `HXLOG Display ...`가 들어온다. 소스별 sequence·uptime, release heartbeat, 앱에서 선택한 텍스트 로그를 제공한다. Display는 TPMS UI 상태를, Controller는 현재 서비스 시작·OTA 상태를 기록한다. USB 부팅 ROM의 전체 출력, 서명키, AP 접속 암호는 무선 로그에 포함되지 않는다. 로그는 최대 길이가 있는 best-effort 메시지다. Debug를 분리한 동안의 로그는 재생되지 않는다.
 
 ```powershell
 python -m serial.tools.miniterm $debugPort 115200
@@ -109,3 +111,18 @@ HCP1 호환 벤치는 릴레이에서 부팅 창 `OTATX`, 수신기에서 `OTARX
 ESP-IDF v6.1.1로 실제 XIAO 설정(USB Serial/JTAG, 내장 안테나)의 서명 앱을 빌드했다. 크기는 `0x101000`바이트이며 `0x120000`바이트 슬롯에 `0x1f000`바이트가 남는다. XIAO·Controller·Display 최종 프로필의 이미지 서명과 패키지 생성을 확인했다. 실기 전송용 이미지와, 이후 부팅 상태 오류·유선 복구 처리를 보완한 최종 빌드는 별도로 검증했다.
 
 XIAO 실물의 안테나·수신거리, 세 대 동시 사용 시 양쪽 로그와 TPMS 갱신 지연, Base PCB의 J105 UART 및 슬롯 리셋, 실제 차량 전원 차단은 실물 인수 시험에 남아 있다. [측정 조건](c6-radio-topology.md#실물-인수-조건)
+
+### 2026-12-12 NanoC6 3노드 벤치
+
+COM8은 M5Stack NanoC6 서명 릴리스 1이었다. COM3의 Waveshare에서 Controller 역할로 페어링한 mock 앱을 띄우고 진단 로그와 상시 OTA 수신을 활성화했다. COM4는 실제 Waveshare Display를 사용했다. 세 장을 같은 HCP2 설정으로 공급하고 ESP-NOW 채널 1에서 시험했다.
+
+| 시험 | 관측 |
+| --- | --- |
+| 동시 로그 | COM8 USB에서 `HXLOG Controller`와 `HXLOG Display`의 heartbeat를 받았다. OTA가 진행되는 동안에도 두 피어의 로그를 받았다. |
+| 수신자 확인 | Controller 벤치용 서명 패키지를 Display에 제안했을 때 Display가 거부했다. |
+| Controller 벤치 OTA | 릴리스 3 → 4. 1,118,208바이트, staging까지 498.278초. COM8로 `trial confirmed release 4`를 받고 USB 재부팅 뒤에도 `ota_0` 릴리스 4를 확인했다. |
+| Display OTA | 릴리스 1 → 2. 1,708,032바이트, staging까지 753.775초. COM8로 `trial confirmed release 2`를 받고 USB 재부팅 뒤에도 `ota_0` 릴리스 2를 확인했다. |
+| 세 보드 재부팅 | NanoC6는 `hexcan-debug-m5stack-nanoc6` factory 릴리스 1에서 부팅했다. COM8 USB에서 Controller 릴리스 4와 Display 릴리스 2의 heartbeat를 다시 받았다. |
+| 시험 후 원복 | COM3·COM4의 원본 16 MiB를 복원하고 두 장 모두 전체 플래시 해시를 대조했다. NanoC6에는 Debug 릴리스 1을 남겼다. 이후 세 노드 로그를 쓰려면 상대 두 장치도 같은 HCP2 설정으로 공급해야 한다. |
+
+소요 시간에는 PC에서 COM8 USB로 파일을 공급하는 구간, ESP-NOW 교환과 수신기의 검증이 포함된다. 이 시험에서 Controller 역할은 Waveshare로 대체했다. Base PCB·STM32 Add-on 업데이트는 별도 실물 시험 항목이다.

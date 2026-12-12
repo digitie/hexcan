@@ -8,14 +8,14 @@ HexCAN Controller와 HexCAN Display는 TPMS 텔레메트리를 교환한다. Hex
 | HexCAN Debug ↔ HexCAN Controller | HXU1 업데이트. Debug가 제안·데이터·닫기를 보내고 Controller가 읽기·결과를 보낸다. | Controller → Debug |
 | HexCAN Debug ↔ HexCAN Display | 같은 HXU1 절차. Debug에서 대상 하나를 선택한다. | Display → Debug |
 
-HexCAN Debug의 제품 보드는 **Seeed Studio XIAO ESP32C6**다. 4 MB 플래시와 USB-C를 사용한다. 내장 세라믹 안테나 사용 시 GPIO3을 Low로 두어 RF 스위치를 활성화하고 GPIO14를 Low로 둔다. 두 GPIO는 장치 고유 BSP가 관리한다. 두 Waveshare 보드로 수행한 시험은 XIAO 실물의 안테나·전원·수신거리 성능과 구분해 기록한다. [Seeed XIAO ESP32C6 하드웨어 안내](https://wiki.seeedstudio.com/xiao_esp32c6_getting_started/)
+HexCAN Debug는 **Seeed Studio XIAO ESP32C6**와 **M5Stack NanoC6**를 지원한다. 두 보드는 4 MiB 플래시와 USB-C를 사용한다. XIAO BSP는 GPIO3과 GPIO14를 Low로 두어 내장 세라믹 안테나를 선택한다. NanoC6의 고정 안테나 빌드는 이 GPIO 설정을 생략한다. [보드별 빌드와 페어링](c6-radio-update.md#최초-설치) · [Seeed XIAO ESP32C6](https://wiki.seeedstudio.com/xiao_esp32c6_getting_started/) · [M5Stack NanoC6](https://docs.m5stack.com/en/core/NanoC6)
 
 ## USB 페어링
 
 ESP-IDF Python 환경에서 세 보드의 **Wi-Fi STA MAC**을 확인한다. 다음 PowerShell 예시는 실제 보드별 MAC을 각 변수에 넣은 뒤 저장소 루트에서 실행한다. 출력 디렉터리는 새 경로이며 저장소 밖에 있어야 한다.
 
 ```powershell
-python -B firmware/tools/commission_pair.py "$env:LOCALAPPDATA/HexCAN/install-A" --controller-mac $ControllerStaMac --display-mac $DisplayStaMac --debug-mac $XiaoStaMac
+python -B firmware/tools/commission_pair.py "$env:LOCALAPPDATA/HexCAN/install-A" --controller-mac $ControllerStaMac --display-mac $DisplayStaMac --debug-mac $DebugStaMac
 ```
 
 생성된 `controller.bin`, `display.bin`, `debug.bin`은 각각 **자기 보드**의 `paircfg` NVS 파티션에 유선으로 공급한다. 세 이미지 모두 0x6000바이트다. 플래시 오프셋은 대상 펌웨어의 파티션표를 따른다. 이미 설치된 2보드 벤치에는 기존 HCP1 이미지와 `--sender-mac`, `--viewer-mac` 형식을 계속 사용할 수 있다. HCP1은 기존 한 쌍의 텔레메트리와 HXU1을 유지하며 무선 로그를 발행하지 않는다. HCP1 두 장에 HCP2 한 장만 더하면 키와 역할이 맞지 않으므로 HCP2 전환 시 세 장을 한 번의 생성 결과로 공급한다. [생성기](../firmware/tools/commission_pair.py) · [NVS 판독](../firmware/components/hexcan_pair/binding.c)

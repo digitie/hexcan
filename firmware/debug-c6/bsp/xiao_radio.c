@@ -4,7 +4,7 @@
 
 bool xiao_radio_prepare(void)
 {
-#ifdef CONFIG_HEXCAN_DEBUG_FIXED_ANTENNA_TEST_FIXTURE
+#if defined(CONFIG_HEXCAN_DEBUG_M5STACK_NANOC6) || defined(CONFIG_HEXCAN_DEBUG_FIXED_ANTENNA_TEST_FIXTURE)
     return true;
 #else
     const gpio_num_t enable_n = GPIO_NUM_3;

@@ -6,6 +6,8 @@
 
 [HexCAN Controller · Display · Debug의 ESP-NOW OTA, 로그 및 J105 서비스](../docs/c6-radio-update.md)에서 세 제품의 빌드·페어링·업데이트 방법을 확인할 수 있다.
 
+HexCAN Debug의 빌드 진입점은 `firmware/debug-c6`다. ESP-IDF v6.1.1에서 XIAO ESP32C6는 기본 설정을, M5Stack NanoC6는 `sdkconfig.defaults.nanoc6`를 추가해 빌드한다. 최초 이미지는 보드의 USB Serial/JTAG로 설치한다. [Debug 보드별 서명 빌드](../docs/c6-radio-update.md#최초-설치)
+
 [Controller 6채널 게이트웨이·모니터 설정](../docs/controller-capabilities.md)과 [슬롯별 STM32 서명 업데이트](../docs/stm32-spi-ota.md)에서 포트별 라우팅·속도·캡처, 출고 준비, 유선·무선 설치 절차를 확인할 수 있다.
 
 Add-on의 직접 서비스 접점은 TP202·TP203(ROM USART3)과 J202(SWD)다. [서비스 핀맵과 플래시 절차](../docs/stm32-programming.md)

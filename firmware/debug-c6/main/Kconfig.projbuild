@@ -1,3 +1,8 @@
+config HEXCAN_DEBUG_M5STACK_NANOC6
+    bool "M5Stack NanoC6 with fixed onboard antenna"
+    default n
+
 config HEXCAN_DEBUG_FIXED_ANTENNA_TEST_FIXTURE
     bool "HIL only: fixed-antenna surrogate (skip XIAO RF switch)"
+    depends on !HEXCAN_DEBUG_M5STACK_NANOC6
     default n
