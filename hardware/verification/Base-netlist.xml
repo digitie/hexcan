@@ -1,8 +1,8 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <export version="E">
   <design>
-    <source>F:\dev\hexcan\hardware\Gateway_Base\Gateway_Base.kicad_sch</source>
-    <date>2026-12-11T18:37:35</date>
+    <source>F:\dev\hexcan\.codex\local\fab-review-pr\hardware\Gateway_Base\Gateway_Base.kicad_sch</source>
+    <date>2026-12-12T09:37:39</date>
     <tool>Eeschema 10.0.6</tool>
     <sheet number="1" name="/" tstamps="/">
       <title_block>
@@ -130,9 +130,9 @@
         <comment number="9" value=""/>
       </title_block>
     </sheet>
-    <sheet number="8" name="/3.36 V buck and sequenced enable/" tstamps="/dfe3d7b4-2c4d-514c-bcf4-2bffe9663701/">
+    <sheet number="8" name="/Always-on 3.36 V and 5 V monitor/" tstamps="/dfe3d7b4-2c4d-514c-bcf4-2bffe9663701/">
       <title_block>
-        <title>3.36 V buck and sequenced enable</title>
+        <title>3.36 V always-on buck and main rail monitor</title>
         <company>CAN / ESP-NOW Gateway</company>
         <rev>Z</rev>
         <date>2026-11-26</date>
@@ -3808,21 +3808,21 @@
       </units>
     </comp>
     <comp ref="C111">
-      <value>22u / 10V</value>
-      <footprint>HexCAN_KiCad9:C_0805_2012Metric</footprint>
+      <value>22u / 16V X7R</value>
+      <footprint>HexCAN_KiCad9:C_1210_3225Metric</footprint>
       <fields>
-        <field name="LCSC">C380336</field>
-        <field name="Footprint">HexCAN_KiCad9:C_0805_2012Metric</field>
+        <field name="LCSC">C417134</field>
+        <field name="Footprint">HexCAN_KiCad9:C_1210_3225Metric</field>
         <field name="Datasheet"/>
         <field name="Description"/>
       </fields>
       <libsource lib="Device" part="C" description="Unpolarized capacitor"/>
-      <property name="LCSC" value="C380336"/>
-      <property name="Sheetname" value="3.36 V buck and sequenced enable"/>
+      <property name="LCSC" value="C417134"/>
+      <property name="Sheetname" value="Always-on 3.36 V and 5 V monitor"/>
       <property name="Sheetfile" value="Base_LogicRail.kicad_sch"/>
       <property name="ki_keywords" value="cap capacitor"/>
       <property name="ki_fp_filters" value="C_*"/>
-      <sheetpath names="/3.36 V buck and sequenced enable/" tstamps="/dfe3d7b4-2c4d-514c-bcf4-2bffe9663701/"/>
+      <sheetpath names="/Always-on 3.36 V and 5 V monitor/" tstamps="/dfe3d7b4-2c4d-514c-bcf4-2bffe9663701/"/>
       <tstamps>6fab68d0-7a6e-5ffe-b344-33225b699fdc</tstamps>
       <units>
         <unit name="A">
@@ -3844,11 +3844,11 @@
       </fields>
       <libsource lib="Device" part="C" description="Unpolarized capacitor"/>
       <property name="LCSC" value="C466234"/>
-      <property name="Sheetname" value="3.36 V buck and sequenced enable"/>
+      <property name="Sheetname" value="Always-on 3.36 V and 5 V monitor"/>
       <property name="Sheetfile" value="Base_LogicRail.kicad_sch"/>
       <property name="ki_keywords" value="cap capacitor"/>
       <property name="ki_fp_filters" value="C_*"/>
-      <sheetpath names="/3.36 V buck and sequenced enable/" tstamps="/dfe3d7b4-2c4d-514c-bcf4-2bffe9663701/"/>
+      <sheetpath names="/Always-on 3.36 V and 5 V monitor/" tstamps="/dfe3d7b4-2c4d-514c-bcf4-2bffe9663701/"/>
       <tstamps>de97c2ac-892f-51c5-970c-c96d9ed6eb94</tstamps>
       <units>
         <unit name="A">
@@ -3870,11 +3870,11 @@
       </fields>
       <libsource lib="Device" part="C" description="Unpolarized capacitor"/>
       <property name="LCSC" value="C60133"/>
-      <property name="Sheetname" value="3.36 V buck and sequenced enable"/>
+      <property name="Sheetname" value="Always-on 3.36 V and 5 V monitor"/>
       <property name="Sheetfile" value="Base_LogicRail.kicad_sch"/>
       <property name="ki_keywords" value="cap capacitor"/>
       <property name="ki_fp_filters" value="C_*"/>
-      <sheetpath names="/3.36 V buck and sequenced enable/" tstamps="/dfe3d7b4-2c4d-514c-bcf4-2bffe9663701/"/>
+      <sheetpath names="/Always-on 3.36 V and 5 V monitor/" tstamps="/dfe3d7b4-2c4d-514c-bcf4-2bffe9663701/"/>
       <tstamps>0f5353ec-6fbf-54e1-b728-1f0edb036188</tstamps>
       <units>
         <unit name="A">
@@ -3886,21 +3886,21 @@
       </units>
     </comp>
     <comp ref="C139">
-      <value>22u / 10V</value>
-      <footprint>HexCAN_KiCad9:C_0805_2012Metric</footprint>
+      <value>22u / 16V X7R</value>
+      <footprint>HexCAN_KiCad9:C_1210_3225Metric</footprint>
       <fields>
-        <field name="LCSC">C380336</field>
-        <field name="Footprint">HexCAN_KiCad9:C_0805_2012Metric</field>
+        <field name="LCSC">C417134</field>
+        <field name="Footprint">HexCAN_KiCad9:C_1210_3225Metric</field>
         <field name="Datasheet"/>
         <field name="Description"/>
       </fields>
       <libsource lib="Device" part="C" description="Unpolarized capacitor"/>
-      <property name="LCSC" value="C380336"/>
-      <property name="Sheetname" value="3.36 V buck and sequenced enable"/>
+      <property name="LCSC" value="C417134"/>
+      <property name="Sheetname" value="Always-on 3.36 V and 5 V monitor"/>
       <property name="Sheetfile" value="Base_LogicRail.kicad_sch"/>
       <property name="ki_keywords" value="cap capacitor"/>
       <property name="ki_fp_filters" value="C_*"/>
-      <sheetpath names="/3.36 V buck and sequenced enable/" tstamps="/dfe3d7b4-2c4d-514c-bcf4-2bffe9663701/"/>
+      <sheetpath names="/Always-on 3.36 V and 5 V monitor/" tstamps="/dfe3d7b4-2c4d-514c-bcf4-2bffe9663701/"/>
       <tstamps>fe2903ad-8612-59eb-b348-04ef2b5f1ce7</tstamps>
       <units>
         <unit name="A">
@@ -3922,11 +3922,11 @@
       </fields>
       <libsource lib="Device" part="C" description="Unpolarized capacitor"/>
       <property name="LCSC" value="C466234"/>
-      <property name="Sheetname" value="3.36 V buck and sequenced enable"/>
+      <property name="Sheetname" value="Always-on 3.36 V and 5 V monitor"/>
       <property name="Sheetfile" value="Base_LogicRail.kicad_sch"/>
       <property name="ki_keywords" value="cap capacitor"/>
       <property name="ki_fp_filters" value="C_*"/>
-      <sheetpath names="/3.36 V buck and sequenced enable/" tstamps="/dfe3d7b4-2c4d-514c-bcf4-2bffe9663701/"/>
+      <sheetpath names="/Always-on 3.36 V and 5 V monitor/" tstamps="/dfe3d7b4-2c4d-514c-bcf4-2bffe9663701/"/>
       <tstamps>ad94a403-9c91-587c-b875-9511af539631</tstamps>
       <units>
         <unit name="A">
@@ -3938,21 +3938,21 @@
       </units>
     </comp>
     <comp ref="C141">
-      <value>10u / 16V</value>
-      <footprint>HexCAN_KiCad9:C_0805_2012Metric</footprint>
+      <value>4.7u / 100V X7R</value>
+      <footprint>HexCAN_KiCad9:C_1210_3225Metric</footprint>
       <fields>
-        <field name="LCSC">C162430</field>
-        <field name="Footprint">HexCAN_KiCad9:C_0805_2012Metric</field>
+        <field name="LCSC">C7229285</field>
+        <field name="Footprint">HexCAN_KiCad9:C_1210_3225Metric</field>
         <field name="Datasheet"/>
         <field name="Description"/>
       </fields>
       <libsource lib="Device" part="C" description="Unpolarized capacitor"/>
-      <property name="LCSC" value="C162430"/>
-      <property name="Sheetname" value="3.36 V buck and sequenced enable"/>
+      <property name="LCSC" value="C7229285"/>
+      <property name="Sheetname" value="Always-on 3.36 V and 5 V monitor"/>
       <property name="Sheetfile" value="Base_LogicRail.kicad_sch"/>
       <property name="ki_keywords" value="cap capacitor"/>
       <property name="ki_fp_filters" value="C_*"/>
-      <sheetpath names="/3.36 V buck and sequenced enable/" tstamps="/dfe3d7b4-2c4d-514c-bcf4-2bffe9663701/"/>
+      <sheetpath names="/Always-on 3.36 V and 5 V monitor/" tstamps="/dfe3d7b4-2c4d-514c-bcf4-2bffe9663701/"/>
       <tstamps>da6dd49a-9dd2-55dd-92a6-9399877c37e9</tstamps>
       <units>
         <unit name="A">
@@ -3964,21 +3964,21 @@
       </units>
     </comp>
     <comp ref="C142">
-      <value>100n / 25V</value>
-      <footprint>HexCAN_KiCad9:C_0402_1005Metric</footprint>
+      <value>220n / 100V X7R</value>
+      <footprint>HexCAN_KiCad9:C_0805_2012Metric</footprint>
       <fields>
-        <field name="LCSC">C466234</field>
-        <field name="Footprint">HexCAN_KiCad9:C_0402_1005Metric</field>
+        <field name="LCSC">C2167405</field>
+        <field name="Footprint">HexCAN_KiCad9:C_0805_2012Metric</field>
         <field name="Datasheet"/>
         <field name="Description"/>
       </fields>
       <libsource lib="Device" part="C" description="Unpolarized capacitor"/>
-      <property name="LCSC" value="C466234"/>
-      <property name="Sheetname" value="3.36 V buck and sequenced enable"/>
+      <property name="LCSC" value="C2167405"/>
+      <property name="Sheetname" value="Always-on 3.36 V and 5 V monitor"/>
       <property name="Sheetfile" value="Base_LogicRail.kicad_sch"/>
       <property name="ki_keywords" value="cap capacitor"/>
       <property name="ki_fp_filters" value="C_*"/>
-      <sheetpath names="/3.36 V buck and sequenced enable/" tstamps="/dfe3d7b4-2c4d-514c-bcf4-2bffe9663701/"/>
+      <sheetpath names="/Always-on 3.36 V and 5 V monitor/" tstamps="/dfe3d7b4-2c4d-514c-bcf4-2bffe9663701/"/>
       <tstamps>8ba454ca-926f-515c-8bee-bcd669dcc92f</tstamps>
       <units>
         <unit name="A">
@@ -3989,23 +3989,127 @@
         </unit>
       </units>
     </comp>
-    <comp ref="L103">
-      <value>DFE252012F-R47M=P2 / 470nH</value>
-      <footprint>Gateway:Murata_DFE252012F</footprint>
-      <datasheet>https://www.murata.com/~/media/webrenewal/products/inductor/chip/tokoproducts/wirewoundmetalalloychiptype/m_dfe252012f.ashx</datasheet>
+    <comp ref="C149">
+      <value>4.7u / 100V X7R</value>
+      <footprint>HexCAN_KiCad9:C_1210_3225Metric</footprint>
       <fields>
-        <field name="LCSC">C703140</field>
-        <field name="Footprint">Gateway:Murata_DFE252012F</field>
-        <field name="Datasheet">https://www.murata.com/~/media/webrenewal/products/inductor/chip/tokoproducts/wirewoundmetalalloychiptype/m_dfe252012f.ashx</field>
+        <field name="LCSC">C7229285</field>
+        <field name="Footprint">HexCAN_KiCad9:C_1210_3225Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Device" part="C" description="Unpolarized capacitor"/>
+      <property name="LCSC" value="C7229285"/>
+      <property name="Sheetname" value="Always-on 3.36 V and 5 V monitor"/>
+      <property name="Sheetfile" value="Base_LogicRail.kicad_sch"/>
+      <property name="ki_keywords" value="cap capacitor"/>
+      <property name="ki_fp_filters" value="C_*"/>
+      <sheetpath names="/Always-on 3.36 V and 5 V monitor/" tstamps="/dfe3d7b4-2c4d-514c-bcf4-2bffe9663701/"/>
+      <tstamps>c20f8b70-d797-54de-b4f5-a9db0a0359a2</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="C150">
+      <value>22u / 16V X7R</value>
+      <footprint>HexCAN_KiCad9:C_1210_3225Metric</footprint>
+      <fields>
+        <field name="LCSC">C417134</field>
+        <field name="Footprint">HexCAN_KiCad9:C_1210_3225Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Device" part="C" description="Unpolarized capacitor"/>
+      <property name="LCSC" value="C417134"/>
+      <property name="Sheetname" value="Always-on 3.36 V and 5 V monitor"/>
+      <property name="Sheetfile" value="Base_LogicRail.kicad_sch"/>
+      <property name="ki_keywords" value="cap capacitor"/>
+      <property name="ki_fp_filters" value="C_*"/>
+      <sheetpath names="/Always-on 3.36 V and 5 V monitor/" tstamps="/dfe3d7b4-2c4d-514c-bcf4-2bffe9663701/"/>
+      <tstamps>8b8bd529-8922-5d6c-83b0-de8011c8b4bf</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="C151">
+      <value>1u / 16V X7R</value>
+      <footprint>HexCAN_KiCad9:C_0603_1608Metric</footprint>
+      <fields>
+        <field name="LCSC">C5769625</field>
+        <field name="Footprint">HexCAN_KiCad9:C_0603_1608Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Device" part="C" description="Unpolarized capacitor"/>
+      <property name="LCSC" value="C5769625"/>
+      <property name="Sheetname" value="Always-on 3.36 V and 5 V monitor"/>
+      <property name="Sheetfile" value="Base_LogicRail.kicad_sch"/>
+      <property name="ki_keywords" value="cap capacitor"/>
+      <property name="ki_fp_filters" value="C_*"/>
+      <sheetpath names="/Always-on 3.36 V and 5 V monitor/" tstamps="/dfe3d7b4-2c4d-514c-bcf4-2bffe9663701/"/>
+      <tstamps>cd515630-caf3-5cf3-85fa-97aa3ee3117b</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="C152">
+      <value>100n / 25V</value>
+      <footprint>HexCAN_KiCad9:C_0402_1005Metric</footprint>
+      <fields>
+        <field name="LCSC">C466234</field>
+        <field name="Footprint">HexCAN_KiCad9:C_0402_1005Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Device" part="C" description="Unpolarized capacitor"/>
+      <property name="LCSC" value="C466234"/>
+      <property name="Sheetname" value="Always-on 3.36 V and 5 V monitor"/>
+      <property name="Sheetfile" value="Base_LogicRail.kicad_sch"/>
+      <property name="ki_keywords" value="cap capacitor"/>
+      <property name="ki_fp_filters" value="C_*"/>
+      <sheetpath names="/Always-on 3.36 V and 5 V monitor/" tstamps="/dfe3d7b4-2c4d-514c-bcf4-2bffe9663701/"/>
+      <tstamps>3c1c1346-0d84-5fd9-b0da-de90456fddff</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="L103">
+      <value>SWPA6045S6R8MT / 6.8uH</value>
+      <footprint>Inductor_SMD:L_Sunlord_SWPA6045S</footprint>
+      <datasheet>https://www.sunlordinc.com/uploads/files/20221122/SWPA%20series%20of%20SMD%20Power%20Inductor.pdf</datasheet>
+      <fields>
+        <field name="LCSC">C57254</field>
+        <field name="Footprint">Inductor_SMD:L_Sunlord_SWPA6045S</field>
+        <field name="Datasheet">https://www.sunlordinc.com/uploads/files/20221122/SWPA%20series%20of%20SMD%20Power%20Inductor.pdf</field>
         <field name="Description"/>
       </fields>
       <libsource lib="Device" part="L" description="Inductor"/>
-      <property name="LCSC" value="C703140"/>
-      <property name="Sheetname" value="3.36 V buck and sequenced enable"/>
+      <property name="LCSC" value="C57254"/>
+      <property name="Sheetname" value="Always-on 3.36 V and 5 V monitor"/>
       <property name="Sheetfile" value="Base_LogicRail.kicad_sch"/>
       <property name="ki_keywords" value="inductor choke coil reactor magnetic"/>
       <property name="ki_fp_filters" value="Choke_* *Coil* Inductor_* L_*"/>
-      <sheetpath names="/3.36 V buck and sequenced enable/" tstamps="/dfe3d7b4-2c4d-514c-bcf4-2bffe9663701/"/>
+      <sheetpath names="/Always-on 3.36 V and 5 V monitor/" tstamps="/dfe3d7b4-2c4d-514c-bcf4-2bffe9663701/"/>
       <tstamps>25c7f87e-719a-5b1d-ab23-d095d5247e68</tstamps>
       <units>
         <unit name="A">
@@ -4027,11 +4131,11 @@
       </fields>
       <libsource lib="Device" part="R" description="Resistor"/>
       <property name="LCSC" value="C60490"/>
-      <property name="Sheetname" value="3.36 V buck and sequenced enable"/>
+      <property name="Sheetname" value="Always-on 3.36 V and 5 V monitor"/>
       <property name="Sheetfile" value="Base_LogicRail.kicad_sch"/>
       <property name="ki_keywords" value="R res resistor"/>
       <property name="ki_fp_filters" value="R_*"/>
-      <sheetpath names="/3.36 V buck and sequenced enable/" tstamps="/dfe3d7b4-2c4d-514c-bcf4-2bffe9663701/"/>
+      <sheetpath names="/Always-on 3.36 V and 5 V monitor/" tstamps="/dfe3d7b4-2c4d-514c-bcf4-2bffe9663701/"/>
       <tstamps>56c1912e-ead7-5f7f-b9c5-66b7c8934b85</tstamps>
       <units>
         <unit name="A">
@@ -4053,11 +4157,11 @@
       </fields>
       <libsource lib="Device" part="R" description="Resistor"/>
       <property name="LCSC" value="C852715"/>
-      <property name="Sheetname" value="3.36 V buck and sequenced enable"/>
+      <property name="Sheetname" value="Always-on 3.36 V and 5 V monitor"/>
       <property name="Sheetfile" value="Base_LogicRail.kicad_sch"/>
       <property name="ki_keywords" value="R res resistor"/>
       <property name="ki_fp_filters" value="R_*"/>
-      <sheetpath names="/3.36 V buck and sequenced enable/" tstamps="/dfe3d7b4-2c4d-514c-bcf4-2bffe9663701/"/>
+      <sheetpath names="/Always-on 3.36 V and 5 V monitor/" tstamps="/dfe3d7b4-2c4d-514c-bcf4-2bffe9663701/"/>
       <tstamps>692bb229-d2ee-553a-a839-71c77b2b2db8</tstamps>
       <units>
         <unit name="A">
@@ -4079,11 +4183,11 @@
       </fields>
       <libsource lib="Device" part="R" description="Resistor"/>
       <property name="LCSC" value="C5889706"/>
-      <property name="Sheetname" value="3.36 V buck and sequenced enable"/>
+      <property name="Sheetname" value="Always-on 3.36 V and 5 V monitor"/>
       <property name="Sheetfile" value="Base_LogicRail.kicad_sch"/>
       <property name="ki_keywords" value="R res resistor"/>
       <property name="ki_fp_filters" value="R_*"/>
-      <sheetpath names="/3.36 V buck and sequenced enable/" tstamps="/dfe3d7b4-2c4d-514c-bcf4-2bffe9663701/"/>
+      <sheetpath names="/Always-on 3.36 V and 5 V monitor/" tstamps="/dfe3d7b4-2c4d-514c-bcf4-2bffe9663701/"/>
       <tstamps>cf351d5d-1dd7-585d-8ff1-9d0453981048</tstamps>
       <units>
         <unit name="A">
@@ -4095,21 +4199,21 @@
       </units>
     </comp>
     <comp ref="R145">
-      <value>44.2k / 0.1%</value>
+      <value>100k / 1%</value>
       <footprint>HexCAN_KiCad9:R_0402_1005Metric</footprint>
       <fields>
-        <field name="LCSC">C853281</field>
+        <field name="LCSC">C60491</field>
         <field name="Footprint">HexCAN_KiCad9:R_0402_1005Metric</field>
         <field name="Datasheet"/>
         <field name="Description"/>
       </fields>
       <libsource lib="Device" part="R" description="Resistor"/>
-      <property name="LCSC" value="C853281"/>
-      <property name="Sheetname" value="3.36 V buck and sequenced enable"/>
+      <property name="LCSC" value="C60491"/>
+      <property name="Sheetname" value="Always-on 3.36 V and 5 V monitor"/>
       <property name="Sheetfile" value="Base_LogicRail.kicad_sch"/>
       <property name="ki_keywords" value="R res resistor"/>
       <property name="ki_fp_filters" value="R_*"/>
-      <sheetpath names="/3.36 V buck and sequenced enable/" tstamps="/dfe3d7b4-2c4d-514c-bcf4-2bffe9663701/"/>
+      <sheetpath names="/Always-on 3.36 V and 5 V monitor/" tstamps="/dfe3d7b4-2c4d-514c-bcf4-2bffe9663701/"/>
       <tstamps>514c8b8d-9549-5cc1-84ad-c7fc9a928bd7</tstamps>
       <units>
         <unit name="A">
@@ -4121,21 +4225,21 @@
       </units>
     </comp>
     <comp ref="R146">
-      <value>10.0k / 0.1%</value>
+      <value>43.2k / 0.1%</value>
       <footprint>HexCAN_KiCad9:R_0402_1005Metric</footprint>
       <fields>
-        <field name="LCSC">C5889706</field>
+        <field name="LCSC">C2088724</field>
         <field name="Footprint">HexCAN_KiCad9:R_0402_1005Metric</field>
         <field name="Datasheet"/>
         <field name="Description"/>
       </fields>
       <libsource lib="Device" part="R" description="Resistor"/>
-      <property name="LCSC" value="C5889706"/>
-      <property name="Sheetname" value="3.36 V buck and sequenced enable"/>
+      <property name="LCSC" value="C2088724"/>
+      <property name="Sheetname" value="Always-on 3.36 V and 5 V monitor"/>
       <property name="Sheetfile" value="Base_LogicRail.kicad_sch"/>
       <property name="ki_keywords" value="R res resistor"/>
       <property name="ki_fp_filters" value="R_*"/>
-      <sheetpath names="/3.36 V buck and sequenced enable/" tstamps="/dfe3d7b4-2c4d-514c-bcf4-2bffe9663701/"/>
+      <sheetpath names="/Always-on 3.36 V and 5 V monitor/" tstamps="/dfe3d7b4-2c4d-514c-bcf4-2bffe9663701/"/>
       <tstamps>a35214c4-5502-562e-bff5-1a4e6cf1dc08</tstamps>
       <units>
         <unit name="A">
@@ -4157,11 +4261,11 @@
       </fields>
       <libsource lib="Device" part="R" description="Resistor"/>
       <property name="LCSC" value="C60490"/>
-      <property name="Sheetname" value="3.36 V buck and sequenced enable"/>
+      <property name="Sheetname" value="Always-on 3.36 V and 5 V monitor"/>
       <property name="Sheetfile" value="Base_LogicRail.kicad_sch"/>
       <property name="ki_keywords" value="R res resistor"/>
       <property name="ki_fp_filters" value="R_*"/>
-      <sheetpath names="/3.36 V buck and sequenced enable/" tstamps="/dfe3d7b4-2c4d-514c-bcf4-2bffe9663701/"/>
+      <sheetpath names="/Always-on 3.36 V and 5 V monitor/" tstamps="/dfe3d7b4-2c4d-514c-bcf4-2bffe9663701/"/>
       <tstamps>df31764d-2c32-50c2-a29d-847c3c199131</tstamps>
       <units>
         <unit name="A">
@@ -4183,11 +4287,11 @@
       </fields>
       <libsource lib="Device" part="R" description="Resistor"/>
       <property name="LCSC" value="C5455510"/>
-      <property name="Sheetname" value="3.36 V buck and sequenced enable"/>
+      <property name="Sheetname" value="Always-on 3.36 V and 5 V monitor"/>
       <property name="Sheetfile" value="Base_LogicRail.kicad_sch"/>
       <property name="ki_keywords" value="R res resistor"/>
       <property name="ki_fp_filters" value="R_*"/>
-      <sheetpath names="/3.36 V buck and sequenced enable/" tstamps="/dfe3d7b4-2c4d-514c-bcf4-2bffe9663701/"/>
+      <sheetpath names="/Always-on 3.36 V and 5 V monitor/" tstamps="/dfe3d7b4-2c4d-514c-bcf4-2bffe9663701/"/>
       <tstamps>74b0d8c7-60c8-5491-aa83-77256f2d667d</tstamps>
       <units>
         <unit name="A">
@@ -4207,11 +4311,11 @@
         <field name="Description"/>
       </fields>
       <libsource lib="Connector" part="TestPoint" description="test point"/>
-      <property name="Sheetname" value="3.36 V buck and sequenced enable"/>
+      <property name="Sheetname" value="Always-on 3.36 V and 5 V monitor"/>
       <property name="Sheetfile" value="Base_LogicRail.kicad_sch"/>
       <property name="ki_keywords" value="test point tp"/>
       <property name="ki_fp_filters" value="Pin* Test*"/>
-      <sheetpath names="/3.36 V buck and sequenced enable/" tstamps="/dfe3d7b4-2c4d-514c-bcf4-2bffe9663701/"/>
+      <sheetpath names="/Always-on 3.36 V and 5 V monitor/" tstamps="/dfe3d7b4-2c4d-514c-bcf4-2bffe9663701/"/>
       <tstamps>65a7cfc2-79e9-501a-a66a-2e467e161a54</tstamps>
       <units>
         <unit name="A">
@@ -4222,7 +4326,7 @@
       </units>
     </comp>
     <comp ref="TP111">
-      <value>LOGIC_EN</value>
+      <value>MAIN_5V_OK</value>
       <footprint>TestPoint:TestPoint_Pad_D1.0mm</footprint>
       <fields>
         <field name="Footprint">TestPoint:TestPoint_Pad_D1.0mm</field>
@@ -4230,11 +4334,11 @@
         <field name="Description"/>
       </fields>
       <libsource lib="Connector" part="TestPoint" description="test point"/>
-      <property name="Sheetname" value="3.36 V buck and sequenced enable"/>
+      <property name="Sheetname" value="Always-on 3.36 V and 5 V monitor"/>
       <property name="Sheetfile" value="Base_LogicRail.kicad_sch"/>
       <property name="ki_keywords" value="test point tp"/>
       <property name="ki_fp_filters" value="Pin* Test*"/>
-      <sheetpath names="/3.36 V buck and sequenced enable/" tstamps="/dfe3d7b4-2c4d-514c-bcf4-2bffe9663701/"/>
+      <sheetpath names="/Always-on 3.36 V and 5 V monitor/" tstamps="/dfe3d7b4-2c4d-514c-bcf4-2bffe9663701/"/>
       <tstamps>7714c68e-a8db-53c3-b516-515dc460c8d2</tstamps>
       <units>
         <unit name="A">
@@ -4253,11 +4357,11 @@
         <field name="Description"/>
       </fields>
       <libsource lib="Connector" part="TestPoint" description="test point"/>
-      <property name="Sheetname" value="3.36 V buck and sequenced enable"/>
+      <property name="Sheetname" value="Always-on 3.36 V and 5 V monitor"/>
       <property name="Sheetfile" value="Base_LogicRail.kicad_sch"/>
       <property name="ki_keywords" value="test point tp"/>
       <property name="ki_fp_filters" value="Pin* Test*"/>
-      <sheetpath names="/3.36 V buck and sequenced enable/" tstamps="/dfe3d7b4-2c4d-514c-bcf4-2bffe9663701/"/>
+      <sheetpath names="/Always-on 3.36 V and 5 V monitor/" tstamps="/dfe3d7b4-2c4d-514c-bcf4-2bffe9663701/"/>
       <tstamps>6d6883cc-83fa-5413-9fc6-9adcdc858a6e</tstamps>
       <units>
         <unit name="A">
@@ -4268,34 +4372,35 @@
       </units>
     </comp>
     <comp ref="U102">
-      <value>TPS628503QDRLRQ1</value>
-      <footprint>Package_TO_SOT_SMD:SOT-583-8</footprint>
-      <datasheet>https://www.ti.com/lit/ds/symlink/tps628503-q1.pdf</datasheet>
+      <value>LMR36520ADDAR</value>
+      <footprint>Package_SO:SOIC-8-1EP_3.9x4.9mm_P1.27mm_EP2.95x4.9mm_Mask2.71x3.4mm_ThermalVias</footprint>
+      <datasheet>https://www.ti.com/lit/ds/symlink/lmr36520.pdf</datasheet>
       <fields>
-        <field name="Assembly">Forced PWM. COMP/FSET tied high: setting 2 and 2.25 MHz with SSC.</field>
-        <field name="LCSC">C3193215</field>
-        <field name="Footprint">Package_TO_SOT_SMD:SOT-583-8</field>
-        <field name="Datasheet">https://www.ti.com/lit/ds/symlink/tps628503-q1.pdf</field>
+        <field name="Assembly">400 kHz auto-mode. Solder exposed pad to GND. VIN and EN on the retained protected-input branch.</field>
+        <field name="LCSC">C2879422</field>
+        <field name="Footprint">Package_SO:SOIC-8-1EP_3.9x4.9mm_P1.27mm_EP2.95x4.9mm_Mask2.71x3.4mm_ThermalVias</field>
+        <field name="Datasheet">https://www.ti.com/lit/ds/symlink/lmr36520.pdf</field>
         <field name="Description"/>
       </fields>
-      <libsource lib="Gateway" part="TPS628503QDRLRQ1" description=""/>
-      <property name="Assembly" value="Forced PWM. COMP/FSET tied high: setting 2 and 2.25 MHz with SSC."/>
-      <property name="LCSC" value="C3193215"/>
-      <property name="Sheetname" value="3.36 V buck and sequenced enable"/>
+      <libsource lib="Gateway" part="LMR36520ADDAR" description=""/>
+      <property name="Assembly" value="400 kHz auto-mode. Solder exposed pad to GND. VIN and EN on the retained protected-input branch."/>
+      <property name="LCSC" value="C2879422"/>
+      <property name="Sheetname" value="Always-on 3.36 V and 5 V monitor"/>
       <property name="Sheetfile" value="Base_LogicRail.kicad_sch"/>
-      <sheetpath names="/3.36 V buck and sequenced enable/" tstamps="/dfe3d7b4-2c4d-514c-bcf4-2bffe9663701/"/>
+      <sheetpath names="/Always-on 3.36 V and 5 V monitor/" tstamps="/dfe3d7b4-2c4d-514c-bcf4-2bffe9663701/"/>
       <tstamps>9adccf5a-d37b-5544-9582-e4fd1a86be5b</tstamps>
       <units>
         <unit name="A">
           <pins>
-            <pin num="1"/>
             <pin num="2"/>
             <pin num="3"/>
+            <pin num="6"/>
+            <pin num="1"/>
+            <pin num="9"/>
+            <pin num="8"/>
+            <pin num="5"/>
             <pin num="4"/>
             <pin num="7"/>
-            <pin num="5"/>
-            <pin num="6"/>
-            <pin num="8"/>
           </pins>
         </unit>
       </units>
@@ -4312,9 +4417,9 @@
       </fields>
       <libsource lib="Gateway" part="TPS3890_DSE" description=""/>
       <property name="LCSC" value="C1509297"/>
-      <property name="Sheetname" value="3.36 V buck and sequenced enable"/>
+      <property name="Sheetname" value="Always-on 3.36 V and 5 V monitor"/>
       <property name="Sheetfile" value="Base_LogicRail.kicad_sch"/>
-      <sheetpath names="/3.36 V buck and sequenced enable/" tstamps="/dfe3d7b4-2c4d-514c-bcf4-2bffe9663701/"/>
+      <sheetpath names="/Always-on 3.36 V and 5 V monitor/" tstamps="/dfe3d7b4-2c4d-514c-bcf4-2bffe9663701/"/>
       <tstamps>8d744c6a-cdd0-52ee-a75a-9303f5152fe2</tstamps>
       <units>
         <unit name="A">
@@ -4701,6 +4806,27 @@
         <pin num="13" name="RTN_/_FLOAT" type="no_connect"/>
       </pins>
     </libpart>
+    <libpart lib="Gateway" part="LMR36520ADDAR">
+      <docs>https://www.ti.com/lit/ds/symlink/lmr36520.pdf</docs>
+      <fields>
+        <field name="Reference">U</field>
+        <field name="Value">LMR36520ADDAR</field>
+        <field name="Footprint">Package_SO:SOIC-8-1EP_3.9x4.9mm_P1.27mm_EP2.95x4.9mm_Mask2.71x3.4mm_ThermalVias</field>
+        <field name="Datasheet">https://www.ti.com/lit/ds/symlink/lmr36520.pdf</field>
+        <field name="Description"/>
+      </fields>
+      <pins>
+        <pin num="1" name="PGND" type="power_in"/>
+        <pin num="2" name="VIN" type="power_in"/>
+        <pin num="3" name="EN" type="input"/>
+        <pin num="4" name="PG" type="open_collector"/>
+        <pin num="5" name="FB" type="input"/>
+        <pin num="6" name="VCC" type="power_out"/>
+        <pin num="7" name="BOOT" type="passive"/>
+        <pin num="8" name="SW" type="output"/>
+        <pin num="9" name="EP" type="passive"/>
+      </pins>
+    </libpart>
     <libpart lib="Gateway" part="SQSA12CENW">
       <docs>https://www.vishay.com/docs/78974/sqsa12cenw.pdf</docs>
       <fields>
@@ -4767,26 +4893,6 @@
         <pin num="19" name="BOOT2" type="passive"/>
         <pin num="20" name="BOOT1" type="passive"/>
         <pin num="21" name="EXTVCC" type="input"/>
-      </pins>
-    </libpart>
-    <libpart lib="Gateway" part="TPS628503QDRLRQ1">
-      <docs>https://www.ti.com/lit/ds/symlink/tps628503-q1.pdf</docs>
-      <fields>
-        <field name="Reference">U</field>
-        <field name="Value">TPS628503QDRLRQ1</field>
-        <field name="Footprint">Package_TO_SOT_SMD:SOT-583-8</field>
-        <field name="Datasheet">https://www.ti.com/lit/ds/symlink/tps628503-q1.pdf</field>
-        <field name="Description"/>
-      </fields>
-      <pins>
-        <pin num="1" name="VIN" type="power_in"/>
-        <pin num="2" name="EN" type="input"/>
-        <pin num="3" name="MODE/SYNC" type="input"/>
-        <pin num="4" name="COMP/FSET" type="input"/>
-        <pin num="5" name="FB" type="input"/>
-        <pin num="6" name="PG" type="open_collector"/>
-        <pin num="7" name="SW" type="output"/>
-        <pin num="8" name="GND" type="power_in"/>
       </pins>
     </libpart>
     <libpart lib="Interface_Expansion" part="PCA9538D">
@@ -4931,76 +5037,43 @@
     </library>
   </libraries>
   <nets>
-    <net code="1" name="/3.36 V buck and sequenced enable/BUCK_FB" class="Default">
-      <node ref="R145" pin="2" pintype="passive"/>
-      <node ref="R146" pin="1" pintype="passive"/>
-      <node ref="U102" pin="5" pinfunction="FB_5" pintype="input"/>
-    </net>
-    <net code="2" name="/3.36 V buck and sequenced enable/BUCK_FB_TOP_LINK" class="Default">
-      <node ref="R145" pin="1" pintype="passive"/>
-      <node ref="R149" pin="2" pintype="passive"/>
-    </net>
-    <net code="3" name="/3.36 V buck and sequenced enable/BUCK_SW" class="Switch">
-      <node ref="L103" pin="1" pinfunction="1_1" pintype="passive"/>
-      <node ref="U102" pin="7" pinfunction="SW_7" pintype="output"/>
-    </net>
-    <net code="4" name="/3.36 V buck and sequenced enable/LOGIC_DELAY" class="Default">
-      <node ref="C138" pin="1" pintype="passive"/>
-      <node ref="U110" pin="5" pinfunction="CT_5" pintype="passive"/>
-    </net>
-    <net code="5" name="/3.36 V buck and sequenced enable/LOGIC_EN" class="Default">
-      <node ref="R112" pin="2" pintype="passive"/>
-      <node ref="TP111" pin="1" pinfunction="1_1" pintype="passive"/>
-      <node ref="U102" pin="2" pinfunction="EN_2" pintype="input"/>
-      <node ref="U110" pin="6" pinfunction="~{RESET}_6" pintype="open_collector"/>
-    </net>
-    <net code="6" name="/3.36 V buck and sequenced enable/LOGIC_SENSE_5V" class="Default">
-      <node ref="R143" pin="2" pintype="passive"/>
-      <node ref="R144" pin="1" pintype="passive"/>
-      <node ref="U110" pin="1" pinfunction="SENSE_1" pintype="input"/>
-    </net>
-    <net code="7" name="/3.36 V buck and sequenced enable/PG_3V3" class="Default">
-      <node ref="R147" pin="2" pintype="passive"/>
-      <node ref="TP110" pin="1" pinfunction="1_1" pintype="passive"/>
-      <node ref="U102" pin="6" pinfunction="PG_6" pintype="open_collector"/>
-    </net>
-    <net code="8" name="/5.137 V buck-boost and output filter/BB_BOOT1" class="Default">
+    <net code="1" name="/5.137 V buck-boost and output filter/BB_BOOT1" class="Default">
       <node ref="C106" pin="1" pintype="passive"/>
       <node ref="U101" pin="20" pinfunction="BOOT1_20" pintype="passive"/>
     </net>
-    <net code="9" name="/5.137 V buck-boost and output filter/BB_BOOT2" class="Default">
+    <net code="2" name="/5.137 V buck-boost and output filter/BB_BOOT2" class="Default">
       <node ref="C107" pin="1" pintype="passive"/>
       <node ref="U101" pin="19" pinfunction="BOOT2_19" pintype="passive"/>
     </net>
-    <net code="10" name="/5.137 V buck-boost and output filter/BB_COMP" class="Default">
+    <net code="3" name="/5.137 V buck-boost and output filter/BB_COMP" class="Default">
       <node ref="C136" pin="1" pintype="passive"/>
       <node ref="R142" pin="1" pintype="passive"/>
       <node ref="U101" pin="15" pinfunction="COMP_15" pintype="output"/>
     </net>
-    <net code="11" name="/5.137 V buck-boost and output filter/BB_COMP_RC" class="Default">
+    <net code="4" name="/5.137 V buck-boost and output filter/BB_COMP_RC" class="Default">
       <node ref="C135" pin="1" pintype="passive"/>
       <node ref="R142" pin="2" pintype="passive"/>
     </net>
-    <net code="12" name="/5.137 V buck-boost and output filter/BB_EN" class="Default">
+    <net code="5" name="/5.137 V buck-boost and output filter/BB_EN" class="Default">
       <node ref="C134" pin="1" pintype="passive"/>
       <node ref="R137" pin="2" pintype="passive"/>
       <node ref="R138" pin="1" pintype="passive"/>
       <node ref="U101" pin="1" pinfunction="EN/UVLO_1" pintype="input"/>
     </net>
-    <net code="13" name="/5.137 V buck-boost and output filter/BB_FB" class="Default">
+    <net code="6" name="/5.137 V buck-boost and output filter/BB_FB" class="Default">
       <node ref="R139" pin="2" pintype="passive"/>
       <node ref="R140" pin="1" pintype="passive"/>
       <node ref="U101" pin="14" pinfunction="FB_14" pintype="input"/>
     </net>
-    <net code="14" name="/5.137 V buck-boost and output filter/BB_FB_TOP_LINK" class="Default">
+    <net code="7" name="/5.137 V buck-boost and output filter/BB_FB_TOP_LINK" class="Default">
       <node ref="R139" pin="1" pintype="passive"/>
       <node ref="R148" pin="2" pintype="passive"/>
     </net>
-    <net code="15" name="/5.137 V buck-boost and output filter/BB_FSW" class="Default">
+    <net code="8" name="/5.137 V buck-boost and output filter/BB_FSW" class="Default">
       <node ref="R135" pin="1" pintype="passive"/>
       <node ref="U101" pin="6" pinfunction="FSW_6" pintype="input"/>
     </net>
-    <net code="16" name="/5.137 V buck-boost and output filter/BB_RAW_5V" class="Main power">
+    <net code="9" name="/5.137 V buck-boost and output filter/BB_RAW_5V" class="Main power">
       <node ref="C108" pin="1" pintype="passive"/>
       <node ref="C109" pin="1" pintype="passive"/>
       <node ref="C129" pin="1" pintype="passive"/>
@@ -5010,32 +5083,73 @@
       <node ref="U101" pin="11" pinfunction="VOUT_11" pintype="power_out"/>
       <node ref="U101" pin="12" pinfunction="ISP_12" pintype="input"/>
     </net>
-    <net code="17" name="/5.137 V buck-boost and output filter/BB_SENSE" class="Default">
+    <net code="10" name="/5.137 V buck-boost and output filter/BB_SENSE" class="Default">
       <node ref="R141" pin="2" pintype="passive"/>
       <node ref="R148" pin="1" pintype="passive"/>
       <node ref="TP109" pin="1" pinfunction="1_1" pintype="passive"/>
     </net>
-    <net code="18" name="/5.137 V buck-boost and output filter/BB_SW1" class="Switch">
+    <net code="11" name="/5.137 V buck-boost and output filter/BB_SW1" class="Switch">
       <node ref="C106" pin="2" pintype="passive"/>
       <node ref="L101" pin="1" pinfunction="1_1" pintype="passive"/>
       <node ref="U101" pin="8" pinfunction="SW1_8" pintype="passive"/>
     </net>
-    <net code="19" name="/5.137 V buck-boost and output filter/BB_SW2" class="Switch">
+    <net code="12" name="/5.137 V buck-boost and output filter/BB_SW2" class="Switch">
       <node ref="C107" pin="2" pintype="passive"/>
       <node ref="L101" pin="2" pinfunction="2_2" pintype="passive"/>
       <node ref="U101" pin="10" pinfunction="SW2_10" pintype="passive"/>
     </net>
-    <net code="20" name="/5.137 V buck-boost and output filter/BB_VCC" class="Default">
+    <net code="13" name="/5.137 V buck-boost and output filter/BB_VCC" class="Default">
       <node ref="C120" pin="1" pintype="passive"/>
       <node ref="U101" pin="18" pinfunction="VCC_18" pintype="power_out"/>
       <node ref="U101" pin="2" pinfunction="MODE_2" pintype="input"/>
     </net>
-    <net code="21" name="/ESP32-C6 radio, reset and service interface/ESP_BOOT_N" class="Default">
+    <net code="14" name="/Always-on 3.36 V and 5 V monitor/BUCK_BOOT" class="Default">
+      <node ref="C152" pin="1" pintype="passive"/>
+      <node ref="U102" pin="7" pinfunction="BOOT_7" pintype="passive"/>
+    </net>
+    <net code="15" name="/Always-on 3.36 V and 5 V monitor/BUCK_FB" class="Default">
+      <node ref="R145" pin="2" pintype="passive"/>
+      <node ref="R146" pin="1" pintype="passive"/>
+      <node ref="U102" pin="5" pinfunction="FB_5" pintype="input"/>
+    </net>
+    <net code="16" name="/Always-on 3.36 V and 5 V monitor/BUCK_FB_TOP_LINK" class="Default">
+      <node ref="R145" pin="1" pintype="passive"/>
+      <node ref="R149" pin="2" pintype="passive"/>
+    </net>
+    <net code="17" name="/Always-on 3.36 V and 5 V monitor/BUCK_SW" class="Switch">
+      <node ref="C152" pin="2" pintype="passive"/>
+      <node ref="L103" pin="1" pinfunction="1_1" pintype="passive"/>
+      <node ref="U102" pin="8" pinfunction="SW_8" pintype="output"/>
+    </net>
+    <net code="18" name="/Always-on 3.36 V and 5 V monitor/BUCK_VCC" class="Default">
+      <node ref="C151" pin="1" pintype="passive"/>
+      <node ref="U102" pin="6" pinfunction="VCC_6" pintype="power_out"/>
+    </net>
+    <net code="19" name="/Always-on 3.36 V and 5 V monitor/LOGIC_DELAY" class="Default">
+      <node ref="C138" pin="1" pintype="passive"/>
+      <node ref="U110" pin="5" pinfunction="CT_5" pintype="passive"/>
+    </net>
+    <net code="20" name="/Always-on 3.36 V and 5 V monitor/LOGIC_SENSE_5V" class="Default">
+      <node ref="R143" pin="2" pintype="passive"/>
+      <node ref="R144" pin="1" pintype="passive"/>
+      <node ref="U110" pin="1" pinfunction="SENSE_1" pintype="input"/>
+    </net>
+    <net code="21" name="/Always-on 3.36 V and 5 V monitor/MAIN_5V_OK" class="Default">
+      <node ref="R112" pin="2" pintype="passive"/>
+      <node ref="TP111" pin="1" pinfunction="1_1" pintype="passive"/>
+      <node ref="U110" pin="6" pinfunction="~{RESET}_6" pintype="open_collector"/>
+    </net>
+    <net code="22" name="/Always-on 3.36 V and 5 V monitor/PG_3V3" class="Default">
+      <node ref="R147" pin="2" pintype="passive"/>
+      <node ref="TP110" pin="1" pinfunction="1_1" pintype="passive"/>
+      <node ref="U102" pin="4" pinfunction="PG_4" pintype="open_collector"/>
+    </net>
+    <net code="23" name="/ESP32-C6 radio, reset and service interface/ESP_BOOT_N" class="Default">
       <node ref="J105" pin="6" pinfunction="Pin_6_6" pintype="passive"/>
       <node ref="R118" pin="2" pintype="passive"/>
       <node ref="U104" pin="23" pinfunction="GPIO9_23" pintype="bidirectional"/>
     </net>
-    <net code="22" name="/ESP32-C6 radio, reset and service interface/ESP_EN" class="Default">
+    <net code="24" name="/ESP32-C6 radio, reset and service interface/ESP_EN" class="Default">
       <node ref="C114" pin="1" pintype="passive"/>
       <node ref="J105" pin="5" pinfunction="Pin_5_5" pintype="passive"/>
       <node ref="R116" pin="2" pintype="passive"/>
@@ -5043,155 +5157,155 @@
       <node ref="U104" pin="8" pinfunction="EN/CHIP_PU_8" pintype="input"/>
       <node ref="U111" pin="3" pinfunction="~{RESET}_3" pintype="input"/>
     </net>
-    <net code="23" name="/ESP32-C6 radio, reset and service interface/ESP_U0RXD" class="Default">
+    <net code="25" name="/ESP32-C6 radio, reset and service interface/ESP_U0RXD" class="Default">
       <node ref="J105" pin="4" pinfunction="Pin_4_4" pintype="passive"/>
       <node ref="U104" pin="30" pinfunction="U0RXD/GPIO17_30" pintype="bidirectional"/>
     </net>
-    <net code="24" name="/ESP32-C6 radio, reset and service interface/ESP_U0TXD" class="Default">
+    <net code="26" name="/ESP32-C6 radio, reset and service interface/ESP_U0TXD" class="Default">
       <node ref="J105" pin="3" pinfunction="Pin_3_3" pintype="passive"/>
       <node ref="U104" pin="31" pinfunction="U0TXD/GPIO16_31" pintype="bidirectional"/>
     </net>
-    <net code="25" name="/ESP32-C6 radio, reset and service interface/RST_A_RELEASE" class="Default">
+    <net code="27" name="/ESP32-C6 radio, reset and service interface/RST_A_RELEASE" class="Default">
       <node ref="R119" pin="1" pintype="passive"/>
       <node ref="U105" pin="1" pintype="input"/>
       <node ref="U111" pin="4" pinfunction="IO0_4" pintype="bidirectional"/>
     </net>
-    <net code="26" name="/ESP32-C6 radio, reset and service interface/RST_B_RELEASE" class="Default">
+    <net code="28" name="/ESP32-C6 radio, reset and service interface/RST_B_RELEASE" class="Default">
       <node ref="R120" pin="1" pintype="passive"/>
       <node ref="U105" pin="3" pintype="input"/>
       <node ref="U111" pin="5" pinfunction="IO1_5" pintype="bidirectional"/>
     </net>
-    <net code="27" name="/ESP32-C6 radio, reset and service interface/RTC32_N" class="Default">
+    <net code="29" name="/ESP32-C6 radio, reset and service interface/RTC32_N" class="Default">
       <node ref="C147" pin="1" pintype="passive"/>
       <node ref="U104" pin="13" pinfunction="GPIO1/ADC1_CH1/XTAL_32K_N_13" pintype="bidirectional"/>
       <node ref="Y101" pin="2" pinfunction="2_2" pintype="passive"/>
     </net>
-    <net code="28" name="/ESP32-C6 radio, reset and service interface/RTC32_P" class="Default">
+    <net code="30" name="/ESP32-C6 radio, reset and service interface/RTC32_P" class="Default">
       <node ref="C146" pin="1" pintype="passive"/>
       <node ref="U104" pin="12" pinfunction="GPIO0/ADC1_CH0/XTAL_32K_P_12" pintype="bidirectional"/>
       <node ref="Y101" pin="1" pinfunction="1_1" pintype="passive"/>
     </net>
-    <net code="29" name="/ESP32-C6 radio, reset and service interface/SW101_CONTACT" class="Default">
+    <net code="31" name="/ESP32-C6 radio, reset and service interface/SW101_CONTACT" class="Default">
       <node ref="R129" pin="2" pintype="passive"/>
       <node ref="SW101" pin="1" pinfunction="1_1" pintype="passive"/>
     </net>
-    <net code="30" name="/ESP32-C6 radio, reset and service interface/USB_DM" class="USB">
+    <net code="32" name="/ESP32-C6 radio, reset and service interface/USB_DM" class="USB">
       <node ref="J104" pin="1" pinfunction="Pin_1_1" pintype="passive"/>
       <node ref="R121" pin="2" pintype="passive"/>
     </net>
-    <net code="31" name="/ESP32-C6 radio, reset and service interface/USB_DM_RAW" class="USB">
+    <net code="33" name="/ESP32-C6 radio, reset and service interface/USB_DM_RAW" class="USB">
       <node ref="R121" pin="1" pintype="passive"/>
       <node ref="U104" pin="17" pinfunction="GPIO12/USB_D-_17" pintype="bidirectional"/>
     </net>
-    <net code="32" name="/ESP32-C6 radio, reset and service interface/USB_DP" class="USB">
+    <net code="34" name="/ESP32-C6 radio, reset and service interface/USB_DP" class="USB">
       <node ref="J104" pin="2" pinfunction="Pin_2_2" pintype="passive"/>
       <node ref="R122" pin="2" pintype="passive"/>
     </net>
-    <net code="33" name="/ESP32-C6 radio, reset and service interface/USB_DP_RAW" class="USB">
+    <net code="35" name="/ESP32-C6 radio, reset and service interface/USB_DP_RAW" class="USB">
       <node ref="R122" pin="1" pintype="passive"/>
       <node ref="U104" pin="18" pinfunction="GPIO13/USB_D+_18" pintype="bidirectional"/>
     </net>
-    <net code="34" name="/FT keep-alive supply and switched ADC/ADC_NBASE" class="Default">
+    <net code="36" name="/FT keep-alive supply and switched ADC/ADC_NBASE" class="Default">
       <node ref="Q103" pin="1" pinfunction="B_1" pintype="input"/>
       <node ref="R127" pin="2" pintype="passive"/>
       <node ref="R128" pin="1" pintype="passive"/>
     </net>
-    <net code="35" name="/FT keep-alive supply and switched ADC/ADC_NCOL" class="Default">
+    <net code="37" name="/FT keep-alive supply and switched ADC/ADC_NCOL" class="Default">
       <node ref="Q103" pin="3" pinfunction="C_3" pintype="passive"/>
       <node ref="R126" pin="2" pintype="passive"/>
     </net>
-    <net code="36" name="/FT keep-alive supply and switched ADC/ADC_PGATE" class="Default">
+    <net code="38" name="/FT keep-alive supply and switched ADC/ADC_PGATE" class="Default">
       <node ref="D119" pin="2" pinfunction="A_2" pintype="passive"/>
       <node ref="Q101" pin="1" pinfunction="G_1" pintype="input"/>
       <node ref="R103" pin="2" pintype="passive"/>
       <node ref="R126" pin="1" pintype="passive"/>
     </net>
-    <net code="37" name="/FT keep-alive supply and switched ADC/FT_BIAS_6V5" class="Default">
+    <net code="39" name="/FT keep-alive supply and switched ADC/FT_BIAS_6V5" class="Default">
       <node ref="C123" pin="1" pintype="passive"/>
       <node ref="D115" pin="1" pinfunction="K_1" pintype="passive"/>
       <node ref="D116" pin="2" pinfunction="A_2" pintype="passive"/>
       <node ref="R124" pin="1" pintype="passive"/>
     </net>
-    <net code="38" name="/FT keep-alive supply and switched ADC/FT_BOOST_FB" class="Default">
+    <net code="40" name="/FT keep-alive supply and switched ADC/FT_BOOST_FB" class="Default">
       <node ref="R124" pin="2" pintype="passive"/>
       <node ref="R125" pin="1" pintype="passive"/>
       <node ref="U106" pin="4" pinfunction="FB_4" pintype="input"/>
     </net>
-    <net code="39" name="/FT keep-alive supply and switched ADC/FT_BOOST_SW" class="Default">
+    <net code="41" name="/FT keep-alive supply and switched ADC/FT_BOOST_SW" class="Default">
       <node ref="D115" pin="2" pinfunction="A_2" pintype="passive"/>
       <node ref="L102" pin="2" pinfunction="2_2" pintype="passive"/>
       <node ref="U106" pin="6" pinfunction="SW_6" pintype="power_out"/>
     </net>
-    <net code="40" name="/FT keep-alive supply and switched ADC/VBAT_DIV" class="Default">
+    <net code="42" name="/FT keep-alive supply and switched ADC/VBAT_DIV" class="Default">
       <node ref="C112" pin="1" pintype="passive"/>
       <node ref="R114" pin="2" pintype="passive"/>
       <node ref="R115" pin="1" pintype="passive"/>
       <node ref="U103" pin="1" pintype="passive"/>
     </net>
-    <net code="41" name="/FT keep-alive supply and switched ADC/VBAT_DIV_TOP" class="Default">
+    <net code="43" name="/FT keep-alive supply and switched ADC/VBAT_DIV_TOP" class="Default">
       <node ref="R113" pin="2" pintype="passive"/>
       <node ref="R114" pin="1" pintype="passive"/>
     </net>
-    <net code="42" name="/FT keep-alive supply and switched ADC/VIN_ADC_SW" class="Default">
+    <net code="44" name="/FT keep-alive supply and switched ADC/VIN_ADC_SW" class="Default">
       <node ref="Q101" pin="3" pinfunction="D_3" pintype="passive"/>
       <node ref="R113" pin="1" pintype="passive"/>
     </net>
-    <net code="43" name="/Input protection and wake / hold/DGATE" class="Default">
+    <net code="45" name="/Input protection and wake / hold/DGATE" class="Default">
       <node ref="Q105" pin="4" pinfunction="G_4" pintype="input"/>
       <node ref="U107" pin="1" pinfunction="DGATE_1" pintype="output"/>
     </net>
-    <net code="44" name="/Input protection and wake / hold/HGATE" class="Default">
+    <net code="46" name="/Input protection and wake / hold/HGATE" class="Default">
       <node ref="Q106" pin="4" pinfunction="G_4" pintype="input"/>
       <node ref="R132" pin="1" pintype="passive"/>
       <node ref="U107" pin="8" pinfunction="HGATE_8" pintype="output"/>
     </net>
-    <net code="45" name="/Input protection and wake / hold/HOLD_B" class="Default">
+    <net code="47" name="/Input protection and wake / hold/HOLD_B" class="Default">
       <node ref="Q108" pin="1" pinfunction="B_1" pintype="input"/>
       <node ref="R107" pin="2" pintype="passive"/>
       <node ref="R108" pin="1" pintype="passive"/>
     </net>
-    <net code="46" name="/Input protection and wake / hold/HOLD_G" class="Default">
+    <net code="48" name="/Input protection and wake / hold/HOLD_G" class="Default">
       <node ref="Q108" pin="3" pinfunction="C_3" pintype="passive"/>
       <node ref="Q109" pin="1" pinfunction="G_1" pintype="input"/>
       <node ref="R134" pin="2" pintype="passive"/>
     </net>
-    <net code="47" name="/Input protection and wake / hold/HOLD_SRC" class="Default">
+    <net code="49" name="/Input protection and wake / hold/HOLD_SRC" class="Default">
       <node ref="D120" pin="2" pinfunction="A_2" pintype="passive"/>
       <node ref="Q109" pin="3" pinfunction="D_3" pintype="passive"/>
     </net>
-    <net code="48" name="/Input protection and wake / hold/IGN_REQ" class="Default">
+    <net code="50" name="/Input protection and wake / hold/IGN_REQ" class="Default">
       <node ref="D117" pin="1" pinfunction="K_1" pintype="passive"/>
       <node ref="R101" pin="2" pintype="passive"/>
       <node ref="R102" pin="1" pintype="passive"/>
       <node ref="TP105" pin="1" pinfunction="1_1" pintype="passive"/>
       <node ref="U107" pin="6" pinfunction="EN/UVLO_6" pintype="input"/>
     </net>
-    <net code="49" name="/Input protection and wake / hold/IGN_WIRE_OR" class="Default">
+    <net code="51" name="/Input protection and wake / hold/IGN_WIRE_OR" class="Default">
       <node ref="D105" pin="1" pinfunction="K_1" pintype="passive"/>
       <node ref="D106" pin="1" pinfunction="K_1" pintype="passive"/>
       <node ref="D114" pin="1" pinfunction="K_1" pintype="passive"/>
       <node ref="D120" pin="1" pinfunction="K_1" pintype="passive"/>
       <node ref="R101" pin="1" pintype="passive"/>
     </net>
-    <net code="50" name="/Input protection and wake / hold/IG_MON_B" class="Default">
+    <net code="52" name="/Input protection and wake / hold/IG_MON_B" class="Default">
       <node ref="Q104" pin="1" pinfunction="B_1" pintype="input"/>
       <node ref="R104" pin="2" pintype="passive"/>
       <node ref="R106" pin="1" pintype="passive"/>
     </net>
-    <net code="51" name="/Input protection and wake / hold/IG_POS" class="Default">
+    <net code="53" name="/Input protection and wake / hold/IG_POS" class="Default">
       <node ref="D104" pin="1" pinfunction="K_1" pintype="passive"/>
       <node ref="D105" pin="2" pinfunction="A_2" pintype="passive"/>
       <node ref="D118" pin="1" pinfunction="K_1" pintype="passive"/>
     </net>
-    <net code="52" name="/Input protection and wake / hold/IG_TRIG" class="Default">
+    <net code="54" name="/Input protection and wake / hold/IG_TRIG" class="Default">
       <node ref="D118" pin="2" pinfunction="A_2" pintype="passive"/>
       <node ref="R104" pin="1" pintype="passive"/>
     </net>
-    <net code="53" name="/Input protection and wake / hold/OV_CAP" class="Default">
+    <net code="55" name="/Input protection and wake / hold/OV_CAP" class="Default">
       <node ref="C124" pin="1" pintype="passive"/>
       <node ref="U107" pin="11" pinfunction="CAP_11" pintype="passive"/>
     </net>
-    <net code="54" name="/Input protection and wake / hold/OV_MID" class="Main power">
+    <net code="56" name="/Input protection and wake / hold/OV_MID" class="Main power">
       <node ref="C124" pin="2" pintype="passive"/>
       <node ref="C125" pin="1" pintype="passive"/>
       <node ref="Q105" pin="5" pinfunction="D_5" pintype="passive"/>
@@ -5199,20 +5313,20 @@
       <node ref="U107" pin="10" pinfunction="VS_10" pintype="power_in"/>
       <node ref="U107" pin="12" pinfunction="C_12" pintype="input"/>
     </net>
-    <net code="55" name="/Input protection and wake / hold/OV_SET" class="Default">
+    <net code="57" name="/Input protection and wake / hold/OV_SET" class="Default">
       <node ref="R130" pin="2" pintype="passive"/>
       <node ref="R131" pin="1" pintype="passive"/>
       <node ref="U107" pin="5" pinfunction="OV_5" pintype="input"/>
     </net>
-    <net code="56" name="/Input protection and wake / hold/OV_SLEW" class="Default">
+    <net code="58" name="/Input protection and wake / hold/OV_SLEW" class="Default">
       <node ref="C126" pin="1" pintype="passive"/>
       <node ref="R132" pin="2" pintype="passive"/>
     </net>
-    <net code="57" name="/Input protection and wake / hold/OV_TOP" class="Default">
+    <net code="59" name="/Input protection and wake / hold/OV_TOP" class="Default">
       <node ref="R130" pin="1" pintype="passive"/>
       <node ref="U107" pin="4" pinfunction="SW_4" pintype="passive"/>
     </net>
-    <net code="58" name="3V3_SYS" class="Default">
+    <net code="60" name="3V3_SYS" class="Default">
       <node ref="C111" pin="1" pintype="passive"/>
       <node ref="C113" pin="1" pintype="passive"/>
       <node ref="C115" pin="1" pintype="passive"/>
@@ -5222,19 +5336,21 @@
       <node ref="C139" pin="1" pintype="passive"/>
       <node ref="C140" pin="1" pintype="passive"/>
       <node ref="C148" pin="1" pintype="passive"/>
+      <node ref="C150" pin="1" pintype="passive"/>
       <node ref="J102" pin="3" pinfunction="Pin_3_3" pintype="passive"/>
       <node ref="J102" pin="4" pinfunction="Pin_4_4" pintype="passive"/>
       <node ref="J103" pin="3" pinfunction="Pin_3_3" pintype="passive"/>
       <node ref="J103" pin="4" pinfunction="Pin_4_4" pintype="passive"/>
       <node ref="J105" pin="2" pinfunction="Pin_2_2" pintype="passive"/>
       <node ref="L103" pin="2" pinfunction="2_2" pintype="passive"/>
+      <node ref="Q109" pin="2" pinfunction="S_2" pintype="passive"/>
       <node ref="Q110" pin="2" pinfunction="S_2" pintype="passive"/>
       <node ref="Q111" pin="2" pinfunction="S_2" pintype="passive"/>
       <node ref="R109" pin="1" pintype="passive"/>
       <node ref="R116" pin="1" pintype="passive"/>
       <node ref="R117" pin="1" pintype="passive"/>
       <node ref="R118" pin="1" pintype="passive"/>
-      <node ref="R127" pin="1" pintype="passive"/>
+      <node ref="R134" pin="1" pintype="passive"/>
       <node ref="R147" pin="1" pintype="passive"/>
       <node ref="R149" pin="1" pintype="passive"/>
       <node ref="R150" pin="1" pintype="passive"/>
@@ -5250,133 +5366,127 @@
       <node ref="U105" pin="5" pinfunction="VCC_5" pintype="power_in"/>
       <node ref="U111" pin="16" pinfunction="V_{DD}_16" pintype="power_in"/>
     </net>
-    <net code="59" name="5V_CAN" class="Default">
+    <net code="61" name="5V_CAN" class="Default">
       <node ref="C110" pin="1" pintype="passive"/>
       <node ref="C118" pin="1" pintype="passive"/>
       <node ref="C121" pin="1" pintype="passive"/>
       <node ref="C122" pin="1" pintype="passive"/>
       <node ref="C137" pin="1" pintype="passive"/>
-      <node ref="C141" pin="1" pintype="passive"/>
-      <node ref="C142" pin="1" pintype="passive"/>
       <node ref="J102" pin="1" pinfunction="Pin_1_1" pintype="passive"/>
       <node ref="J102" pin="2" pinfunction="Pin_2_2" pintype="passive"/>
       <node ref="J103" pin="1" pinfunction="Pin_1_1" pintype="passive"/>
       <node ref="J103" pin="2" pinfunction="Pin_2_2" pintype="passive"/>
       <node ref="L102" pin="1" pinfunction="1_1" pintype="passive"/>
-      <node ref="Q109" pin="2" pinfunction="S_2" pintype="passive"/>
       <node ref="R112" pin="1" pintype="passive"/>
-      <node ref="R134" pin="1" pintype="passive"/>
+      <node ref="R127" pin="1" pintype="passive"/>
       <node ref="R136" pin="2" pintype="passive"/>
       <node ref="R141" pin="1" pintype="passive"/>
       <node ref="R143" pin="1" pintype="passive"/>
       <node ref="TP101" pin="1" pinfunction="1_1" pintype="passive"/>
       <node ref="TP108" pin="1" pinfunction="1_1" pintype="passive"/>
       <node ref="U101" pin="13" pinfunction="ISN_13" pintype="input"/>
-      <node ref="U102" pin="1" pinfunction="VIN_1" pintype="power_in"/>
-      <node ref="U102" pin="3" pinfunction="MODE/SYNC_3" pintype="input"/>
-      <node ref="U102" pin="4" pinfunction="COMP/FSET_4" pintype="input"/>
       <node ref="U106" pin="2" pinfunction="VIN_2" pintype="power_in"/>
       <node ref="U106" pin="3" pinfunction="EN_3" pintype="input"/>
       <node ref="U110" pin="3" pinfunction="~{MR}_3" pintype="input"/>
       <node ref="U110" pin="4" pinfunction="VDD_4" pintype="power_in"/>
     </net>
-    <net code="60" name="A_BOOT0" class="Default">
+    <net code="62" name="A_BOOT0" class="Default">
       <node ref="J102" pin="13" pinfunction="Pin_13_13" pintype="passive"/>
       <node ref="Q110" pin="3" pinfunction="D_3" pintype="passive"/>
     </net>
-    <net code="61" name="A_BOOT_REQ_N" class="Default">
+    <net code="63" name="A_BOOT_REQ_N" class="Default">
       <node ref="Q110" pin="1" pinfunction="G_1" pintype="input"/>
       <node ref="R117" pin="2" pintype="passive"/>
       <node ref="U111" pin="6" pinfunction="IO2_6" pintype="bidirectional"/>
     </net>
-    <net code="62" name="A_FT_INH" class="Default">
+    <net code="64" name="A_FT_INH" class="Default">
       <node ref="D106" pin="2" pinfunction="A_2" pintype="passive"/>
       <node ref="J102" pin="12" pinfunction="Pin_12_12" pintype="passive"/>
     </net>
-    <net code="63" name="A_IRQ_N" class="Default">
+    <net code="65" name="A_IRQ_N" class="Default">
       <node ref="J102" pin="14" pinfunction="Pin_14_14" pintype="passive"/>
       <node ref="R155" pin="2" pintype="passive"/>
       <node ref="U104" pin="6" pinfunction="GPIO3/ADC1_CH3_6" pintype="bidirectional"/>
     </net>
-    <net code="64" name="A_NRST" class="Default">
+    <net code="66" name="A_NRST" class="Default">
       <node ref="J102" pin="11" pinfunction="Pin_11_11" pintype="passive"/>
       <node ref="U105" pin="6" pintype="open_collector"/>
     </net>
-    <net code="65" name="A_SPI_MISO" class="Default">
+    <net code="67" name="A_SPI_MISO" class="Default">
       <node ref="J102" pin="8" pinfunction="Pin_8_8" pintype="passive"/>
       <node ref="U104" pin="15" pinfunction="MTCK/GPIO6/ADC1_CH6_15" pintype="bidirectional"/>
     </net>
-    <net code="66" name="A_SPI_MOSI" class="Default">
+    <net code="68" name="A_SPI_MOSI" class="Default">
       <node ref="J102" pin="9" pinfunction="Pin_9_9" pintype="passive"/>
       <node ref="U104" pin="25" pinfunction="GPIO19_25" pintype="bidirectional"/>
     </net>
-    <net code="67" name="A_SPI_NSS" class="Default">
+    <net code="69" name="A_SPI_NSS" class="Default">
       <node ref="J102" pin="10" pinfunction="Pin_10_10" pintype="passive"/>
       <node ref="U104" pin="24" pinfunction="GPIO18_24" pintype="bidirectional"/>
     </net>
-    <net code="68" name="A_SPI_SCK" class="Default">
+    <net code="70" name="A_SPI_SCK" class="Default">
       <node ref="J102" pin="7" pinfunction="Pin_7_7" pintype="passive"/>
       <node ref="R151" pin="2" pintype="passive"/>
     </net>
-    <net code="69" name="A_SPI_SCK_SRC" class="Default">
+    <net code="71" name="A_SPI_SCK_SRC" class="Default">
       <node ref="R151" pin="1" pintype="passive"/>
       <node ref="U104" pin="16" pinfunction="MTDO/GPIO7_16" pintype="bidirectional"/>
     </net>
-    <net code="70" name="BPLUS_IN" class="Main power">
+    <net code="72" name="BPLUS_IN" class="Main power">
       <node ref="D101" pin="2" pinfunction="A_2" pintype="passive"/>
       <node ref="J101" pin="1" pinfunction="Pin_1_1" pintype="passive"/>
       <node ref="J106" pin="1" pinfunction="Pin_1_1" pintype="passive"/>
     </net>
-    <net code="71" name="B_BOOT0" class="Default">
+    <net code="73" name="B_BOOT0" class="Default">
       <node ref="J103" pin="13" pinfunction="Pin_13_13" pintype="passive"/>
       <node ref="Q111" pin="3" pinfunction="D_3" pintype="passive"/>
     </net>
-    <net code="72" name="B_BOOT_REQ_N" class="Default">
+    <net code="74" name="B_BOOT_REQ_N" class="Default">
       <node ref="Q111" pin="1" pinfunction="G_1" pintype="input"/>
       <node ref="R150" pin="2" pintype="passive"/>
       <node ref="U111" pin="7" pinfunction="IO3_7" pintype="bidirectional"/>
     </net>
-    <net code="73" name="B_FT_INH" class="Default">
+    <net code="75" name="B_FT_INH" class="Default">
       <node ref="D114" pin="2" pinfunction="A_2" pintype="passive"/>
       <node ref="J103" pin="12" pinfunction="Pin_12_12" pintype="passive"/>
     </net>
-    <net code="74" name="B_IRQ_N" class="Default">
+    <net code="76" name="B_IRQ_N" class="Default">
       <node ref="J103" pin="14" pinfunction="Pin_14_14" pintype="passive"/>
       <node ref="R156" pin="2" pintype="passive"/>
       <node ref="U104" pin="19" pinfunction="GPIO14_19" pintype="bidirectional"/>
     </net>
-    <net code="75" name="B_NRST" class="Default">
+    <net code="77" name="B_NRST" class="Default">
       <node ref="J103" pin="11" pinfunction="Pin_11_11" pintype="passive"/>
       <node ref="U105" pin="4" pintype="open_collector"/>
     </net>
-    <net code="76" name="B_SPI_MISO" class="Default">
+    <net code="78" name="B_SPI_MISO" class="Default">
       <node ref="J103" pin="8" pinfunction="Pin_8_8" pintype="passive"/>
       <node ref="U104" pin="26" pinfunction="GPIO20_26" pintype="bidirectional"/>
     </net>
-    <net code="77" name="B_SPI_MOSI" class="Default">
+    <net code="79" name="B_SPI_MOSI" class="Default">
       <node ref="J103" pin="9" pinfunction="Pin_9_9" pintype="passive"/>
       <node ref="U104" pin="29" pinfunction="GPIO23_29" pintype="bidirectional"/>
     </net>
-    <net code="78" name="B_SPI_NSS" class="Default">
+    <net code="80" name="B_SPI_NSS" class="Default">
       <node ref="J103" pin="10" pinfunction="Pin_10_10" pintype="passive"/>
       <node ref="U104" pin="28" pinfunction="GPIO22_28" pintype="bidirectional"/>
     </net>
-    <net code="79" name="B_SPI_SCK" class="Default">
+    <net code="81" name="B_SPI_SCK" class="Default">
       <node ref="J103" pin="7" pinfunction="Pin_7_7" pintype="passive"/>
       <node ref="R152" pin="2" pintype="passive"/>
     </net>
-    <net code="80" name="B_SPI_SCK_SRC" class="Default">
+    <net code="82" name="B_SPI_SCK_SRC" class="Default">
       <node ref="R152" pin="1" pintype="passive"/>
       <node ref="U104" pin="27" pinfunction="GPIO21_27" pintype="bidirectional"/>
     </net>
-    <net code="81" name="FT_BAT_AON" class="Default">
+    <net code="83" name="FT_BAT_AON" class="Default">
       <node ref="D113" pin="1" pinfunction="K_1" pintype="passive"/>
       <node ref="D116" pin="1" pinfunction="K_1" pintype="passive"/>
       <node ref="J102" pin="19" pinfunction="Pin_19_19" pintype="passive"/>
       <node ref="J103" pin="19" pinfunction="Pin_19_19" pintype="passive"/>
       <node ref="TP106" pin="1" pinfunction="1_1" pintype="passive"/>
     </net>
-    <net code="82" name="GND" class="Default">
+    <net code="84" name="GND" class="Default">
       <node ref="C101" pin="2" pintype="passive"/>
       <node ref="C102" pin="2" pintype="passive"/>
       <node ref="C103" pin="2" pintype="passive"/>
@@ -5420,6 +5530,9 @@
       <node ref="C146" pin="2" pintype="passive"/>
       <node ref="C147" pin="2" pintype="passive"/>
       <node ref="C148" pin="2" pintype="passive"/>
+      <node ref="C149" pin="2" pintype="passive"/>
+      <node ref="C150" pin="2" pintype="passive"/>
+      <node ref="C151" pin="2" pintype="passive"/>
       <node ref="D103" pin="2" pinfunction="A_2" pintype="passive"/>
       <node ref="D117" pin="2" pinfunction="A_2" pintype="passive"/>
       <node ref="J101" pin="2" pinfunction="Pin_2_2" pintype="passive"/>
@@ -5456,7 +5569,8 @@
       <node ref="U101" pin="17" pinfunction="AGND_17" pintype="power_in"/>
       <node ref="U101" pin="5" pinfunction="DITH/SYNC_5" pintype="input"/>
       <node ref="U101" pin="9" pinfunction="PGND_9" pintype="power_in"/>
-      <node ref="U102" pin="8" pinfunction="GND_8" pintype="power_in"/>
+      <node ref="U102" pin="1" pinfunction="PGND_1" pintype="power_in"/>
+      <node ref="U102" pin="9" pinfunction="EP_9" pintype="passive"/>
       <node ref="U103" pin="3" pinfunction="GND_3" pintype="power_in"/>
       <node ref="U104" pin="1" pinfunction="GND_1" pintype="power_in"/>
       <node ref="U104" pin="11" pinfunction="GND_11" pintype="passive"/>
@@ -5488,42 +5602,45 @@
       <node ref="U111" pin="2" pinfunction="A1_2" pintype="input"/>
       <node ref="U111" pin="8" pinfunction="V_{SS}_8" pintype="power_in"/>
     </net>
-    <net code="83" name="IG1_IN" class="Main power">
+    <net code="85" name="IG1_IN" class="Main power">
       <node ref="D102" pin="2" pinfunction="A_2" pintype="passive"/>
       <node ref="D104" pin="2" pinfunction="A_2" pintype="passive"/>
       <node ref="J101" pin="3" pinfunction="Pin_3_3" pintype="passive"/>
       <node ref="J106" pin="3" pinfunction="Pin_3_3" pintype="passive"/>
       <node ref="R133" pin="1" pintype="passive"/>
     </net>
-    <net code="84" name="IG1_SENSE_N" class="Default">
+    <net code="86" name="IG1_SENSE_N" class="Default">
       <node ref="C102" pin="1" pintype="passive"/>
       <node ref="Q104" pin="3" pinfunction="C_3" pintype="passive"/>
       <node ref="R109" pin="2" pintype="passive"/>
       <node ref="U104" pin="10" pinfunction="MTDI/GPIO5/ADC1_CH5_10" pintype="bidirectional"/>
     </net>
-    <net code="85" name="IO_SCL" class="Default">
+    <net code="87" name="IO_SCL" class="Default">
       <node ref="R153" pin="2" pintype="passive"/>
       <node ref="U104" pin="22" pinfunction="GPIO8_22" pintype="bidirectional"/>
       <node ref="U111" pin="14" pinfunction="SCL_14" pintype="input"/>
     </net>
-    <net code="86" name="IO_SDA" class="Default">
+    <net code="88" name="IO_SDA" class="Default">
       <node ref="R154" pin="2" pintype="passive"/>
       <node ref="U104" pin="20" pinfunction="GPIO15_20" pintype="bidirectional"/>
       <node ref="U111" pin="15" pinfunction="SDA_15" pintype="bidirectional"/>
     </net>
-    <net code="87" name="PWR_HOLD" class="Default">
+    <net code="89" name="PWR_HOLD" class="Default">
       <node ref="R107" pin="1" pintype="passive"/>
       <node ref="U104" pin="5" pinfunction="GPIO2/ADC1_CH2_5" pintype="bidirectional"/>
     </net>
-    <net code="88" name="VBAT_ADC" class="Default">
+    <net code="90" name="VBAT_ADC" class="Default">
       <node ref="U103" pin="2" pintype="passive"/>
       <node ref="U104" pin="9" pinfunction="MTMS/GPIO4/ADC1_CH4_9" pintype="bidirectional"/>
     </net>
-    <net code="89" name="VIN_OR" class="Main power">
+    <net code="91" name="VIN_OR" class="Main power">
       <node ref="C101" pin="1" pintype="passive"/>
       <node ref="C103" pin="1" pintype="passive"/>
       <node ref="C104" pin="1" pintype="passive"/>
       <node ref="C105" pin="1" pintype="passive"/>
+      <node ref="C141" pin="1" pintype="passive"/>
+      <node ref="C142" pin="1" pintype="passive"/>
+      <node ref="C149" pin="1" pintype="passive"/>
       <node ref="D101" pin="1" pinfunction="K_1" pintype="passive"/>
       <node ref="D102" pin="1" pinfunction="K_1" pintype="passive"/>
       <node ref="D103" pin="1" pinfunction="K_1" pintype="passive"/>
@@ -5535,10 +5652,12 @@
       <node ref="Q105" pin="3" pinfunction="S_3" pintype="passive"/>
       <node ref="R103" pin="1" pintype="passive"/>
       <node ref="TP104" pin="1" pinfunction="1_1" pintype="passive"/>
+      <node ref="U102" pin="2" pinfunction="VIN_2" pintype="power_in"/>
+      <node ref="U102" pin="3" pinfunction="EN_3" pintype="input"/>
       <node ref="U107" pin="2" pinfunction="A_2" pintype="input"/>
       <node ref="U107" pin="3" pinfunction="VSNS_3" pintype="input"/>
     </net>
-    <net code="90" name="VIN_PROT" class="Main power">
+    <net code="92" name="VIN_PROT" class="Main power">
       <node ref="C131" pin="1" pintype="passive"/>
       <node ref="C132" pin="1" pintype="passive"/>
       <node ref="C133" pin="1" pintype="passive"/>
@@ -5552,118 +5671,118 @@
       <node ref="U101" pin="7" pinfunction="VIN_7" pintype="power_in"/>
       <node ref="U107" pin="9" pinfunction="OUT_9" pintype="input"/>
     </net>
-    <net code="91" name="unconnected-(J101-Pin_5-Pad5)" class="Default">
+    <net code="93" name="unconnected-(J101-Pin_5-Pad5)" class="Default">
       <node ref="J101" pin="5" pinfunction="Pin_5_5" pintype="passive+no_connect"/>
     </net>
-    <net code="92" name="unconnected-(J101-Pin_6-Pad6)" class="Default">
+    <net code="94" name="unconnected-(J101-Pin_6-Pad6)" class="Default">
       <node ref="J101" pin="6" pinfunction="Pin_6_6" pintype="passive+no_connect"/>
     </net>
-    <net code="93" name="unconnected-(J101-Pin_7-Pad7)" class="Default">
+    <net code="95" name="unconnected-(J101-Pin_7-Pad7)" class="Default">
       <node ref="J101" pin="7" pinfunction="Pin_7_7" pintype="passive+no_connect"/>
     </net>
-    <net code="94" name="unconnected-(J101-Pin_8-Pad8)" class="Default">
+    <net code="96" name="unconnected-(J101-Pin_8-Pad8)" class="Default">
       <node ref="J101" pin="8" pinfunction="Pin_8_8" pintype="passive+no_connect"/>
     </net>
-    <net code="95" name="unconnected-(J101-Pin_9-Pad9)" class="Default">
+    <net code="97" name="unconnected-(J101-Pin_9-Pad9)" class="Default">
       <node ref="J101" pin="9" pinfunction="Pin_9_9" pintype="passive+no_connect"/>
     </net>
-    <net code="96" name="unconnected-(J101-Pin_10-Pad10)" class="Default">
+    <net code="98" name="unconnected-(J101-Pin_10-Pad10)" class="Default">
       <node ref="J101" pin="10" pinfunction="Pin_10_10" pintype="passive+no_connect"/>
     </net>
-    <net code="97" name="unconnected-(J101-Pin_11-Pad11)" class="Default">
+    <net code="99" name="unconnected-(J101-Pin_11-Pad11)" class="Default">
       <node ref="J101" pin="11" pinfunction="Pin_11_11" pintype="passive+no_connect"/>
     </net>
-    <net code="98" name="unconnected-(J101-Pin_12-Pad12)" class="Default">
+    <net code="100" name="unconnected-(J101-Pin_12-Pad12)" class="Default">
       <node ref="J101" pin="12" pinfunction="Pin_12_12" pintype="passive+no_connect"/>
     </net>
-    <net code="99" name="unconnected-(J101-Pin_13-Pad13)" class="Default">
+    <net code="101" name="unconnected-(J101-Pin_13-Pad13)" class="Default">
       <node ref="J101" pin="13" pinfunction="Pin_13_13" pintype="passive+no_connect"/>
     </net>
-    <net code="100" name="unconnected-(J101-Pin_14-Pad14)" class="Default">
+    <net code="102" name="unconnected-(J101-Pin_14-Pad14)" class="Default">
       <node ref="J101" pin="14" pinfunction="Pin_14_14" pintype="passive+no_connect"/>
     </net>
-    <net code="101" name="unconnected-(J101-Pin_15-Pad15)" class="Default">
+    <net code="103" name="unconnected-(J101-Pin_15-Pad15)" class="Default">
       <node ref="J101" pin="15" pinfunction="Pin_15_15" pintype="passive+no_connect"/>
     </net>
-    <net code="102" name="unconnected-(J101-Pin_16-Pad16)" class="Default">
+    <net code="104" name="unconnected-(J101-Pin_16-Pad16)" class="Default">
       <node ref="J101" pin="16" pinfunction="Pin_16_16" pintype="passive+no_connect"/>
     </net>
-    <net code="103" name="unconnected-(J102-Pin_15-Pad15)" class="Default">
+    <net code="105" name="unconnected-(J102-Pin_15-Pad15)" class="Default">
       <node ref="J102" pin="15" pinfunction="Pin_15_15" pintype="passive+no_connect"/>
     </net>
-    <net code="104" name="unconnected-(J102-Pin_16-Pad16)" class="Default">
+    <net code="106" name="unconnected-(J102-Pin_16-Pad16)" class="Default">
       <node ref="J102" pin="16" pinfunction="Pin_16_16" pintype="passive+no_connect"/>
     </net>
-    <net code="105" name="unconnected-(J102-Pin_17-Pad17)" class="Default">
+    <net code="107" name="unconnected-(J102-Pin_17-Pad17)" class="Default">
       <node ref="J102" pin="17" pinfunction="Pin_17_17" pintype="passive+no_connect"/>
     </net>
-    <net code="106" name="unconnected-(J102-Pin_18-Pad18)" class="Default">
+    <net code="108" name="unconnected-(J102-Pin_18-Pad18)" class="Default">
       <node ref="J102" pin="18" pinfunction="Pin_18_18" pintype="passive+no_connect"/>
     </net>
-    <net code="107" name="unconnected-(J103-Pin_15-Pad15)" class="Default">
+    <net code="109" name="unconnected-(J103-Pin_15-Pad15)" class="Default">
       <node ref="J103" pin="15" pinfunction="Pin_15_15" pintype="passive+no_connect"/>
     </net>
-    <net code="108" name="unconnected-(J103-Pin_16-Pad16)" class="Default">
+    <net code="110" name="unconnected-(J103-Pin_16-Pad16)" class="Default">
       <node ref="J103" pin="16" pinfunction="Pin_16_16" pintype="passive+no_connect"/>
     </net>
-    <net code="109" name="unconnected-(J103-Pin_17-Pad17)" class="Default">
+    <net code="111" name="unconnected-(J103-Pin_17-Pad17)" class="Default">
       <node ref="J103" pin="17" pinfunction="Pin_17_17" pintype="passive+no_connect"/>
     </net>
-    <net code="110" name="unconnected-(J103-Pin_18-Pad18)" class="Default">
+    <net code="112" name="unconnected-(J103-Pin_18-Pad18)" class="Default">
       <node ref="J103" pin="18" pinfunction="Pin_18_18" pintype="passive+no_connect"/>
     </net>
-    <net code="111" name="unconnected-(U101-CC-Pad4)" class="Default">
+    <net code="113" name="unconnected-(U101-CC-Pad4)" class="Default">
       <node ref="U101" pin="4" pinfunction="CC_4" pintype="open_collector+no_connect"/>
     </net>
-    <net code="112" name="unconnected-(U101-CDC-Pad16)" class="Default">
+    <net code="114" name="unconnected-(U101-CDC-Pad16)" class="Default">
       <node ref="U101" pin="16" pinfunction="CDC_16" pintype="output+no_connect"/>
     </net>
-    <net code="113" name="unconnected-(U101-EXTVCC-Pad21)" class="Default">
+    <net code="115" name="unconnected-(U101-EXTVCC-Pad21)" class="Default">
       <node ref="U101" pin="21" pinfunction="EXTVCC_21" pintype="input+no_connect"/>
     </net>
-    <net code="114" name="unconnected-(U101-PG-Pad3)" class="Default">
+    <net code="116" name="unconnected-(U101-PG-Pad3)" class="Default">
       <node ref="U101" pin="3" pinfunction="PG_3" pintype="open_collector+no_connect"/>
     </net>
-    <net code="115" name="unconnected-(U104-NC-Pad4)" class="Default">
+    <net code="117" name="unconnected-(U104-NC-Pad4)" class="Default">
       <node ref="U104" pin="4" pinfunction="NC_4" pintype="no_connect"/>
     </net>
-    <net code="116" name="unconnected-(U104-NC-Pad7)" class="Default">
+    <net code="118" name="unconnected-(U104-NC-Pad7)" class="Default">
       <node ref="U104" pin="7" pinfunction="NC_7" pintype="no_connect"/>
     </net>
-    <net code="117" name="unconnected-(U104-NC-Pad21)" class="Default">
+    <net code="119" name="unconnected-(U104-NC-Pad21)" class="Default">
       <node ref="U104" pin="21" pinfunction="NC_21" pintype="no_connect"/>
     </net>
-    <net code="118" name="unconnected-(U104-NC-Pad32)" class="Default">
+    <net code="120" name="unconnected-(U104-NC-Pad32)" class="Default">
       <node ref="U104" pin="32" pinfunction="NC_32" pintype="no_connect"/>
     </net>
-    <net code="119" name="unconnected-(U104-NC-Pad33)" class="Default">
+    <net code="121" name="unconnected-(U104-NC-Pad33)" class="Default">
       <node ref="U104" pin="33" pinfunction="NC_33" pintype="no_connect"/>
     </net>
-    <net code="120" name="unconnected-(U104-NC-Pad34)" class="Default">
+    <net code="122" name="unconnected-(U104-NC-Pad34)" class="Default">
       <node ref="U104" pin="34" pinfunction="NC_34" pintype="no_connect"/>
     </net>
-    <net code="121" name="unconnected-(U104-NC-Pad35)" class="Default">
+    <net code="123" name="unconnected-(U104-NC-Pad35)" class="Default">
       <node ref="U104" pin="35" pinfunction="NC_35" pintype="no_connect"/>
     </net>
-    <net code="122" name="unconnected-(U106-NC-Pad5)" class="Default">
+    <net code="124" name="unconnected-(U106-NC-Pad5)" class="Default">
       <node ref="U106" pin="5" pinfunction="NC_5" pintype="no_connect"/>
     </net>
-    <net code="123" name="unconnected-(U107-RTN_{slash}_FLOAT-Pad13)" class="Default">
+    <net code="125" name="unconnected-(U107-RTN_{slash}_FLOAT-Pad13)" class="Default">
       <node ref="U107" pin="13" pinfunction="RTN_/_FLOAT_13" pintype="no_connect"/>
     </net>
-    <net code="124" name="unconnected-(U111-IO4-Pad9)" class="Default">
+    <net code="126" name="unconnected-(U111-IO4-Pad9)" class="Default">
       <node ref="U111" pin="9" pinfunction="IO4_9" pintype="bidirectional+no_connect"/>
     </net>
-    <net code="125" name="unconnected-(U111-IO5-Pad10)" class="Default">
+    <net code="127" name="unconnected-(U111-IO5-Pad10)" class="Default">
       <node ref="U111" pin="10" pinfunction="IO5_10" pintype="bidirectional+no_connect"/>
     </net>
-    <net code="126" name="unconnected-(U111-IO6-Pad11)" class="Default">
+    <net code="128" name="unconnected-(U111-IO6-Pad11)" class="Default">
       <node ref="U111" pin="11" pinfunction="IO6_11" pintype="bidirectional+no_connect"/>
     </net>
-    <net code="127" name="unconnected-(U111-IO7-Pad12)" class="Default">
+    <net code="129" name="unconnected-(U111-IO7-Pad12)" class="Default">
       <node ref="U111" pin="12" pinfunction="IO7_12" pintype="bidirectional+no_connect"/>
     </net>
-    <net code="128" name="unconnected-(U111-~{INT}-Pad13)" class="Default">
+    <net code="130" name="unconnected-(U111-~{INT}-Pad13)" class="Default">
       <node ref="U111" pin="13" pinfunction="~{INT}_13" pintype="open_collector+no_connect"/>
     </net>
   </nets>

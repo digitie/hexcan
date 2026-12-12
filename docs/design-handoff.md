@@ -1,14 +1,18 @@
 # HexCAN 설계 인수인계
 
+## 주차 기상 회로 변경
+
+Base의 3.36 V 로직 전원은 VIN_OR에서 상시 공급한다. 5 V 차단 중 HS 네 채널 및 ESP-NOW를 감시하기 위한 전원 구성과 펌웨어·실측 잔여 조건은 [주차 전원 검토](parked-power.md)에 기록했다. 아래 기존 리비전의 배선 길이·검사 수치는 해당 시점의 기록이다.
+
 ## 현재 구성 · 공통 Add-on 두 장
 
 RT‑6080에는 [동일한 4층 Add-on](../hardware/Gateway_Addon/Gateway_Addon.kicad_pro)을 두 장 실장한다. 슬롯마다 MCU 한 개, HS CAN 두 채널, FT CAN 한 채널과 J203 한 개를 갖는다. J201을 A 슬롯의 J102 또는 B 슬롯의 J103에 꽂는다.
 
 Base J105(ESP32-C6 UART0)와 각 Add-on J202(STM32 SWD·BOOT0)에 LXWCONN 2.54 mm 피치 2×3 수헤더 C54930135를 실장한다. Add-on의 ROM USART3 서비스 접점은 TP202·TP203이며 HS2 송신 허용 상태 입력은 PB11이다. 헤더 자리를 확보하면서 Y202와 부하 커패시터 두 개를 함께 회전·이동했고, SW201과 FT 식별 저항 R225를 재배치했다. Y202의 양쪽 MCU 신호는 앞면에서 연결된다. J202를 안쪽으로 옮긴 현재 설계에서 측면 레일 간격은 A 7.197 mm, B 5.897 mm다. 이 레일 간격은 J202 위치의 공칭 기구 검사값이다. [핀맵과 절차](stm32-programming.md) · [헤더·동박 검증 결과](../hardware/verification/service-headers.json)
 
-외부 CAN은 J203, BOOT0는 J201.13, 전용 IRQ는 J201.14를 사용한다. J201.15~18과 J101.5~16은 NC다. C6의 GPIO3·GPIO14는 각각 A/B IRQ로 연결하고, U111이 슬롯별 NRST와 BOOT0를 제어한다. CPU 단독 재시작 시 초기화 이전의 송신 차단 시간은 실물 확인이 필요하다. [확장 IC 부팅 검토](slot-boot.md) · [현재 CAD 및 제조 동박 검증](../hardware/verification/slot-irq-expander.json)
+외부 CAN은 J203, BOOT0는 J201.13, 전용 IRQ는 J201.14를 사용한다. J201.15~18과 J101.5~16은 NC다. C6의 GPIO3·GPIO14는 각각 A/B IRQ로 연결하고, U111이 슬롯별 NRST와 BOOT0를 제어한다. CPU 단독 재시작 시 초기화 이전의 송신 차단 시간은 실물 확인이 필요하다. [확장 IC 부팅 검토](slot-boot.md) · [슬롯 IRQ 구현 당시 검증](../hardware/verification/slot-irq-expander.json)
 
-현재 4층 원본에서 C6 SPI2와 각 STM32 SPI1은 슬롯별 SCK·MISO·MOSI·NSS로 연결된다. Add-on U208·U209·U210의 실제 DCK 핀표에 맞춰 2번을 GND, 3번을 MCU 송신 입력으로 재배선했다. 두 보드 모두 미연결·DRC 위반·회로도 불일치·ERC 오류 0건이고 Gerber·드릴과 IPC-D-356에서 Base 1,011개, Add-on 678개 패드·비아가 일치했다. 제작 승인은 보류한다. 24 MHz 앱 통신과 송신 인터록 고장 상태는 실측이 남았고 일부 SPI 신호에 인접 GND 기준면 공백이 있다. [체크리스트 리뷰와 수정 내역](checklist-review.md) · [슬롯 핀맵과 타이밍](slot-spi.md) · [현재 PCB 해시와 SPI 재배선 검증](../hardware/verification/slot-irq-expander.json)
+현재 4층 원본에서 C6 SPI2와 각 STM32 SPI1은 슬롯별 SCK·MISO·MOSI·NSS로 연결된다. Add-on U208·U209·U210의 실제 DCK 핀표에 맞춰 2번을 GND, 3번을 MCU 송신 입력으로 재배선했다. 두 보드 모두 미연결·DRC 위반·회로도 불일치·ERC 오류 0건이고 Gerber·드릴과 IPC-D-356에서 Base 1,035개, Add-on 678개 패드·비아가 일치했다. 제작 승인은 보류한다. 24 MHz 앱 통신과 송신 인터록 고장 상태는 실측이 남았고 일부 SPI 신호에 인접 GND 기준면 공백이 있다. [체크리스트 리뷰와 수정 내역](checklist-review.md) · [슬롯 핀맵과 타이밍](slot-spi.md) · [현재 PCB 및 제조 ZIP 해시](../hardware/verification/fabrication-package.json)
 
 장당 50.20 × 23.00 mm 안에 종단 저항과 모든 배선을 수용했다. 간격 4.50 mm로 두 장을 설치했을 때 네 지지 홀의 중심이 일치하고 후면 CAN 개구 두 개와 리셋 버튼에 접근할 수 있다. [조립 배치도](../hardware/verification/RT6080-dual-addon.png) · [공칭 조립 검사](../hardware/verification/Addon-slot-review.json)
 

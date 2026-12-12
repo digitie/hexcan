@@ -2287,7 +2287,7 @@
 (property "LCSC" "C60490" (at 116.84 243.84 0) (effects (font (size 1.27 1.27)) (hide yes)))
 (instances (project "Gateway_Base" (path "/487b91a8-2803-53d7-85fb-b3f7e0f9ed71/b22e59a4-958f-5443-b07b-ca6a6b6e80ed" (reference "R127") (unit 1)))))
 (wire (pts (xy 113.03 243.84) (xy 109.22 243.84)) (stroke (width 0) (type default)) (uuid e7b3acd0-be4f-5747-95eb-2423c5bf73eb))
-(global_label "3V3_SYS" (shape passive) (at 109.22 243.84 180) (effects (font (size 0.95 0.95)) (justify right)) (uuid 69035716-359f-5fae-ba76-0ac1d45ee131) (property "Intersheetrefs" "${INTERSHEET_REFS}" (at 109.22 243.84 0) (effects (font (size 0.95 0.95)) (hide yes))))
+(global_label "5V_CAN" (shape passive) (at 109.22 243.84 180) (effects (font (size 0.95 0.95)) (justify right)) (uuid 69035716-359f-5fae-ba76-0ac1d45ee131) (property "Intersheetrefs" "${INTERSHEET_REFS}" (at 109.22 243.84 0) (effects (font (size 0.95 0.95)) (hide yes))))
 (wire (pts (xy 120.65 243.84) (xy 124.46 243.84)) (stroke (width 0) (type default)) (uuid 4367be3f-64fc-5db9-af4a-e9a7b82b4355))
 (label "ADC_NBASE" (at 124.46 243.84 0) (effects (font (size 0.95 0.95)) (justify left bottom)) (uuid fff302a6-1919-57e4-aa77-5d80ac1f9e34))
 (symbol (lib_id "Device:R") (at 29.21 246.38 0) (unit 1) (in_bom yes) (on_board yes) (dnp no) (uuid 85979fd3-a71e-5065-a14f-61a716f01a11)

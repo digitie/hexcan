@@ -49,7 +49,7 @@ STM32는 읽기 전용으로 동작하며 RX FIFO와 대기 중인 CAN TX가 비
 
 Sleep 중에도 SPI1·DMA1·DMAMUX1, FDCAN, TIM2와 SysTick이 계속 동작하며 PHY 상태와 12 V 전원 경로가 유지된다. STM이 NSS가 Low인 상태로 깨어나면 직전 유휴 확인 시점을 사용해 5 ms 정지 검출 기한을 보수적으로 계산한다. STM의 300 ms 송신 임대와 IWDG용 독립 시간원도 계속 진행한다. [STM32G4 RM0440 전원·클럭](https://www.st.com/resource/en/reference_manual/rm0440-stm32g4-series-advanced-armbased-32bit-mcus-stmicroelectronics.pdf#page=238) · [Arm PRIMASK와 WFI](https://support.arm.com/documentation/ka001284/1-0/?lang=en)
 
-C6에서는 SPI 작업자의 불필요한 기상 횟수를 줄인다. ESP-NOW는 `WIFI_PS_NONE`으로 상시 수신하며 CPU 주파수 정책과 Light-sleep 설정은 기존과 같다. GPIO3·14의 런타임 IRQ에는 이미 켜진 C6와 STM이 필요하다. Base에는 별도로 GPIO5의 `IG1_SENSE_N`, GPIO2의 `PWR_HOLD`, Add-on `A_FT_INH`·`B_FT_INH`가 다이오드 OR를 거치는 `IGN_REQ` 경로가 있다. 주차 전원 차단과 자동 기상에는 이 전원 경로, FT PHY의 대기·기상 동작, 기상 후 읽기 전용 복귀를 함께 검증해야 한다. Light-sleep과 무선 수신 창은 ESP-NOW 수신 지연과 OTA 재전송 정책을 정한 뒤 별도 측정한다. [Base netlist](../hardware/verification/Base-netlist.xml) · [ESP-IDF 전원 관리](https://docs.espressif.com/projects/esp-idf/en/release-v6.1/esp32c6/api-reference/system/power_management.html) · [ESP-NOW 수신 창](https://docs.espressif.com/projects/esp-idf/en/release-v6.1/esp32c6/api-reference/network/esp_now.html)
+현행 펌웨어는 SPI 작업자의 불필요한 기상을 줄이고, ESP-NOW는 `WIFI_PS_NONE`으로 상시 수신한다. 변경된 Base는 5V_CAN이 꺼져도 C6·STM32·HS 트랜시버 VIO를 유지한다. 주차 펌웨어는 두 슬롯 IRQ의 Low 레벨, 각 STM32의 RXD 하강 에지 및 PB12 복귀, GPIO2 전원 유지와 ESP-NOW 수신 창을 함께 관리해야 한다. 전원 복구가 확인된 각 슬롯은 RO에서 시작한다. [주차 전원 회로 및 검증 조건](parked-power.md)
 
 | 벤치 조건 | 확인할 항목 |
 | --- | --- |
