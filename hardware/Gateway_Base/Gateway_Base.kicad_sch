@@ -50,7 +50,7 @@
  (instances (project "Gateway_Base" (path "/487b91a8-2803-53d7-85fb-b3f7e0f9ed71" (page "7")))))
 (sheet (at 218.44 215.9) (size 144.78 16.51) (fields_autoplaced yes)
  (stroke (width 0.254) (type default)) (fill (color 223 239 249 1)) (uuid dfe3d7b4-2c4d-514c-bcf4-2bffe9663701)
- (property "Sheetname" "3.36 V buck and sequenced enable" (at 218.44 214.63 0) (effects (font (size 1.52 1.52)) (justify left bottom)))
+ (property "Sheetname" "Always-on 3.36 V and 5 V monitor" (at 218.44 214.63 0) (effects (font (size 1.52 1.52)) (justify left bottom)))
  (property "Sheetfile" "Base_LogicRail.kicad_sch" (at 218.44 233.68 0) (effects (font (size 1.27 1.27)) (justify left top)))
  (instances (project "Gateway_Base" (path "/487b91a8-2803-53d7-85fb-b3f7e0f9ed71" (page "8")))))
 (sheet_instances (path "/" (page "1")))

@@ -1,6 +1,30 @@
 # 주차 암전류와 대기전력 검토
 
-기준은 `main`의 `a8f5b7a`, 12 V 상시 B+에 연결한 Base 한 장과 송수신형 공통 Add-on 두 장이다. 두 회로도에서 다시 추출한 KiCad 넷리스트를 보관본과 대조해 모든 핀 연결과 부품값이 일치함을 확인했다. 아래 전류는 데이터시트와 회로에서 산출한 부분 예산이다. 본체·하네스·도너를 포함한 배터리 전류는 실측 전이다. [Base 넷리스트](../hardware/verification/Base-netlist.xml) · [Add-on 넷리스트](../hardware/verification/Addon-netlist.xml)
+## 상시 로직 전원으로 변경한 Base
+
+U102(LMR36520ADDAR)는 입력 OR 다이오드와 TVS 뒤의 `VIN_OR`에서 직접 3.36 V를 만든다. IG1과 두 FT의 INH가 모두 해제돼 U107이 5V_CAN을 끈 뒤에도 C6, U111, 두 STM32와 네 TCAN1044AV의 VIO에 전원이 남는다. Q109 소스와 R134를 이 3.36 V에 연결해 C6 GPIO2가 5 V 차단 상태에서도 주 전원을 요청할 수 있다. R127은 5V_CAN에서 공급하므로 주차 중 배터리 측정 분압기는 꺼진다. 이때 GPIO4의 ADC 값으로 배터리 저전압을 판정할 수 없다. [Base 전원 회로](../hardware/Gateway_Base/Base_LogicRail.kicad_sch) · [HOLD 회로](../hardware/Gateway_Base/Base_Power.kicad_sch) · [TI LMR36520](https://www.ti.com/lit/ds/symlink/lmr36520.pdf)
+
+| 기상원 | 주차 시 준비 상태 | 전원 복귀와 확인 |
+| --- | --- | --- |
+| A·B의 HS1·HS2 | 5V_CAN OFF, VIO ON, STB High. 각 STM32는 NRST 해제와 PA11·PB5의 하강 에지 EXTI를 유지한다. | 유효한 WUP가 만든 RXD 펄스를 STM32가 받아 PC4의 슬롯 IRQ를 Low로 유지한다. C6는 양쪽 IRQ를 감시해 GPIO2 HOLD를 올린다. A는 GPIO3, B는 GPIO14이므로 C6 일반 Light-sleep의 GPIO 기상 설정이 필요하다. 기상에 쓴 첫 CAN 프레임의 완전한 수신은 보장하지 않는다. [TI TCAN1044AV 표 8-2](https://www.ti.com/lit/ds/symlink/tcan1044a-q1.pdf) |
+| ESP-NOW | 기존 C6가 같은 채널·STA MAC·페어링 키로 주기적인 RF 수신 창을 유지한다. 수신 창 밖에 도착한 단발 패킷은 유실될 수 있다. | 인증된 요청을 받은 뒤 GPIO2를 올린다. 송신기는 요청과 인증 증명을 함께 재전송하고 중복을 억제해야 한다. 5 V 복귀 후 제품이 RO로 준비됐다는 응답을 별도로 확인한다. [ESP-IDF ESP-NOW 절전](https://docs.espressif.com/projects/esp-idf/en/latest/esp32c6/api-reference/network/esp_now.html) |
+| IG1, A·B의 FT | 기존 두 FT는 각각 Go-to-sleep 절차를 끝내 INH를 해제한다. | IG1이나 FT INH가 하드웨어로 U107을 켠다. 로직은 계속 동작하므로 전원 재인가 리셋을 기대할 수 없다. 두 STM32의 PB12에서 감독기 출력 상승을 감지해 C6에 알린다. 5 V 정상·래치 Q Low를 확인한 뒤 RO로 복귀한다. |
+
+현용 펌웨어에는 위 주차 상태 전이, RXD 인터럽트 무장, 무선 수신 창과 승인된 wake 요청 처리, GPIO2 전원 제어가 남아 있다. 5 V가 꺼졌을 때도 슬롯이 SPI로 RO 응답을 보낼 수 있어 이 응답만으로 전원 복구를 판정할 수 없다. U110의 5 V 감시 출력은 TP111에서 측정하며 Add-on U212가 각 채널의 TX 래치를 비동기로 차단한다. MCU 고장이나 리셋에서 송신 승인이 저절로 복구되지 않는지 확인한다.
+
+주차 진입 전에 두 슬롯의 TX 래치 Q가 Low인지 확인한다. STM32의 독립 감시 타이머는 현재 235~271 ms다. Stop 1 진입용 옵션 바이트(IWDG_STOP, nRST_STOP)를 읽어 확인하고, 감시 타이머를 계속 돌리는 정책이면 최단 시간 이내의 주기 기상과 그 전류를 예산에 포함한다. SPI 응답과 기상 원인은 별도로 보관하고 어느 하나라도 남아 있으면 PC4를 Low로 유지한다. C6는 Light-sleep 진입 전에 IRQ를 Low 레벨로 설정한 뒤 이미 들어온 요청도 재확인한다. 무선 데이터와 인증 증명의 400 ms 짝맞춤 외에, 기상 메시지의 용도 구분·피어별 재사용 방지·중복 처리와 슬롯별 전원 복귀 확인이 필요하다. [STM32G4 RM0440](https://www.st.com/resource/en/reference_manual/dm00355726-stm32g4-series-advanced-arm-based-32-bit-mcus-stmicroelectronics.pdf)
+
+**주차 전류 예산.** 3.36 V에서 R248 두 개 약 672 µA(5 V OFF), U211 감지 분압기 두 개 약 215 µA, R119·R120 약 143 µA(두 MCU 리셋 해제)가 흐른다. 이 세 경로만 12 V 입력에서 이상적으로 약 0.29 mA다. 상온, C6 Light-sleep, STM32 두 개 Stop 1, 네 HS VIO Standby 및 두 FT Sleep, buck 효율 80%를 가정한 12 V 부분 예산은 약 **0.58 mA**이며 RF 수신 창과 재시도의 평균 전류는 추가된다. 이전 0.1 mA 비교 목표를 이 구성의 보증 수치로 사용할 수 없다. 주차 환경에서 24시간 B+ 전하, 유효 기상 지연과 고온 전류를 측정해야 한다. [STM32G473 전류 표](https://www.st.com/resource/en/datasheet/stm32g473ce.pdf) · [C6 모듈 데이터시트](https://documentation.espressif.com/esp32-c6-mini-1_mini-1u_datasheet_en.pdf)
+
+**전원 실측.** TP112에서 공칭 3.36 V, TP111에서 5 V 전원 양호를 관측한다. 배터리 입력 저온 시동·역극성·과도전압, 각 슬롯만 장착한 경우, GPIO2 단독 기동, IG1·FT 동시 기상, 각 HS 단독 기상을 시험한다. 선정한 U102는 TI 카탈로그 등급이다. 차량 양산 승인에는 요구 온도·인증 등급과 입력 펄스 시험 조건을 대조해야 한다. U102는 U107의 과전압 차단보다 앞에 있고 VIN_OR 4.2–65 V가 권장 동작 범위다. 12 V 단자에서 4.2 V까지 내려가는 시동 파형의 로직 유지 여부는 전단 다이오드 강하와 함께 시험한다. 무선 TX 부하 과도, 출력 리플, 5 V 차단 시 남는 잔류전압·역전류, 송신 인터록과 양방향 CAN도 다시 확인한다.
+
+**실장과 기구.** RT‑6080 모델에서 하면 U102와 케이스의 최소 거리는 4.15 mm, L103은 1.35 mm다. PCB 하면 높이 7.85 mm, 이 위치의 케이스 바닥 안쪽 높이 2.00 mm를 기준으로 계산했다. PCB 처짐과 기구·실장 공차는 실물에서 확인한다. U102 입력 핀에서 C142까지 VIN 2.58 mm, PGND 2.45 mm이며 두 경로는 하면에서 비아 없이 연결한다. U102.8에서 L103.1까지 3.82 mm다. D101 공통 출력에서 두 개의 0.125 mm 구간을 우회하는 0.65 mm VIN_OR 공급선(54.42 mm, 층 전환 Ø0.30 mm 비아 2개)을 추가했다. 0.45 mm 미만 배선을 제외해도 D101.1과 U102.2가 연결된다. 출력 커패시터는 하면 0.80 mm 동박으로 연결하고, 3.36 V 분배면에는 Ø0.30 mm 관통 비아 두 개를 병렬로 연결했다. 노출 패드의 도금 홀 8개를 충전·동도금하도록 제조사에 지정한다. [제조 지시](../hardware/fabrication/README.md)
+
+Base 최종 KiCad 검사에서 미연결·DRC 위반·회로도 불일치·ERC 오류는 각각 0건이다. ERC에는 기존 NPN 심볼 라이브러리 경고 3건이 남았다. Gerber와 IPC-D-356를 대조한 1,035개 패드·비아에서 쇼트와 단선은 각각 0건이다. [DRC](../hardware/verification/Base-drc.json) · [ERC](../hardware/verification/Base-erc.txt) · [제조 패키지와 해시](../hardware/verification/fabrication-package.json)
+
+## 변경 전 보드의 암전류 분석
+
+아래의 회로·전류 예산 기준은 `main`의 `a8f5b7a`, 12 V 상시 B+에 연결한 Base 한 장과 송수신형 공통 Add-on 두 장이다. 두 회로도에서 다시 추출한 KiCad 넷리스트를 보관본과 대조해 모든 핀 연결과 부품값이 일치함을 확인했다. 아래 전류는 데이터시트와 회로에서 산출한 부분 예산이다. 본체·하네스·도너를 포함한 배터리 전류는 실측 전이다. [Base 넷리스트](../hardware/verification/Base-netlist.xml) · [Add-on 넷리스트](../hardware/verification/Addon-netlist.xml)
 
 ## 꺼지는 조건과 다시 켜지는 조건
 

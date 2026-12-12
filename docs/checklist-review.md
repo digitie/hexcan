@@ -74,7 +74,7 @@
 | S07 | P0 | Boot / Reset / Enable | UNVERIFIED | J201.13 BOOT0는 R202 47 kΩ 풀다운, A/B 리셋은 독립 구동이다. 실물 옵션 바이트, 리셋 폭 및 C6 스트랩 샘플링은 미검증이다. |
 | S08 | P0 | Pull-up / Pull-down | PASS | TX 입력 R240/R241/R242는 3.3 V 풀업, NSS는 R256 10 kΩ 풀업이다. U214 미사용 플립플롭의 D·CLK·CLR은 GND, SET은 3.3 V에 연결했다. |
 | S09 | P0 | Clock / Crystal | UNVERIFIED | HSE 16 MHz·LSE 32.768 kHz의 수정과 부하캡을 확인했다. 저온에서의 발진 여유와 기동 시간 측정이 필요하다. |
-| S10 | P0 | 전원 시퀀싱 | UNVERIFIED | 5 V 감시기 U110이 3.36 V 벅 EN을 제어한다. 전원 천천히 인가·제거 및 차량 크랭킹 시 두 슬롯 NRST/OE 파형은 미측정이다. |
+| S10 | P0 | 전원 시퀀싱 | UNVERIFIED | 이 리뷰 당시 U110이 로직 벅 EN을 제어했다. 상시전원 변경본은 TP111에서 5 V를 따로 감시한다. [변경 회로와 기상 시험](parked-power.md) 전원 천천히 인가·제거 및 차량 크랭킹 시 두 슬롯 NRST/OE 파형은 미측정이다. |
 | S11 | P0 | 부품 정격 | UNVERIFIED | 입력 커패시터에 50 V·100 V품을 확인했다. 차량 과도전압, DF40 내부 온도, 종단 저항의 연속 고장전력 디레이팅은 미확정이다. |
 | S12 | P0 | Footprint 매칭 | UNVERIFIED | TXU0101DCKR의 SOT-363 6핀·실장 면을 대조했다. 전 품번의 랜드패턴·극성에 대한 독립 제조도면 확인은 남는다. |
 | S13 | P0 | 역전류 / 역급전 | UNVERIFIED | U107 공통 드레인 MOSFET 쌍과 별도의 FT 상시 전원 분기를 확인했다. 역접·무전원 서비스 케이블·한 슬롯 분리 조건의 역류는 미측정이다. |

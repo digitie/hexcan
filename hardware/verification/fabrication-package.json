@@ -1,11 +1,11 @@
 {
   "Base": {
-    "board_sha256": "1339aa51ebe066f753c0c7ece678b0873a9e3cf909eb4fd551f2df4f7032ab05",
-    "zip_sha256": "efdb7717d189816dd61fb1ec5f03aaee97b315d8b471ba8fc94b23cd1c08122c",
+    "board_sha256": "dc6e1adda330217d985c3035a8093b05586e0b6313548e199cb0124eed2d6a3a",
+    "zip_sha256": "6c1444215e29d62456a76d2e0029aff566023d13d238fb464edb55fc5b7c4998",
     "zip_files": 14,
-    "cpl_parts": 139,
+    "cpl_parts": 143,
     "boards_per_set": 1,
-    "ipc_d356_pads_and_vias": 1011,
+    "ipc_d356_pads_and_vias": 1035,
     "opens": 0,
     "shorts": 0,
     "pads_without_copper": 0,
@@ -17,8 +17,16 @@
     "zip_files": 14,
     "cpl_parts": 105,
     "boards_per_set": 2,
-    "tx_buffers_per_board": ["U208", "U209", "U210"],
-    "bench_solder_bridges_per_board": ["JP201", "JP202", "JP203"],
+    "tx_buffers_per_board": [
+      "U208",
+      "U209",
+      "U210"
+    ],
+    "bench_solder_bridges_per_board": [
+      "JP201",
+      "JP202",
+      "JP203"
+    ],
     "ipc_d356_pads_and_vias": 678,
     "opens": 0,
     "shorts": 0,

@@ -1,4 +1,4 @@
-ERC report (2026-12-11T18:37:40, Encoding UTF8)
+ERC report (2026-12-12T09:37:38, Encoding UTF8)
 Report includes: Errors, Warnings, Exclusions
 
 ***** Sheet /
@@ -24,7 +24,7 @@ Report includes: Errors, Warnings, Exclusions
 
 ***** Sheet /5.137 V buck-boost and output filter/
 
-***** Sheet /3.36 V buck and sequenced enable/
+***** Sheet /Always-on 3.36 V and 5 V monitor/
 
  ** ERC messages: 3  Errors 0  Warnings 3
 

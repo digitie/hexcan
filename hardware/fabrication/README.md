@@ -4,14 +4,14 @@
 
 | 보드 | PCB | BOM · CPL | 세트당 기판 | 기판당 실장 |
 | --- | --- | --- | ---: | ---: |
-| Base | [Gerber·드릴](Base/Base-PCB.zip) | [BOM](Base/BOM.csv) · [CPL](Base/CPL.csv) | 1장 | 139개 |
+| Base | [Gerber·드릴](Base/Base-PCB.zip) | [BOM](Base/BOM.csv) · [CPL](Base/CPL.csv) | 1장 | 143개 |
 | Add-on A·B 공통 송수신형 | [Gerber·드릴](Addon/Addon-PCB.zip) | [BOM](Addon/BOM.csv) · [CPL](Addon/CPL.csv) | 2장 | 105개 |
 
-한 세트의 CPL 실장 수는 349개다. 수작업 납 브리지 6곳은 별도다.
+한 세트의 CPL 실장 수는 353개다. 수작업 납 브리지 6곳은 별도다.
 
 ## PCB 및 조립 업체 전달 사항
 
-- Both boards: 4-layer, 1.6 mm FR-4, stackup **JLC04161H-7628**. Use **epoxy-filled, copper-capped plated vias** including vias in solder lands. Base drill sizes are 0.20/0.25/0.30 mm and Add-on drill sizes are 0.20/0.30 mm for these vias. Base U111 pad 6 and Add-on U201 exposed pad 49 are inspection points. U201 pad 49 contains three vias. Confirm a flat solderable finish, stencil apertures and exposed-pad paste coverage in assembly DFM. Select the filled-and-capped option on **both** 4-layer quotes. [JLCPCB process capabilities](https://jlcpcb.com/capabilities/pcb-capabilities)
+- Base: 4-layer, 1.6 mm FR-4, stackup **JLC04161H-7628**. Add-on: 4-layer, **1.0 mm** finished thickness. Confirm the 1.0 mm production stackup with the fabricator before ordering. Use **epoxy-filled, copper-capped plated vias** including vias in solder lands. Base drill sizes are 0.20/0.25/0.30 mm and Add-on drill sizes are 0.20/0.30 mm for these vias. Base U102 exposed pad 9 has eight Ø0.20 mm plated thermal holes (2 × 4). In the PTH drill file these are at x = 27.35/28.65 mm and y = 1.30/2.60/3.90/5.20 mm (all eight combinations, fabrication origin). They are numbered component pads in KiCad. Include all eight in the filled-and-capped process. The four at board coordinates x = 107.35/108.65 mm, y = 96.10/97.40 mm overlap the solder paste. Verify them against the drill and paste plots in fab CAM. Base U111 pad 6 and Add-on U201 exposed pad 49 are further inspection points. U201 pad 49 contains three vias. Confirm a flat solderable finish, stencil apertures and exposed-pad paste coverage in assembly DFM. Select the filled-and-capped option on **both** 4-layer quotes. [JLCPCB process capabilities](https://jlcpcb.com/capabilities/pcb-capabilities)
 - Base USB D+/D−: **90 Ω differential** on the uniform F.Cu section, 0.261 mm trace / 0.180 mm edge gap referenced to L2 GND. Nominal L1–L2 prepreg is 0.2104 mm, outer copper 0.035 mm, inner copper 0.0152 mm and core 1.065 mm. Confirm the production cross section and tolerance with the fabricator. Record coupon/TDR results if ordered. The 90.09 Ω calculation applies to this section. Fanout, vias and connector transitions require separate assessment. [JLCPCB stackup](https://jlcpcb.com/features/4-layer-pcb) · [계산 근거](../../docs/routing-review.md)
 - Assemble **two identical bidirectional Add-ons** per Base using the same BOM and CPL. Fit U208, U209 and U210 (C5217868) on each. Leave the solder jumpers open at reflow for initial power and programming checks. The bench technician closes and tests all six links after these checks, before final stacking.
 
