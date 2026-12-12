@@ -6,6 +6,7 @@ set(CMAKE_C_COMPILER arm-none-eabi-gcc)
 set(CMAKE_ASM_COMPILER arm-none-eabi-gcc)
 project(hexcan_addon C ASM)
 option(HEXCAN_INTERNAL_LOOPBACK "Isolated FDCAN self-test with transceiver in standby" OFF)
+option(HEXCAN_PARK_POWER "Park with the always-on Base and two physical Add-ons" OFF)
 set(STM32_CUBE_G4 "" CACHE PATH "STM32CubeG4 v1.6.1 checkout with HAL and device submodules")
 set(HEXCAN_TX_RULES_FILE "${CMAKE_CURRENT_SOURCE_DIR}/app/bench_tx_rules.inc"
     CACHE FILEPATH "Local per-channel TX allowlist compiled into the STM firmware")
@@ -27,6 +28,12 @@ target_include_directories(addon.elf PRIVATE interface module ${gateway}/include
     "${STM32_CUBE_G4}/Drivers/CMSIS/Include")
 target_compile_definitions(addon.elf PRIVATE STM32G473xx USE_HAL_DRIVER HSE_VALUE=16000000U
     HEXCAN_GATEWAY=1 HEXCAN_TX_RULES_FILE="${HEXCAN_TX_RULES_FILE}" HEXCAN_INTERNAL_LOOPBACK=$<BOOL:${HEXCAN_INTERNAL_LOOPBACK}>)
+if(HEXCAN_PARK_POWER)
+    if(HEXCAN_INTERNAL_LOOPBACK)
+        message(FATAL_ERROR "Park power requires physical CAN transceivers")
+    endif()
+    target_compile_definitions(addon.elf PRIVATE HEXCAN_PARK_POWER=1)
+endif()
 target_compile_options(addon.elf PRIVATE -mcpu=cortex-m4 -mthumb -mfloat-abi=soft -Os
     -Wall -Wextra -Werror=implicit-function-declaration -ffunction-sections -fdata-sections)
 set(script "${CMAKE_CURRENT_SOURCE_DIR}/${board}/bench.ld")

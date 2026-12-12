@@ -14,6 +14,38 @@ static bool armed, low_seen, interrupted, delimiter, idle_checked;
 static volatile bool ended;
 static volatile uint32_t ended_at;
 static uint32_t low_since, idle_checked_at;
+#ifdef HEXCAN_PARK_POWER
+static volatile bool wake_pending;
+
+void addon_spi_wake_latch(void)
+{
+    wake_pending=true;
+    GPIOC->BSRR=(uint32_t)GPIO_PIN_4 << 16U;
+}
+
+void addon_spi_wake_clear(void)
+{
+    /* Called after the wake EXTI sources are masked. The next arm/EXTI
+     * publishes the actual response state; it owns release of PC4. */
+    wake_pending=false;
+}
+
+bool addon_spi_wake_pending(void) { return wake_pending; }
+#endif
+
+static void drive_irq(bool response_ready)
+{
+#ifdef HEXCAN_PARK_POWER
+    /* Serialize writes from foreground, NSS EXTI and the wake EXTI handlers. */
+    uint32_t primask=__get_PRIMASK();
+    __disable_irq();
+    response_ready=response_ready || wake_pending;
+#endif
+    GPIOC->BSRR=response_ready ? ((uint32_t)GPIO_PIN_4 << 16U) : GPIO_PIN_4;
+#ifdef HEXCAN_PARK_POWER
+    __set_PRIMASK(primask);
+#endif
+}
 
 static bool deselected(void)
 {
@@ -28,7 +60,7 @@ void EXTI4_IRQHandler(void)
     EXTI->PR1 = EXTI_PR1_PIF4;
     DMA1_Channel1->CCR &= ~DMA_CCR_EN;
     DMA1_Channel2->CCR &= ~DMA_CCR_EN;
-    GPIOC->BSRR = GPIO_PIN_4; /* Release IRQ after this mailbox exchange. */
+    drive_irq(false);
     __DSB();
     ended_at = TIM2->CNT;
     ended = true;
@@ -36,7 +68,7 @@ void EXTI4_IRQHandler(void)
 
 static void link_fault(void)
 {
-    GPIOC->BSRR = GPIO_PIN_4;
+    drive_irq(false);
     interrupted = true;
     unread = 0;
     response_size = 0;
@@ -79,7 +111,7 @@ static void arm(void)
         return;
     }
     /* PC4 active-low indicates a complete response armed in DMA. */
-    GPIOC->BSRR = response_size ? ((uint32_t)GPIO_PIN_4 << 16U) : GPIO_PIN_4;
+    drive_irq(response_size != 0);
     EXTI->IMR1 |= EXTI_IMR1_IM4;
 }
 

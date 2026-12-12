@@ -49,7 +49,7 @@ STM32는 읽기 전용으로 동작하며 RX FIFO와 대기 중인 CAN TX가 비
 
 Sleep 중에도 SPI1·DMA1·DMAMUX1, FDCAN, TIM2와 SysTick이 계속 동작하며 PHY 상태와 12 V 전원 경로가 유지된다. STM이 NSS가 Low인 상태로 깨어나면 직전 유휴 확인 시점을 사용해 5 ms 정지 검출 기한을 보수적으로 계산한다. STM의 300 ms 송신 임대와 IWDG용 독립 시간원도 계속 진행한다. [STM32G4 RM0440 전원·클럭](https://www.st.com/resource/en/reference_manual/rm0440-stm32g4-series-advanced-armbased-32bit-mcus-stmicroelectronics.pdf#page=238) · [Arm PRIMASK와 WFI](https://support.arm.com/documentation/ka001284/1-0/?lang=en)
 
-현행 펌웨어는 SPI 작업자의 불필요한 기상을 줄이고, ESP-NOW는 `WIFI_PS_NONE`으로 상시 수신한다. 변경된 Base는 5V_CAN이 꺼져도 C6·STM32·HS 트랜시버 VIO를 유지한다. 주차 펌웨어는 두 슬롯 IRQ의 Low 레벨, 각 STM32의 RXD 하강 에지 및 PB12 복귀, GPIO2 전원 유지와 ESP-NOW 수신 창을 함께 관리해야 한다. 전원 복구가 확인된 각 슬롯은 RO에서 시작한다. [주차 전원 회로 및 검증 조건](parked-power.md)
+상시 로직 전원이 있는 Base의 주차 프로필은 두 슬롯 IRQ의 Low 레벨, 각 STM32의 HS RXD 하강 에지 및 PB12 복귀를 GPIO2 전원 유지와 연결한다. ESP-NOW는 `WIFI_PS_NONE`으로 수신한다. 5 V 복구와 송신 차단이 확인된 슬롯은 RO에서 시작한다. [주차 펌웨어 및 검증 조건](parked-power.md#펌웨어-동작)
 
 | 벤치 조건 | 확인할 항목 |
 | --- | --- |

@@ -44,3 +44,4 @@ bool slot_uart_status(char slot, slot_uart_status_t *out);
 void slot_uart_control(char slot, const slot_uart_request_t *request, slot_uart_status_t *out);
 /** Hold both physical reset lines and inhibit configured slots until the next boot. */
 bool slot_uart_inhibit(void);
+bool slot_uart_ota_inhibit(void);

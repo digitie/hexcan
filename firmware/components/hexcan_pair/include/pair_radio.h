@@ -39,3 +39,12 @@ bool pair_radio_log_text(const char *text);
 bool pair_radio_log_next(pair_log_t *out);
 uint64_t pair_radio_id(bool self);
 void pair_radio_log_stats(void);
+
+enum { PAIR_WAKE_QUERY=1, PAIR_WAKE_CHALLENGE, PAIR_WAKE_COMMIT, PAIR_WAKE_READY, PAIR_WAKE_BYTES=16 };
+typedef struct {
+    uint8_t magic[4], op, reserved[3];
+    uint8_t request[PAIR_WAKE_BYTES], epoch[PAIR_WAKE_BYTES];
+} pair_wake_t;
+bool pair_radio_wake_available(void);
+bool pair_radio_wake_send(pair_wake_t *frame);
+bool pair_radio_wake_next(pair_wake_t *frame);

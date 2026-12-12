@@ -1,5 +1,8 @@
 #include "runtime.h"
 #include "addon_io.h"
+#ifdef HEXCAN_PARK_POWER
+#include "hexcan_slot_power.h"
+#endif
 #ifdef HEXCAN_GATEWAY
 #include "gateway.h"
 #include "addon_gateway_io.h"
@@ -82,8 +85,23 @@ void addon_runtime_run(void)
     }
     const bool seeded = addon_io_seed(&seed);
     if (seeded) { hexcan_slot_control_init(&reply, seed); }
+#ifdef HEXCAN_PARK_POWER
+    bool was_running=false;
+#endif
     while (addon_io_service()) {
         uint32_t now = addon_io_now_ms();
+#ifdef HEXCAN_PARK_POWER
+        bool running=addon_io_power_running();
+        if (was_running && !running) {
+            live=leased=false;
+            hexcan_slot_control_expire(&reply);
+            queue=(hexcan_slot_queue_t){0};
+            addon_gateway_power_lost();
+            /* The board discards pending SPI data at the next transfer. */
+        }
+        was_running=running;
+        if (running) {
+#endif
         if ((live && (uint32_t)(now - last_poll) >= HOST_LEASE_MS) ||
             (leased && (uint32_t)(now - last_control) >= HOST_LEASE_MS)) {
             live = false;
@@ -104,6 +122,9 @@ void addon_runtime_run(void)
 #else
         addon_io_capture(&queue);
 #endif
+#ifdef HEXCAN_PARK_POWER
+        }
+#endif
         for (uint8_t i = 0; i < 16; ++i) {
             int32_t byte = addon_io_read();
             if (byte == -1) { break; }
@@ -116,6 +137,9 @@ void addon_runtime_run(void)
 #ifdef HEXCAN_GATEWAY
                 if (addon_gateway_active() && !addon_gateway_stop()) { addon_io_stop(); return; }
 #endif
+#ifdef HEXCAN_PARK_POWER
+                if (!addon_io_power_running()) { continue; }
+#endif
                 if (!addon_io_set_modes(0)) { addon_io_stop(); return; }
             } else if (discard) {
                 if (!byte) { discard = false; }
@@ -123,6 +147,25 @@ void addon_runtime_run(void)
                 canview_wire_view_t view;
                 if (canview_uart_stream_feed(&parser, (uint8_t)byte, &view) != CANVIEW_OK ||
                     sent != size) { continue; }
+#ifdef HEXCAN_PARK_POWER
+                if (hexcan_power_message(&view,false)) {
+                    uint8_t op=view.payload[0];
+                    bool accepted=true;
+                    if (op==HEXCAN_POWER_PARK) {
+                        live=leased=false;
+                        hexcan_slot_control_expire(&reply);
+                        accepted=(!addon_gateway_observing() || addon_gateway_stop()) && addon_io_power_park();
+                    } else if (op==HEXCAN_POWER_RESUME) {
+                        accepted=addon_io_power_resume();
+                    }
+                    uint8_t flags=addon_io_power_status() | (accepted ? HEXCAN_POWER_ACCEPTED : 0);
+                    size=hexcan_power_packet(true,view.header.sequence,op,flags,result);
+                    out=result;
+                    sent=0;
+                    continue;
+                }
+                if (!addon_io_power_running()) { continue; }
+#endif
 #ifdef HEXCAN_STM_RELEASE
                 if (seeded) {
                     static uint8_t identity[HEXCAN_STM_INFO_PACKET];
@@ -134,6 +177,9 @@ void addon_runtime_run(void)
                     bool fresh = view.header.sequence != reply.token;
                     size = hexcan_slot_reply(&queue, addon_io_loopback(), &view, &reply);
                     out = reply.bytes;
+#ifdef HEXCAN_PARK_POWER
+                    if (size) { addon_io_power_host_poll(); }
+#endif
                     if (size && fresh) {
                         live = reply.control_armed;
                         last_poll = now;
