@@ -24,6 +24,14 @@ static const addon_timing_t defaults[PORTS]={{500000,0,HEXCAN_GW_FORMAT_CLASSIC}
     {500000,0,HEXCAN_GW_FORMAT_CLASSIC},{125000,0,HEXCAN_GW_FORMAT_CLASSIC}};
 
 bool addon_gateway_active(void) { return gateway.generation!=0; }
+#ifdef HEXCAN_PARK_POWER
+void addon_gateway_power_lost(void)
+{
+    uint32_t retired=gateway.generation ? gateway.generation : gateway.retired;
+    memset(&gateway,0,sizeof(gateway));
+    gateway.retired=retired;
+}
+#endif
 static void clear_queues(void)
 {
     for(uint8_t i=0;i<PORTS;++i) { gateway.stats[i].tx_lost+=gateway.tx[i].count; }

@@ -6,13 +6,27 @@ U102(LMR36520ADDAR)는 입력 OR 다이오드와 TVS 뒤의 `VIN_OR`에서 직�
 
 | 기상원 | 주차 시 준비 상태 | 전원 복귀와 확인 |
 | --- | --- | --- |
-| A·B의 HS1·HS2 | 5V_CAN OFF, VIO ON, STB High. 각 STM32는 NRST 해제와 PA11·PB5의 하강 에지 EXTI를 유지한다. | 유효한 WUP가 만든 RXD 펄스를 STM32가 받아 PC4의 슬롯 IRQ를 Low로 유지한다. C6는 양쪽 IRQ를 감시해 GPIO2 HOLD를 올린다. A는 GPIO3, B는 GPIO14이므로 C6 일반 Light-sleep의 GPIO 기상 설정이 필요하다. 기상에 쓴 첫 CAN 프레임의 완전한 수신은 보장하지 않는다. [TI TCAN1044AV 표 8-2](https://www.ti.com/lit/ds/symlink/tcan1044a-q1.pdf) |
-| ESP-NOW | 기존 C6가 같은 채널·STA MAC·페어링 키로 주기적인 RF 수신 창을 유지한다. 수신 창 밖에 도착한 단발 패킷은 유실될 수 있다. | 인증된 요청을 받은 뒤 GPIO2를 올린다. 송신기는 요청과 인증 증명을 함께 재전송하고 중복을 억제해야 한다. 5 V 복귀 후 제품이 RO로 준비됐다는 응답을 별도로 확인한다. [ESP-IDF ESP-NOW 절전](https://docs.espressif.com/projects/esp-idf/en/latest/esp32c6/api-reference/network/esp_now.html) |
+| A·B의 HS1·HS2 | 5V_CAN OFF, VIO ON, STB High. 각 STM32는 NRST 해제와 PA11·PB5의 하강 에지 EXTI를 유지한다. | 유효한 WUP가 만든 RXD 펄스를 STM32가 받아 PC4의 슬롯 IRQ를 Low로 유지한다. C6는 GPIO3·14 중 하나가 Low이면 GPIO2 HOLD를 올린다. 기상에 쓴 첫 CAN 프레임의 완전한 수신은 보장하지 않는다. [TI TCAN1044AV 표 8-2](https://www.ti.com/lit/ds/symlink/tcan1044a-q1.pdf?ts=1781292947043#page=18) |
+| ESP-NOW | 로직 전원이 유지되는 C6가 같은 채널·STA MAC·페어링 키로 상시 수신한다. | 등록된 Debug의 인증된 기상 요청으로 GPIO2를 올린다. 두 슬롯에서 5 V와 RO를 확인한 뒤 Debug에 `READY_RO`를 보낸다. |
 | IG1, A·B의 FT | 기존 두 FT는 각각 Go-to-sleep 절차를 끝내 INH를 해제한다. | IG1이나 FT INH가 하드웨어로 U107을 켠다. 로직은 계속 동작하므로 전원 재인가 리셋을 기대할 수 없다. 두 STM32의 PB12에서 감독기 출력 상승을 감지해 C6에 알린다. 5 V 정상·래치 Q Low를 확인한 뒤 RO로 복귀한다. |
 
-현용 펌웨어에는 위 주차 상태 전이, RXD 인터럽트 무장, 무선 수신 창과 승인된 wake 요청 처리, GPIO2 전원 제어가 남아 있다. 5 V가 꺼졌을 때도 슬롯이 SPI로 RO 응답을 보낼 수 있어 이 응답만으로 전원 복구를 판정할 수 없다. U110의 5 V 감시 출력은 TP111에서 측정하며 Add-on U212가 각 채널의 TX 래치를 비동기로 차단한다. MCU 고장이나 리셋에서 송신 승인이 저절로 복구되지 않는지 확인한다.
+## 펌웨어 동작
 
-주차 진입 전에 두 슬롯의 TX 래치 Q가 Low인지 확인한다. STM32의 독립 감시 타이머는 현재 235~271 ms다. Stop 1 진입용 옵션 바이트(IWDG_STOP, nRST_STOP)를 읽어 확인하고, 감시 타이머를 계속 돌리는 정책이면 최단 시간 이내의 주기 기상과 그 전류를 예산에 포함한다. SPI 응답과 기상 원인은 별도로 보관하고 어느 하나라도 남아 있으면 PC4를 Low로 유지한다. C6는 Light-sleep 진입 전에 IRQ를 Low 레벨로 설정한 뒤 이미 들어온 요청도 재확인한다. 무선 데이터와 인증 증명의 400 ms 짝맞춤 외에, 기상 메시지의 용도 구분·피어별 재사용 방지·중복 처리와 슬롯별 전원 복귀 확인이 필요하다. [STM32G4 RM0440](https://www.st.com/resource/en/reference_manual/dm00355726-stm32g4-series-advanced-arm-based-32-bit-mcus-stmicroelectronics.pdf)
+1. **운전 및 주차 준비.** 상시 로직 전원 Base 두 슬롯 프로필에서만 동작한다. 부팅 시 C6 GPIO2를 High로 유지하고 두 슬롯의 5 V 감시 입력 PB12와 송신 게이트를 확인한다. IG1 OFF 30초가 지나면 일반 SPI 제어와 새 정비 요청을 차단하고 이전 송신 승인·큐·게이트웨이 세대를 폐기한다. 등록된 Debug 피어가 없으면 5 V를 유지한다. 주차 판단은 IG1 기준이므로 IG1 OFF 상태의 충전·서비스 트래픽은 다음 기상을 일으킬 수 있다.
+2. **5 V 차단과 대기.** 두 STM32는 FDCAN을 리셋 상태에 두고 TXD 핀을 분리하며 Q가 Low인지 응답한다. HS는 Standby, FT는 정상 모드에서 STB Low·EN High를 60 µs 유지한 뒤 두 핀을 Low로 한다. C6는 양쪽 응답을 읽고 IGN과 두 IRQ를 재확인한 뒤 HOLD를 해제한다. 350 ms 뒤와 이후 1초마다 두 슬롯의 PB12가 Low인지 확인한다. 전원이 내려가지 않거나 슬롯이 재부팅되어 주차 상태가 소실되면 HOLD를 다시 켠다. STM32는 SPI DMA와 IWDG 시간을 유지하는 얕은 Sleep을 사용한다. C6는 응답 IRQ와 주기 확인을 사용하며 ESP-NOW는 `WIFI_PS_NONE`으로 유지된다.
+3. **기상 및 복귀.** RXD EXTI와 PB12 복귀 원인은 STM32에서 래치된다. PC4는 기상 래치 또는 SPI 응답 준비 중 하나만 있어도 Low다. 5 V가 꺼진 상태에서 STM32만 재부팅해도 HS EXTI를 다시 설정한다. C6는 어느 슬롯의 IRQ, IGN ON 또는 인증된 무선 요청으로든 HOLD를 올린다. 각 슬롯이 PB12 High와 Q Low를 확인한 뒤 FDCAN을 RO로 다시 구성한다. C6는 새 세션 응답을 두 슬롯에서 대조한 뒤 일반 SPI를 재개한다. 한 슬롯이라도 실패하면 HOLD는 켜고 CAN 명령을 막은 채 재시도한다. 이 상태에서도 기존 STM ROM 정비 임대가 가능하다.
+4. **무선 기상.** 페어링된 Debug의 USB 콘솔에서 `WAKE controller`를 사용한다. `HXW1`은 Debug와 Controller 사이에서만 전달된다. 암호화 유니캐스트와 기존 HXA1 HMAC을 적용하고, 매 주차 128비트 난수와 Debug의 요청 난수를 교환한다. 이전 주차의 COMMIT은 이후 주차를 깨울 수 없다. Debug는 최대 6초 동안 재전송한다. `HXWAKE READY_RO`는 그 요청의 복귀 완료를 뜻하며 이후의 수동 송신 승인 상태까지 보증하지 않는다. 같은 요청의 완료 영수증은 6초 동안만 재전송한다.
+
+5 V가 꺼졌을 때도 SPI는 응답할 수 있다. 복전 판정에는 반드시 각 Add-on PB12를 읽어야 한다. U110의 별도 5 V 감시 출력은 Base TP111에서 계측할 수 있다. 깨어난 뒤 이전 RW 승인, 바이패스, SPI 캡처 또는 TPMS 구독은 자동 재적용되지 않는다. 필요한 RO 캡처 프로필은 `GW APPLY`로 명시적으로 적용한다. [슬롯 SPI](slot-spi.md) · [NXP의 FT 모드 전이](https://www.nxp.com/docs/en/application-note/AH0801.pdf)
+
+## 빌드 및 검증
+
+- Controller는 `sdkconfig.defaults`에 `sdkconfig.defaults.park`를 겹쳐 빌드한다. OTA 패키지의 보드 선택은 `controller-park`, 이미지 ID는 `hexcan-base-c6-h4-park`다. 상시 전원이 없는 구형 Base에는 이 이미지로 초기 설치하지 않는다.
+- STM32 두 장에는 `-DHEXCAN_PARK_POWER=ON` 물리 CAN 빌드를 사용한다. 최초 설치에서 STM 앱이 비어 있으면 SWD를 사용한다. Debug는 `WAKE controller`를 포함한 펌웨어를 사용한다.
+- 호스트는 두 슬롯의 전원 양호·RO 조합, 한 슬롯 무응답과 정비 임대, A/B IRQ 독립 감지, 차단 직전 IRQ, PB12가 내려가지 않는 경우, 과거 무선 요청 재생 및 SPI 교환 중 기상 래치 보존을 모사한다.
+- 실물은 A-HS1, A-HS2, B-HS1, B-HS2를 한 번에 하나만 자극한다. IRQ·HOLD·TP111·두 PB12·Q를 함께 캡처하고, 기상 전후 CAN ACK나 프레임 송신이 없음을 독립 분석기로 확인한다. Debug 단독 무선 기상, 한 슬롯 리셋, 동시 기상 및 지속 버스 활동도 반복한다. 12 V 주차 전류와 최초 유효 프레임의 지연을 기록한다.
+
+향후 CPU 절전에 Stop 1 또는 C6 Light-sleep을 적용할 경우, STM32의 IWDG와 SPI 클럭 복구, C6 GPIO Low 기상과 무선 수신 창을 별도로 검증한다. 현재 STM32의 독립 감시 타이머는 235~271 ms다. [STM32G4 RM0440](https://www.st.com/resource/en/reference_manual/dm00355726-stm32g4-series-advanced-arm-based-32-bit-mcus-stmicroelectronics.pdf) · [ESP-IDF ESP-NOW 수신 창](https://docs.espressif.com/projects/esp-idf/en/release-v6.1/esp32c6/api-reference/network/esp_now.html)
 
 **주차 전류 예산.** 3.36 V에서 R248 두 개 약 672 µA(5 V OFF), U211 감지 분압기 두 개 약 215 µA, R119·R120 약 143 µA(두 MCU 리셋 해제)가 흐른다. 이 세 경로만 12 V 입력에서 이상적으로 약 0.29 mA다. 상온, C6 Light-sleep, STM32 두 개 Stop 1, 네 HS VIO Standby 및 두 FT Sleep, buck 효율 80%를 가정한 12 V 부분 예산은 약 **0.58 mA**이며 RF 수신 창과 재시도의 평균 전류는 추가된다. 이전 0.1 mA 비교 목표를 이 구성의 보증 수치로 사용할 수 없다. 주차 환경에서 24시간 B+ 전하, 유효 기상 지연과 고온 전류를 측정해야 한다. [STM32G473 전류 표](https://www.st.com/resource/en/datasheet/stm32g473ce.pdf) · [C6 모듈 데이터시트](https://documentation.espressif.com/esp32-c6-mini-1_mini-1u_datasheet_en.pdf)
 

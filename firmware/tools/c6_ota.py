@@ -19,9 +19,10 @@ from esptool.bin_image import ESP32C6FirmwareImage
 
 LAYOUT = "c6-16m-ab4m-v1"
 BASE = "hexcan-base-c6-h4-spi-irq"
+PARK_BASE = "hexcan-base-c6-h4-park"
 DEBUG = "hexcan-debug-xiao-esp32c6"
 BOARDS = {"viewer": "ws-c6-tpms-viewer-v2", "mock": "ws-c6-tpms-mock-v2", "base": BASE,
-          "controller": BASE, "display": "ws-c6-tpms-viewer-v2", "debug": DEBUG}
+          "controller": BASE, "controller-park": PARK_BASE, "display": "ws-c6-tpms-viewer-v2", "debug": DEBUG}
 
 
 def create_secret(path, key):
@@ -61,8 +62,8 @@ CONFIG_APP_PROJECT_VER="hex-{sequence}"
 def package(directory, key, board, binary, output):
     from espsecure import verify_signature_v2
     data = binary.read_bytes()
-    slot_size = 0x120000 if board in (BASE, DEBUG) else 4 * 1024 * 1024
-    expected_layout = "c6-4m-service-v1" if board in (BASE, DEBUG) else LAYOUT
+    slot_size = 0x120000 if board in (BASE, PARK_BASE, DEBUG) else 4 * 1024 * 1024
+    expected_layout = "c6-4m-service-v1" if board in (BASE, PARK_BASE, DEBUG) else LAYOUT
     if not 8192 <= len(data) <= slot_size or len(data) % 4096:
         raise ValueError("expected a signed C6 image under 4 MiB")
     native_key = serialization.load_pem_private_key((directory / "app.pem").read_bytes(), password=None)

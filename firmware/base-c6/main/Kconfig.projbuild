@@ -11,4 +11,8 @@ config HEXCAN_SLOT_B
 config HEXCAN_SLOT_DUAL
     bool "Slots A + B (independent SPI sockets)"
 endchoice
+config HEXCAN_PARK_POWER
+    bool "Switch CAN 5 V on the always-on Base when parked"
+    depends on HEXCAN_SLOT_DUAL
+    default n
 endmenu

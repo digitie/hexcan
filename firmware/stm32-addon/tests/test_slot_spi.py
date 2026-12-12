@@ -35,6 +35,10 @@ enum { GPIO_PIN_4=16, GPIO_PIN_5=32, GPIO_PIN_6=64, GPIO_PIN_7=128,
 typedef struct {uint32_t Pin,Mode,Pull,Speed,Alternate;} GPIO_InitTypeDef;
 #define __DMB() ((void)0)
 #define __DSB() ((void)0)
+static uint32_t primask;
+static uint32_t __get_PRIMASK(void) { return primask; }
+static void __disable_irq(void) { primask=1; }
+static void __set_PRIMASK(uint32_t saved) { primask=saved; }
 #define __HAL_RCC_SPI1_FORCE_RESET() memset(&spi,0,sizeof(spi))
 #define __HAL_RCC_SPI1_RELEASE_RESET() ((void)0)
 #define __HAL_RCC_DMA1_CLK_ENABLE() ((void)0)
@@ -63,7 +67,7 @@ static void transfer(unsigned remaining, unsigned sr, unsigned flags, bool secon
     rx.CNDTR=tx.CNDTR=remaining; spi.SR=sr; dma.ISR=flags;
     exti.PR1=EXTI_PR1_PIF4; EXTI4_IRQHandler();
     assert(!((tx.CCR|rx.CCR)&DMA_CCR_EN));
-    assert(irq_gpio.BSRR == GPIO_PIN_4);
+    assert(irq_gpio.BSRR == (addon_spi_wake_pending() ? (GPIO_PIN_4 << 16U) : GPIO_PIN_4));
     assert(!addon_spi_can_idle()); /* Foreground still has a completed transaction. */
     if(second_edge) {exti.PR1=EXTI_PR1_PIF4;}
     addon_spi_service();
@@ -92,8 +96,13 @@ int main(void) {
     assert(hexcan_spi_unpack(tx_block,&out,&n) && n==sizeof(packet) && !memcmp(out,packet,n));
     assert(irq_gpio.BSRR == (GPIO_PIN_4 << 16U));
     assert(addon_spi_can_idle()); /* Armed response can be clocked during WFI. */
+    addon_spi_wake_latch();
     assert(hexcan_spi_pack(rx_block,NULL,0)); transfer(0,0,0,false);
     assert(armed && hexcan_spi_unpack(tx_block,&out,&n) && !n);
+    assert(addon_spi_wake_pending() && irq_gpio.BSRR==(GPIO_PIN_4<<16U));
+    addon_spi_wake_clear();
+    transfer(0,0,0,false);
+    assert(!addon_spi_wake_pending() && irq_gpio.BSRR==GPIO_PIN_4);
     assert(hexcan_spi_pack(rx_block,packet,sizeof(packet)));
     transfer(1,0,0,false); accept_fault(); /* 519 bytes */
     transfer(0,SPI_SR_FRLVL,0,false); accept_fault(); /* 521 bytes */
@@ -126,7 +135,7 @@ with tempfile.TemporaryDirectory() as temp:
     model = Path(temp) / "model.c"
     model.write_text(MODEL + source + CASES, encoding="utf-8")
     test = Path(temp) / "test"
-    subprocess.run([os.environ.get("CC","cc"), "-std=c11", "-Wall", "-Wextra", "-Werror",
+    subprocess.run([os.environ.get("CC","cc"), "-std=c11", "-Wall", "-Wextra", "-Werror", "-DHEXCAN_PARK_POWER",
                     "-I", str(ROOT.parent / "components/hexcan_slot/include"),
                     str(model), "-o", str(test)], check=True)
     subprocess.run([str(test)], check=True)

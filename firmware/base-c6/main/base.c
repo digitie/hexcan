@@ -3,6 +3,7 @@
 #include "pair_radio.h"
 #include "tpms_bench.h"
 #include "slot_uart.h"
+#include "park_power.h"
 #include "slot_recovery.h"
 #include "can_console.h"
 #include "gateway_console.h"
@@ -56,12 +57,12 @@ void app_main(void)
     hexcan_watchdog_start();
     hexcan_watchdog_subscribe();
     slot_boot_policy_t policy = slot_recovery_boot();
-    bool allow_slots = held && policy != SLOT_BOOT_HOLD;
+    bool allow_slots = held && policy != SLOT_BOOT_HOLD && park_power_init();
     if (!allow_slots) {
         bool isolated = slot_uart_inhibit();
         hexcan_diag_info("slot", "INHIBITED boot_gpio=%u reset_asserted=%u", (unsigned)held, (unsigned)isolated);
     }
-    hexcan_ota_set_stage_hook(slot_uart_inhibit);
+    hexcan_ota_set_stage_hook(slot_uart_ota_inhibit);
     if (!hexcan_ota_boot()) {
         hexcan_watchdog_feed();
         bool gateway_ready = gateway_console_start();

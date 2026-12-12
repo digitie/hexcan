@@ -35,5 +35,12 @@ bool addon_io_write(uint8_t byte);
 bool addon_io_service(void);
 /** May sleep the core until an IRQ when the CAN and SPI foreground have no immediate work. */
 void addon_io_idle(void);
+#ifdef HEXCAN_PARK_POWER
+bool addon_io_power_park(void);
+bool addon_io_power_resume(void);
+bool addon_io_power_running(void);
+uint8_t addon_io_power_status(void);
+void addon_io_power_host_poll(void);
+#endif
 /** Report selected target build. */
 bool addon_io_loopback(void);

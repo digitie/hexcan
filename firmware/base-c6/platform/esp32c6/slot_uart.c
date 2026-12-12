@@ -23,6 +23,7 @@ bool slot_uart_hold_at_boot(void)
 
 #if defined(CONFIG_HEXCAN_SLOT_A) || defined(CONFIG_HEXCAN_SLOT_B) || defined(CONFIG_HEXCAN_SLOT_DUAL)
 #include "slot_spi_bus.h"
+#include "park_power.h"
 #include "hexcan_spi_mailbox.h"
 #include "esp_random.h"
 #include "esp_timer.h"
@@ -112,7 +113,7 @@ static endpoint_t endpoints[] = {
 static slot_batch_fn consumer;
 static slot_gateway_frame_fn gateway_consumer;
 static portMUX_TYPE lock = portMUX_INITIALIZER_UNLOCKED;
-static bool inhibited;
+static bool inhibited, power_locked, power_recovery;
 /* Shared startup diagnostics. A missing STM reply is independent of local SPI I/O. */
 static uint8_t checked_ports;
 static bool initial_io_failed;
@@ -192,7 +193,7 @@ static bool gateway_busy(const endpoint_t *ep, int64_t now)
 
 static bool gateway_live(const endpoint_t *ep, uint32_t generation, int64_t now)
 {
-    return !inhibited && !ep->borrowed && !ep->quarantine && ep->gw.status.active &&
+    return !inhibited && !power_locked && !ep->borrowed && !ep->quarantine && ep->gw.status.active &&
            generation && ep->gw.desired==generation && now-ep->gw.last_result<REQUEST_US;
 }
 
@@ -233,7 +234,7 @@ bool slot_uart_gateway_ids(uint8_t port, uint16_t cursor, hexcan_ids_page_t *out
     slot_ids_link_t *ids = &ep->ids;
     portENTER_CRITICAL(&lock);
     int64_t now = esp_timer_get_time();
-    bool ready = !ids->claimed && !ep->claimed && !inhibited && !ep->borrowed && !ep->quarantine &&
+    bool ready = !ids->claimed && !ep->claimed && !inhibited && !power_locked && !ep->borrowed && !ep->quarantine &&
                  ep->status.online && now - ep->last_reply < REQUEST_US;
     if (ready) {
         ids->claimed = ids->pending = true;
@@ -272,7 +273,7 @@ bool slot_uart_gateway_apply(char slot, uint32_t generation, const hexcan_gw_con
     }
     portENTER_CRITICAL(&lock);
     int64_t now=esp_timer_get_time();
-    bool ok=!inhibited && polling_started && ep->status.online && now-ep->last_reply<REQUEST_US &&
+    bool ok=!inhibited && !power_locked && polling_started && ep->status.online && now-ep->last_reply<REQUEST_US &&
         !ep->borrowed && !ep->quarantine && !ep->claimed && !ep->owned_mask && !gateway_busy(ep,now) &&
         generation>ep->gw.last_attempt;
     for (size_t i=0;ok && i<ENDPOINTS;++i) {
@@ -398,7 +399,8 @@ bool slot_maintenance_acquire(char slot, slot_maintenance_t *out)
     endpoint_t *ep = find_slot(slot);
     if (!ep || !out || slot_recovery_trial_readonly()) { return false; }
     portENTER_CRITICAL(&lock);
-    bool available = polling_started && !inhibited && !ep->borrowed && !ep->claimed && !ep->ids.claimed && !ep->owned_mask &&
+    bool available = polling_started && !inhibited && (!power_locked || power_recovery) &&
+                     !ep->borrowed && !ep->claimed && !ep->ids.claimed && !ep->owned_mask &&
                      !gateway_busy(ep,esp_timer_get_time());
     if (available) {
         ep->borrowed = true;
@@ -544,7 +546,7 @@ void slot_uart_control(char slot, const slot_uart_request_t *request, slot_uart_
     }
     portENTER_CRITICAL(&lock);
     int64_t now = esp_timer_get_time();
-    if (inhibited || ep->quarantine) { out->state = SLOT_UART_INHIBITED; }
+    if (inhibited || power_locked || ep->quarantine) { out->state = SLOT_UART_INHIBITED; }
     else if (ep->borrowed || gateway_busy(ep,now)) { out->state = SLOT_UART_BUSY; }
     else if (!ep->status.online || now - ep->last_reply >= REQUEST_US) { out->state = SLOT_UART_OFFLINE; }
     else if (ep->claimed) { out->state = SLOT_UART_BUSY; }
@@ -1002,6 +1004,13 @@ static void poll_worker(void *unused)
             vTaskDelete(NULL);
             return;
         }
+        if (park_power_service()) {
+            hexcan_watchdog_feed();
+            /* A stuck or chattering input cannot starve the idle task. An
+             * actual WUP stays Low until verified resume. */
+            if (ulTaskNotifyTake(pdTRUE,pdMS_TO_TICKS(20))) { vTaskDelay(1); }
+            continue;
+        }
         for (size_t i = 0; i < ENDPOINTS; i++) { service_slot(&endpoints[i]); }
         slot_inventory_t inventory = slot_uart_inventory();
         if (inventory.a != previous.a || inventory.b != previous.b) {
@@ -1023,7 +1032,11 @@ bool slot_uart_local_ready(void)
 {
     uint8_t required = 0;
     for (size_t i = 0; i < ENDPOINTS; i++) { required |= (uint8_t)(1U << endpoints[i].port); }
+#ifdef CONFIG_HEXCAN_PARK_POWER
+    int64_t deadline = esp_timer_get_time() + 2500000;
+#else
     int64_t deadline = esp_timer_get_time() + 200000;
+#endif
     do {
         portENTER_CRITICAL(&lock);
         bool failed = initial_io_failed || inhibited;
@@ -1039,9 +1052,8 @@ bool slot_uart_local_ready(void)
     return false;
 }
 
-static void inhibit_slots(void)
+static void inhibit_slots_locked(void)
 {
-    portENTER_CRITICAL(&lock);
     inhibited = true;
     for (size_t i = 0; i < ENDPOINTS; i++) {
         endpoint_t *ep = &endpoints[i];
@@ -1051,8 +1063,92 @@ static void inhibit_slots(void)
         ep->owned_mask = 0;
         ep->status.state = SLOT_UART_INHIBITED;
     }
+}
+
+static void inhibit_slots(void)
+{
+    portENTER_CRITICAL(&lock);
+    inhibit_slots_locked();
     portEXIT_CRITICAL(&lock);
 }
+
+bool slot_uart_ota_inhibit(void)
+{
+    portENTER_CRITICAL(&lock);
+    bool allowed=!power_locked;
+    if (allowed) { inhibit_slots_locked(); }
+    portEXIT_CRITICAL(&lock);
+    return allowed && hold_both();
+}
+
+#ifdef CONFIG_HEXCAN_PARK_POWER
+bool slot_uart_power_begin(void)
+{
+    portENTER_CRITICAL(&lock);
+    bool allowed=!inhibited;
+    for (size_t i=0; allowed && i<ENDPOINTS; ++i) {
+        const endpoint_t *ep=&endpoints[i];
+        allowed=!ep->borrowed && !ep->quarantine;
+    }
+    if (allowed) {
+        power_locked=true;
+        power_recovery=false;
+        int64_t now=esp_timer_get_time();
+        for (size_t i=0; i<ENDPOINTS; ++i) {
+            endpoint_t *ep=&endpoints[i];
+            gateway_disarm(ep,now);
+            ep->owned_mask=0;
+            ep->status.online=ep->status.mask_known=false;
+            ep->status.state=SLOT_UART_INHIBITED;
+            ep->ids.pending=ep->ids.ok=false;
+            ep->ids.done=true;
+            ep->waiting=IDLE;
+            ep->snapshot_seq=0;
+        }
+    }
+    portEXIT_CRITICAL(&lock);
+    return allowed;
+}
+
+/* The park worker stays off SPI until maintenance releases its lease.
+ * A concurrent borrower cannot access it until the worker sets parked. */
+bool slot_uart_power_can_restore(void)
+{
+    portENTER_CRITICAL(&lock);
+    bool available=!inhibited;
+    power_recovery=available;
+    for (size_t i=0; i<ENDPOINTS; ++i) {
+        endpoint_t *ep=&endpoints[i];
+        if (ep->borrowed) {
+            ep->parked=true;
+            available=false;
+        }
+    }
+    portEXIT_CRITICAL(&lock);
+    return available;
+}
+
+bool slot_uart_power_end(void)
+{
+    int64_t now=esp_timer_get_time();
+    portENTER_CRITICAL(&lock);
+    bool available=!inhibited;
+    for (size_t i=0; available && i<ENDPOINTS; ++i) {
+        available=!endpoints[i].borrowed && !endpoints[i].quarantine;
+    }
+    for (size_t i=0; available && i<ENDPOINTS; ++i) {
+        endpoint_t *ep=&endpoints[i];
+        ep->next_poll=0;
+        ep->last_reply=now;
+        ep->seen=false;
+        ep->gw.stop_pending=false;
+        ep->gw.quiet_until=0;
+    }
+    if (available) { power_locked=power_recovery=false; }
+    portEXIT_CRITICAL(&lock);
+    return available;
+}
+#endif
 
 bool slot_uart_inhibit(void)
 {
@@ -1114,6 +1210,7 @@ slot_inventory_t slot_uart_inventory(void) { return (slot_inventory_t){0}; }
 bool slot_uart_start(slot_batch_fn consume) { (void)consume; return true; }
 bool slot_uart_local_ready(void) { return true; }
 bool slot_uart_inhibit(void) { return hold_both(); }
+bool slot_uart_ota_inhibit(void) { return slot_uart_inhibit(); }
 bool slot_uart_status(char slot, slot_uart_status_t *out)
 {
     (void)slot;

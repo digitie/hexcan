@@ -28,22 +28,32 @@ def main():
                         "-Wno-unused-parameter", *["-I" + str(path) for path in include],
                         str(tests / "test_spi_bus.c"), "-o", str(exe)], check=True)
         subprocess.run([str(exe)], check=True)
-        for profile in ("OFF", "A", "B", "DUAL"):
+        for profile in ("OFF", "A", "B", "DUAL", "PARK"):
+            config = (["-DCONFIG_HEXCAN_SLOT_DUAL", "-DCONFIG_HEXCAN_PARK_POWER"]
+                      if profile == "PARK" else ["-DCONFIG_HEXCAN_SLOT_" + profile])
             exe = root / ("inventory.exe" if os.name == "nt" else "inventory")
             subprocess.run([os.environ.get("CC", "cc"), "-std=c11", "-Wall", "-Wextra",
-                            "-Werror", "-Wno-unused-parameter", "-DCONFIG_HEXCAN_SLOT_" + profile,
+                            "-Werror", "-Wno-unused-parameter", *config,
                             *["-I" + str(path) for path in include], str(tests / "test_inventory.c"),
                             str(slot / "slot.c"), str(gateway / "wire.c"), str(gateway / "gateway.c"),
                             str(gateway / "id_wire.c"), str(gateway / "id_inventory.c"),
                             str(common / "protocol/src/canview_wire.c"),
                             "-o", str(exe)], check=True)
-            subprocess.run([str(exe)], check=True)
-            if profile != "OFF":
+            subprocess.run([str(exe), "power-lease"] if profile == "PARK" else [str(exe)], check=True)
+            if profile not in ("OFF", "PARK"):
                 for fault in ("short-write", "read-error", "late-error", "stalled", "irq"):
                     subprocess.run([str(exe), fault], check=True)
             if profile == "DUAL":
                 subprocess.run([str(exe), "gateway"], check=True)
             print(profile, "OK", flush=True)
+        (root / "esp_err.h").write_text("typedef int esp_err_t;\n")
+        exe = root / ("park-power.exe" if os.name == "nt" else "park-power")
+        subprocess.run([os.environ.get("CC", "cc"), "-std=c11", "-Wall", "-Wextra", "-Werror",
+                        "-DCONFIG_HEXCAN_PARK_POWER=1", *["-I" + str(path) for path in include],
+                        "-I" + str(firmware / "components/hexcan_pair/include"),
+                        "-I" + str(firmware / "third_party/canview/protocol"), str(tests / "test_park_power.c"),
+                        str(common / "protocol/src/canview_wire.c"), "-o", str(exe)], check=True)
+        subprocess.run([str(exe)], check=True)
         module = tests.parent / "module"
         include = [tests.parent / "interface", module, firmware / "components/hexcan_ota/include",
                    slot / "include", common / "interface", common / "protocol/include"]

@@ -5,6 +5,9 @@
 #endif
 #include "stm32g4xx_hal.h"
 #include <string.h>
+#ifdef HEXCAN_PARK_POWER
+#include "hexcan_slot_power.h"
+#endif
 
 enum { CHANNELS = 3, ALL_CHANNELS = 7, TX_PENDING_MS = 30 };
 typedef struct {
@@ -36,6 +39,76 @@ static const uint8_t dlc_length[]={0,1,2,3,4,5,6,7,8,12,16,20,24,32,48,64};
 #endif
 static bool pending_tx(void);
 static bool tx_healthy(void);
+
+#ifdef HEXCAN_PARK_POWER
+enum { PARK_HS1=GPIO_PIN_11, PARK_HS2=GPIO_PIN_5, PARK_PG=GPIO_PIN_12,
+       PARK_EXTI=PARK_HS1|PARK_HS2|PARK_PG, FT_SLEEP_US=60 };
+static bool power_parked, power_waiting;
+static volatile bool power_went_low;
+
+static bool power_good(void)
+{
+    return (GPIOB->IDR & PARK_PG)!=0;
+}
+
+static void power_sample(void)
+{
+    if (!power_good()) { power_went_low=true; }
+    else if (power_went_low) { addon_spi_wake_latch(); }
+}
+
+void EXTI9_5_IRQHandler(void)
+{
+    if (EXTI->PR1 & PARK_HS2) {
+        EXTI->PR1=PARK_HS2;
+        addon_spi_wake_latch();
+    }
+}
+
+void EXTI15_10_IRQHandler(void)
+{
+    uint32_t pending=EXTI->PR1 & (PARK_HS1|PARK_PG);
+    EXTI->PR1=pending;
+    if (pending & PARK_PG) { power_sample(); }
+    if (pending & PARK_HS1) { addon_spi_wake_latch(); }
+}
+
+static void power_listen(void)
+{
+    uint32_t primask=__get_PRIMASK();
+    __disable_irq();
+    power_went_low=false;
+    addon_spi_wake_clear();
+    /* EXTI11=PA11, EXTI5=PB5, EXTI12=PB12. Keep SPI EXTI4 untouched. */
+    MODIFY_REG(SYSCFG->EXTICR[1],SYSCFG_EXTICR2_EXTI5,SYSCFG_EXTICR2_EXTI5_PB);
+    CLEAR_BIT(SYSCFG->EXTICR[2],SYSCFG_EXTICR3_EXTI11);
+    MODIFY_REG(SYSCFG->EXTICR[3],SYSCFG_EXTICR4_EXTI12,SYSCFG_EXTICR4_EXTI12_PB);
+    EXTI->RTSR1=(EXTI->RTSR1 & ~(PARK_HS1|PARK_HS2)) | PARK_PG;
+    EXTI->FTSR1|=PARK_EXTI;
+    EXTI->PR1=PARK_EXTI;
+    NVIC_ClearPendingIRQ(EXTI9_5_IRQn);
+    NVIC_ClearPendingIRQ(EXTI15_10_IRQn);
+    EXTI->IMR1|=PARK_EXTI;
+    HAL_GPIO_WritePin(GPIOA,GPIO_PIN_0|GPIO_PIN_1,GPIO_PIN_SET);
+    power_sample();
+    if (!(GPIOA->IDR & PARK_HS1) || !(GPIOB->IDR & PARK_HS2)) { addon_spi_wake_latch(); }
+    __DSB();
+    __set_PRIMASK(primask);
+}
+
+static void power_unlisten(void)
+{
+    uint32_t primask=__get_PRIMASK();
+    __disable_irq();
+    /* EXTI4's NSS handler updates the same IMR1 register. */
+    EXTI->IMR1&=~PARK_EXTI;
+    EXTI->PR1=PARK_EXTI;
+    NVIC_ClearPendingIRQ(EXTI9_5_IRQn);
+    NVIC_ClearPendingIRQ(EXTI15_10_IRQn);
+    __DSB();
+    __set_PRIMASK(primask);
+}
+#endif
 
 void SysTick_Handler(void)
 {
@@ -408,13 +481,17 @@ bool addon_io_healthy_uid(uint8_t uid[12])
 void addon_io_watchdog_progress(void)
 {
     uint32_t ms = HAL_GetTick(), us = TIM2->CNT;
-    if (initialized && watchdog_started &&
+    bool responsive=initialized;
+#ifdef HEXCAN_PARK_POWER
+    responsive=responsive || power_parked || power_waiting;
+#endif
+    if (responsive && watchdog_started &&
         (uint32_t)(ms - last_feed_ms) >= 25U && (uint32_t)(us - last_feed_us) >= 25000U) {
         last_feed_ms = ms;
         last_feed_us = us;
         IWDG->KR = 0xAAAAU;
 #ifdef HEXCAN_STM_RELEASE
-        if (healthy_feeds<40) { ++healthy_feeds; }
+        if (initialized && healthy_feeds<40) { ++healthy_feeds; }
 #endif
     }
 }
@@ -451,7 +528,12 @@ bool addon_io_start(void)
         gpio(channel[i].port, channel[i].rx, GPIO_MODE_AF_PP, channel[i].af);
     }
     peripherals_ready = true;
+#ifdef HEXCAN_PARK_POWER
+    power_waiting=!power_good();
+    if (!power_waiting && !restore_monitor()) { return false; }
+#else
     if (!restore_monitor()) { return false; }
+#endif
     __HAL_RCC_TIM2_CLK_ENABLE();
     TIM2->PSC = 95U;
     TIM2->ARR = UINT32_MAX;
@@ -472,8 +554,80 @@ bool addon_io_start(void)
     NVIC_EnableIRQ(FDCAN1_IT0_IRQn);
     NVIC_EnableIRQ(FDCAN2_IT0_IRQn);
     NVIC_EnableIRQ(FDCAN3_IT0_IRQn);
-    return addon_spi_start();
+#ifdef HEXCAN_PARK_POWER
+    NVIC_SetPriority(EXTI9_5_IRQn,2U);
+    NVIC_SetPriority(EXTI15_10_IRQn,2U);
+    NVIC_EnableIRQ(EXTI9_5_IRQn);
+    NVIC_EnableIRQ(EXTI15_10_IRQn);
+#endif
+    if (!addon_spi_start()) { return false; }
+#ifdef HEXCAN_PARK_POWER
+    if (power_waiting) { power_listen(); }
+#endif
+    return true;
 }
+
+#ifdef HEXCAN_PARK_POWER
+bool addon_io_power_running(void)
+{
+    return initialized && !power_parked && !power_waiting;
+}
+
+void addon_io_power_host_poll(void)
+{
+    /* A normal snapshot proves the powered Controller is already servicing
+     * this slot. The parked Controller only sends power messages. */
+    if (addon_io_power_running()) { addon_spi_wake_clear(); }
+}
+
+uint8_t addon_io_power_status(void)
+{
+    return (power_parked ? HEXCAN_POWER_PARKED : 0) |
+           (power_good() ? HEXCAN_POWER_GOOD : 0) |
+           (!active && gate_matches(0) && (initialized || power_parked) ? HEXCAN_POWER_RO : 0) |
+           (addon_spi_wake_pending() ? HEXCAN_POWER_WAKE : 0);
+}
+
+bool addon_io_power_park(void)
+{
+    if (power_parked) { return gate_matches(0); }
+    if (!addon_io_power_running() || !power_good() || !addon_io_set_modes(0) || !gate_matches(0)) {
+        return false;
+    }
+    tx_pads(0);
+    __HAL_RCC_FDCAN_FORCE_RESET();
+    initialized=false;
+    power_parked=true;
+    /* Both HS receivers enter VIO-only standby. Arm EXTI before asking
+     * either power rail or FT transceiver to change state. */
+    power_listen();
+    /* TJA1055 normal STB/EN=11 clears PWON. Keep 01 above the 50 us
+     * maximum go-to-sleep delay, then select 00. */
+    HAL_GPIO_WritePin(GPIOB,GPIO_PIN_10,GPIO_PIN_RESET);
+    uint32_t began=TIM2->CNT;
+    while ((uint32_t)(TIM2->CNT-began)<FT_SLEEP_US) {}
+    HAL_GPIO_WritePin(GPIOA,GPIO_PIN_8,GPIO_PIN_RESET);
+    return gate_matches(0);
+}
+
+bool addon_io_power_resume(void)
+{
+    if (!power_good() || !gate_matches(0)) { return false; }
+    if (addon_io_power_running()) {
+        if (active || pending_tx()) { return false; }
+        addon_spi_wake_clear();
+        return true;
+    }
+    power_unlisten();
+    addon_spi_wake_clear();
+    if (!restore_monitor() || !power_good() || !gate_matches(0)) {
+        addon_io_stop();
+        return false;
+    }
+    power_parked=power_waiting=false;
+    return true;
+}
+#endif
 
 static bool can_rx_pending(void)
 {
@@ -482,6 +636,15 @@ static bool can_rx_pending(void)
 
 void addon_io_idle(void)
 {
+#ifdef HEXCAN_PARK_POWER
+    if (power_parked || power_waiting) {
+        uint32_t primask=__get_PRIMASK();
+        __disable_irq();
+        if (addon_spi_can_idle()) { __DSB(); __WFI(); }
+        __set_PRIMASK(primask);
+        return;
+    }
+#endif
     if (!initialized || active || pending_tx() || can_rx_pending()) { return; }
 
     uint32_t primask = __get_PRIMASK();
@@ -626,6 +789,29 @@ bool addon_io_send(const canview_wire_can_record_t *r)
 
 bool addon_io_service(void)
 {
+#ifdef HEXCAN_PARK_POWER
+    if (power_parked) {
+        power_sample();
+        addon_spi_service();
+        return true;
+    }
+    if (!power_good()) {
+        if (!power_waiting) {
+            addon_io_stop();
+            power_waiting=true;
+            power_listen();
+        }
+    } else if (power_waiting) {
+        power_sample();
+        power_unlisten();
+        if (!restore_monitor()) { return false; }
+        power_waiting=false;
+    }
+    if (power_waiting) {
+        addon_spi_service();
+        return true;
+    }
+#endif
     if (!initialized) { return false; }
     addon_spi_service();
     uint32_t now = HAL_GetTick();

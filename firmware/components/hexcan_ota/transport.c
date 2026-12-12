@@ -315,6 +315,35 @@ static void debug_logs(void *unused)
     }
 }
 
+static bool wake_controller(void)
+{
+    if (!pair_radio_wake_available()) { return false; }
+    pair_wake_t request={.op=PAIR_WAKE_QUERY};
+    esp_fill_random(request.request,sizeof(request.request));
+    int64_t deadline=esp_timer_get_time()+6000000, next=0;
+    for (;;) {
+        int64_t now=esp_timer_get_time();
+        if (now>=deadline) { return false; }
+        if (now>=next) {
+            (void)pair_radio_wake_send(&request);
+            next=now+200000;
+        }
+        pair_wake_t reply;
+        if (pair_radio_wake_next(&reply) && !memcmp(reply.request,request.request,sizeof(request.request))) {
+            if (reply.op==PAIR_WAKE_CHALLENGE && request.op==PAIR_WAKE_QUERY) {
+                memcpy(request.epoch,reply.epoch,sizeof(request.epoch));
+                request.op=PAIR_WAKE_COMMIT;
+                next=0;
+            } else if (reply.op==PAIR_WAKE_READY && request.op==PAIR_WAKE_COMMIT &&
+                       !memcmp(reply.epoch,request.epoch,sizeof(request.epoch))) {
+                return true;
+            }
+        }
+        hexcan_watchdog_feed();
+        vTaskDelay(pdMS_TO_TICKS(20));
+    }
+}
+
 static void debug_console(void *unused)
 {
     (void)unused;
@@ -324,6 +353,11 @@ static void debug_console(void *unused)
     fflush(stdout);
     for (;;) {
         if (!read_line(command, sizeof(command))) { continue; }
+        if (!strcmp(command, "WAKE controller")) {
+            puts(wake_controller() ? "HXWAKE READY_RO" : "HXWAKE NO_READY_RO");
+            fflush(stdout);
+            continue;
+        }
         pair_role_t target;
         if (!strcmp(command, "OTATX controller")) { target = PAIR_ROLE_CONTROLLER; }
         else if (!strcmp(command, "OTATX display")) { target = PAIR_ROLE_DISPLAY; }

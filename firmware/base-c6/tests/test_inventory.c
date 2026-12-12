@@ -11,6 +11,7 @@
 typedef int portMUX_TYPE;
 typedef unsigned TickType_t;
 #define configTICK_RATE_HZ 1000
+#define pdMS_TO_TICKS(ms) (ms)
 enum {pdFALSE=0,pdTRUE=1,pdPASS=1};
 #define portMUX_INITIALIZER_UNLOCKED 0
 #define portENTER_CRITICAL(lock) ((void)(lock))
@@ -68,6 +69,9 @@ void hexcan_diag_info(const char *tag, const char *fmt, ...) {}
 void hexcan_watchdog_subscribe(void) {}
 void hexcan_watchdog_unsubscribe(void) {}
 void hexcan_watchdog_feed(void) {}
+#ifdef CONFIG_HEXCAN_PARK_POWER
+bool park_power_service(void) { return false; }
+#endif
 
 enum reply { SILENT, VALID, WRONG_TOKEN, CORRUPT };
 static struct {
@@ -396,6 +400,25 @@ int main(int argc, char **argv)
     unsigned startup_writes = reset_writes;
     check(a ? SLOT_PROBING : SLOT_DISABLED, b ? SLOT_PROBING : SLOT_DISABLED, 0);
     if (argc == 2) {
+#ifdef CONFIG_HEXCAN_PARK_POWER
+        if (!strcmp(argv[1],"power-lease")) {
+            endpoint_t *ep=&endpoints[0];
+            ep->borrowed=true;
+            assert(!slot_uart_power_begin());
+            ep->borrowed=false;
+            assert(slot_uart_power_begin() && power_locked && !power_recovery);
+            assert(!slot_uart_ota_inhibit() && !inhibited);
+            assert(slot_uart_power_can_restore() && power_recovery);
+            ep->borrowed=true;
+            assert(!slot_uart_power_can_restore() && ep->parked && !slot_uart_power_end());
+            ep->borrowed=ep->parked=false;
+            ep->quarantine=true;
+            assert(!slot_uart_power_end() && power_locked);
+            ep->quarantine=false;
+            assert(slot_uart_power_end() && !power_locked && !power_recovery);
+            return 0;
+        }
+#endif
 #ifdef CONFIG_HEXCAN_SLOT_DUAL
         if (!strcmp(argv[1],"gateway")) { check_gateway(); return 0; }
 #endif

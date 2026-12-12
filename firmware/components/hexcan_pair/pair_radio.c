@@ -52,6 +52,7 @@ static int peer_count, telemetry = -1, debugger = -1;
 static atomic_int update = -1;
 static atomic_bool ready;
 static QueueHandle_t input, telemetry_in, update_in, log_in;
+static QueueHandle_t wake_in;
 static SemaphoreHandle_t tx_ready, tx_lock;
 static atomic_uint rx_frames, tx_ack, verified, log_sequence, drops, last_text_ms, debug_failed_ms;
 
@@ -65,6 +66,22 @@ static int peer_by_role(pair_role_t wanted)
         if (peers[i].role == wanted) { return i; }
     }
     return -1;
+}
+
+static bool wake_direction(int peer, uint8_t op, bool outbound)
+{
+    bool request=op==PAIR_WAKE_QUERY || op==PAIR_WAKE_COMMIT;
+    pair_role_t sender=request ? PAIR_ROLE_DEBUG : PAIR_ROLE_CONTROLLER;
+    pair_role_t receiver=request ? PAIR_ROLE_CONTROLLER : PAIR_ROLE_DEBUG;
+    return peer>=0 && role==(outbound ? sender : receiver) &&
+           peers[peer].role==(outbound ? receiver : sender);
+}
+
+static bool wake_packet(int peer, const uint8_t *bytes, size_t size, bool outbound)
+{
+    return size==sizeof(pair_wake_t) && !memcmp(bytes,"HXW1",4) &&
+           bytes[4]>=PAIR_WAKE_QUERY && bytes[4]<=PAIR_WAKE_READY &&
+           !bytes[5] && !bytes[6] && !bytes[7] && wake_direction(peer,bytes[4],outbound);
 }
 
 void pair_radio_log_stats(void)
@@ -129,7 +146,9 @@ static void receive(const esp_now_recv_info_t *info, const uint8_t *bytes, int l
 
 static void deliver(int peer, const pair_frame_t *frame)
 {
-    if (!memcmp(frame->bytes, "HXU1", 4)) {
+    if (wake_packet(peer,frame->bytes,frame->length,false)) {
+        if (wake_in) { enqueue(wake_in,frame->bytes); }
+    } else if (!memcmp(frame->bytes, "HXU1", 4)) {
         if (peer == atomic_load(&update)) {
             incoming_t item = {.data = *frame, .peer = peer};
             enqueue(update_in, &item);
@@ -165,7 +184,8 @@ static void authenticate(const incoming_t *item)
         bool ota = !memcmp(f->bytes, "HXU1", 4) && peer == atomic_load(&update) &&
                    pair_update_direction(role, f->bytes, f->length, false);
         bool log = !memcmp(f->bytes, "HXL1", 4) && role == PAIR_ROLE_DEBUG;
-        if ((!cv && !ota && !log) || !frame_tag(peer, peers[peer].mac, f->bytes, f->length, tag)) { return; }
+        bool wake = wake_packet(peer,f->bytes,f->length,false);
+        if ((!cv && !ota && !log && !wake) || !frame_tag(peer, peers[peer].mac, f->bytes, f->length, tag)) { return; }
     }
     for (int i = 0; i < PENDING; ++i) {
         pending_t *p = &pending[peer][i];
@@ -242,6 +262,32 @@ static bool send_to(int peer, const uint8_t *data, size_t size, TickType_t wait)
               send_one(peer, data, size) && send_one(peer, proof, sizeof(proof));
     xSemaphoreGive(tx_lock);
     return ok;
+}
+
+static int wake_peer(void)
+{
+    if (role==PAIR_ROLE_CONTROLLER) { return peer_by_role(PAIR_ROLE_DEBUG); }
+    if (role==PAIR_ROLE_DEBUG) { return peer_by_role(PAIR_ROLE_CONTROLLER); }
+    return -1;
+}
+
+bool pair_radio_wake_available(void)
+{
+    return atomic_load(&ready) && wake_in && wake_peer()>=0;
+}
+
+bool pair_radio_wake_send(pair_wake_t *frame)
+{
+    if (!frame || !pair_radio_wake_available()) { return false; }
+    memcpy(frame->magic,"HXW1",4);
+    int peer=wake_peer();
+    return wake_packet(peer,(const uint8_t *)frame,sizeof(*frame),true) &&
+           send_to(peer,(const uint8_t *)frame,sizeof(*frame),pdMS_TO_TICKS(50));
+}
+
+bool pair_radio_wake_next(pair_wake_t *frame)
+{
+    return frame && pair_radio_wake_available() && xQueueReceive(wake_in,frame,0)==pdTRUE;
 }
 
 bool pair_radio_send(const uint8_t *data, size_t size)
@@ -379,10 +425,11 @@ static esp_err_t start(pair_role_t expected)
     telemetry_in = xQueueCreate(8, sizeof(pair_frame_t));
     update_in = xQueueCreate(8, sizeof(incoming_t));
     if (role == PAIR_ROLE_DEBUG) { log_in = xQueueCreate(12, sizeof(pair_log_t)); }
+    if (wake_peer()>=0) { wake_in=xQueueCreate(4,sizeof(pair_wake_t)); }
     tx_ready = xSemaphoreCreateBinary();
     tx_lock = xSemaphoreCreateMutex();
     if (!input || !telemetry_in || !update_in || !tx_ready || !tx_lock ||
-        (role == PAIR_ROLE_DEBUG && !log_in)) { return ESP_ERR_NO_MEM; }
+        (role == PAIR_ROLE_DEBUG && !log_in) || (wake_peer()>=0 && !wake_in)) { return ESP_ERR_NO_MEM; }
     xSemaphoreGive(tx_ready);
     ESP_RETURN_ON_ERROR(esp_now_register_send_cb(sent), "pair", "send callback");
     ESP_RETURN_ON_ERROR(esp_now_register_recv_cb(receive), "pair", "receive callback");

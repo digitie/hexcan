@@ -1,6 +1,9 @@
 #pragma once
 #include "hexcan_gateway.h"
 bool addon_gateway_active(void);
+#ifdef HEXCAN_PARK_POWER
+void addon_gateway_power_lost(void);
+#endif
 bool addon_gateway_observing(void);
 bool addon_gateway_legacy(void);
 bool addon_gateway_stop(void);
