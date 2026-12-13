@@ -122,9 +122,39 @@ A.HS2에서 `0x123`을 함께 재생하면 `GW IDS`에는 세 ID가 모두 나�
 
 현재 SPI는 NSS당 한 방향에 520바이트를 교환한다. 필터는 큐에 넣는 프레임과 ESP32 처리량을 줄인다. 같은 빈도로 폴링하면 선로 전송 바이트 수는 유지된다. 실물 검증에서는 양쪽 Add-on의 혼합 Classic/FD 트래픽 아래에서 큐 손실, 교차 슬롯 지연, SPI 교환 횟수와 선로 바이트 수를 비교한다. [슬롯 SPI 트랜잭션](slot-spi.md#정상-앱-트랜잭션)
 
+### CAN 필터 호스트 시뮬레이션
+
+공용 필터 시험은 표준 ID 2,048개를 `0x590/0x7F0` 규칙과 대조한다. 표준·확장 ID 구분, Classic·FD·BRS·RTR, 64바이트 FD, RX·ECHO, 네 규칙의 OR 결합, 잘못된 규칙도 검사한다.
+
+STM32 시험은 슬롯 A와 B를 각각 실행해 슬롯마다 48라운드 동안 세 포트에 총 144프레임을 넣는다. HS1에는 표준·확장 Classic, 64바이트 BRS, RTR을 번갈아 넣고 전부 같은 슬롯 HS2로 전달한다. HS2는 RX와 ECHO를 섞는다. FT의 확장 Classic은 상대 슬롯 HS1로 가는 별도 경로에 태운다. `MATCH`에서는 HS1의 표준 Classic 데이터만 구독하고 HS2는 OFF, FT는 ALL로 둔다. 모의 시간 1ms 또는 16ms마다 큐를 끝까지 비운다. 같은 모의 시각에 응답당 최대 세 프레임을 최대 네 응답으로 읽고 빈 응답을 확인한다. 개별 SPI 교환 시간은 모델 범위 밖이다.
+
+| 큐 비우기 간격 | 필터 | SPI 응답 프레임 | 필터 제외 | 큐 포화 손실 | 같은 슬롯 전달 |
+| --- | --- | ---: | ---: | ---: | ---: |
+| 1ms | ALL | 144 | 0 | 0 | 48 |
+| 1ms | MATCH | 60 | 84 | 0 | 48 |
+| 1ms | OFF | 48 | 96 | 0 | 48 |
+| 16ms | ALL | 36 | 0 | 108 | 48 |
+| 16ms | MATCH | 36 | 84 | 24 | 48 |
+| 16ms | OFF | 36 | 96 | 12 | 48 |
+
+표는 슬롯 하나당 결과이며 A와 B에서 동일했다. 1ms 모의 조건의 OFF에서 SPI로 넘어간 48건은 모두 교차 슬롯 전달용이었다. 16ms 모의 조건에서는 교차 슬롯 전달용 FT 프레임도 ALL에서 36건, MATCH에서 21건, OFF에서 12건이 포화로 유실됐다. 모든 경우에 18개 고유 RX ID를 목록에서 읽었다. SPI 응답의 프레임 순서, 출처, 데이터와 타임스탬프도 대조했다.
+
+C6 시험은 실제 SPI 수신 콜백에 프레임을 넣고 USB 캡처 큐와 교차 슬롯 송신 요청을 기록한다. 구독 OFF와 규칙 불일치 시 교차 슬롯 전달을 유지하고, 구독 일치가 전달과 겹치면 캡처 큐에 한 번 넣는다. ECHO 재전달 차단, `GW MON` 선택, USB 캡처 큐 포화, 이전 세대·잘못된 슬롯·유효하지 않은 프레임도 확인한다.
+
+저장소 루트에서 GCC 또는 GNU 옵션을 지원하는 Clang, CMake 및 Python 3로 실행한다. 아래 명령은 공용 필터 시험 한 개와 STM32·C6 시험 세 개를 실행한다. STM32 모델은 CAN 수신과 송신 지점을 대체하고 POLL 명령 처리기를 직접 호출한다. RX 목록은 실제 목록 코드로 확인한다. 실제 SPI 전송 시간과 목적 CAN 버스의 송신 완료는 실물 인수에서 측정한다.
+
+```sh
+cmake -S firmware/tests/canview -B /tmp/hexcan-can-filter-common
+cmake --build /tmp/hexcan-can-filter-common
+ctest --test-dir /tmp/hexcan-can-filter-common -R can-filter-match-matrix --output-on-failure
+cmake -S firmware/stm32-addon/tests -B /tmp/hexcan-can-filter-stm
+cmake --build /tmp/hexcan-can-filter-stm
+ctest --test-dir /tmp/hexcan-can-filter-stm -R can_filter -V
+```
+
 ## 소프트웨어 검증
 
-- SPI 필터 회귀시험은 ID·마스크 및 프레임 종류, ID 목록 독립성, 구형 응답의 명시 필터 거절, 설정 세대 전환, 교차 슬롯 프레임 중복 제거를 확인했다. SPI 큐를 채운 상태에서도 동일 슬롯의 비구독 프레임을 직접 전달했다. 호스트 시험 30개, Controller DUAL 서명과 STM32 일반·루프백 빌드가 통과했다.
+- SPI 필터 회귀시험은 ID·마스크 및 프레임 종류, ID 목록 독립성, 구형 응답의 명시 필터 거절, 설정 세대 전환, 교차 슬롯 프레임 중복 제거를 확인했다. SPI 큐를 채운 상태에서도 동일 슬롯의 비구독 프레임을 직접 전달했다. Controller DUAL 서명과 STM32 일반·루프백 빌드가 통과했다.
 - Controller OFF/A/B/DUAL 서명 빌드, STM32 물리·내부 루프백 ARM 빌드를 확인했다. DUAL 서명 이미지가 기존 0x120000 앱 파티션에 들어간다.
 - 호스트에서 30개 방향과 15개 왕복 구성의 정책을 검사했다. C6 SPI 슬롯 모델은 18개 슬롯 간 방향과 64바이트 FD 전달, 응답 유실, 오래된 송신 폐기와 양쪽 슬롯의 상태를 검증했다.
 - STM 모델은 같은 슬롯 전달, 자동 감지의 무트래픽·후보 충돌·새 근거 확인, 직접 FD 송신, 케이블 단절을 모의한 송신 권한 만료를 검증했다. Python 캡처 시험은 FD·RTR·손실·세션 경계를 확인했다. 실물 파형과 부하 수치는 아래 인수 시험에 남아 있다.

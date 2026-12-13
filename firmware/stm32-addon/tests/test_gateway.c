@@ -4,6 +4,8 @@
 #include "gateway.h"
 #include "runtime.h"
 #include <assert.h>
+#include <inttypes.h>
+#include <stdio.h>
 #include <string.h>
 
 static uint32_t now, queued[3], received[3];
@@ -353,8 +355,161 @@ static void default_capture_off(void)
     assert(operation(HEXCAN_GW_STOP,0).status == HEXCAN_GW_OK);
 }
 
-int main(void)
+enum { FILTER_ROUNDS = 48, BACKLOG_POLL_ROUNDS = 16, MONITOR_CAPACITY = 12 };
+
+static void assert_filtered_inventory(void)
 {
+    static const uint32_t standard_ids[] = {
+        0x590, 0x592, 0x593, 0x594, 0x596, 0x597, 0x598, 0x59a, 0x59b, 0x59c, 0x59e, 0x59f
+    };
+    hexcan_ids_page_t ids;
+    assert(hexcan_ids_snapshot(inventory, 0, 0, 1, &ids) && ids.count == 16 && ids.next == HEXCAN_IDS_END);
+    for (unsigned i = 0; i < 12; ++i) {
+        assert(ids.entries[i] == (HEXCAN_IDS_RX | standard_ids[i]));
+    }
+    for (unsigned i = 0; i < 4; ++i) {
+        assert(ids.entries[12 + i] == (HEXCAN_IDS_RX | HEXCAN_IDS_EXT | (0x591U + i * 4U)));
+    }
+    assert(hexcan_ids_snapshot(inventory, 1, 0, 1, &ids) && ids.count == 1);
+    assert(ids.entries[0] == (HEXCAN_IDS_RX | 0x122U));
+    assert(hexcan_ids_snapshot(inventory, 2, 0, 1, &ids) && ids.count == 1);
+    assert(ids.entries[0] == (HEXCAN_IDS_RX | HEXCAN_IDS_EXT | 0x1abcdeU));
+}
+
+static void assert_observed_frame(const hexcan_gw_frame_t *actual, const hexcan_gw_frame_t *expected)
+{
+    assert(actual->id == expected->id && actual->port == expected->port &&
+           actual->flags == expected->flags && actual->origin == expected->origin &&
+           actual->len == expected->len && actual->time_us == expected->time_us);
+    if (!(expected->flags & HEXCAN_GW_RTR)) {
+        assert(memcmp(actual->data, expected->data, expected->len) == 0);
+    }
+}
+
+static void filter_load(uint8_t slot, uint8_t filter_mode, uint32_t generation, bool backlog)
+{
+    static const struct {
+        const char *name;
+        unsigned retained_rounds;
+        unsigned exported;
+        unsigned filtered[3], dropped[3];
+    } expected[] = {
+        [HEXCAN_GW_FILTER_ALL] = {"ALL", 4, 144, {0, 0, 0}, {36, 36, 36}},
+        [HEXCAN_GW_FILTER_MATCH] = {"MATCH", 9, 60, {36, 48, 0}, {3, 0, 21}},
+        [HEXCAN_GW_FILTER_OFF] = {"OFF", 12, 48, {48, 48, 0}, {0, 0, 12}}
+    };
+    unsigned local = slot * HEXCAN_GW_SLOT_PORTS;
+    unsigned remote = (1U - slot) * HEXCAN_GW_SLOT_PORTS;
+    hexcan_gw_request_t apply = {.op = HEXCAN_GW_APPLY, .slot = slot, .generation = generation};
+    hexcan_gw_defaults(&apply.config);
+    for (unsigned p = local; p < local + 2; ++p) {
+        apply.config.port[p].format = HEXCAN_GW_FORMAT_BRS;
+        apply.config.port[p].data_bps = 2000000;
+    }
+    apply.config.port[local + 1].mode = HEXCAN_GW_RW;
+    apply.config.port[remote].mode = HEXCAN_GW_RW;
+    apply.config.routes[local] = 1U << (local + 1);
+    apply.config.routes[local + 2] = 1U << remote;
+    apply.filter[0].mode = filter_mode;
+    if (filter_mode == HEXCAN_GW_FILTER_MATCH) {
+        apply.filter[0].count = 1;
+        apply.filter[0].rule[0] = (hexcan_gw_filter_rule_t){
+            .id = 0x590, .mask = 0x7f0, .flag_mask = HEXCAN_GW_IDE | HEXCAN_GW_FD | HEXCAN_GW_RTR,
+            .origin = HEXCAN_GW_ORIGIN_RX
+        };
+    }
+    apply.filter[1].mode = filter_mode == HEXCAN_GW_FILTER_ALL ? HEXCAN_GW_FILTER_ALL : HEXCAN_GW_FILTER_OFF;
+    apply.filter[2].mode = filter_mode == HEXCAN_GW_FILTER_OFF ? HEXCAN_GW_FILTER_OFF : HEXCAN_GW_FILTER_ALL;
+    memset(inventory, 0, sizeof(inventory));
+    const hexcan_gw_result_t initial = request(apply);
+    assert(initial.status == HEXCAN_GW_OK && initial.generation == generation);
+    assert(initial.filters_active == (filter_mode != HEXCAN_GW_FILTER_ALL));
+    const uint32_t local_tx_before = queued[1];
+    const hexcan_gw_request_t poll = {.op = HEXCAN_GW_POLL, .slot = slot, .generation = generation};
+    hexcan_gw_result_t result = initial;
+    hexcan_gw_frame_t retained[MONITOR_CAPACITY];
+    unsigned retained_count = 0, exported = 0;
+    const unsigned poll_rounds = backlog ? BACKLOG_POLL_ROUNDS : 1U;
+    for (unsigned round = 0; round < FILTER_ROUNDS; ++round) {
+        static const uint8_t hs_flags[] = {0, HEXCAN_GW_IDE, HEXCAN_GW_FD | HEXCAN_GW_BRS, HEXCAN_GW_RTR};
+        unsigned variant = round % 4U;
+        input(0, hs_flags[variant], variant == 2 ? 64 : 8, false);
+        frames[0].flags = hs_flags[variant];
+        frames[0].id = 0x590U + round % 16U;
+        bool echo = (round % 2U) != 0;
+        input(1, 0, 8, echo);
+        frames[1].flags = 0;
+        frames[1].id = echo ? 0x123U : 0x122U;
+        input(2, 0, 8, false);
+        for (unsigned p = 0; p < HEXCAN_GW_SLOT_PORTS; ++p) {
+            frames[p].data[0] = (uint8_t)round;
+        }
+
+        /* The expected prefix comes from the workload, independently of the filter and queue code. */
+        unsigned offset = round % poll_rounds;
+        if (!backlog || offset < expected[filter_mode].retained_rounds) {
+            for (unsigned p = 0; p < HEXCAN_GW_SLOT_PORTS; ++p) {
+                if (p == 2 || filter_mode == HEXCAN_GW_FILTER_ALL ||
+                    (p == 0 && filter_mode == HEXCAN_GW_FILTER_MATCH && variant == 0)) {
+                    assert(retained_count < MONITOR_CAPACITY);
+                    retained[retained_count] = frames[p];
+                    retained[retained_count++].port = (uint8_t)(local + p);
+                }
+            }
+        }
+        tick(1);
+        hexcan_gw_frame_t local_bypass = frames[0];
+        local_bypass.port = (uint8_t)local;
+        assert(queued[1] == local_tx_before + round + 1);
+        assert_observed_frame(&last[1], &local_bypass);
+
+        if (offset + 1U == poll_rounds) {
+            for (unsigned i = 0; i < retained_count;) {
+                result = request(poll);
+                unsigned remaining = retained_count - i;
+                assert(result.status == HEXCAN_GW_OK);
+                assert(result.count == (remaining < HEXCAN_GW_BATCH ? remaining : HEXCAN_GW_BATCH));
+                for (unsigned j = 0; j < result.count; ++j) {
+                    assert_observed_frame(&result.frames[j], &retained[i++]);
+                }
+                exported += result.count;
+            }
+            result = request(poll);
+            assert(result.status == HEXCAN_GW_OK && result.count == 0);
+            retained_count = 0;
+        }
+    }
+    assert(exported == (backlog ? 36U : expected[filter_mode].exported));
+    for (unsigned p = 0; p < HEXCAN_GW_SLOT_PORTS; ++p) {
+        assert(result.port[p].rx_count - initial.port[p].rx_count == FILTER_ROUNDS);
+        assert(result.filtered[p] == expected[filter_mode].filtered[p]);
+        assert(result.port[p].rx_lost - initial.port[p].rx_lost == (backlog ? expected[filter_mode].dropped[p] : 0U));
+        assert(result.port[p].tx_lost == initial.port[p].tx_lost);
+    }
+    assert_filtered_inventory();
+    printf("slot %c %s %s: %u exported, %" PRIu32 " filtered, %" PRIu32 " lost, %" PRIu32 " local forwards\n",
+           'A' + slot, expected[filter_mode].name, backlog ? "drain every 16 ms" : "drain every 1 ms", exported,
+           result.filtered[0] + result.filtered[1] + result.filtered[2],
+           result.port[0].rx_lost + result.port[1].rx_lost + result.port[2].rx_lost -
+               (initial.port[0].rx_lost + initial.port[1].rx_lost + initial.port[2].rx_lost),
+           queued[1] - local_tx_before);
+    hexcan_gw_request_t stop = {.op = HEXCAN_GW_STOP, .slot = slot};
+    assert(request(stop).status == HEXCAN_GW_OK);
+}
+
+int main(int argc, char **argv)
+{
+    if (argc == 2 && (strcmp(argv[1], "filter-steady") == 0 || strcmp(argv[1], "filter-backlog") == 0)) {
+        bool backlog = strcmp(argv[1], "filter-backlog") == 0;
+        uint32_t generation = 1;
+        for (uint8_t slot = 0; slot < 2; ++slot) {
+            for (uint8_t mode = HEXCAN_GW_FILTER_ALL; mode <= HEXCAN_GW_FILTER_OFF; ++mode) {
+                filter_load(slot, mode, generation++, backlog);
+            }
+        }
+        return 0;
+    }
+    assert(argc == 1);
     policies();
     automatic();
     detector_evidence();
