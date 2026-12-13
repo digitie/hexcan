@@ -1,0 +1,7 @@
+VERSION "Synthetic HexCAN bench"
+
+BO_ 1440 BenchPower: 8 Test
+ SG_ Voltage : 0|16@1+ (0.1,0) [0|800] "V" Display
+ SG_ Current : 23|16@0- (0.1,0) [-500|500] "A" Display
+ SG_ Temp : 32|8@1+ (1,-40) [-40|125] "C" Display
+ SG_ Charge : 40|8@1+ (0.5,0) [0|100] "%" Display

@@ -84,3 +84,27 @@ if(Python3_Interpreter_FOUND)
     add_test(NAME hil_verdict COMMAND ${Python3_EXECUTABLE} -B ${CMAKE_CURRENT_SOURCE_DIR}/../../tools/test_hil.py)
 endif()
 add_test(NAME stm32_health_timeout COMMAND gateway_test health)
+
+if(Python3_Interpreter_FOUND)
+    set(signals ../../components/hexcan_signals)
+    set(bench "${CMAKE_CURRENT_SOURCE_DIR}/../../tpms-viewer/profile/bench")
+    set(generator "${CMAKE_CURRENT_SOURCE_DIR}/../../tools/dbc_profile.py")
+    add_custom_command(OUTPUT signal_profile.h
+        COMMAND ${Python3_EXECUTABLE} ${generator} ${bench}.dbc ${bench}.json signal_profile.h
+        DEPENDS ${generator} ${bench}.dbc ${bench}.json VERBATIM)
+    file(WRITE ${CMAKE_CURRENT_BINARY_DIR}/shim/esp_err.h "typedef int esp_err_t;\n#define ESP_OK 0\n")
+    add_executable(signal_test test_signals.c signal_profile.h ${signals}/signals.c ${gateway}/gateway.c)
+    target_include_directories(signal_test PRIVATE
+        ${CMAKE_CURRENT_BINARY_DIR}/shim ${pair}/include ../../tpms-viewer/interface ../../tpms-viewer/app
+        ../../components/hexcan_ota/include ${wire}/../protocol ${CMAKE_CURRENT_BINARY_DIR} ${signals}/include
+        ${gateway}/include ${wire}/interface ${wire}/protocol/include)
+    target_compile_options(signal_test PRIVATE -Wall -Wextra -Werror -UNDEBUG)
+    add_test(NAME signal_decode COMMAND signal_test)
+    add_test(NAME dbc_profile COMMAND ${Python3_EXECUTABLE} -B ${CMAKE_CURRENT_SOURCE_DIR}/../../tools/test_dbc_profile.py)
+    add_test(NAME debug_web_gate COMMAND ${CMAKE_COMMAND} -E env
+        "CC=${CMAKE_C_COMPILER}" ${Python3_EXECUTABLE} -B ${CMAKE_CURRENT_SOURCE_DIR}/../../debug-c6/tests/test_web.py)
+    find_program(NODE_EXECUTABLE node)
+    if(NODE_EXECUTABLE)
+        add_test(NAME debug_web COMMAND ${NODE_EXECUTABLE} ${CMAKE_CURRENT_SOURCE_DIR}/../../debug-c6/tests/web_test.js)
+    endif()
+endif()

@@ -4,6 +4,7 @@
 #include "envelope.h"
 #include "pair_radio.h"
 #include "can_stream.h"
+#include "hexcan_observer.h"
 #include "esp_random.h"
 #include "esp_system.h"
 #include "esp_timer.h"
@@ -117,10 +118,18 @@ static void receive_worker(void *temporary)
 
 static void wired_console(void *unused);
 static void stream_console(void *unused);
+static hexcan_observer_t observer;
+
+void hexcan_ota_observe(hexcan_observer_t callbacks)
+{
+    observer = callbacks;
+}
+
 static void print_sample(void)
 {
     hexcan_sample_t sample;
     if (!hexcan_stream_next(&sample)) { return; }
+    if (observer.sample) { observer.sample(&sample); }
     const hexcan_gw_frame_t *frame = &sample.frame;
     char hex[129] = "-";
     if (frame->len && !(frame->flags & HEXCAN_GW_RTR)) {
@@ -360,6 +369,7 @@ static void debug_logs(void *unused)
             if (c && (c < 32 || c > 126)) { message.text[i] = '?'; }
         }
         message.text[sizeof(message.text) - 1] = '\0';
+        if (observer.log) { observer.log(&message); }
         printf("HXLOG %s seq=%" PRIu32 " ms=%" PRIu64 " event=%u value=%" PRIu32 " %s\n",
                message.source == PAIR_ROLE_CONTROLLER ? "Controller" : "Display",
                message.sequence, message.uptime_ms, (unsigned)message.event, message.value, message.text);
@@ -407,6 +417,10 @@ static void debug_console(void *unused)
         if (!strncmp(command, "CAN ", 4)) {
             puts(hexcan_stream_command(command) ? "HXSUB LOCAL_OK" : "HXSUB INVALID");
             fflush(stdout);
+            continue;
+        }
+        if (observer.web && (!strcmp(command, "WEB ON") || !strcmp(command, "WEB OFF"))) {
+            observer.web(!strcmp(command, "WEB ON"));
             continue;
         }
         if (!strcmp(command, "HEALTH")) {
