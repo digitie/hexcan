@@ -213,6 +213,8 @@ bool slot_uart_gateway_status(char slot, slot_gateway_status_t *out)
     portENTER_CRITICAL(&lock);
     int64_t now=esp_timer_get_time();
     *out=ep->gw.status;
+    out->queued = ep->gw.count;
+    out->capacity = GATEWAY_QUEUE_SIZE;
     out->online=ep->status.online && !ep->borrowed && !ep->quarantine && !inhibited &&
                 now-ep->last_reply<REQUEST_US;
     out->active=gateway_live(ep,out->generation,now);
@@ -339,7 +341,12 @@ static bool gateway_enqueue(endpoint_t *source, endpoint_t *dest, uint8_t port, 
         g->queue[tail]=(gateway_item_t){.op=direct ? HEXCAN_GW_SEND : HEXCAN_GW_TX,.dest=port,
                                        .frame=*frame,.deadline=now+REQUEST_US};
         ++g->count;
-    } else { ++g->status.dropped; ok=false; }
+        if (g->count > g->status.peak) { g->status.peak = g->count; }
+    } else {
+        if (ok) { ++g->status.queue_full; }
+        ++g->status.dropped;
+        ok = false;
+    }
     portEXIT_CRITICAL(&lock);
     return ok;
 }
@@ -679,7 +686,7 @@ static void gateway_dispatch(endpoint_t *ep,int64_t now)
             while (g->tx_since_poll<HEXCAN_GW_BATCH && g->count) {
                 const gateway_item_t *item=&g->queue[g->head];
                 g->head=(g->head+1)%GATEWAY_QUEUE_SIZE; --g->count;
-                if (item->deadline<=now) { ++g->status.dropped; continue; }
+                if (item->deadline<=now) { ++g->status.expired; ++g->status.dropped; continue; }
                 req.op=item->op; req.dest=item->dest; req.frame=item->frame;
                 if (item->deadline<deadline) { deadline=item->deadline; }
                 break;

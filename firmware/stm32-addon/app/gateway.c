@@ -12,12 +12,13 @@ static struct {
     addon_detect_t detector[PORTS];
     hexcan_gw_status_t stats[PORTS];
     pending_t rx[RX_DEPTH];
+    uint8_t order[RX_DEPTH]; /* Route FIFO, capture FIFO, then free indices. */
     pending_queue_t tx[PORTS];
     hexcan_gw_filter_t filter[PORTS];
     uint32_t filtered[PORTS];
     bool filters_active;
     uint32_t generation, retired, renewed, stopped;
-    uint8_t slot, mask, rx_head, rx_count, recheck, samples[PORTS];
+    uint8_t slot, mask, route_count, rx_count, recheck, samples[PORTS];
     bool fault, reported_fault;
 } gateway;
 static const addon_timing_t defaults[PORTS]={{500000,0,HEXCAN_GW_FORMAT_CLASSIC},
@@ -36,10 +37,11 @@ static void clear_queues(void)
 {
     for(uint8_t i=0;i<PORTS;++i) { gateway.stats[i].tx_lost+=gateway.tx[i].count; }
     for(uint8_t j=0;j<gateway.rx_count;++j) {
-        const hexcan_gw_frame_t *f=&gateway.rx[(gateway.rx_head+j)%RX_DEPTH].frame;
+        const hexcan_gw_frame_t *f=&gateway.rx[gateway.order[j]].frame;
         ++gateway.stats[f->port%PORTS].rx_lost;
     }
-    memset(gateway.tx,0,sizeof(gateway.tx)); gateway.rx_head=0; gateway.rx_count=0;
+    memset(gateway.tx,0,sizeof(gateway.tx)); gateway.route_count=0; gateway.rx_count=0;
+    for (uint8_t j = 0; j < RX_DEPTH; ++j) { gateway.order[j] = j; }
 }
 bool addon_gateway_observing(void) { return addon_gateway_active() || gateway.recheck; }
 /* Restore the original independent Classic monitor before any legacy control. */
@@ -130,10 +132,41 @@ static bool apply(const hexcan_gw_request_t *r,uint32_t now)
     gateway.generation=r->generation; gateway.renewed=now; gateway.fault=gateway.reported_fault=false; gateway.recheck=0;
     return true;
 }
-static void monitor(const hexcan_gw_frame_t *f,uint8_t i,uint32_t now)
+static void remove_rx(uint8_t position, bool lost)
 {
-    if (gateway.rx_count==RX_DEPTH) { ++gateway.stats[i].rx_lost; return; }
-    gateway.rx[(gateway.rx_head+gateway.rx_count)%RX_DEPTH]=(pending_t){.frame=*f,.queued=now};
+    uint8_t index = gateway.order[position];
+    if (lost) { ++gateway.stats[gateway.rx[index].frame.port % PORTS].rx_lost; }
+    if (position < gateway.route_count) { --gateway.route_count; }
+    --gateway.rx_count;
+    memmove(&gateway.order[position], &gateway.order[position + 1], gateway.rx_count - position);
+    gateway.order[gateway.rx_count] = index;
+}
+
+static void monitor(const hexcan_gw_frame_t *frame, uint8_t port, uint32_t now, bool route)
+{
+    /* Only the foreground worker owns the queue. Move indices, never FD payloads. */
+    if (gateway.rx_count == RX_DEPTH) {
+        if (now - gateway.rx[gateway.order[0]].queued >= MONITOR_MAX_MS) {
+            remove_rx(0, true);
+        } else if (gateway.route_count < RX_DEPTH &&
+                   now - gateway.rx[gateway.order[gateway.route_count]].queued >= MONITOR_MAX_MS) {
+            remove_rx(gateway.route_count, true);
+        }
+    }
+    if (gateway.rx_count == RX_DEPTH) {
+        if (!route || gateway.route_count == RX_DEPTH) {
+            ++gateway.stats[port].rx_lost;
+            return;
+        }
+        remove_rx(gateway.route_count, true);
+    }
+    uint8_t index = gateway.order[gateway.rx_count];
+    gateway.rx[index] = (pending_t){.frame = *frame, .queued = now};
+    if (route) {
+        uint8_t position = gateway.route_count++;
+        memmove(&gateway.order[position + 1], &gateway.order[position], gateway.rx_count - position);
+        gateway.order[position] = index;
+    }
     ++gateway.rx_count;
 }
 static uint8_t submit(uint8_t i,const hexcan_gw_frame_t *f)
@@ -191,7 +224,7 @@ bool addon_gateway_service(uint32_t now)
                 }
                 const uint8_t other_slot = gateway.slot ? 0x07U : 0x38U;
                 if ((targets & other_slot) || hexcan_gw_filter_matches(&gateway.filter[i], &f)) {
-                    monitor(&f, i, now);
+                    monitor(&f, i, now, (targets & other_slot) != 0);
                 } else {
                     ++gateway.filtered[i];
                 }
@@ -218,13 +251,10 @@ void addon_gateway_command(void *unused,const hexcan_gw_request_t *r,hexcan_gw_r
         if (current) {
             gateway.renewed=now;
             while(out->count<HEXCAN_GW_BATCH && gateway.rx_count) {
-                const pending_t *entry=&gateway.rx[gateway.rx_head];
-                gateway.rx_head=(gateway.rx_head+1U)%RX_DEPTH; --gateway.rx_count;
-                if ((uint32_t)(now-entry->queued)>=MONITOR_MAX_MS) {
-                    ++gateway.stats[entry->frame.port%PORTS].rx_lost;
-                } else {
-                    out->frames[out->count++]=entry->frame;
-                }
+                const pending_t *entry = &gateway.rx[gateway.order[0]];
+                bool expired = now - entry->queued >= MONITOR_MAX_MS;
+                if (!expired) { out->frames[out->count++] = entry->frame; }
+                remove_rx(0, expired);
             }
         }
     } else if (current && r->dest/PORTS==gateway.slot && r->frame.origin==HEXCAN_GW_RAW) {

@@ -297,10 +297,18 @@ static void check_gateway(void)
     assert(slot_uart_gateway_send(22,&f)); advance(12);
     assert(peers[B].direct==1 && slot_uart_gateway_status('B',&s) && s.refused==1 && s.accepted==2);
     peers[B].refuse=false;
+    assert(slot_uart_gateway_send(22, &f));
+    gateway_link_t *link = &endpoints[B].gw;
+    link->queue[link->head].deadline = now;
+    advance(12);
+    assert(slot_uart_gateway_status('B', &s) && s.expired == 1 && !s.queued && peers[B].direct == 1);
     for(unsigned i=0;i<GATEWAY_QUEUE_SIZE;++i) { assert(slot_uart_gateway_send(22,&f)); }
     assert(!slot_uart_gateway_send(22,&f));
+    assert(slot_uart_gateway_status('B', &s) && s.queued == GATEWAY_QUEUE_SIZE);
+    assert(s.peak == s.capacity && s.capacity == GATEWAY_QUEUE_SIZE && s.queue_full == 1);
     int64_t start=now;
     slot_uart_gateway_stop();
+    assert(slot_uart_gateway_status('B', &s) && !s.queued && s.queue_full == 1);
     assert(now-start>=GATEWAY_QUIET_US && !peers[B].generation && !peers[A].generation);
     assert(!slot_uart_gateway_send(22,&f) && peers[B].direct==1);
     assert(!slot_uart_gateway_apply('A',22,&cfg,NULL,&s));

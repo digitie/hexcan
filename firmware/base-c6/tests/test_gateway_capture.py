@@ -11,6 +11,25 @@ MODEL = r"""
 #include "donor_ingress.h"
 #include <assert.h>
 #include <stdatomic.h>
+#include <inttypes.h>
+#include <stdarg.h>
+#include <stdio.h>
+#include <string.h>
+static const char *const gateway_port_names[] = {"A.HS1", "A.HS2", "A.FT", "B.HS1", "B.HS2", "B.FT"};
+static const char *const filter_modes[] = {"ALL", "MATCH", "OFF"};
+static slot_gateway_status_t diagnostic;
+static unsigned lines;
+static char message[83];
+static void hexcan_diag_info(const char *tag, const char *format, ...)
+{
+    assert(!strcmp(tag, "gw"));
+    va_list args;
+    va_start(args, format);
+    int length = vsnprintf(message, sizeof(message), format, args);
+    va_end(args);
+    assert(length > 0 && (size_t)length < sizeof(message));
+    ++lines;
+}
 
 static hexcan_gw_config_t active;
 static hexcan_gw_filter_t active_filter[HEXCAN_GW_PORTS];
@@ -55,10 +74,9 @@ static int64_t esp_timer_get_time(void) { return 1000; }
 
 bool slot_uart_gateway_status(char slot, slot_gateway_status_t *status)
 {
-    (void)slot;
-    (void)status;
-    assert(false && "ordinary capture traffic reached the donor branch");
-    return false;
+    assert(slot == 'B' && diagnostic.generation);
+    *status = diagnostic;
+    return true;
 }
 
 bool tpms_bench_donor_publish(const canview_wire_can_batch_t *batch, uint32_t epoch);
@@ -127,6 +145,27 @@ int main(void)
     assert(forwarded == 7 && enqueue_attempts == 4 && enqueued == 3);
     assert(capture_serial == 4 && capture_lost == 1);
     assert(captured.frame.port == 3 && captured.generation == generation && captured.serial == 4);
+    diagnostic = (slot_gateway_status_t){.generation = generation, .active = true,
+        .queued = 3, .peak = 8, .capacity = 8, .queue_full = 7, .expired = 5, .refused = 2};
+    gateway_diagnostic(7);
+    assert(lines == 1 && !strcmp(message, "B g=8 q=3/8 pk=8 full=7 exp=5 rej=2"));
+    diagnostic.port[0] = (hexcan_gw_status_t){.rx_count = UINT32_MAX, .tx_count = UINT32_MAX,
+        .rx_lost = UINT32_MAX, .tx_lost = UINT32_MAX};
+    diagnostic.filtered[0] = UINT32_MAX;
+    active_filter[3] = (hexcan_gw_filter_t){.mode = HEXCAN_GW_FILTER_MATCH, .count = 2,
+        .rule = {{.id = 0x123, .mask = 0x7ff, .flag_mask = HEXCAN_GW_IDE},
+                 {.id = 0x456, .mask = 0x7ff, .flag_mask = HEXCAN_GW_IDE}}};
+    gateway_diagnostic(8);
+    assert(lines == 2 && strstr(message, "B.HS1 MATCH/2") && strstr(message, " f=4294967295"));
+    gateway_diagnostic(11);
+    assert(lines == 3 && strstr(message, "B.HS1 g=8 rule=1 id=00000123/000007ff"));
+    gateway_diagnostic(25);
+    assert(lines == 4 && strstr(message, "B.HS1 g=8 rule=2 id=00000456/000007ff"));
+    --diagnostic.generation;
+    gateway_diagnostic(8);
+    diagnostic.active = false;
+    gateway_diagnostic(7);
+    assert(lines == 4);
     return 0;
 }
 
@@ -150,11 +189,14 @@ def main():
     callback = re.search(r"^static void observe_gateway\([^\n]*\)\n\{.*?^\}", console, re.MULTILINE | re.DOTALL)
     if callback is None:
         raise ValueError("Missing production gateway receive callback")
+    diagnostic = re.search(r"^static void gateway_diagnostic\([^\n]*\)\n\{.*?^\}", console, re.MULTILINE | re.DOTALL)
+    if diagnostic is None:
+        raise ValueError("Missing production gateway diagnostic")
     include = [base / "interface", base / "module", gateway / "include", bench / "include",
                common / "interface", common / "protocol/include"]
     with tempfile.TemporaryDirectory() as temp:
         source = Path(temp) / "capture.c"
-        source.write_text(MODEL + callback.group() + "\n" + CASES, encoding="utf-8")
+        source.write_text(MODEL + diagnostic.group() + "\n" + callback.group() + "\n" + CASES, encoding="utf-8")
         exe = Path(temp) / ("capture.exe" if os.name == "nt" else "capture")
         subprocess.run([os.environ.get("CC", "cc"), "-std=c11", "-Wall", "-Wextra", "-Werror",
                         *["-I" + str(path) for path in include], str(source), str(gateway / "gateway.c"),
