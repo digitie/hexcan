@@ -1,0 +1,30 @@
+[
+  {
+    "message": 1440,
+    "signal": "Voltage",
+    "port": "A.HS1",
+    "timeout_ms": 2000,
+    "label": "Voltage"
+  },
+  {
+    "message": 1440,
+    "signal": "Current",
+    "port": "A.HS1",
+    "timeout_ms": 2000,
+    "label": "Current"
+  },
+  {
+    "message": 1440,
+    "signal": "Temp",
+    "port": "A.HS1",
+    "timeout_ms": 2000,
+    "label": "Temp"
+  },
+  {
+    "message": 1440,
+    "signal": "Charge",
+    "port": "A.HS1",
+    "timeout_ms": 2000,
+    "label": "Charge"
+  }
+]

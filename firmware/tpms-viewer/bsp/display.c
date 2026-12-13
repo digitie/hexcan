@@ -1,5 +1,6 @@
 #include "display.h"
 #include "tpms_screen.h"
+#include "signal_view.h"
 #include "bsp/esp-bsp.h"
 #include "esp_log.h"
 #include "freertos/FreeRTOS.h"
@@ -25,7 +26,11 @@ bool display_start(void)
     if (bsp_display_start() == NULL || !bsp_display_lock(1000)) {
         return false;
     }
+#ifdef HEXCAN_SIGNAL_VIEWER
+    if (!signal_screen_create()) { bsp_display_unlock(); return false; }
+#else
     tpms_screen_create();
+#endif
     lv_timer_t *heartbeat = lv_timer_create(lvgl_tick_observed, 500, NULL);
     bsp_display_unlock();
     if (!heartbeat || bsp_display_backlight_on() != ESP_OK) {

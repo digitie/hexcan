@@ -9,6 +9,7 @@
 #include "esp_now.h"
 #include "esp_timer.h"
 #include "esp_wifi.h"
+#include "esp_random.h"
 #include "freertos/FreeRTOS.h"
 #include "freertos/queue.h"
 #include "freertos/semphr.h"
@@ -430,6 +431,14 @@ static esp_err_t start(pair_role_t expected)
     config.nvs_enable = 0;
     ESP_RETURN_ON_ERROR(esp_wifi_init(&config), "pair", "wifi");
     ESP_RETURN_ON_ERROR(esp_wifi_set_storage(WIFI_STORAGE_RAM), "pair", "storage");
+#ifdef CONFIG_HEXCAN_DEBUG_M5STACK_NANOC6
+    /* Prevent a transition through the default open AP when enabling the console later. */
+    wifi_config_t guard = {.ap = {.ssid = "HexCAN-off", .ssid_hidden = 1, .channel = CHANNEL,
+                                   .max_connection = 1, .authmode = WIFI_AUTH_WPA2_PSK}};
+    for (unsigned i = 0; i < 32; ++i) { guard.ap.password[i] = 'A' + esp_random() % 26; }
+    ESP_RETURN_ON_ERROR(esp_wifi_set_mode(WIFI_MODE_APSTA), "pair", "AP guard");
+    ESP_RETURN_ON_ERROR(esp_wifi_set_config(WIFI_IF_AP, &guard), "pair", "AP config");
+#endif
     ESP_RETURN_ON_ERROR(esp_wifi_set_mode(WIFI_MODE_STA), "pair", "STA");
     ESP_RETURN_ON_ERROR(esp_wifi_start(), "pair", "start");
     ESP_RETURN_ON_ERROR(esp_wifi_get_mac(WIFI_IF_STA, local), "pair", "MAC");

@@ -1,0 +1,36 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>HexCAN Debug</title>
+<style>
+*{box-sizing:border-box}body{margin:0 auto;padding:5vh 5%;max-width:920px;background:#10181f;color:#edf3f7;font:16px system-ui}
+header,section{display:flex;align-items:center;justify-content:space-between}header{border-bottom:1px solid #30414c;margin-bottom:24px}
+h1{letter-spacing:-.04em;font-size:26px}h2{font-size:16px}small,footer{color:#99aebb}article{padding:4px 18px 16px;background:#192732;border-radius:14px;margin:12px 0}
+pre{margin:2px 0;white-space:pre-wrap;overflow-wrap:anywhere;font:14px/1.6 monospace}b,.live{color:#55e4bf}.old{color:#fbb969}footer{font-size:13px;margin-top:24px}
+</style><header><h1>HexCAN <b>Debug</b></h1><small id="status">Connecting</small></header><main></main>
+<footer>Read only · Internal heap in bytes · Refresh every second</footer>
+<script>
+const state=document.querySelector('#status'), main=document.querySelector('main');
+const cards=['NanoC6','Controller','Display','Controller log','Display log','CAN stream'].map(name=>{
+ const card=document.createElement('article');
+ card.innerHTML='<section><h2>'+name+'</h2><small></small></section><pre>Waiting</pre>';
+ main.append(card);return [card.querySelector('small'),card.querySelector('pre')];
+});
+function reset(){for(const [age,text] of cards){age.textContent='';text.textContent='Waiting'}}
+function connect(){
+ const ws=new WebSocket('ws://'+location.host+'/live');let timer,last=Date.now();
+ ws.onopen=()=>{last=Date.now();ws.send('?');timer=setInterval(()=>{
+  if(Date.now()-last>3500){reset();state.textContent='Timeout';ws.close()}
+  else if(ws.readyState===1)ws.send('?')
+ },1000)};
+ ws.onmessage=e=>{
+  last=Date.now();state.textContent='Connected';const lines=e.data.split('\n');
+  cards.forEach(([age,text],i)=>{
+   const split=lines[i].indexOf(' '),ms=i?Number(lines[i].slice(0,split)):0;
+   age.className=ms>11000?'old':'live';
+   age.textContent=ms<0?'':ms>11000?'Stale · '+Math.floor(ms/1000)+' s':(ms/1000).toFixed(1)+' s';
+   text.textContent=ms<0?'Waiting':i?lines[i].slice(split+1):lines[i];
+  });
+ };
+ ws.onclose=()=>{clearInterval(timer);reset();state.textContent='Disconnected';setTimeout(connect,3000)};
+}
+connect();
+</script></html>

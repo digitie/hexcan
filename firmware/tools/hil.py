@@ -118,7 +118,8 @@ def host(out, report):
         cases.extend(dict(test.attrib) for test in ET.parse(xml).iter("testcase"))
         result.check_returncode()
     required = {"espnow-security", "stm32_six_channel_load", "stm32_gateway_fault_recovery",
-                "controller_slot_inventory", "controller_can_filter_capture", "espnow_stream", "hil_verdict"}
+                "controller_slot_inventory", "controller_can_filter_capture", "espnow_stream", "hil_verdict",
+                "signal_decode", "dbc_profile"}
     missing = required - {t["name"] for t in cases if t["status"] == "run"}
     if missing:
         raise ValueError("missing tests: " + str(missing))

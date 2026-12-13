@@ -40,3 +40,5 @@ python firmware/tools/hil.py hardware --out bench-results --controller COMx --de
 실물은 pyserial, 두 Add-on, 서명·등록된 세 C6, 안정된 전원과 독립 벤치가 필요하다. COMx와 COMy는 실제 포트명으로 바꾼다. 기동·탐색·첫 진단 수집 후 실행한다. GW STATUS와 HEALTH만 보내며 설정이나 송신 권한을 바꾸지 않는다. 약 11초 이상 간격으로 일치하는 두 세대와 6포트 RO, TX 없음, 손실 변화 없음, 세 장치의 정상 메모리 로그를 요구한다. SCANNING도 허용하므로 물리 수신 성공을 증명하지 않는다. 포트 열기 시 USB 어댑터의 리셋 동작에 유의한다. 실제 CAN 전달, 전류, 전원 차단, OTA 동시 부하, 무선 거리와 지연은 별도 계측한다.
 
 호스트 성공 시에도 hardware는 not_run이다. 장비 누락과 불완전 응답은 실물 모드에서 실패로 종료한다. 이번 검증은 호스트 회귀 및 C6 세 이미지·STM32 주차/실버스/루프백 빌드까지 수행했다. 실물 HIL은 미실시다.
+
+[NanoC6 웹 진단과 DBC 기반 Display 사용법](debug-signals.md)

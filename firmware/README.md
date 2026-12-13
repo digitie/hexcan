@@ -93,3 +93,5 @@ idf.py -p COM3 flash monitor
 | `docs/`, `tools/`, `tests/` | 펌웨어 문서, 빌드·디버깅 도구, 테스트 |
 
 [메모리·큐 진단, ESP-NOW 구독 및 HIL 시험 절차](../docs/diagnostics-hil.md)
+
+[NanoC6 웹 진단과 DBC 기반 Display 사용법](../docs/debug-signals.md)

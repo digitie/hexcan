@@ -1,5 +1,7 @@
 config HEXCAN_DEBUG_M5STACK_NANOC6
     bool "M5Stack NanoC6 with fixed onboard antenna"
+    select HTTPD_WS_SUPPORT
+    select HTTPD_WS_PRE_HANDSHAKE_CB_SUPPORT
     default n
 
 config HEXCAN_DEBUG_FIXED_ANTENNA_TEST_FIXTURE

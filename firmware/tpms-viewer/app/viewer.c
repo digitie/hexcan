@@ -5,6 +5,11 @@
 #include "esp_log.h"
 #include "sdkconfig.h"
 #include <inttypes.h>
+#ifdef HEXCAN_SIGNAL_VIEWER
+#include "signal_view.h"
+#include "freertos/FreeRTOS.h"
+#include "freertos/task.h"
+#endif
 
 #define TPMS_STALE_MS 2000
 #define TPMS_UNAVAILABLE_MS 10000
@@ -23,6 +28,15 @@ void app_main(void)
         hexcan_ota_health(false);
         hexcan_watchdog_wait_for_reset();
     }
+#ifdef HEXCAN_SIGNAL_VIEWER
+    bool ready = signal_view_start() && hexcan_ota_display_start();
+    hexcan_ota_health(ready);
+    if (!ready) { hexcan_watchdog_wait_for_reset(); }
+    for (;;) {
+        if (display_take_progress()) { hexcan_watchdog_feed(); }
+        vTaskDelay(pdMS_TO_TICKS(50));
+    }
+#else
     mock_input_status_t input = mock_input_start();
     if (input != MOCK_INPUT_READY) {
         ESP_LOGE("tpms", "Radio initialization failed");
@@ -103,4 +117,5 @@ void app_main(void)
             pending = false;
         }
     }
+#endif
 }
