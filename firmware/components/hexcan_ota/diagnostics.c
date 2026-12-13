@@ -39,16 +39,21 @@ static void log_worker(void *unused)
     for (;;) {
         diag_line_t message;
         if (xQueueReceive(messages, &message, pdMS_TO_TICKS(250)) == pdTRUE) {
-            (void)pair_radio_log_text(message.line);
+            if (!pair_radio_log_text(message.line)) { atomic_fetch_add(&dropped, 1); }
         }
         int64_t now = esp_timer_get_time();
         if (now >= next) {
             (void)pair_radio_log_send(PAIR_LOG_HEARTBEAT, CONFIG_HEXCAN_OTA_SEQUENCE);
+            vTaskDelay(pdMS_TO_TICKS(130) + 1);
+            char health[83];
+            hexcan_health_format(health, sizeof(health));
+            (void)pair_radio_log_text(health);
             unsigned lost = atomic_exchange(&dropped, 0);
             if (lost) {
                 char report[64];
                 snprintf(report, sizeof(report), "diagnostic queue dropped %u lines", lost);
-                (void)pair_radio_log_text(report);
+                vTaskDelay(pdMS_TO_TICKS(130) + 1);
+                if (!pair_radio_log_text(report)) { atomic_fetch_add(&dropped, lost); }
             }
             next = now + 5000000;
         }

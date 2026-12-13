@@ -90,3 +90,62 @@ bool hexcan_ids_accept(const canview_wire_view_t *response, uint32_t token, uint
     *out = page;
     return true;
 }
+
+enum { HEALTH_HEADER = 17, HEALTH_PORT = 28, HEALTH_LENGTH = HEALTH_HEADER + 3 * HEALTH_PORT };
+_Static_assert(HEALTH_LENGTH + 40 <= HEXCAN_IDS_PACKET, "health response capacity");
+
+size_t hexcan_health_request(uint32_t token, uint32_t sequence, uint8_t out[HEXCAN_IDS_PACKET])
+{
+    const uint8_t version = VERSION;
+    return encode(HEXCAN_HEALTH_REQUEST, token, sequence, &version, 1, out);
+}
+
+size_t hexcan_health_reply(const canview_wire_view_t *request, uint32_t token, uint32_t sequence,
+                           const hexcan_slot_health_t *health, uint8_t out[HEXCAN_IDS_PACKET])
+{
+    if (!health || !matches(request, HEXCAN_HEALTH_REQUEST, token, sequence) ||
+        request->payload_size != 1 || request->payload[0] != VERSION) { return 0; }
+    uint8_t data[HEALTH_LENGTH] = {VERSION};
+    write32(data + 1, health->generation);
+    write32(data + 5, health->stack_free);
+    write32(data + 9, health->first_fault);
+    write32(data + 13, health->max_gap_ms);
+    for (unsigned i = 0; i < HEXCAN_IDS_PORTS; ++i) {
+        const hexcan_port_health_t *h = &health->port[i];
+        uint8_t *p = data + HEALTH_HEADER + i * HEALTH_PORT;
+        write32(p, h->rx_full);
+        write32(p + 4, h->evicted);
+        write32(p + 8, h->expired);
+        write32(p + 12, h->tx_full);
+        write32(p + 16, h->tx_expired);
+        write32(p + 20, h->bus_lost);
+        p[24] = h->rx_depth;
+        p[25] = h->rx_peak;
+        p[26] = h->tx_depth;
+        p[27] = h->tx_peak;
+    }
+    return encode(HEXCAN_HEALTH_RESULT, token, sequence, data, sizeof(data), out);
+}
+
+bool hexcan_health_accept(const canview_wire_view_t *response, uint32_t token, uint32_t sequence,
+                          hexcan_slot_health_t *out)
+{
+    if (!out || !matches(response, HEXCAN_HEALTH_RESULT, token, sequence) ||
+        response->payload_size != HEALTH_LENGTH || response->payload[0] != VERSION) { return false; }
+    const uint8_t *data = response->payload;
+    hexcan_slot_health_t health = {.generation = read32(data + 1), .stack_free = read32(data + 5),
+        .first_fault = read32(data + 9), .max_gap_ms = read32(data + 13)};
+    unsigned queued = 0;
+    for (unsigned i = 0; i < HEXCAN_IDS_PORTS; ++i) {
+        const uint8_t *p = data + HEALTH_HEADER + i * HEALTH_PORT;
+        if (p[24] > p[25] || p[25] > 12 || p[26] > p[27] || p[27] > 3) { return false; }
+        queued += p[24];
+        health.port[i] = (hexcan_port_health_t){.rx_full = read32(p), .evicted = read32(p + 4),
+            .expired = read32(p + 8), .tx_full = read32(p + 12), .tx_expired = read32(p + 16),
+            .bus_lost = read32(p + 20), .rx_depth = p[24], .rx_peak = p[25],
+            .tx_depth = p[26], .tx_peak = p[27]};
+    }
+    if (queued > 12) { return false; }
+    *out = health;
+    return true;
+}

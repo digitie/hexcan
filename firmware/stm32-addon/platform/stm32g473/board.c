@@ -934,3 +934,27 @@ uint8_t addon_io_gateway_send(uint8_t bus,const hexcan_gw_frame_t *f)
     (void)restore_monitor(); return HEXCAN_GW_FAILED;
 }
 #endif
+
+/* Fill unused SRAM below the live MSP before interrupts/peripherals start. */
+extern uint32_t end, _estack;
+static uintptr_t mark_limit;
+
+void addon_io_stack_mark(void)
+{
+    uintptr_t top = __get_MSP() - 128U;
+    if (top > (uintptr_t)&_estack || top <= (uintptr_t)&end) { return; }
+    for (uintptr_t p = (uintptr_t)&end; p < top; p += 4) {
+        *(volatile uint32_t *)p = UINT32_C(0xA55AA55A) ^ (uint32_t)p;
+    }
+    mark_limit = top;
+}
+
+uint32_t addon_io_stack_free(void)
+{
+    uintptr_t p = (uintptr_t)&end;
+    while (p < mark_limit && *(volatile uint32_t *)p == (UINT32_C(0xA55AA55A) ^ (uint32_t)p)) {
+        p += 4;
+    }
+    mark_limit = p;
+    return (uint32_t)(p - (uintptr_t)&end);
+}

@@ -1,4 +1,6 @@
 #include "gateway_console.h"
+#include "can_stream.h"
+#include "hexcan_ota.h"
 #include "gateway_profile.h"
 #include "donor_ingress.h"
 #include "tpms_bench.h"
@@ -69,10 +71,63 @@ static void report_losses(uint32_t session)
     }
 }
 
+/* One slot summary or port per interval, independent of the USB capture mask. */
+static void gateway_diagnostic(unsigned cycle)
+{
+    enum { SLOT_STEPS = 1 + 2 * HEXCAN_GW_SLOT_PORTS, STEPS = 2 * SLOT_STEPS };
+    unsigned slot_index = (cycle % STEPS) / SLOT_STEPS;
+    unsigned step = cycle % SLOT_STEPS;
+    char slot = slot_index ? 'B' : 'A';
+    slot_gateway_status_t status;
+    if (!slot_uart_gateway_status(slot, &status) || !status.active) { return; }
+    if (step == 0) {
+        if (status.health_valid && (cycle / STEPS) % 2) {
+            hexcan_diag_info("stm", "%c g=%" PRIu32 " stk=%" PRIu32 " gap=%" PRIu32 " err=%" PRIu32,
+                             slot, status.generation, status.health.stack_free, status.health.max_gap_ms,
+                             status.health.first_fault);
+            return;
+        }
+        hexcan_diag_info("gw", "%c g=%" PRIu32 " q=%u/%u pk=%u full=%" PRIu32 " exp=%" PRIu32 " rej=%" PRIu32,
+                         slot, status.generation, (unsigned)status.queued, (unsigned)status.capacity,
+                         (unsigned)status.peak, status.queue_full, status.expired, status.refused);
+        return;
+    }
+    unsigned index = (step - 1) % HEXCAN_GW_SLOT_PORTS;
+    unsigned port = slot_index * HEXCAN_GW_SLOT_PORTS + index;
+    portENTER_CRITICAL(&state_lock);
+    bool current = running && status.generation == generation;
+    hexcan_gw_filter_t filter = active_filter[port];
+    portEXIT_CRITICAL(&state_lock);
+    if (!current) { return; }
+    /* Radio text has a 125 ms minimum gap. Send at most one line per step. */
+    if (step <= HEXCAN_GW_SLOT_PORTS && status.health_valid && (cycle / STEPS) % 2) {
+        const hexcan_port_health_t *h = &status.health.port[index];
+        hexcan_diag_info("stm", "%s q=%u/%u tx=%u/%u full=%" PRIu32 " ev=%" PRIu32 " exp=%" PRIu32,
+                         gateway_port_names[port], (unsigned)h->rx_depth, (unsigned)h->rx_peak,
+                         (unsigned)h->tx_depth, (unsigned)h->tx_peak, h->rx_full, h->evicted, h->expired);
+    } else if (step <= HEXCAN_GW_SLOT_PORTS) {
+        const hexcan_gw_status_t *bus = &status.port[index];
+        hexcan_diag_info("gw", "%s %s/%u rx=%" PRIu32 " tx=%" PRIu32 " rl=%" PRIu32 " tl=%" PRIu32 " f=%" PRIu32,
+                         gateway_port_names[port], filter_modes[filter.mode], (unsigned)filter.count,
+                         bus->rx_count, bus->tx_count, bus->rx_lost, bus->tx_lost, status.filtered[index]);
+    } else if (status.health_valid && (cycle / STEPS) % 2) {
+        const hexcan_port_health_t *h = &status.health.port[index];
+        hexcan_diag_info("stm", "%s tx_full=%" PRIu32 " tx_exp=%" PRIu32 " bus_lost=%" PRIu32,
+                         gateway_port_names[port], h->tx_full, h->tx_expired, h->bus_lost);
+    } else if (filter.count) {
+        unsigned number = (cycle / STEPS / 2) % filter.count;
+        const hexcan_gw_filter_rule_t *rule = &filter.rule[number];
+        hexcan_diag_info("gw", "%s g=%" PRIu32 " rule=%u id=%08" PRIx32 "/%08" PRIx32 " flags=%02x/%02x src=%u",
+                         gateway_port_names[port], status.generation, number + 1, rule->id, rule->mask,
+                         (unsigned)rule->flags, (unsigned)rule->flag_mask, (unsigned)rule->origin);
+    }
+}
+
 static void capture_worker(void *ignored)
 {
     (void)ignored;
-    int64_t report_at = 0;
+    int64_t report_at = 0, diagnostic_at = 0;
+    unsigned diagnostic_step = 0;
     capture_item_t item;
     for (;;) {
         bool received = xQueueReceive(capture_queue, &item, pdMS_TO_TICKS(100)) == pdPASS;
@@ -85,6 +140,11 @@ static void capture_worker(void *ignored)
             if (current) { display_frame(&item); }
         }
         int64_t now = esp_timer_get_time();
+        if (atomic_load(&ready) && now >= diagnostic_at) {
+            gateway_diagnostic(diagnostic_step);
+            ++diagnostic_step;
+            diagnostic_at = now + 250000;
+        }
         if (mask && now >= report_at) {
             report_losses(session);
             report_at = now + 1000000;
@@ -124,6 +184,7 @@ static void observe_gateway(char slot, uint32_t peer_generation, const hexcan_gw
             (void)slot_uart_gateway_forward(slot, slot == 'A' ? 'B' : 'A', p, peer_generation, f);
         }
     }
+    if (subscribed) { hexcan_stream_publish(peer_generation, f); }
     uint32_t session = atomic_load(&capture_session);
     if (subscribed && (atomic_load(&capture_mask) & (1U << f->port))) {
         capture_item_t item = {.frame=*f, .received_us=(uint64_t)esp_timer_get_time(),
@@ -158,6 +219,7 @@ static void stop(void)
     donor_ingress_select(&donor, DONOR_INGRESS_OFF, 0);
     tpms_bench_donor_epoch(0);
     portEXIT_CRITICAL(&state_lock);
+    hexcan_stream_generation(0);
     slot_uart_gateway_stop();
 }
 
@@ -207,6 +269,7 @@ static bool apply(bool arm)
     donor_ingress_select(&donor, enabled ? selected : DONOR_INGRESS_OFF, enabled ? next : 0);
     tpms_bench_donor_epoch(enabled ? next : 0);
     portEXIT_CRITICAL(&state_lock);
+    hexcan_stream_generation(next);
     return true;
 }
 
@@ -393,6 +456,20 @@ static void status(void)
         printf("HXGW SLOT %c online=%u supported=%u active=%u generation=%" PRIu32 " accepted=%" PRIu32
                " dropped=%" PRIu32 " refused=%" PRIu32 "\n", (char)('A' + i),
                (unsigned)s.online, (unsigned)s.supported, (unsigned)s.active, s.generation, s.accepted, s.dropped, s.refused);
+        if (s.health_valid) {
+            printf("HXGW HEALTH %c stack_free=%" PRIu32 " gap_ms=%" PRIu32 " first=%" PRIu32 "\n",
+                   (char)('A' + i), s.health.stack_free, s.health.max_gap_ms, s.health.first_fault);
+            for (unsigned j = 0; j < HEXCAN_GW_SLOT_PORTS; ++j) {
+                const hexcan_port_health_t *h = &s.health.port[j];
+                printf("HXGW QUEUE %s rx=%u/%u tx=%u/%u full=%" PRIu32 " evicted=%" PRIu32
+                       " expired=%" PRIu32 " tx_full=%" PRIu32 " tx_expired=%" PRIu32 " bus_lost=%" PRIu32 "\n",
+                       gateway_port_names[i * 3 + j], (unsigned)h->rx_depth, (unsigned)h->rx_peak,
+                       (unsigned)h->tx_depth, (unsigned)h->tx_peak, h->rx_full, h->evicted, h->expired,
+                       h->tx_full, h->tx_expired, h->bus_lost);
+            }
+        } else { printf("HXGW HEALTH %c UNAVAILABLE\n", (char)('A' + i)); }
+        printf("HXGW TXQ %c queued=%u capacity=%u peak=%u full=%" PRIu32 " expired=%" PRIu32 "\n",
+               (char)('A' + i), (unsigned)s.queued, (unsigned)s.capacity, (unsigned)s.peak, s.queue_full, s.expired);
         for (unsigned j = 0; j < 3; ++j) {
             unsigned p = i * 3 + j;
             const hexcan_gw_port_t *d = &draft.config.port[p];

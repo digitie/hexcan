@@ -27,7 +27,7 @@ target_include_directories(addon.elf PRIVATE interface module ${gateway}/include
     ${wire}/protocol/include ${wire}/interface ${dev}/Include ${hal}/Inc
     "${STM32_CUBE_G4}/Drivers/CMSIS/Include")
 target_compile_definitions(addon.elf PRIVATE STM32G473xx USE_HAL_DRIVER HSE_VALUE=16000000U
-    HEXCAN_GATEWAY=1 HEXCAN_TX_RULES_FILE="${HEXCAN_TX_RULES_FILE}" HEXCAN_INTERNAL_LOOPBACK=$<BOOL:${HEXCAN_INTERNAL_LOOPBACK}>)
+    HEXCAN_GATEWAY=1 HEXCAN_STACK_MARK=1 HEXCAN_TX_RULES_FILE="${HEXCAN_TX_RULES_FILE}" HEXCAN_INTERNAL_LOOPBACK=$<BOOL:${HEXCAN_INTERNAL_LOOPBACK}>)
 if(HEXCAN_PARK_POWER)
     if(HEXCAN_INTERNAL_LOOPBACK)
         message(FATAL_ERROR "Park power requires physical CAN transceivers")

@@ -15,6 +15,8 @@ find_package(Python3 QUIET COMPONENTS Interpreter)
 if(Python3_Interpreter_FOUND AND CMAKE_C_COMPILER_ID MATCHES "GNU|Clang")
     add_test(NAME stm32_spi1_dma_mailbox COMMAND ${CMAKE_COMMAND} -E env
         "CC=${CMAKE_C_COMPILER}" ${Python3_EXECUTABLE} -B ${CMAKE_CURRENT_SOURCE_DIR}/test_slot_spi.py)
+    add_test(NAME stm32_bus_off_and_tx_gates COMMAND ${CMAKE_COMMAND} -E env
+        "CC=${CMAKE_C_COMPILER}" ${Python3_EXECUTABLE} -B ${CMAKE_CURRENT_SOURCE_DIR}/test_board_gates.py)
     add_test(NAME stm32_watchdog_recovery COMMAND ${CMAKE_COMMAND} -E env
         "CC=${CMAKE_C_COMPILER}" ${Python3_EXECUTABLE} -B ${CMAKE_CURRENT_SOURCE_DIR}/test_watchdog.py)
     add_test(NAME controller_slot_inventory COMMAND ${CMAKE_COMMAND} -E env
@@ -50,3 +52,35 @@ target_compile_options(gateway_test PRIVATE -Wall -Wextra -Werror -UNDEBUG)
 add_test(NAME stm32_passive_detection_and_local_forwarding COMMAND gateway_test)
 add_test(NAME stm32_can_filter_steady_poll COMMAND gateway_test filter-steady)
 add_test(NAME stm32_can_filter_poll_backlog COMMAND gateway_test filter-backlog)
+
+# Compile a second instance of the production STM foreground state for slot B.
+add_library(peer_gateway OBJECT ../app/gateway.c)
+foreach(entry active observing legacy stop timeout service command power_lost health)
+    target_compile_definitions(peer_gateway PRIVATE addon_gateway_${entry}=peer_gateway_${entry})
+endforeach()
+add_executable(dual_load test_dual_load.c ../app/gateway.c ../module/detect.c ${gateway}/gateway.c)
+target_link_libraries(dual_load PRIVATE peer_gateway)
+foreach(target peer_gateway dual_load)
+    target_compile_definitions(${target} PRIVATE HEXCAN_PARK_POWER=1)
+    target_include_directories(${target} PRIVATE ../app ../module ../interface ${gateway}/include
+        ${slot}/include ${wire}/interface ${wire}/protocol/include)
+    target_compile_options(${target} PRIVATE -Wall -Wextra -Werror -UNDEBUG)
+endforeach()
+add_test(NAME stm32_six_channel_load COMMAND dual_load)
+add_test(NAME stm32_gateway_fault_recovery COMMAND dual_load faults)
+add_test(NAME stm32_gateway_partial_eviction COMMAND dual_load eviction)
+
+set(pair ../../components/hexcan_pair)
+file(MAKE_DIRECTORY ${CMAKE_CURRENT_BINARY_DIR}/shim/freertos)
+foreach(header esp_random esp_timer hexcan_watchdog freertos/FreeRTOS freertos/task freertos/queue)
+    file(WRITE ${CMAKE_CURRENT_BINARY_DIR}/shim/${header}.h "/* mocked in test_stream.c */")
+endforeach()
+add_executable(stream_test test_stream.c ${pair}/stream_wire.c ${gateway}/gateway.c)
+target_include_directories(stream_test PRIVATE ${CMAKE_CURRENT_BINARY_DIR}/shim ${pair} ${pair}/include
+    ${gateway}/include ${wire}/interface ${wire}/protocol/include)
+target_compile_options(stream_test PRIVATE -Wall -Wextra -Werror -UNDEBUG)
+add_test(NAME espnow_stream COMMAND stream_test)
+if(Python3_Interpreter_FOUND)
+    add_test(NAME hil_verdict COMMAND ${Python3_EXECUTABLE} -B ${CMAKE_CURRENT_SOURCE_DIR}/../../tools/test_hil.py)
+endif()
+add_test(NAME stm32_health_timeout COMMAND gateway_test health)

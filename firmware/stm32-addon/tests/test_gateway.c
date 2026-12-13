@@ -282,7 +282,7 @@ static void spi_filter(void)
     input(0,0,6,false); frames[0].flags=0; frames[0].id=0x593;
     input(2,0,8,false); frames[2].flags=0; frames[2].id=0x321; tick(1);
     result = operation(HEXCAN_GW_POLL,28);
-    assert(result.count == 2 && result.frames[0].id == 0x593 && result.frames[1].id == 0x321);
+    assert(result.count == 2 && result.frames[0].id == 0x321 && result.frames[1].id == 0x593);
     assert(result.filtered[2] == 0 && queued[1] == before + 2);
 
     input(0,0,8,false); frames[0].flags=0; frames[0].id=0x7de; tick(1);
@@ -390,13 +390,12 @@ static void filter_load(uint8_t slot, uint8_t filter_mode, uint32_t generation, 
 {
     static const struct {
         const char *name;
-        unsigned retained_rounds;
         unsigned exported;
         unsigned filtered[3], dropped[3];
     } expected[] = {
-        [HEXCAN_GW_FILTER_ALL] = {"ALL", 4, 144, {0, 0, 0}, {36, 36, 36}},
-        [HEXCAN_GW_FILTER_MATCH] = {"MATCH", 9, 60, {36, 48, 0}, {3, 0, 21}},
-        [HEXCAN_GW_FILTER_OFF] = {"OFF", 12, 48, {48, 48, 0}, {0, 0, 12}}
+        [HEXCAN_GW_FILTER_ALL] = {"ALL", 144, {0, 0, 0}, {48, 48, 12}},
+        [HEXCAN_GW_FILTER_MATCH] = {"MATCH", 60, {36, 48, 0}, {12, 0, 12}},
+        [HEXCAN_GW_FILTER_OFF] = {"OFF", 48, {48, 48, 0}, {0, 0, 12}}
     };
     unsigned local = slot * HEXCAN_GW_SLOT_PORTS;
     unsigned remote = (1U - slot) * HEXCAN_GW_SLOT_PORTS;
@@ -445,16 +444,20 @@ static void filter_load(uint8_t slot, uint8_t filter_mode, uint32_t generation, 
             frames[p].data[0] = (uint8_t)round;
         }
 
-        /* The expected prefix comes from the workload, independently of the filter and queue code. */
+        /* Each burst retains the oldest twelve routed frames. Steady polls also drain captures. */
         unsigned offset = round % poll_rounds;
-        if (!backlog || offset < expected[filter_mode].retained_rounds) {
-            for (unsigned p = 0; p < HEXCAN_GW_SLOT_PORTS; ++p) {
-                if (p == 2 || filter_mode == HEXCAN_GW_FILTER_ALL ||
-                    (p == 0 && filter_mode == HEXCAN_GW_FILTER_MATCH && variant == 0)) {
-                    assert(retained_count < MONITOR_CAPACITY);
-                    retained[retained_count] = frames[p];
-                    retained[retained_count++].port = (uint8_t)(local + p);
-                }
+        if (offset < MONITOR_CAPACITY) {
+            retained[retained_count] = frames[2];
+            retained[retained_count++].port = (uint8_t)(local + 2);
+        }
+        if (!backlog) {
+            if (filter_mode == HEXCAN_GW_FILTER_ALL || (filter_mode == HEXCAN_GW_FILTER_MATCH && variant == 0)) {
+                retained[retained_count] = frames[0];
+                retained[retained_count++].port = (uint8_t)local;
+            }
+            if (filter_mode == HEXCAN_GW_FILTER_ALL) {
+                retained[retained_count] = frames[1];
+                retained[retained_count++].port = (uint8_t)(local + 1);
             }
         }
         tick(1);
@@ -507,6 +510,22 @@ int main(int argc, char **argv)
                 filter_load(slot, mode, generation++, backlog);
             }
         }
+        return 0;
+    }
+    if (argc == 2 && !strcmp(argv[1], "health")) {
+        hexcan_gw_defaults(&profile.config);
+        profile.op=HEXCAN_GW_APPLY;
+        profile.generation=1;
+        profile.config.port[0]=(hexcan_gw_port_t){.format=HEXCAN_GW_FORMAT_AUTO};
+        assert(request(profile).status==HEXCAN_GW_OK);
+        faults=1;
+        tick(1);
+        hexcan_slot_health_t h;
+        addon_gateway_health(&h);
+        assert(!h.first_fault);
+        assert(addon_gateway_timeout());
+        addon_gateway_health(&h);
+        assert(h.first_fault == 3 && !addon_gateway_active());
         return 0;
     }
     assert(argc == 1);

@@ -1,4 +1,5 @@
 #include "pair_radio.h"
+#include "stream_internal.h"
 #include "hexcan_watchdog.h"
 #include "binding.h"
 #include "policy.h"
@@ -54,6 +55,13 @@ static atomic_bool ready;
 static QueueHandle_t input, telemetry_in, update_in, log_in;
 static QueueHandle_t wake_in;
 static SemaphoreHandle_t tx_ready, tx_lock;
+static atomic_uint last_priority_ms;
+
+static void priority_traffic(void)
+{
+    atomic_store(&last_priority_ms, (unsigned)(esp_timer_get_time() / 1000));
+}
+
 static atomic_uint rx_frames, tx_ack, verified, log_sequence, drops, last_text_ms, debug_failed_ms;
 
 /* Accessed only by the authentication worker, isolated by peer. */
@@ -146,9 +154,13 @@ static void receive(const esp_now_recv_info_t *info, const uint8_t *bytes, int l
 
 static void deliver(int peer, const pair_frame_t *frame)
 {
-    if (wake_packet(peer,frame->bytes,frame->length,false)) {
+    if (!memcmp(frame->bytes, "HXC1", 4)) {
+        hexcan_stream_input(peers[peer].role, frame->bytes, frame->length, frame->received_us);
+    } else if (wake_packet(peer,frame->bytes,frame->length,false)) {
+        priority_traffic();
         if (wake_in) { enqueue(wake_in,frame->bytes); }
     } else if (!memcmp(frame->bytes, "HXU1", 4)) {
+        priority_traffic();
         if (peer == atomic_load(&update)) {
             incoming_t item = {.data = *frame, .peer = peer};
             enqueue(update_in, &item);
@@ -185,7 +197,8 @@ static void authenticate(const incoming_t *item)
                    pair_update_direction(role, f->bytes, f->length, false);
         bool log = !memcmp(f->bytes, "HXL1", 4) && role == PAIR_ROLE_DEBUG;
         bool wake = wake_packet(peer,f->bytes,f->length,false);
-        if ((!cv && !ota && !log && !wake) || !frame_tag(peer, peers[peer].mac, f->bytes, f->length, tag)) { return; }
+        bool stream = !memcmp(f->bytes, "HXC1", 4) && f->length <= STREAM_MAX;
+        if ((!cv && !ota && !log && !wake && !stream) || !frame_tag(peer, peers[peer].mac, f->bytes, f->length, tag)) { return; }
     }
     for (int i = 0; i < PENDING; ++i) {
         pending_t *p = &pending[peer][i];
@@ -246,9 +259,9 @@ static void sent(const esp_now_send_info_t *info, esp_now_send_status_t status)
     xSemaphoreGive(tx_ready);
 }
 
-static bool send_one(int peer, const uint8_t *bytes, size_t length)
+static bool send_one(int peer, const uint8_t *bytes, size_t length, TickType_t timeout)
 {
-    if (xSemaphoreTake(tx_ready, pdMS_TO_TICKS(100)) != pdTRUE) { return false; }
+    if (xSemaphoreTake(tx_ready, timeout) != pdTRUE) { return false; }
     if (esp_now_send(peers[peer].mac, bytes, length) == ESP_OK) { return true; }
     xSemaphoreGive(tx_ready);
     return false;
@@ -256,12 +269,23 @@ static bool send_one(int peer, const uint8_t *bytes, size_t length)
 
 static bool send_to(int peer, const uint8_t *data, size_t size, TickType_t wait)
 {
+    bool stream = size >= 4 && !memcmp(data, "HXC1", 4);
+    if (size >= 4 && (!memcmp(data, "HXU1", 4) || !memcmp(data, "HXW1", 4))) { priority_traffic(); }
+    if (stream && (unsigned)(esp_timer_get_time() / 1000) - atomic_load(&last_priority_ms) < 500U) { return false; }
     if (peer < 0 || xSemaphoreTake(tx_lock, wait) != pdTRUE) { return false; }
     uint8_t proof[4 + TAG_BYTES] = {'H','X','A','1'};
     bool ok = frame_tag(peer, local, data, size, proof + 4) &&
-              send_one(peer, data, size) && send_one(peer, proof, sizeof(proof));
+              send_one(peer, data, size, stream ? 0 : pdMS_TO_TICKS(100)) &&
+              send_one(peer, proof, sizeof(proof), pdMS_TO_TICKS(stream ? 30 : 100));
     xSemaphoreGive(tx_lock);
     return ok;
+}
+
+bool hexcan_stream_send(pair_role_t target, const stream_packet_t *packet)
+{
+    uint8_t data[STREAM_MAX];
+    size_t length = stream_encode(packet, data);
+    return atomic_load(&ready) && length && send_to(peer_by_role(target), data, length, 0);
 }
 
 static int wake_peer(void)
@@ -433,6 +457,7 @@ static esp_err_t start(pair_role_t expected)
     xSemaphoreGive(tx_ready);
     ESP_RETURN_ON_ERROR(esp_now_register_send_cb(sent), "pair", "send callback");
     ESP_RETURN_ON_ERROR(esp_now_register_recv_cb(receive), "pair", "receive callback");
+    if (!hexcan_stream_start(role)) { return ESP_ERR_NO_MEM; }
     if (xTaskCreate(receive_worker, "pair-rx", 4096, NULL, 5, NULL) != pdPASS) { return ESP_ERR_NO_MEM; }
     atomic_store(&ready, true);
     return ESP_OK;

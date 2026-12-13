@@ -68,12 +68,14 @@ void addon_runtime_run(void)
 {
 #ifdef HEXCAN_GATEWAY
     static hexcan_gw_cache_t gw_cache;
-    static uint8_t gw_out[HEXCAN_GW_PACKET];
+    /* sent == size gates all response encoders, so only one output is live. */
+    static uint8_t result[HEXCAN_GW_PACKET];
+#else
+    static uint8_t result[HEXCAN_SLOT_PACKET];
 #endif
     static hexcan_slot_queue_t queue;
     static canview_uart_stream_t parser;
     static hexcan_slot_response_t reply;
-    static uint8_t result[HEXCAN_SLOT_PACKET];
     const hexcan_slot_ops_t ops = {.get_mask=get_modes, .set_mask=set_modes, .queue_tx=queue_tx};
     const uint8_t *out = NULL;
     size_t sent = 0, size = 0;
@@ -108,7 +110,7 @@ void addon_runtime_run(void)
             leased = false;
             hexcan_slot_control_expire(&reply);
 #ifdef HEXCAN_GATEWAY
-            if (addon_gateway_active() && !addon_gateway_stop()) { break; }
+            if (addon_gateway_active() && !addon_gateway_timeout()) { break; }
 #endif
             if (!addon_io_set_modes(0)) { break; }
         }
@@ -189,14 +191,19 @@ void addon_runtime_run(void)
                         }
                     }
 #ifdef HEXCAN_GATEWAY
+                } else if (view.header.message_type == HEXCAN_HEALTH_REQUEST) {
+                    hexcan_slot_health_t health;
+                    addon_gateway_health(&health);
+                    size = live ? hexcan_health_reply(&view, reply.token, reply.sequence, &health, result) : 0;
+                    out = result;
                 } else if (view.header.message_type == HEXCAN_IDS_REQUEST) {
-                    size = live ? hexcan_ids_reply(&view, reply.token, reply.sequence, seed, addon_io_ids(), gw_out) : 0;
-                    out = gw_out;
+                    size = live ? hexcan_ids_reply(&view, reply.token, reply.sequence, seed, addon_io_ids(), result) : 0;
+                    out = result;
                 } else if (view.header.message_type==HEXCAN_GW_REQUEST) {
                     size=live && !reply.request_size ? hexcan_gw_reply(&gw_cache,reply.token,reply.sequence,
-                        &view,addon_gateway_command,NULL,gw_out) : 0;
+                        &view,addon_gateway_command,NULL,result) : 0;
                     if (size && addon_gateway_active()) { leased=false; }
-                    out=gw_out;
+                    out=result;
                 } else if (addon_gateway_active() || (gw_cache.token==reply.token && gw_cache.sequence==reply.sequence)) {
                     size=0; /* A legacy command cannot share a consumed v2 ticket. */
 #endif

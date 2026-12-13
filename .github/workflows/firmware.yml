@@ -1,0 +1,27 @@
+name: Firmware regression
+on:
+  pull_request:
+    paths: ['firmware/**', '.github/workflows/firmware.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  host:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    strategy:
+      matrix:
+        cc: [gcc, clang]
+    env:
+      CC: ${{ matrix.cc }}
+      CFLAGS: -fsanitize=undefined -fno-sanitize-recover=undefined
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 firmware/tools/hil.py host --out "$RUNNER_TEMP/hexcan"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: host-${{ matrix.cc }}
+          path: |
+            ${{ runner.temp }}/hexcan/host.json
+            ${{ runner.temp }}/hexcan/**/results.xml
