@@ -1,21 +1,21 @@
 {
   "Base": {
-    "board_sha256": "b915816c2abf60ac84e4505cf45fdcf29f1eebef571b23ab192166b68ff9690b",
-    "zip_sha256": "e398931d34fff4f22670e019a74cd831bd34d7b9b0dfe978d2532907416a70ce",
-    "zip_files": 16,
+    "board_sha256": "796f8edc03efb8383abf523c0cc5b3f44c5fce9228933a50123fd604f09099b6",
+    "zip_sha256": "c95ec129571b0ea34a8022c5101864598f50ea26aba84ab96886033648b39d5c",
+    "zip_files": 14,
     "cpl_parts": 143,
     "boards_per_set": 1,
-    "ipc_d356_pads_and_vias": 1042,
+    "ipc_d356_pads_and_vias": 1045,
     "opens": 0,
     "shorts": 0,
     "pads_without_copper": 0,
     "undrilled": 0,
-    "copper_layers": 6
+    "copper_layers": 4
   },
   "Addon": {
-    "board_sha256": "98f2054c4e19b2bb55a96a0983a6ecc6e74665353713c6cd335080fd17eefe2d",
-    "zip_sha256": "0bcb86d6b3b41e336879d2b97a3f16f18c3e79971c3bb177d8f5dcb1085eb27d",
-    "zip_files": 16,
+    "board_sha256": "02429fa428101609bb3b2ff248a94c4001e542e54080fb6d109a64fdd6f82f24",
+    "zip_sha256": "8f4f60f9d23c4c20b03b230972389f89c2497b80a286f70f2f7e6bfaeda37d0d",
+    "zip_files": 14,
     "cpl_parts": 105,
     "boards_per_set": 2,
     "tx_buffers_per_board": [
@@ -33,6 +33,6 @@
     "shorts": 0,
     "pads_without_copper": 0,
     "undrilled": 0,
-    "copper_layers": 6
+    "copper_layers": 4
   }
 }
