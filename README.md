@@ -24,6 +24,7 @@ RT‑6080 조립에는 Base 한 장과 동일한 3채널 Add-on 두 장을 사�
 
 ## 설계 문서
 
+- [하드웨어 설계 및 제조 검토 기준](docs/hardware-design-guide.md) · [보드별 검토 기록](docs/checklist-review.md)
 - [Gateway 설계서](docs/Gateway_Design.docx)
 - [Base·Addon 회로도 PDF](docs/schematics/)
 - [PCB 배치](docs/PCB_Placement.pdf) 및 [배선](docs/PCB_Routing.pdf)
