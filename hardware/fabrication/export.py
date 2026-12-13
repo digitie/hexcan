@@ -44,8 +44,8 @@ def export(tag, cli, tmp, out):
     board_file = project / (name + ".kicad_pcb")
     sch = board_file.with_suffix(".kicad_sch")
     board = pcbnew.LoadBoard(str(board_file))
-    if board.GetCopperLayerCount() != 6:
-        raise ValueError(f"{tag}: expected a six-layer board")
+    if board.GetCopperLayerCount() != 4:
+        raise ValueError(f"{tag}: expected a four-layer board")
     origin = board.GetDesignSettings().GetAuxOrigin()
     def xy(point):
         return (pcbnew.ToMM(point.x - origin.x), pcbnew.ToMM(origin.y - point.y))
@@ -54,7 +54,7 @@ def export(tag, cli, tmp, out):
     cam = tmp / "gerber"
     cam.mkdir()
     run("pcb", "export", "gerbers", "--disable-aperture-macros", "--use-drill-file-origin",
-        "--layers", "F.Cu,In1.Cu,In2.Cu,In3.Cu,In4.Cu,B.Cu,F.Mask,B.Mask,F.Paste,B.Paste,F.Silkscreen,B.Silkscreen,Edge.Cuts",
+        "--layers", "F.Cu,In1.Cu,In2.Cu,B.Cu,F.Mask,B.Mask,F.Paste,B.Paste,F.Silkscreen,B.Silkscreen,Edge.Cuts",
         "-o", cam, board_file)
     run("pcb", "export", "drill", "--excellon-separate-th", "--drill-origin", "plot",
         "-o", cam, board_file)
@@ -97,8 +97,8 @@ def export(tag, cli, tmp, out):
         run("pcb", "export", "pdf", "--mode-single", "--layers", layer + ",Edge.Cuts",
             "--sketch-pads-on-fab-layers", "--exclude-value", "--black-and-white",
             *(["--mirror"] if side == "bottom" else []), "-o", out / (side + "-assembly.pdf"), board_file)
-    copper = {path.suffix for path in cam.iterdir()} & {".gtl", ".g1", ".g2", ".g3", ".g4", ".gbl"}
-    if len(copper) != 6:
+    copper = {path.suffix for path in cam.iterdir()} & {".gtl", ".g1", ".g2", ".gbl"}
+    if len(copper) != 4:
         raise ValueError(f"{tag}: missing copper Gerbers, found {sorted(copper)}")
     with ZipFile(out / (tag + "-PCB.zip"), "w", ZIP_DEFLATED) as z:
         for path in sorted(cam.iterdir()):
