@@ -22,7 +22,7 @@ static unsigned lines;
 static char message[83];
 static void hexcan_diag_info(const char *tag, const char *format, ...)
 {
-    assert(!strcmp(tag, "gw"));
+    assert(!strcmp(tag, "gw") || !strcmp(tag, "stm"));
     va_list args;
     va_start(args, format);
     int length = vsnprintf(message, sizeof(message), format, args);
@@ -49,6 +49,12 @@ typedef struct {
     uint32_t generation, serial, session;
 } capture_item_t;
 static capture_item_t captured;
+static unsigned publications;
+static void hexcan_stream_publish(uint32_t gen, const hexcan_gw_frame_t *frame)
+{
+    assert(gen == generation && frame->id == 0x123);
+    ++publications;
+}
 
 static int xQueueSend(unsigned queue, const capture_item_t *item, unsigned wait)
 {
@@ -103,6 +109,7 @@ int main(void)
         .rule = {{.id = 0x123, .mask = 0x7ff, .flag_mask = HEXCAN_GW_IDE, .origin = HEXCAN_GW_ORIGIN_ANY}}};
     frame.id = 0x124;
     observe_gateway('A', generation, &frame);
+    assert(!publications);
     assert(forwarded == 3 && enqueue_attempts == 0 && capture_serial == 0);
     frame.id = 0x123;
     observe_gateway('A', generation, &frame);
@@ -142,6 +149,7 @@ int main(void)
     active_filter[3].mode = HEXCAN_GW_FILTER_ALL;
     frame.port = 3;
     observe_gateway('B', generation, &frame);
+    assert(publications == 5);
     assert(forwarded == 7 && enqueue_attempts == 4 && enqueued == 3);
     assert(capture_serial == 4 && capture_lost == 1);
     assert(captured.frame.port == 3 && captured.generation == generation && captured.serial == 4);
@@ -159,13 +167,17 @@ int main(void)
     assert(lines == 2 && strstr(message, "B.HS1 MATCH/2") && strstr(message, " f=4294967295"));
     gateway_diagnostic(11);
     assert(lines == 3 && strstr(message, "B.HS1 g=8 rule=1 id=00000123/000007ff"));
+    diagnostic.health_valid = true;
+    diagnostic.health.port[0].tx_full = 5;
     gateway_diagnostic(25);
-    assert(lines == 4 && strstr(message, "B.HS1 g=8 rule=2 id=00000456/000007ff"));
+    assert(lines == 4 && strstr(message, "B.HS1 tx_full=5 tx_exp=0 bus_lost=0"));
+    gateway_diagnostic(39);
+    assert(lines == 5 && strstr(message, "B.HS1 g=8 rule=2 id=00000456/000007ff"));
     --diagnostic.generation;
     gateway_diagnostic(8);
     diagnostic.active = false;
     gateway_diagnostic(7);
-    assert(lines == 4);
+    assert(lines == 5);
     return 0;
 }
 

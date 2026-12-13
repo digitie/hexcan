@@ -132,6 +132,16 @@ static void model_request(int port,const uint8_t *bytes,size_t len)
     hexcan_slot_queue_t empty = {0};
     for (size_t i = 0; i < len; ++i) {
         if (canview_uart_stream_feed(&peers[port].stream, (uint8_t)bytes[i], &view) != CANVIEW_OK) { continue; }
+        if (view.header.message_type == HEXCAN_HEALTH_REQUEST) {
+            hexcan_slot_health_t h = {.generation = peers[port].generation, .stack_free = 1234,
+                .port = {{.rx_peak = 12, .evicted = 42}}};
+            uint8_t packet[HEXCAN_IDS_PACKET];
+            size_t n = hexcan_health_reply(&view, peers[port].cache.token, peers[port].cache.sequence, &h, packet);
+            assert(n && n <= sizeof(peers[port].bytes) - peers[port].size);
+            memcpy(peers[port].bytes + peers[port].size, packet, n);
+            peers[port].size += n;
+            continue;
+        }
         if (view.header.message_type == HEXCAN_IDS_REQUEST) {
             if (!peers[port].ids_silent) {
                 uint8_t bytes[HEXCAN_IDS_PACKET];
@@ -288,6 +298,7 @@ static void check_gateway(void)
     }
     assert(seen_raw==2 && forwarded==2 && peers[B].routed==2 &&
            !memcmp(peers[B].last_tx.data,f.data,64) && peers[B].last_tx.time_us==f.time_us);
+    assert(slot_uart_gateway_status('A',&s) && s.health_valid && s.health.stack_free == 1234);
     peers[A].sample.origin=HEXCAN_GW_ECHO; peers[A].emit=true; advance(8);
     assert(seen_raw==3 && forwarded==2 && peers[B].routed==2);
     assert(!slot_uart_gateway_forward('A','B',5,22,&f));

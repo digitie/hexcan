@@ -7,6 +7,8 @@ typedef struct {
     uint32_t generation, accepted, dropped, refused;
     uint32_t queue_full, expired;
     uint8_t queued, peak, capacity; /* C6 pending TX, excluding the in-flight request. */
+    hexcan_slot_health_t health;
+    bool health_valid;
     hexcan_gw_status_t port[3];
     uint32_t filtered[HEXCAN_GW_SLOT_PORTS];
 } slot_gateway_status_t;

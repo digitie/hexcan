@@ -39,3 +39,19 @@ size_t hexcan_ids_reply(const canview_wire_view_t *request, uint32_t token, uint
                         uint32_t boot, const hexcan_ids_port_t *ports, uint8_t out[HEXCAN_IDS_PACKET]);
 bool hexcan_ids_accept(const canview_wire_view_t *response, uint32_t token, uint32_t sequence,
                        uint8_t port, uint16_t cursor, hexcan_ids_page_t *out);
+
+#define HEXCAN_HEALTH_REQUEST 0xfcU
+#define HEXCAN_HEALTH_RESULT 0xfdU
+typedef struct {
+    uint32_t rx_full, evicted, expired, tx_full, tx_expired, bus_lost;
+    uint8_t rx_depth, rx_peak, tx_depth, tx_peak;
+} hexcan_port_health_t;
+typedef struct {
+    uint32_t generation, stack_free, first_fault, max_gap_ms;
+    hexcan_port_health_t port[HEXCAN_IDS_PORTS];
+} hexcan_slot_health_t;
+size_t hexcan_health_request(uint32_t token, uint32_t sequence, uint8_t out[HEXCAN_IDS_PACKET]);
+size_t hexcan_health_reply(const canview_wire_view_t *request, uint32_t token, uint32_t sequence,
+                           const hexcan_slot_health_t *health, uint8_t out[HEXCAN_IDS_PACKET]);
+bool hexcan_health_accept(const canview_wire_view_t *response, uint32_t token, uint32_t sequence,
+                          hexcan_slot_health_t *out);

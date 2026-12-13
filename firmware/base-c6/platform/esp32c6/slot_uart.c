@@ -66,7 +66,8 @@ typedef struct {
 
 typedef struct {
     hexcan_ids_page_t page;
-    int64_t deadline, next_allowed;
+    int64_t deadline, next_allowed, health_due;
+    bool reading_health;
     uint32_t request, sent;
     uint16_t cursor;
     uint8_t port;
@@ -159,6 +160,7 @@ static void gateway_disarm(endpoint_t *ep, int64_t now)
     if (g->op==HEXCAN_GW_TX || g->op==HEXCAN_GW_SEND) { ++g->status.dropped; }
     g->count=g->head=0;
     g->status.active=false;
+    g->status.health_valid=false;
     g->status.generation=0;
     g->applying=false;
     g->tx_since_poll=0;
@@ -218,6 +220,7 @@ bool slot_uart_gateway_status(char slot, slot_gateway_status_t *out)
     out->online=ep->status.online && !ep->borrowed && !ep->quarantine && !inhibited &&
                 now-ep->last_reply<REQUEST_US;
     out->active=gateway_live(ep,out->generation,now);
+    out->health_valid = out->active && now < ep->ids.health_due && out->health_valid && out->health.generation == out->generation;
     if (!out->active) {
         out->generation = 0;
         out->filters_active = false;
@@ -718,20 +721,29 @@ static void ids_dispatch(endpoint_t *ep)
     slot_ids_link_t *ids = &ep->ids;
     int64_t now = esp_timer_get_time();
     portENTER_CRITICAL(&lock);
-    bool ready = ids->pending && !inhibited && !ep->claimed && !ep->borrowed && !ep->quarantine &&
-                 !ep->gw.stop_pending && now >= ids->next_allowed && now < ids->deadline;
+    bool health = !ids->claimed && ep->gw.status.active && !ep->gw.count && !power_locked &&
+                  now >= ids->health_due;
+    bool ready = (health || (ids->pending && now < ids->deadline)) &&
+                 !inhibited && !ep->claimed && !ep->borrowed && !ep->quarantine &&
+                 !ep->gw.stop_pending && now >= ids->next_allowed;
     uint8_t port = ids->port;
     uint16_t cursor = ids->cursor;
     if (ready) {
         ids->pending = false;
+        ids->reading_health = health;
+        if (health) {
+            ids->health_due = now + 10000000;
+            ep->gw.status.health_valid = false;
+        }
         ids->sent = ids->request;
         ids->next_allowed = now + IDS_INTERVAL_US;
         int64_t until = now + IDS_RESPONSE_US;
-        ep->wire_deadline = until < ids->deadline ? until : ids->deadline;
+        ep->wire_deadline = health || until < ids->deadline ? until : ids->deadline;
     }
     portEXIT_CRITICAL(&lock);
     if (ready) {
-        ids->size = hexcan_ids_request(ep->sequence, ep->snapshot_seq, port, cursor, ids->output);
+        ids->size = health ? hexcan_health_request(ep->sequence, ep->snapshot_seq, ids->output) :
+                             hexcan_ids_request(ep->sequence, ep->snapshot_seq, port, cursor, ids->output);
         ep->waiting = ids->size ? IDS_SENDING : IDLE;
     }
 }
@@ -740,7 +752,7 @@ static void ids_finish(endpoint_t *ep, const hexcan_ids_page_t *page)
 {
     slot_ids_link_t *ids = &ep->ids;
     portENTER_CRITICAL(&lock);
-    if (ids->claimed && ids->sent == ids->request) {
+    if (!ids->reading_health && ids->claimed && ids->sent == ids->request) {
         ids->done = true;
         ids->ok = page && !inhibited && !ep->borrowed && !ep->quarantine &&
                    esp_timer_get_time() < ids->deadline;
@@ -950,6 +962,19 @@ static void service_slot(endpoint_t *ep)
         else if (ep->waiting == RESULT) { on_result(ep, &view); }
         else if (ep->waiting == GATEWAY_WAITING) { gateway_result(ep,&view); }
         else if (ep->waiting == IDS_WAITING) {
+            if (ep->ids.reading_health) {
+                hexcan_slot_health_t health;
+                if (hexcan_health_accept(&view, ep->sequence, ep->snapshot_seq, &health)) {
+                    portENTER_CRITICAL(&lock);
+                    if (ep->gw.status.active && ep->gw.status.generation == health.generation) {
+                        ep->gw.status.health = health;
+                        ep->gw.status.health_valid = true;
+                    }
+                    portEXIT_CRITICAL(&lock);
+                    ids_finish(ep, NULL);
+                }
+                continue;
+            }
             hexcan_ids_page_t page;
             portENTER_CRITICAL(&lock);
             uint8_t port = ep->ids.port;

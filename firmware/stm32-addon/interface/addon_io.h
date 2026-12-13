@@ -3,6 +3,8 @@
 
 /** Isolate CAN first, classify the reset and start the independent watchdog. */
 bool addon_io_boot_watchdog(void);
+void addon_io_stack_mark(void);
+uint32_t addon_io_stack_free(void);
 /** Call only after one complete healthy foreground iteration, including lease checks. */
 void addon_io_watchdog_progress(void);
 #ifdef HEXCAN_STM_RELEASE

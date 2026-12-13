@@ -3,6 +3,7 @@
 #include "hexcan_watchdog.h"
 #include "envelope.h"
 #include "pair_radio.h"
+#include "can_stream.h"
 #include "esp_random.h"
 #include "esp_system.h"
 #include "esp_timer.h"
@@ -115,10 +116,32 @@ static void receive_worker(void *temporary)
 }
 
 static void wired_console(void *unused);
+static void stream_console(void *unused);
+static void print_sample(void)
+{
+    hexcan_sample_t sample;
+    if (!hexcan_stream_next(&sample)) { return; }
+    const hexcan_gw_frame_t *frame = &sample.frame;
+    char hex[129] = "-";
+    if (frame->len && !(frame->flags & HEXCAN_GW_RTR)) {
+        static const char digits[] = "0123456789abcdef";
+        for (unsigned i = 0; i < frame->len; ++i) {
+            hex[i * 2] = digits[frame->data[i] >> 4];
+            hex[i * 2 + 1] = digits[frame->data[i] & 15];
+        }
+        hex[2 * frame->len] = 0;
+    }
+    printf("HXCAN %" PRIu32 " %" PRIu32 " %" PRIu32 " %" PRIu64 " %u %02x %08" PRIx32 " %u %s %" PRIu32 "\n",
+           sample.generation, sample.sequence, sample.dropped, frame->time_us,
+           (unsigned)frame->port, (unsigned)frame->flags, frame->id, (unsigned)frame->len, hex, sample.local_dropped);
+}
+
 static void (*local_command)(const char *);
 
 bool hexcan_ota_display_start(void)
 {
+    if (pair_radio_local_role() == PAIR_ROLE_DISPLAY &&
+        xTaskCreate(stream_console, "can-console", 4096, NULL, 2, NULL) != pdPASS) { return false; }
     if (!hexcan_ota_trust_ready()) { return true; } /* unsigned UI development build */
     return hexcan_diag_start() &&
            xTaskCreate(receive_worker, "ota-receive", 16384, NULL, 4, NULL) == pdPASS;
@@ -156,6 +179,7 @@ bool hexcan_ota_receiver_start_with_console(void (*command)(const char *))
 
 static bool read_line(char *line, size_t capacity)
 {
+    static bool discard; /* One console reader per role, including OTA payload lines. */
     size_t used = 0;
     int64_t deadline = esp_timer_get_time() + HX_IDLE_US;
     while (esp_timer_get_time() < deadline) {
@@ -163,13 +187,15 @@ static bool read_line(char *line, size_t capacity)
         hexcan_watchdog_feed();
         if (read(STDIN_FILENO, &c, 1) != 1) { vTaskDelay(1); continue; }
         if (c == '\r' || c == '\n') {
+            if (discard) { discard = false; return false; }
             if (used == 0) { continue; }
             line[used] = '\0';
             return true;
         }
-        if (c < ' ' || c > '~' || used == capacity - 1) { return false; }
-        line[used++] = c;
+        if (c < ' ' || c > '~' || used == capacity - 1) { discard = true; }
+        if (!discard) { line[used++] = c; }
     }
+    if (used) { discard = true; }
     return false;
 }
 
@@ -296,12 +322,37 @@ static void wired_console(void *unused)
     }
 }
 
+static void stream_console(void *unused)
+{
+    (void)unused;
+    char line[64];
+    size_t count = 0;
+    bool discard = false;
+    hexcan_watchdog_subscribe();
+    for (;;) {
+        print_sample();
+        hexcan_watchdog_feed();
+        char c;
+        if (read(STDIN_FILENO, &c, 1) != 1) { vTaskDelay(1); continue; }
+        if (c == '\n' || c == '\r') {
+            if (!discard && count) {
+                line[count] = 0;
+                puts(hexcan_stream_command(line) ? "HXSUB LOCAL_OK" : "HXSUB INVALID");
+            }
+            count = 0;
+            discard = false;
+        } else if (c < ' ' || c > '~' || count == sizeof(line) - 1) { discard = true; }
+        else if (!discard) { line[count++] = c; }
+    }
+}
+
 static void debug_logs(void *unused)
 {
     (void)unused;
     hexcan_watchdog_subscribe();
     for (;;) {
         pair_log_t message;
+        print_sample();
         hexcan_watchdog_feed();
         if (!pair_radio_log_next(&message)) { vTaskDelay(1); continue; }
         for (size_t i = 0; i < sizeof(message.text); ++i) {
@@ -348,11 +399,23 @@ static void debug_console(void *unused)
 {
     (void)unused;
     hexcan_watchdog_subscribe();
-    char command[32];
+    char command[64];
     puts("HXLIVE DEBUG");
     fflush(stdout);
     for (;;) {
         if (!read_line(command, sizeof(command))) { continue; }
+        if (!strncmp(command, "CAN ", 4)) {
+            puts(hexcan_stream_command(command) ? "HXSUB LOCAL_OK" : "HXSUB INVALID");
+            fflush(stdout);
+            continue;
+        }
+        if (!strcmp(command, "HEALTH")) {
+            char health[83];
+            hexcan_health_format(health, sizeof(health));
+            printf("HXHEALTH %s\n", health);
+            fflush(stdout);
+            continue;
+        }
         if (!strcmp(command, "WAKE controller")) {
             puts(wake_controller() ? "HXWAKE READY_RO" : "HXWAKE NO_READY_RO");
             fflush(stdout);

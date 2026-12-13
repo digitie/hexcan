@@ -171,6 +171,10 @@ static void partial_eviction(void)
     start();
     for (unsigned i = 1; i <= 12; ++i) { service(0, 2, i); }
     service(0, 4, 13);
+    hexcan_slot_health_t health;
+    addon_gateway_health(&health);
+    assert(health.port[1].rx_peak == 12 && health.port[1].rx_depth == 11 &&
+           health.port[1].evicted == 1 && health.port[2].rx_depth == 1);
     for (unsigned batch = 0; batch < 4; ++batch) {
         hexcan_gw_result_t result = poll_slot(0);
         assert(result.count == 3 && result.port[1].rx_lost == 1);
@@ -216,6 +220,9 @@ static void faults(void)
         drain(slot);
     }
     assert(boards[0].remote == 1 && boards[1].remote == 1);
+    hexcan_slot_health_t health;
+    addon_gateway_health(&health);
+    assert(health.first_fault == 4 && health.max_gap_ms == 99 && health.port[2].expired == 1);
     service(0, 7, 6);
     boards[0].modes = 0;
     addon_gateway_power_lost();

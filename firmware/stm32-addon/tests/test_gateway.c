@@ -512,6 +512,22 @@ int main(int argc, char **argv)
         }
         return 0;
     }
+    if (argc == 2 && !strcmp(argv[1], "health")) {
+        hexcan_gw_defaults(&profile.config);
+        profile.op=HEXCAN_GW_APPLY;
+        profile.generation=1;
+        profile.config.port[0]=(hexcan_gw_port_t){.format=HEXCAN_GW_FORMAT_AUTO};
+        assert(request(profile).status==HEXCAN_GW_OK);
+        faults=1;
+        tick(1);
+        hexcan_slot_health_t h;
+        addon_gateway_health(&h);
+        assert(!h.first_fault);
+        assert(addon_gateway_timeout());
+        addon_gateway_health(&h);
+        assert(h.first_fault == 3 && !addon_gateway_active());
+        return 0;
+    }
     assert(argc == 1);
     policies();
     automatic();
