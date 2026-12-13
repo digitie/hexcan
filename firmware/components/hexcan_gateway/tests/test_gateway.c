@@ -174,7 +174,100 @@ static void filter_wire(void)
     assert(!hexcan_gw_encode(7,9,&apply,command));
 }
 
-int main(void)
+static void filter_matrix(void)
 {
+    enum {
+        CLASSIC_RX = 1U << 0,
+        EXT_ANY = 1U << 1,
+        FD_RX = 1U << 2,
+        BRS_ECHO = 1U << 3,
+        RTR_ANY = 1U << 4,
+        DATA_ANY = 1U << 5
+    };
+    static const hexcan_gw_filter_rule_t rules[] = {
+        {.id = 0x590, .mask = 0x7f0, .flag_mask = HEXCAN_GW_IDE | HEXCAN_GW_FD | HEXCAN_GW_RTR,
+         .origin = HEXCAN_GW_ORIGIN_RX},
+        {.id = 0x593, .mask = 0x1fffffff, .flags = HEXCAN_GW_IDE, .flag_mask = HEXCAN_GW_IDE},
+        {.flags = HEXCAN_GW_FD, .flag_mask = HEXCAN_GW_IDE | HEXCAN_GW_FD, .origin = HEXCAN_GW_ORIGIN_RX},
+        {.flags = HEXCAN_GW_FD | HEXCAN_GW_BRS, .flag_mask = HEXCAN_GW_IDE | HEXCAN_GW_FD | HEXCAN_GW_BRS,
+         .origin = HEXCAN_GW_ORIGIN_ECHO},
+        {.flags = HEXCAN_GW_RTR, .flag_mask = HEXCAN_GW_IDE | HEXCAN_GW_RTR},
+        {.flag_mask = HEXCAN_GW_IDE | HEXCAN_GW_RTR}
+    };
+    static const struct {
+        uint32_t id;
+        uint8_t flags, len, origin, accepted;
+    } samples[] = {
+        {0x590, 0, 0, HEXCAN_GW_RAW, CLASSIC_RX | DATA_ANY},
+        {0x59f, 0, 8, HEXCAN_GW_RAW, CLASSIC_RX | DATA_ANY},
+        {0x58f, 0, 8, HEXCAN_GW_RAW, DATA_ANY},
+        {0x5a0, 0, 8, HEXCAN_GW_RAW, DATA_ANY},
+        {0x593, 0, 8, HEXCAN_GW_ECHO, DATA_ANY},
+        {0x593, HEXCAN_GW_IDE, 8, HEXCAN_GW_RAW, EXT_ANY},
+        {0x593, HEXCAN_GW_IDE | HEXCAN_GW_RTR, 8, HEXCAN_GW_ECHO, EXT_ANY},
+        {0x800, HEXCAN_GW_IDE, 8, HEXCAN_GW_RAW, 0},
+        {0x10000593, HEXCAN_GW_IDE, 8, HEXCAN_GW_RAW, 0},
+        {0x1fffffff, HEXCAN_GW_IDE, 8, HEXCAN_GW_RAW, 0},
+        {0x593, HEXCAN_GW_RTR, 8, HEXCAN_GW_ECHO, RTR_ANY},
+        {0x593, HEXCAN_GW_FD, 12, HEXCAN_GW_RAW, FD_RX | DATA_ANY},
+        {0x593, HEXCAN_GW_FD, 12, HEXCAN_GW_ECHO, DATA_ANY},
+        {0x593, HEXCAN_GW_FD | HEXCAN_GW_BRS, 64, HEXCAN_GW_RAW, FD_RX | DATA_ANY},
+        {0x593, HEXCAN_GW_FD | HEXCAN_GW_BRS | HEXCAN_GW_ESI, 64, HEXCAN_GW_ECHO, BRS_ECHO | DATA_ANY},
+        {0x593, HEXCAN_GW_IDE | HEXCAN_GW_FD | HEXCAN_GW_BRS, 64, HEXCAN_GW_ECHO, EXT_ANY}
+    };
+    const hexcan_gw_filter_t all = {.mode = HEXCAN_GW_FILTER_ALL};
+    const hexcan_gw_filter_t off = {.mode = HEXCAN_GW_FILTER_OFF};
+    hexcan_gw_filter_t combined = {.mode = HEXCAN_GW_FILTER_MATCH, .count = HEXCAN_GW_FILTER_RULES};
+    memcpy(combined.rule, rules, sizeof(combined.rule));
+    assert(hexcan_gw_filter_valid(&combined));
+    for (unsigned i = 0; i < sizeof(samples) / sizeof(samples[0]); ++i) {
+        const hexcan_gw_frame_t frame = {
+            .id = samples[i].id, .flags = samples[i].flags, .len = samples[i].len, .origin = samples[i].origin
+        };
+        assert(hexcan_gw_frame_valid(&frame));
+        assert(hexcan_gw_filter_matches(&all, &frame));
+        assert(!hexcan_gw_filter_matches(&off, &frame));
+        assert(hexcan_gw_filter_matches(&combined, &frame) == ((samples[i].accepted & 0x0fU) != 0));
+        for (unsigned r = 0; r < sizeof(rules) / sizeof(rules[0]); ++r) {
+            const hexcan_gw_filter_t filter = {.mode = HEXCAN_GW_FILTER_MATCH, .count = 1, .rule = {rules[r]}};
+            assert(hexcan_gw_filter_valid(&filter));
+            assert(hexcan_gw_filter_matches(&filter, &frame) == ((samples[i].accepted & (1U << r)) != 0));
+        }
+    }
+
+    const hexcan_gw_filter_t range = {.mode = HEXCAN_GW_FILTER_MATCH, .count = 1, .rule = {rules[0]}};
+    for (uint32_t id = 0; id <= 0x7ff; ++id) {
+        const hexcan_gw_frame_t frame = {.id = id, .len = 8};
+        assert(hexcan_gw_filter_matches(&range, &frame) == (id >= 0x590 && id <= 0x59f));
+    }
+
+    const hexcan_gw_filter_t ext_max = {.mode = HEXCAN_GW_FILTER_MATCH, .count = 1,
+        .rule = {{.id = 0x1fffffff, .mask = 0x1fffffff, .flags = HEXCAN_GW_IDE, .flag_mask = HEXCAN_GW_IDE}}};
+    const hexcan_gw_frame_t frame = {.id = 0x1fffffff, .flags = HEXCAN_GW_IDE, .len = 8};
+    assert(hexcan_gw_filter_valid(&ext_max) && hexcan_gw_filter_matches(&ext_max, &frame));
+    combined.count++;
+    assert(!hexcan_gw_filter_valid(&combined));
+    combined.count = 0;
+    assert(!hexcan_gw_filter_valid(&combined));
+    combined = range;
+    combined.rule[0].flag_mask &= (uint8_t)~HEXCAN_GW_IDE;
+    assert(!hexcan_gw_filter_valid(&combined));
+    combined = range;
+    combined.rule[0].flag_mask |= HEXCAN_GW_ESI;
+    assert(!hexcan_gw_filter_valid(&combined));
+    combined = range;
+    combined.rule[0].origin = HEXCAN_GW_ORIGIN_ECHO + 1U;
+    assert(!hexcan_gw_filter_valid(&combined));
+    printf("2,048 standard IDs, %zu frame variants and invalid filter configurations OK\n",
+           sizeof(samples) / sizeof(samples[0]));
+}
+
+int main(int argc, char **argv)
+{
+    if (argc == 2 && strcmp(argv[1], "filter-matrix") == 0) {
+        filter_matrix();
+        return 0;
+    }
+    assert(argc == 1);
     policy(); wire(); filter_wire(); puts("six-port policy, CAN FD/RTR, provenance, replay and accounting OK"); return 0;
 }

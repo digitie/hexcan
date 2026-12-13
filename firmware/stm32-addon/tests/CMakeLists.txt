@@ -19,6 +19,8 @@ if(Python3_Interpreter_FOUND AND CMAKE_C_COMPILER_ID MATCHES "GNU|Clang")
         "CC=${CMAKE_C_COMPILER}" ${Python3_EXECUTABLE} -B ${CMAKE_CURRENT_SOURCE_DIR}/test_watchdog.py)
     add_test(NAME controller_slot_inventory COMMAND ${CMAKE_COMMAND} -E env
         "CC=${CMAKE_C_COMPILER}" ${Python3_EXECUTABLE} -B ${CMAKE_CURRENT_SOURCE_DIR}/../../base-c6/tests/test_inventory.py)
+    add_test(NAME controller_can_filter_capture COMMAND ${CMAKE_COMMAND} -E env
+        "CC=${CMAKE_C_COMPILER}" ${Python3_EXECUTABLE} -B ${CMAKE_CURRENT_SOURCE_DIR}/../../base-c6/tests/test_gateway_capture.py)
 endif()
 add_executable(console_test test_console.c ../../base-c6/main/can_console.c)
 target_include_directories(console_test PRIVATE ../../base-c6/interface ${slot}/include ${wire}/interface ${wire}/protocol/include)
@@ -46,3 +48,5 @@ target_include_directories(gateway_test PRIVATE ../app ../module ../interface ${
     ${slot}/include ${wire}/interface ${wire}/protocol/include)
 target_compile_options(gateway_test PRIVATE -Wall -Wextra -Werror -UNDEBUG)
 add_test(NAME stm32_passive_detection_and_local_forwarding COMMAND gateway_test)
+add_test(NAME stm32_can_filter_steady_poll COMMAND gateway_test filter-steady)
+add_test(NAME stm32_can_filter_poll_backlog COMMAND gateway_test filter-backlog)
