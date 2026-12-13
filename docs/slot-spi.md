@@ -1,5 +1,7 @@
 # Controller–Add-on 슬롯 SPI
 
+> **제작 승인 보류** · [SPI 기준면 공백, 비아 충전 지시 및 RT-6080 레일 공차 검토](preflight-rt6080.md)
+
 Base의 ESP32-C6 SPI2가 호스트다. 두 Add-on의 STM32G473CE는 각각 SPI1 타깃이다. 3.3 V 전이중, Mode 0, 8비트 MSB first를 공통으로 사용한다. C6는 슬롯별 네 신호를 SPI2에 연결하고 NSS를 하나씩 선택한다. 두 MISO는 PCB에서 연결되어 있지 않다.
 
 ## 회로와 핀
