@@ -1,6 +1,6 @@
 # HexCAN RT‑6080 기구 설계
 
-> **제작 승인 보류** · [SPI 기준면 공백, 비아 충전 지시 및 RT-6080 레일 공차 검토](../preflight-rt6080.md)
+> **제작 승인 보류** · [6층 SPI 배선, 비아 충전 지시 및 RT-6080 레일 가공 사양](../preflight-rt6080.md)
 
 ## 공통 Add-on 두 장의 장착 검토
 
@@ -65,4 +65,4 @@ DXF는 mm 단위다. 원점은 패널 하단의 공통 U=0 모서리다. 두 파
 
 PWR·CAN 개구 코너 반경은 0.50 mm다. DXF `CUT` 레이어가 커넥터 개구이며, `REFERENCE_NO_CUT`은 기존 패널과 체결 위치를 나타낸다. `SMA_TRIAL` 개구는 벌크헤드 품번과 와셔·너트 치수가 확정되면 조정한다. PWR과 CAN의 플러그 공칭 외곽을 CAD에서 대조했다. 플러그 잠금 해제 공간과 하네스 굴곡, 지지점 공차, 진동 조건은 실물 확인이 남아 있다. [Molex 플러그 도면](https://www.molex.com/content/dam/molex/molex-dot-com/products/automated/en-us/salesdrawingpdf/504/504051/5040510401_sd.pdf) · [JST SH 시리즈](https://www.jst-mfg.com/product/index.php?lang=2&series=231)
 
-Base 레일의 공칭 높이 여유는 위아래 각 0.05 mm다. 설계된 개구와 플러그 삽입 방향은 패널 도면에 표시했다. [전면 DXF](RT6080-front-panel.dxf) · [후면 DXF](RT6080-rear-panel.dxf)
+가공 전 Base 레일의 공칭 여유는 위아래 각 0.05 mm다. 현재 [양측 홈 가공 본체](RT6080-body-2mm.step)는 2.00 ±0.05 mm 홈으로 편측 공칭 0.20 mm를 확보한다. [가공 범위와 공차 시험](../preflight-rt6080.md)을 적용한다. 설계된 개구와 플러그 삽입 방향은 패널 도면에 표시했다. [전면 DXF](RT6080-front-panel.dxf) · [후면 DXF](RT6080-rear-panel.dxf)
