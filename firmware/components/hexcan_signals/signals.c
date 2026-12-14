@@ -8,8 +8,19 @@ bool hexcan_signal_update(const hexcan_signal_t *d, hexcan_reading_t *r,
     if (!d || !r || !f || ms < 0 || f->id != d->id || f->port != d->port ||
         !!(f->flags & HEXCAN_GW_IDE) != d->extended || f->origin != HEXCAN_GW_RAW ||
         (f->flags & HEXCAN_GW_RTR) || ms < r->received_ms) { return false; }
+    if (d->mux_width && d->mux_width<=16 && hexcan_gw_frame_valid(f) && f->len==d->length &&
+        d->mux_bit+d->mux_width<=8*f->len) {
+        unsigned selector=0;
+        for (unsigned i=0;i<d->mux_width;++i) {
+            unsigned b=d->mux_bit+i;
+            selector|=((f->data[b/8]>>(b%8))&1U)<<i;
+        }
+        if (selector!=d->mux_value) { return false; }
+    }
     *r = (hexcan_reading_t){.received_ms=ms, .quality=SIGNAL_INVALID};
     if (!hexcan_gw_frame_valid(f) || f->len != d->length || !d->width || d->width > 32) { return true; }
+    if (d->mux_width>16 || (d->mux_width && d->mux_bit+d->mux_width>8*f->len) ||
+        d->choice_count>32 || (d->choice_count && !d->choices)) { return true; }
     unsigned bit = d->bit;
     uint32_t raw = 0;
     for (unsigned i = 0; i < d->width; ++i) {
@@ -26,6 +37,9 @@ bool hexcan_signal_update(const hexcan_signal_t *d, hexcan_reading_t *r,
     if (isfinite(physical) && isfinite(epsilon) && d->min <= d->max &&
         physical >= d->min - epsilon && physical <= d->max + epsilon) {
         r->value = physical < d->min ? d->min : physical > d->max ? d->max : physical;
+        for (unsigned i=0;i<d->choice_count;++i) {
+            if (d->choices[i].raw==value) { r->label=d->choices[i].label; break; }
+        }
         r->quality = SIGNAL_OK;
     }
     return true;

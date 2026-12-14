@@ -41,6 +41,7 @@ void hexcan_ota_set_stage_hook(bool (*inhibit)(void));
 bool hexcan_ota_display_start(void);
 /** Start the dedicated serial debug console and the two-source log receiver. */
 bool hexcan_ota_debug_start(void);
+void hexcan_ota_info(void);
 /** Publish an application log locally and to the commissioned debug peer. */
 void hexcan_diag_info(const char *tag, const char *format, ...) __attribute__((format(printf, 2, 3)));
 #endif

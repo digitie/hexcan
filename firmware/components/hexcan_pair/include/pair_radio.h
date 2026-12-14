@@ -30,6 +30,7 @@ typedef struct {
 esp_err_t pair_radio_start(bool sender);
 esp_err_t pair_radio_start_bound(void);
 pair_role_t pair_radio_local_role(void);
+uint64_t pair_radio_station_id(pair_role_t target);
 bool pair_radio_select_update(pair_role_t target);
 bool pair_radio_send(const uint8_t *frame, size_t length);
 bool pair_radio_next(pair_frame_t *frame);

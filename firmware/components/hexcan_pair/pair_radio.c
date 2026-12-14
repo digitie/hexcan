@@ -113,6 +113,16 @@ pair_role_t pair_radio_local_role(void)
     return role;
 }
 
+uint64_t pair_radio_station_id(pair_role_t target)
+{
+    if (!atomic_load(&ready)) { return 0; }
+    int index=peer_by_role(target);
+    const uint8_t *address=target==role ? local : index<0 ? NULL : peers[index].mac;
+    uint64_t id=0;
+    if (address) { for (unsigned i=0;i<6;++i) { id=(id<<8)|address[i]; } }
+    return id;
+}
+
 bool pair_radio_select_update(pair_role_t target)
 {
     if (!atomic_load(&ready)) { return false; }
@@ -431,7 +441,7 @@ static esp_err_t start(pair_role_t expected)
     config.nvs_enable = 0;
     ESP_RETURN_ON_ERROR(esp_wifi_init(&config), "pair", "wifi");
     ESP_RETURN_ON_ERROR(esp_wifi_set_storage(WIFI_STORAGE_RAM), "pair", "storage");
-#ifdef CONFIG_HEXCAN_DEBUG_M5STACK_NANOC6
+#if CONFIG_ESP_WIFI_SOFTAP_SUPPORT
     /* Prevent a transition through the default open AP when enabling the console later. */
     wifi_config_t guard = {.ap = {.ssid = "HexCAN-off", .ssid_hidden = 1, .channel = CHANNEL,
                                    .max_connection = 1, .authmode = WIFI_AUTH_WPA2_PSK}};

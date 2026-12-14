@@ -1,6 +1,8 @@
 #pragma once
 #include "hexcan_gateway.h"
 
+typedef struct { int64_t raw; const char *label; } hexcan_choice_t;
+
 typedef struct {
     const char *name, *unit;
     uint32_t id, timeout_ms;
@@ -8,11 +10,14 @@ typedef struct {
     uint8_t port, length, width;
     bool extended, little, negative;
     double scale, offset, min, max;
+    uint16_t mux_bit, mux_width, mux_value, choice_count;
+    const hexcan_choice_t *choices;
 } hexcan_signal_t;
 
 typedef enum { SIGNAL_WAIT, SIGNAL_OK, SIGNAL_INVALID, SIGNAL_STALE } hexcan_quality_t;
 typedef struct {
     double value;
+    const char *label;
     int64_t received_ms;
     hexcan_quality_t quality;
 } hexcan_reading_t;

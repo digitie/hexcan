@@ -1,5 +1,7 @@
 #include "hexcan_ota.h"
 #include "history.h"
+#include "hexcan_watchdog.h"
+#include "pair_radio.h"
 #include "profile.h"
 #include "esp_log.h"
 #include "esp_mac.h"
@@ -10,6 +12,8 @@
 #include "esp_system.h"
 #include "esp_timer.h"
 #include "esp_wifi.h"
+#include "esp_wifi_default.h"
+#include <stdatomic.h>
 #include "freertos/FreeRTOS.h"
 #include "freertos/task.h"
 #include "nvs_flash.h"
@@ -22,6 +26,22 @@
 static const char *const tag = "ota";
 static esp_err_t release_floor(bool advance);
 static esp_timer_handle_t trial_timer;
+void hexcan_ota_info(void)
+{
+    uint8_t mac[6];
+    const esp_partition_t *slot=esp_ota_get_running_partition();
+    char health[96];
+    hexcan_health_format(health,sizeof(health));
+    if (!slot || esp_read_mac(mac,ESP_MAC_WIFI_STA)!=ESP_OK) { puts("HXINFO ERROR"); return; }
+    printf("HXINFO board=%s layout=%s role=%u mac=" MACSTR " release=%d slot=%s trust=%u confirmed=%u "
+           "nodes=%012" PRIx64 ",%012" PRIx64 ",%012" PRIx64 " %s\n",
+           HEXCAN_BOARD,HEXCAN_LAYOUT,(unsigned)pair_radio_local_role(),MAC2STR(mac),
+           CONFIG_HEXCAN_OTA_SEQUENCE,slot->label,(unsigned)hexcan_ota_trust_ready(),(unsigned)hexcan_confirmed_app(),
+           pair_radio_station_id(PAIR_ROLE_CONTROLLER),pair_radio_station_id(PAIR_ROLE_DISPLAY),
+           pair_radio_station_id(PAIR_ROLE_DEBUG),health);
+    fflush(stdout);
+}
+
 static const char home[] =
     "<!doctype html><meta charset=utf-8><title>HexCAN update</title>"
     "<h1>HexCAN firmware update</h1><p>" HEXCAN_BOARD "</p>"
@@ -51,6 +71,87 @@ static esp_err_t page(httpd_req_t *request)
     httpd_resp_set_type(request, "text/html; charset=utf-8");
     httpd_resp_set_hdr(request, "Cache-Control", "no-store");
     return httpd_resp_send(request, home, HTTPD_RESP_USE_STRLEN);
+}
+
+/* Only the live receiver task manages the same-channel maintenance AP. */
+static esp_netif_t *hybrid_ap;
+static httpd_handle_t hybrid_server;
+static int64_t hybrid_until;
+enum { AP_CLOSED, AP_READY, AP_BUSY, AP_DRAIN };
+static atomic_int session_state;
+
+static esp_err_t hybrid_upload(httpd_req_t *request)
+{
+    int ready=AP_READY;
+    if (!atomic_compare_exchange_strong(&session_state,&ready,AP_BUSY)) { return ESP_FAIL; }
+    esp_err_t result=hexcan_ota_upload(request);
+    int busy=AP_BUSY;
+    if (!atomic_compare_exchange_strong(&session_state,&busy,AP_READY)) {
+        atomic_store(&session_state,AP_CLOSED);
+    }
+    return result;
+}
+
+bool hexcan_hybrid_active(void) { return hybrid_until!=0; }
+
+void hexcan_hybrid_tick(void)
+{
+    if (!hybrid_until || esp_timer_get_time()<hybrid_until) { return; }
+    /* Close admission in one step even if the HTTP worker finishes concurrently. */
+    int previous=atomic_exchange(&session_state,AP_DRAIN);
+    if ((previous==AP_BUSY || previous==AP_DRAIN) && esp_timer_get_time()-hybrid_until<180000000) {
+        return;
+    }
+    atomic_store(&session_state,AP_CLOSED);
+    wifi_config_t guard={.ap={.ssid="HexCAN-off", .ssid_hidden=1, .channel=1,
+                              .max_connection=1, .authmode=WIFI_AUTH_WPA2_PSK}};
+    for (unsigned i=0;i<32;++i) { guard.ap.password[i]='A'+esp_random()%26; }
+    if (esp_wifi_set_config(WIFI_IF_AP,&guard)!=ESP_OK) {
+        /* Disconnect even if rotating the temporary secret failed. */
+        (void)esp_wifi_set_mode(WIFI_MODE_STA);
+    }
+    if (esp_wifi_set_mode(WIFI_MODE_STA)!=ESP_OK) { return; }
+    if (hybrid_server && httpd_stop(hybrid_server)!=ESP_OK) { return; }
+    hybrid_server=NULL;
+    hybrid_until=0;
+}
+
+bool hexcan_hybrid_open(const uint8_t key[20], bool display)
+{
+    if (hybrid_until || !hexcan_confirmed_app() || !hexcan_ota_trust_ready()) { return false; }
+    wifi_config_t cfg={.ap={.channel=1,.max_connection=1,.authmode=WIFI_AUTH_WPA2_PSK}};
+    for (unsigned i=0;i<20;++i) {
+        if (key[i]<'2' || key[i]>'Z') { return false; }
+        cfg.ap.password[i]=key[i];
+    }
+    strcpy((char *)cfg.ap.ssid,display ? "HexCAN-Display" : "HexCAN-Controller");
+    if (!hybrid_ap) {
+        esp_netif_config_t net=ESP_NETIF_DEFAULT_WIFI_AP();
+        hybrid_ap=esp_netif_new(&net);
+        if (!hybrid_ap) { return false; }
+        if (esp_netif_attach_wifi_ap(hybrid_ap)!=ESP_OK || esp_wifi_set_default_wifi_ap_handlers()!=ESP_OK) {
+            esp_netif_destroy_default_wifi(hybrid_ap);
+            hybrid_ap=NULL;
+            return false;
+        }
+    }
+    httpd_config_t config=HTTPD_DEFAULT_CONFIG();
+    config.stack_size=16384;
+    config.max_open_sockets=2;
+    config.recv_wait_timeout=config.send_wait_timeout=3;
+    const httpd_uri_t root={.uri="/",.method=HTTP_GET,.handler=page};
+    const httpd_uri_t update={.uri="/update",.method=HTTP_POST,.handler=hybrid_upload};
+    if (esp_wifi_set_mode(WIFI_MODE_APSTA)!=ESP_OK) { return false; }
+    hybrid_until=1;
+    if (esp_wifi_set_config(WIFI_IF_AP,&cfg)!=ESP_OK || httpd_start(&hybrid_server,&config)!=ESP_OK ||
+        httpd_register_uri_handler(hybrid_server,&root)!=ESP_OK ||
+        httpd_register_uri_handler(hybrid_server,&update)!=ESP_OK) {
+        hexcan_hybrid_tick();
+        return false;
+    }
+    hybrid_until=esp_timer_get_time()+120000000;
+    atomic_store(&session_state,AP_READY);
+    return true;
 }
 
 static void service(void)

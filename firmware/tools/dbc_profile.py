@@ -16,30 +16,37 @@ def generate(dbc, selection):
     if not isinstance(selection, list) or not 1 <= len(selection) <= 8:
         raise ValueError("select 1..8 signals")
     messages = {}
-    current = None
-    for line in dbc.splitlines():
-        line = line.strip()
-        if re.match(r"BO_(?:\s|$)", line):
-            match = re.fullmatch(r"BO_\s+(\d+)\s+(\w+)\s*:\s*(\d+)\s+\w+", line)
-            if not match:
-                raise ValueError(line)
-            current, length = int(match[1]), int(match[3])
-            if current in messages:
-                raise ValueError("duplicate message")
-            messages[current] = length, {}
-        elif re.match(r"SG_(?:\s|$)", line):
-            if current is None:
-                raise ValueError("orphan signal")
-            fields = messages[current][1]
-            signal = re.match(r"SG_\s+(\w+)\b", line, re.ASCII)
-            if not signal:
-                raise ValueError(line)
-            name = signal[1]
-            if name in fields:
-                raise ValueError("duplicate signal")
-            fields[name] = line
-        elif re.match(r"(SIG_VALTYPE_|SG_MUL_VAL_)\s+\d+", line):
-            raise ValueError("float and multiplexing extensions are unsupported")
+    choices = {}
+    for source in ([dbc] if isinstance(dbc,str) else dbc):
+        current = None
+        for line in source.removeprefix("\ufeff").splitlines():
+            line = line.strip()
+            if re.match(r"BO_(?:\s|$)", line):
+                match = re.fullmatch(r"BO_\s+(\d+)\s+(\w+)\s*:\s*(\d+)\s+\w+", line)
+                if not match:
+                    raise ValueError(line)
+                current, length = int(match[1]), int(match[3])
+                if current in messages:
+                    raise ValueError("duplicate message")
+                messages[current] = length, {}
+            elif re.match(r"SG_(?:\s|$)", line):
+                if current is None:
+                    raise ValueError("orphan signal")
+                fields = messages[current][1]
+                signal = re.match(r"SG_\s+(\w+)\b", line, re.ASCII)
+                if not signal:
+                    raise ValueError(line)
+                name = signal[1]
+                if name in fields:
+                    raise ValueError("duplicate signal")
+                fields[name] = line
+            elif re.match(r"VAL_\s+\d+",line):
+                m=re.fullmatch(r"VAL_\s+(\d+)\s+(\w+)\s+(.+);",line)
+                if not m or (int(m[1]),m[2]) in choices:
+                    raise ValueError("invalid VAL_")
+                choices[int(m[1]),m[2]]=m[3].strip()
+            elif re.match(r"(SIG_VALTYPE_|SG_MUL_VAL_)\s+\d+", line):
+                raise ValueError("float and multiplexing extensions are unsupported")
 
     rows, seen, ids, ports, formats = [], set(), [], 0, set()
     for entry in selection:
@@ -59,9 +66,19 @@ def generate(dbc, selection):
             raise ValueError("invalid CAN ID or payload length")
         if length > 8 and port % 3 == 2:
             raise ValueError("FD on FT")
-        match = SIGNAL.fullmatch(fields.get(name, ""))
-        if not match or any(re.match(r"SG_\s+\w+\s+[mM]", field) for field in fields.values()):
-            raise ValueError("missing or unsupported signal: " + name)
+        multiplexers = [line for line in fields.values() if re.match(r"SG_\s+\w+\s+M\s*:",line)]
+        field=fields.get(name,"")
+        marker=re.match(r"SG_\s+\w+\s+m(\d+)\s*:",field)
+        match=SIGNAL.fullmatch(re.sub(r"\s+(M|m\d+)\s*:", " :",field,count=1))
+        if not match or len(multiplexers)>1:
+            raise ValueError("unsupported signal: "+name)
+        mux_bit=mux_width=mux_value=0
+        if marker:
+            mux=SIGNAL.fullmatch(re.sub(r"\s+M\s*:", " :",multiplexers[0])) if multiplexers else None
+            if not mux or mux[4]!="1" or mux[5]!="+": raise ValueError("missing or unsupported M")
+            mux_bit,mux_width,mux_value=int(mux[2]),int(mux[3]),int(marker[1])
+            if not 1<=mux_width<=16 or mux_bit+mux_width>length*8 or mux_value>=1<<mux_width:
+                raise ValueError("invalid multiplexor")
         start, width = int(match[2]), int(match[3])
         le, signed = match[4] == "1", match[5] == "-"
         scale, offset, low, high = map(float, match.groups()[5:9])
@@ -71,9 +88,26 @@ def generate(dbc, selection):
         for _ in range(width):
             if bit >= 8 * length:
                 raise ValueError("outside frame")
+            if mux_bit<=bit<mux_bit+mux_width:
+                raise ValueError("selector overlaps signal")
             bit += 1 if le else (-1 if bit % 8 else 15)
+        names={}
+        values=choices.get((msg,name),"")
+        while values:
+            pair=re.match(r'(-?\d+)\s+"([A-Za-z0-9 _./-]{1,10})"(?:\s+|$)',values)
+            if not pair or len(names)>=32:
+                raise ValueError("unsupported enumeration")
+            code=int(pair[1])
+            if code in names or not -(1 << (width-1))*signed<=code<(1 << (width-int(signed))):
+                raise ValueError("invalid enumeration code")
+            names[code]=pair[2]
+            values=values[pair.end():]
+        enum="NULL"
+        if names:
+            enum="(const hexcan_choice_t[]){"+",".join(f'{{{k}LL,"{v}"}}' for k,v in names.items())+"}"
         rows.append(f'    {{"{label}", "{match[10]}", {ident}u, {ttl}u, {start}, {port}, {length}, {width}, '
-                    f'{int(ide)}, {int(le)}, {int(signed)}, {scale}, {offset}, {low}, {high}}},')
+                    f'{int(ide)}, {int(le)}, {int(signed)}, {scale}, {offset}, {low}, {high}, '
+                    f'{mux_bit}, {mux_width}, {mux_value}, {len(names)}, {enum}}},')
         ids.append(ident)
         ports |= 1 << port
         formats.add(2 if ide else 1)
@@ -90,6 +124,7 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     for arg in ("dbc", "selection", "output"):
         parser.add_argument(arg, type=Path)
+    parser.add_argument("--extra",nargs="*",type=Path,default=[])
     args = parser.parse_args()
-    output = generate(args.dbc.read_text(encoding="utf-8"), json.loads(args.selection.read_text(encoding="utf-8")))
+    output = generate([p.read_text(encoding="utf-8-sig") for p in [args.dbc,*args.extra]], json.loads(args.selection.read_text(encoding="utf-8")))
     args.output.write_text(output, encoding="utf-8")
