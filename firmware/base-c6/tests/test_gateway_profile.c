@@ -9,6 +9,20 @@ int main(void)
 {
     gateway_profile_t original, reopened;
     gateway_profile_default(&original);
+    uint8_t bytes[GATEWAY_PROFILE_BYTES];
+    assert(gateway_profile_pack(&original,bytes));
+    gateway_import_t session;
+    uint32_t crc=gateway_profile_crc(bytes,sizeof(bytes));
+    assert(gateway_profile_crc((const uint8_t *)"123456789",9)==0xcbf43926);
+    assert(gateway_profile_begin(&session,sizeof(bytes),crc));
+    assert(!gateway_profile_write(&session,1,bytes,32));
+    assert(gateway_profile_write(&session,0,bytes,32));
+    assert(!gateway_profile_finish(&session,&reopened));
+    for (unsigned bad=0;bad<2;++bad) {
+        assert(gateway_profile_begin(&session,sizeof(bytes),crc^bad));
+        assert(gateway_profile_write(&session,0,bytes,sizeof(bytes)));
+        assert(gateway_profile_finish(&session,&reopened)==!bad);
+    }
     assert(gateway_profile_port(&original, "B.FT") == 5 && original.donor == 0);
     for (unsigned i = 0; i < GATEWAY_PORTS; ++i) {
         assert(original.filter[i].mode == HEXCAN_GW_FILTER_OFF && original.filter[i].count == 0);
@@ -28,7 +42,7 @@ int main(void)
         .rule={{.id=0x593, .mask=0x7ff, .flag_mask=HEXCAN_GW_IDE | HEXCAN_GW_RTR | HEXCAN_GW_FD,
                 .origin=HEXCAN_GW_ORIGIN_RX}}};
     original.filter[5].mode = HEXCAN_GW_FILTER_ALL;
-    uint8_t bytes[GATEWAY_PROFILE_BYTES], repacked[GATEWAY_PROFILE_BYTES];
+    uint8_t repacked[GATEWAY_PROFILE_BYTES];
     assert(gateway_profile_pack(&original, bytes));
     assert(gateway_profile_unpack(&reopened, bytes, sizeof(bytes)));
     assert(gateway_profile_port(&reopened, "monitor") == 4 && reopened.donor == 5);

@@ -25,7 +25,10 @@ static portMUX_TYPE lock = portMUX_INITIALIZER_UNLOCKED;
 static struct {
     int64_t stamp;
     char text[144];
-} rows[5];
+} rows[12];
+static const char *const names[]={"A.HS1","A.HS2","A.FT","B.HS1","B.HS2","B.FT"};
+static uint32_t recent[8], samples;
+static unsigned recent_count;
 
 static void store_row(unsigned index, const char *text)
 {
@@ -41,6 +44,15 @@ static void store_row(unsigned index, const char *text)
 static void log_line(const pair_log_t *log)
 {
     if (!atomic_load(&active)) { return; }
+    if (log->source==PAIR_ROLE_CONTROLLER && !strncmp(log->text,"gw: ",4) && strstr(log->text," mode=")) {
+        for (unsigned i=0;i<6;++i) {
+            size_t n=strlen(names[i]);
+            if (!strncmp(log->text+4,names[i],n) && log->text[4+n]==' ') {
+                store_row(5+i,log->text+5+n);
+                break;
+            }
+        }
+    }
     unsigned source = log->source == PAIR_ROLE_CONTROLLER ? 0 : 1;
     char text[144];
     snprintf(text, sizeof(text), "#%" PRIu32 " %s", log->sequence, log->text);
@@ -57,7 +69,26 @@ static void log_line(const pair_log_t *log)
 static void sample_line(const hexcan_sample_t *s)
 {
     if (!atomic_load(&active)) { return; }
+    uint32_t key=s->frame.id | ((uint32_t)!!(s->frame.flags & HEXCAN_GW_IDE)<<29);
+    unsigned index=0;
+    uint32_t ids[8];
+    portENTER_CRITICAL(&lock);
+    while (index<recent_count && recent[index]!=key) { ++index; }
+    if (index==recent_count && recent_count<8) { ++recent_count; }
+    if (index==8) { index=7; }
+    memmove(recent+1,recent,index*sizeof(key));
+    recent[0]=key;
+    memcpy(ids,recent,sizeof(ids));
+    unsigned count=recent_count;
+    uint32_t total=++samples;
+    portEXIT_CRITICAL(&lock);
     char text[144];
+    int pos=snprintf(text,sizeof(text),"%" PRIu32,total);
+    for (unsigned i=0;i<count;++i) {
+        pos+=snprintf(text+pos,sizeof(text)-(size_t)pos," %c%08" PRIX32,
+                      ids[i]>>29 ? 'X':'S',ids[i]&0x1fffffffU);
+    }
+    store_row(11,text);
     snprintf(text, sizeof(text), "P%u  %08" PRIX32 "  len %u  gen %" PRIu32 "  #%" PRIu32
              "  drop %" PRIu32 "/%" PRIu32, (unsigned)s->frame.port, s->frame.id,
              (unsigned)s->frame.len, s->generation, s->sequence, s->dropped, s->local_dropped);
@@ -92,10 +123,10 @@ static esp_err_t snapshot(httpd_req_t *req)
     httpd_ws_frame_t frame = {.payload = &command};
     if (!atomic_load(&active) || httpd_ws_recv_frame(req, &frame, 1) != ESP_OK ||
         !frame.final || frame.type != HTTPD_WS_TYPE_TEXT || frame.len != 1 || command != '?') { return ESP_FAIL; }
-    char text[1024];
+    char text[2048];
     hexcan_health_format(text, sizeof(text));
     size_t used = strlen(text);
-    for (unsigned i = 0; i < 5; ++i) {
+    for (unsigned i = 0; i < sizeof(rows)/sizeof(rows[0]); ++i) {
         char line[sizeof(rows[0].text)];
         portENTER_CRITICAL(&lock);
         int64_t stamp = rows[i].stamp;
@@ -133,6 +164,7 @@ static bool close_web(void)
     closing = false;
     portENTER_CRITICAL(&lock);
     memset(rows, 0, sizeof(rows));
+    recent_count=samples=0;
     portEXIT_CRITICAL(&lock);
     return true;
 }
@@ -151,7 +183,7 @@ static bool open_web(void)
     }
     wifi_config_t cfg = credentials();
     httpd_config_t http = HTTPD_DEFAULT_CONFIG();
-    http.stack_size = 6144;
+    http.stack_size = 8192;
     http.recv_wait_timeout = http.send_wait_timeout = 2;
     http.max_open_sockets = 3;
     http.lru_purge_enable = true;
