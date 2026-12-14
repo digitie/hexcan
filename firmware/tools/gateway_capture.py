@@ -87,10 +87,14 @@ def capture(serial_port, output, seconds, port, fmt, activate_ro):
     if len(fields) != 4 or not int(fields[3], 16):
         raise RuntimeError(reply)
     session = int(fields[2])
+    next_flush=time.monotonic()+1
     last_sequence = None
     deadline = time.monotonic() + seconds if seconds else float("inf")
     try:
         while time.monotonic() < deadline:
+            if time.monotonic()>=next_flush:
+                output.flush()
+                next_flush=time.monotonic()+1
             raw = serial_port.readline()
             if not raw:
                 continue

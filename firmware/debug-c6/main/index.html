@@ -6,15 +6,28 @@ header,section{display:flex;align-items:center;justify-content:space-between}hea
 h1{letter-spacing:-.04em;font-size:26px}h2{font-size:16px}small,footer{color:#99aebb}article{padding:4px 18px 16px;background:#192732;border-radius:14px;margin:12px 0}
 pre{margin:2px 0;white-space:pre-wrap;overflow-wrap:anywhere;font:14px/1.6 monospace}b,.live{color:#55e4bf}.old{color:#fbb969}footer{font-size:13px;margin-top:24px}
 </style><header><h1>HexCAN <b>Debug</b></h1><small id="status">Connecting</small></header><main></main>
-<footer>Read only · Internal heap in bytes · Refresh every second</footer>
+<footer>Read only · Route bits 0–5 follow port order · Stream IDs reflect the Debug subscription only</footer>
 <script>
 const state=document.querySelector('#status'), main=document.querySelector('main');
-const cards=['NanoC6','Controller','Display','Controller log','Display log','CAN stream'].map(name=>{
+const historyPoints=[];
+let lastTotal=0, lastTime=0;
+function historyLine(line){
+ const [counter,...ids]=line.split(' '), now=Date.now(), total=Number(counter);
+ if(lastTime && now>lastTime && total>=lastTotal){
+  historyPoints.push(Math.round(1000*(total-lastTotal)/(now-lastTime)));
+  if(historyPoints.length>32)historyPoints.shift();
+ }
+ lastTime=now;lastTotal=total;
+ const peak=Math.max(1,...historyPoints);
+ const bars=historyPoints.map(x=>'▁▂▃▄▅▆▇█'[Math.round(7*x/peak)]).join('');
+ return ids.join(' ')+'\n'+bars+'  '+(historyPoints.at(-1)??0)+' fps';
+}
+const cards=['NanoC6','Controller','Display','Controller log','Display log','CAN stream','A.HS1','A.HS2','A.FT','B.HS1','B.HS2','B.FT','Recent stream IDs / rate'].map(name=>{
  const card=document.createElement('article');
  card.innerHTML='<section><h2>'+name+'</h2><small></small></section><pre>Waiting</pre>';
  main.append(card);return [card.querySelector('small'),card.querySelector('pre')];
 });
-function reset(){for(const [age,text] of cards){age.textContent='';text.textContent='Waiting'}}
+function reset(){historyPoints.length=0;lastTotal=lastTime=0;for(const [age,text] of cards){age.textContent='';text.textContent='Waiting'}}
 function connect(){
  const ws=new WebSocket('ws://'+location.host+'/live');let timer,last=Date.now();
  ws.onopen=()=>{last=Date.now();ws.send('?');timer=setInterval(()=>{
@@ -24,10 +37,11 @@ function connect(){
  ws.onmessage=e=>{
   last=Date.now();state.textContent='Connected';const lines=e.data.split('\n');
   cards.forEach(([age,text],i)=>{
-   const split=lines[i].indexOf(' '),ms=i?Number(lines[i].slice(0,split)):0;
-   age.className=ms>11000?'old':'live';
-   age.textContent=ms<0?'':ms>11000?'Stale · '+Math.floor(ms/1000)+' s':(ms/1000).toFixed(1)+' s';
-   text.textContent=ms<0?'Waiting':i?lines[i].slice(split+1):lines[i];
+   const line=lines[i]??'-1 ',split=line.indexOf(' '),ms=i?Number(line.slice(0,split)):0;
+   const old=ms>(i>=6 && i<=11 ? 30000:11000);
+   age.className=old?'old':'live';
+   age.textContent=ms<0?'':old?'Stale · '+Math.floor(ms/1000)+' s':(ms/1000).toFixed(1)+' s';
+   text.textContent=ms<0?'Waiting':i===12?historyLine(line.slice(split+1)):i?line.slice(split+1):line;
   });
  };
  ws.onclose=()=>{clearInterval(timer);reset();state.textContent='Disconnected';setTimeout(connect,3000)};

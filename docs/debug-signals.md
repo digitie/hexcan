@@ -62,3 +62,21 @@ GW STATUS
 - GCC·Clang 호스트 시험은 DBC 오류, 탭 구분, Motorola 음수, 32비트 FD 경계, 소수점 상한, ID와 포트, 만료 및 세대 초기화를 검증한다. Node.js로 웹 렌더링·시간 초과·연결 종료를 시험하고 C 모의 HTTP 요청으로 Origin·프레임 검사를 확인한다.
 - 빌드로 Controller, NanoC6 Debug, 범용 Display와 기존 Display의 링크를 확인한다. 서명 키와 바이너리는 저장소에 추가하지 않는다.
 - 실물 검증은 남아 있다. 동일 채널에서 AP 재접속·자동 만료·OTA 동시 로그, 무선 손실과 큐 포화, 장시간 힙·스택 여유, AMOLED 카드 잘림과 터치, 실제 버스 입력과 계측기 대조를 확인한다.
+
+## 12~14. 설정 관리와 PC 기록
+
+```sh
+python firmware/tools/gateway_config.py export --port COMx before.json
+python firmware/tools/gateway_config.py import --port COMx before.json
+python firmware/tools/gateway_capture.py --port COMx --output bench.jsonl
+python firmware/tools/replay.py bench.jsonl --summary
+python firmware/tools/replay.py bench.jsonl --speed 1
+```
+
+Controller USB의 GW PROFILE EXPORT는 편집 중인 V3 구성을 출력한다. 가져오기는 BEGIN(크기, CRC32), DATA(순차 오프셋, 최대 32 B), FINISH로 진행한다. 조각 사이 5초 제한, 전체 CRC 및 버전별 구조, 필터와 별칭을 검증한 후 초안을 교체한다. V1·V2에서 생략한 필드는 기존 호환 기본값으로 채운다. PC가 다시 내보내 원래 필드를 대조한다. CRC는 우발적 손상을 검출한다. 출처가 확인된 파일만 사용한다. 적용 전 바뀐 별칭의 SEND는 거부한다. 자동 저장과 송신 허가는 없다. GW STATUS에서 확인 후 GW APPLY로 읽기 전용 적용하고 필요할 때 GW SAVE로 저장한다.
+
+모니터는 기존 수집 필터를 따르며 JSONL 파일을 1초마다 flush한다. Ctrl+C로 종료한다. replay.py는 동일 세션과 세대의 JSONL을 한 줄씩 읽어 원래 간격 또는 배속으로 표준 출력에 재생한다. 포트별 방향·ID 통계, 순번 누락 및 마지막 손실 상태는 표준 오류로 출력한다. CAN 송신 인터페이스를 열지 않는다.
+
+웹에는 포트 6개의 최근 라우팅 마스크, 적용 모드·상태·필터와 Debug가 실제로 수신한 최근 ID 8개 및 FPS 추이가 추가된다. 포트 상태는 순환 로그를 사용하며 30초가 지나면 오래된 정보로 표시한다. 상태 번호 0~4는 OFFLINE, SCANNING, LOCKED, FAULT, AMBIGUOUS다. 그래프는 최근 32회 표본을 사용한다. 전체 관측 ID는 Controller USB의 GW IDS로 조회한다. 웹에 보인 ID만으로 버스에 다른 ID가 없다고 판단하지 않는다.
+
+실물 NanoC6에서 Wi-Fi 접속 후 HTTP 200 및 13행 WebSocket 스냅샷을 확인했다. 동시에 두 ESP-NOW 구독도 유지됐다. 실제 Controller 포트 정보는 Base 장착 후 검증한다.

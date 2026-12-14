@@ -108,3 +108,51 @@ bool gateway_profile_unpack(gateway_profile_t *p, const uint8_t *in, size_t size
     *p = candidate;
     return true;
 }
+
+uint32_t gateway_profile_crc(const uint8_t *bytes, size_t size)
+{
+    uint32_t crc=UINT32_MAX;
+    if (!bytes) { return 0; }
+    for (size_t i=0;i<size;++i) {
+        crc ^= bytes[i];
+        for (unsigned b=0;b<8;++b) { crc=(crc>>1)^((crc&1U) ? 0xedb88320U : 0); }
+    }
+    return ~crc;
+}
+
+bool gateway_profile_begin(gateway_import_t *s, size_t size, uint32_t crc)
+{
+    if (!s) { return false; }
+    s->size=s->used=0;
+    if (size!=GATEWAY_PROFILE_BYTES && size!=GATEWAY_PROFILE_V1_BYTES &&
+        size!=GATEWAY_PROFILE_V2_BYTES) { return false; }
+    s->size=size;
+    s->checksum=crc;
+    return true;
+}
+
+bool gateway_profile_write(gateway_import_t *s, size_t offset, const uint8_t *block, size_t size)
+{
+    if (!s || !block || !size || s->size>sizeof(s->bytes) || s->used!=offset ||
+        offset>s->size || size>s->size-offset) { return false; }
+    memcpy(s->bytes+offset,block,size);
+    s->used+=size;
+    return true;
+}
+
+bool gateway_profile_finish(gateway_import_t *s, gateway_profile_t *draft)
+{
+    if (!s) { return false; }
+    gateway_profile_t candidate;
+    bool valid=draft && s->size && s->size<=sizeof(s->bytes) && s->size==s->used &&
+               gateway_profile_crc(s->bytes,s->size)==s->checksum &&
+               gateway_profile_unpack(&candidate,s->bytes,s->size);
+    if (valid) {
+        uint8_t canonical[GATEWAY_PROFILE_BYTES];
+        valid=gateway_profile_pack(&candidate,canonical) &&
+              !memcmp(canonical+2,s->bytes+2,s->size-2);
+        if (valid) { *draft=candidate; }
+    }
+    s->size=0;
+    return valid;
+}

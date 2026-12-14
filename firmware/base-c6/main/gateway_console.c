@@ -28,6 +28,7 @@ typedef struct {
 static gateway_profile_t draft;
 static portMUX_TYPE state_lock = portMUX_INITIALIZER_UNLOCKED;
 static hexcan_gw_config_t active;
+static char applied_alias[GATEWAY_PORTS][GATEWAY_ALIAS_BYTES];
 static hexcan_gw_filter_t active_filter[GATEWAY_PORTS];
 static uint32_t generation;
 static bool running;
@@ -99,6 +100,7 @@ static void gateway_diagnostic(unsigned cycle)
     portENTER_CRITICAL(&state_lock);
     bool current = running && status.generation == generation;
     hexcan_gw_filter_t filter = active_filter[port];
+    unsigned route=active.routes[port];
     portEXIT_CRITICAL(&state_lock);
     if (!current) { return; }
     /* Radio text has a 125 ms minimum gap. Send at most one line per step. */
@@ -112,6 +114,11 @@ static void gateway_diagnostic(unsigned cycle)
         hexcan_diag_info("gw", "%s %s/%u rx=%" PRIu32 " tx=%" PRIu32 " rl=%" PRIu32 " tl=%" PRIu32 " f=%" PRIu32,
                          gateway_port_names[port], filter_modes[filter.mode], (unsigned)filter.count,
                          bus->rx_count, bus->tx_count, bus->rx_lost, bus->tx_lost, status.filtered[index]);
+    } else if ((cycle / STEPS) % 4 == 3) {
+        const hexcan_gw_status_t *bus=&status.port[index];
+        hexcan_diag_info("gw", "%s g=%" PRIu32 " mode=%s state=%u route=%02x filter=%s/%u",
+                         gateway_port_names[port], status.generation, bus->mode ? "RW":"RO",
+                         (unsigned)bus->state, route, filter_modes[filter.mode], (unsigned)filter.count);
     } else if (status.health_valid && (cycle / STEPS) % 2) {
         const hexcan_port_health_t *h = &status.health.port[index];
         hexcan_diag_info("stm", "%s tx_full=%" PRIu32 " tx_exp=%" PRIu32 " bus_lost=%" PRIu32,
@@ -264,6 +271,7 @@ static bool apply(bool arm)
     }
     portENTER_CRITICAL(&state_lock);
     active = candidate;
+    memcpy(applied_alias,draft.alias,sizeof(applied_alias));
     memcpy(active_filter, draft.filter, sizeof(active_filter));
     running = true;
     uint8_t selected = draft.donor ? (uint8_t)(draft.donor - 1U) : DONOR_INGRESS_OFF;
@@ -509,6 +517,52 @@ static void status(void)
     }
 }
 
+/* USB console owns the pending transfer. Never apply or persist on import. */
+static gateway_import_t upload;
+static int64_t profile_deadline;
+
+static void profile_command(size_t count, char **arg)
+{
+    uint32_t offset, crc;
+    bool ok=false;
+    int64_t now=esp_timer_get_time();
+    if (count==3 && !strcmp(arg[2],"EXPORT")) {
+        uint8_t bytes[GATEWAY_PROFILE_BYTES];
+        if (gateway_profile_pack(&draft,bytes)) {
+            printf("HXPROFILE BEGIN %u %08" PRIx32 "\n",(unsigned)sizeof(bytes),gateway_profile_crc(bytes,sizeof(bytes)));
+            for (size_t i=0;i<sizeof(bytes);i+=32) {
+                char hex[65];
+                for (size_t j=0;j<32 && i+j<sizeof(bytes);++j) {
+                    snprintf(hex+2*j,3,"%02x",(unsigned)bytes[i+j]);
+                }
+                printf("HXPROFILE DATA %u %s\n",(unsigned)i,hex);
+            }
+            ok=true;
+        }
+        upload.size=0;
+    } else if (count==5 && !strcmp(arg[2],"BEGIN") && decimal(arg[3],&offset) && parse_hex(arg[4],&crc)) {
+        ok=gateway_profile_begin(&upload,offset,crc);
+    } else if (now<profile_deadline && count==5 && !strcmp(arg[2],"DATA") && decimal(arg[3],&offset)) {
+        uint8_t block[32];
+        size_t n=strlen(arg[4]);
+        if (n && n<=sizeof(block)*2 && !(n%2)) {
+            for (size_t i=0;i<n;i+=2) {
+                int hi=hex_digit(arg[4][i]), lo=hex_digit(arg[4][i+1]);
+                if (hi<0 || lo<0) { goto done; }
+                block[i/2]=(uint8_t)((hi<<4)|lo);
+            }
+            ok=gateway_profile_write(&upload,offset,block,n/2);
+        }
+    } else if (now<profile_deadline && count==3 && !strcmp(arg[2],"FINISH")) {
+        ok=gateway_profile_finish(&upload,&draft);
+    }
+done:
+    if (!ok) { upload.size=0; }
+    profile_deadline=now+5000000;
+    puts(ok ? "HXPROFILE OK" : "HXPROFILE REFUSED");
+    fflush(stdout);
+}
+
 void gateway_console_run(const char *line)
 {
     if (!atomic_load(&ready)) { puts("HXGW NOT_READY"); return; }
@@ -522,6 +576,8 @@ void gateway_console_run(const char *line)
     }
     if (count < 2) { puts("HXGW INVALID"); return; }
     const char *cmd = arg[1];
+    if (!strcmp(cmd,"PROFILE")) { profile_command(count,arg); return; }
+    upload.size=0;
     int p = count >= 3 ? gateway_profile_port(&draft, arg[2]) : -1;
     bool ok = false;
     if (count == 2 && !strcmp(cmd, "STATUS")) { status(); return; }
@@ -545,6 +601,10 @@ void gateway_console_run(const char *line)
         return;
     }
     if (count == 7 && !strcmp(cmd, "SEND")) {
+        if (p<0 || (strcmp(gateway_port_names[p],arg[2]) && strcmp(applied_alias[p],arg[2]))) {
+            puts("HXGW SEND REFUSED");
+            return;
+        }
         printf("HXGW SEND %s\n", send_frame(p, arg + 3) ? "QUEUED" : "REFUSED");
         return;
     }
