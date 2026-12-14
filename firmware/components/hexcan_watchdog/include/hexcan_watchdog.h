@@ -15,5 +15,7 @@ _Noreturn void hexcan_watchdog_wait_for_reset(void);
 
 #include <stddef.h>
 /** Local health snapshot. Minimum stack is sampled across supervised tasks. */
+void hexcan_health_observe(void (*callback)(unsigned));
+unsigned hexcan_health_fault(void);
 void hexcan_health_format(char *line, size_t capacity);
 #endif

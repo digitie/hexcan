@@ -58,6 +58,7 @@ typedef struct {
     gateway_item_t queue[GATEWAY_QUEUE_SIZE];
     uint8_t head, count, op, tx_since_poll;
     bool applying, caller, stop_pending, pumping;
+    int64_t route_start;
     uint32_t desired, last_attempt, epoch, sent_epoch, sent_gen;
     int64_t quiet_until, last_result;
     uint8_t output[HEXCAN_GW_PACKET];
@@ -215,6 +216,7 @@ bool slot_uart_gateway_status(char slot, slot_gateway_status_t *out)
     portENTER_CRITICAL(&lock);
     int64_t now=esp_timer_get_time();
     *out=ep->gw.status;
+    out->sampled_us=now;
     out->queued = ep->gw.count;
     out->capacity = GATEWAY_QUEUE_SIZE;
     out->online=ep->status.online && !ep->borrowed && !ep->quarantine && !inhibited &&
@@ -599,6 +601,7 @@ static slot_spi_result_t transfer(endpoint_t *ep,const uint8_t *packet,size_t si
     if (result==SLOT_SPI_ERROR) { initial_io_failed=true; }
     if (result==SLOT_SPI_DONE) {
         checked_ports|=(uint8_t)(1U<<ep->port);
+        ++ep->gw.status.spi_blocks;
         ep->serviced_at=now;
     }
     portEXIT_CRITICAL(&lock);
@@ -690,6 +693,7 @@ static void gateway_dispatch(endpoint_t *ep,int64_t now)
                 const gateway_item_t *item=&g->queue[g->head];
                 g->head=(g->head+1)%GATEWAY_QUEUE_SIZE; --g->count;
                 if (item->deadline<=now) { ++g->status.expired; ++g->status.dropped; continue; }
+                g->route_start=item->deadline-REQUEST_US;
                 req.op=item->op; req.dest=item->dest; req.frame=item->frame;
                 if (item->deadline<deadline) { deadline=item->deadline; }
                 break;
@@ -794,7 +798,14 @@ static void gateway_result(endpoint_t *ep,const canview_wire_view_t *view)
         (tx ? (reply.status==HEXCAN_GW_QUEUED || reply.status==HEXCAN_GW_REFUSED || reply.status==HEXCAN_GW_BUSY) :
               reply.status==HEXCAN_GW_OK) && gateway_modes_match(ep,&reply);
     if (current && tx) {
-        if (ok && reply.status==HEXCAN_GW_QUEUED) { ++g->status.accepted; }
+        if (ok && reply.status==HEXCAN_GW_QUEUED) {
+            ++g->status.accepted;
+            if (g->op == HEXCAN_GW_TX) {
+                unsigned bucket = 0;
+                while (bucket < 7 && now - g->route_start > (500LL << bucket)) { ++bucket; }
+                ++g->status.route_us[bucket];
+            }
+        }
         else { ++g->status.refused; }
     }
     g->op=0;

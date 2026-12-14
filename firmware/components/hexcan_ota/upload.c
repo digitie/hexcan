@@ -1,3 +1,4 @@
+#include "history.h"
 #include "profile.h"
 #include "hexcan_ota.h"
 #include "hexcan_watchdog.h"
@@ -239,6 +240,7 @@ static hexcan_update_result_t receive_package(uint32_t length, hexcan_ota_reader
 hexcan_update_result_t hexcan_ota_receive(uint32_t length, hexcan_ota_reader_t reader, void *ctx, bool allow_stm)
 {
     if (!reader || atomic_flag_test_and_set(&update_busy)) { return HEXCAN_UPDATE_FAILED; }
+    hexcan_history_event(HX_UPDATE_BEGIN, length);
     hexcan_update_result_t result = HEXCAN_UPDATE_FAILED;
     if (confirmed_app()) {
 #if HEXCAN_HAS_STM_INSTALLER
@@ -248,6 +250,7 @@ hexcan_update_result_t hexcan_ota_receive(uint32_t length, hexcan_ota_reader_t r
         if (install_locked(length, reader, ctx)) { result = HEXCAN_UPDATE_C6_STAGED; }
 #endif
     }
+    hexcan_history_event(HX_UPDATE_END, result);
     atomic_flag_clear(&update_busy);
     return result;
 }

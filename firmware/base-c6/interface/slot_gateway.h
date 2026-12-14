@@ -5,6 +5,8 @@
 typedef struct {
     bool active, online, supported, filters_active;
     uint32_t generation, accepted, dropped, refused;
+    int64_t sampled_us;
+    uint32_t spi_blocks, route_us[8];
     uint32_t queue_full, expired;
     uint8_t queued, peak, capacity; /* C6 pending TX, excluding the in-flight request. */
     hexcan_slot_health_t health;

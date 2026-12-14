@@ -276,7 +276,7 @@ static bool send_to(int peer, const uint8_t *data, size_t size, TickType_t wait)
     if (peer < 0 || xSemaphoreTake(tx_lock, wait) != pdTRUE) { return false; }
     uint8_t proof[4 + TAG_BYTES] = {'H','X','A','1'};
     bool ok = frame_tag(peer, local, data, size, proof + 4) &&
-              send_one(peer, data, size, stream ? 0 : pdMS_TO_TICKS(100)) &&
+              send_one(peer, data, size, stream ? pdMS_TO_TICKS(8) + 1 : pdMS_TO_TICKS(100)) &&
               send_one(peer, proof, sizeof(proof), pdMS_TO_TICKS(stream ? 30 : 100));
     xSemaphoreGive(tx_lock);
     return ok;

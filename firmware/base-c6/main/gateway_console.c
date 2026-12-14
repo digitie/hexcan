@@ -1,5 +1,6 @@
 #include "gateway_console.h"
 #include "can_stream.h"
+#include "hexcan_spi_mailbox.h"
 #include "hexcan_ota.h"
 #include "gateway_profile.h"
 #include "donor_ingress.h"
@@ -7,6 +8,7 @@
 #include "slot_gateway.h"
 #include "slot_uart.h"
 #include "esp_timer.h"
+#include "esp_random.h"
 #include "freertos/FreeRTOS.h"
 #include "freertos/queue.h"
 #include "freertos/task.h"
@@ -273,8 +275,11 @@ static bool apply(bool arm)
     return true;
 }
 
+static uint32_t boot_id;
+
 bool gateway_console_start(void)
 {
+    boot_id = esp_random();
     gateway_profile_default(&draft);
     capture_queue = xQueueCreate(CAPTURE_DEPTH, sizeof(capture_item_t));
     if (!capture_queue) { return false; }
@@ -456,6 +461,11 @@ static void status(void)
         printf("HXGW SLOT %c online=%u supported=%u active=%u generation=%" PRIu32 " accepted=%" PRIu32
                " dropped=%" PRIu32 " refused=%" PRIu32 "\n", (char)('A' + i),
                (unsigned)s.online, (unsigned)s.supported, (unsigned)s.active, s.generation, s.accepted, s.dropped, s.refused);
+        const uint32_t *histo = s.route_us;
+        printf("HXGW PERF %c boot=%08" PRIx32 " us=%" PRId64 " blocks=%" PRIu32 " size=%u bins="
+               "%" PRIu32 ",%" PRIu32 ",%" PRIu32 ",%" PRIu32 ",%" PRIu32 ",%" PRIu32 ",%" PRIu32 ",%" PRIu32 "\n",
+               (char)('A'+i), boot_id, s.sampled_us, s.spi_blocks, (unsigned)HEXCAN_SPI_BLOCK,
+               histo[0],histo[1],histo[2],histo[3],histo[4],histo[5],histo[6],histo[7]);
         if (s.health_valid) {
             printf("HXGW HEALTH %c stack_free=%" PRIu32 " gap_ms=%" PRIu32 " first=%" PRIu32 "\n",
                    (char)('A' + i), s.health.stack_free, s.health.max_gap_ms, s.health.first_fault);

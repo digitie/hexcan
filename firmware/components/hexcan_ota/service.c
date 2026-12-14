@@ -1,4 +1,5 @@
 #include "hexcan_ota.h"
+#include "history.h"
 #include "profile.h"
 #include "esp_log.h"
 #include "esp_mac.h"
@@ -95,6 +96,7 @@ bool hexcan_ota_boot(void)
 
 bool hexcan_ota_boot_with_radio(bool radio_available)
 {
+    hexcan_history_boot(CONFIG_HEXCAN_OTA_SEQUENCE);
     const esp_partition_t *running = esp_ota_get_running_partition();
     ESP_LOGI(tag, "board=%s slot=%s release=%d", HEXCAN_BOARD, running ? running->label : "?",
              CONFIG_HEXCAN_OTA_SEQUENCE);
@@ -191,6 +193,7 @@ void hexcan_ota_health_checked(bool passed, bool (*preconfirm)(void))
     if (trial_timer == NULL) { return; }
     if (!passed) {
         ESP_LOGE(tag, "trial diagnostics or floor check failed");
+        hexcan_history_event(HX_ROLLBACK, 0);
         ESP_ERROR_CHECK(esp_ota_mark_app_invalid_rollback_and_reboot());
         return;
     }
@@ -203,5 +206,6 @@ void hexcan_ota_health_checked(bool passed, bool (*preconfirm)(void))
     if (release_floor(true) != ESP_OK) {
         ESP_LOGE(tag, "Confirmed floor persistence deferred until next boot");
     }
+    hexcan_history_event(HX_CONFIRMED, CONFIG_HEXCAN_OTA_SEQUENCE);
     hexcan_diag_info(tag, "trial confirmed release %d", CONFIG_HEXCAN_OTA_SEQUENCE);
 }

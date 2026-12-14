@@ -216,6 +216,7 @@ static void transmit(subscriber_t *c, pair_role_t target)
 static void stream_worker(void *unused)
 {
     (void)unused;
+    unsigned first = 0;
     hexcan_watchdog_subscribe();
     for (;;) {
         control_t item;
@@ -223,8 +224,11 @@ static void stream_worker(void *unused)
             (void)hexcan_stream_send(item.target, &item.packet);
         }
         if (local == PAIR_ROLE_CONTROLLER) {
-            transmit(&clients[0], PAIR_ROLE_DISPLAY);
-            transmit(&clients[1], PAIR_ROLE_DEBUG);
+            for (unsigned j = 0; j < 2; ++j) {
+                unsigned i = first ^ j;
+                transmit(&clients[i], i ? PAIR_ROLE_DEBUG : PAIR_ROLE_DISPLAY);
+            }
+            first ^= 1;
         } else {
             int64_t now = esp_timer_get_time();
             portENTER_CRITICAL(&lock);

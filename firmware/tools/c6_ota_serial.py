@@ -100,6 +100,8 @@ def transfer(port, package, length, wired=False, target=None, live=False, slot=N
                 raise RuntimeError("result before the complete package was supplied")
             return
         elif line.startswith(b"HXRESULT "):
+            if not started:
+                raise RuntimeError("result before ready")
             raise RuntimeError(line.decode("ascii", errors="replace"))
         if retry_at is not None and now >= retry_at and not port.in_waiting:
             retry_at = None
