@@ -57,6 +57,7 @@ static QueueHandle_t input, telemetry_in, update_in, log_in;
 static QueueHandle_t wake_in;
 static SemaphoreHandle_t tx_ready, tx_lock;
 static atomic_uint last_priority_ms;
+static atomic_bool tx_delivered;
 
 static void priority_traffic(void)
 {
@@ -266,6 +267,7 @@ static void sent(const esp_now_send_info_t *info, esp_now_send_status_t status)
                           (unsigned)((uint64_t)esp_timer_get_time() / 1000U);
         atomic_store(&debug_failed_ms, failed);
     }
+    atomic_store(&tx_delivered, status == ESP_NOW_SEND_SUCCESS);
     if (status == ESP_NOW_SEND_SUCCESS) { atomic_fetch_add(&tx_ack, 1); }
     xSemaphoreGive(tx_ready);
 }
@@ -278,16 +280,40 @@ static bool send_one(int peer, const uint8_t *bytes, size_t length, TickType_t t
     return false;
 }
 
+/* tx_lock serializes the data/proof pair. tx_ready belongs to the callback
+ * until completion, including after a timeout. Retry only the failed half. */
+static bool stream_part(int peer, const uint8_t *bytes, size_t size, int64_t deadline)
+{
+    for (unsigned attempt = 0; attempt < 3; ++attempt) {
+        int64_t now = esp_timer_get_time();
+        if (now >= deadline || (unsigned)(now / 1000) - atomic_load(&last_priority_ms) < 500U ||
+            !send_one(peer, bytes, size, pdMS_TO_TICKS(10) + 1)) { return false; }
+        /* At 100 Hz, a one-tick wait can expire almost immediately. Give delayed
+         * callbacks up to 40 ms, sharing one budget between data and proof. */
+        int64_t left = deadline - esp_timer_get_time();
+        if (left <= 0) { return false; }
+        unsigned ms = left > 40000 ? 40U : (unsigned)(left / 1000);
+        if (xSemaphoreTake(tx_ready, pdMS_TO_TICKS(ms) + 1) != pdTRUE) { return false; }
+        bool delivered = atomic_load(&tx_delivered);
+        xSemaphoreGive(tx_ready);
+        if (delivered) { return true; }
+    }
+    return false;
+}
+
 static bool send_to(int peer, const uint8_t *data, size_t size, TickType_t wait)
 {
     bool stream = size >= 4 && !memcmp(data, "HXC1", 4);
     if (size >= 4 && (!memcmp(data, "HXU1", 4) || !memcmp(data, "HXW1", 4))) { priority_traffic(); }
     if (stream && (unsigned)(esp_timer_get_time() / 1000) - atomic_load(&last_priority_ms) < 500U) { return false; }
-    if (peer < 0 || xSemaphoreTake(tx_lock, wait) != pdTRUE) { return false; }
+    if (peer < 0 || xSemaphoreTake(tx_lock, stream ? pdMS_TO_TICKS(10) + 1 : wait) != pdTRUE) { return false; }
     uint8_t proof[4 + TAG_BYTES] = {'H','X','A','1'};
+    int64_t deadline = stream ? esp_timer_get_time() + 80000 : 0;
     bool ok = frame_tag(peer, local, data, size, proof + 4) &&
-              send_one(peer, data, size, stream ? pdMS_TO_TICKS(8) + 1 : pdMS_TO_TICKS(100)) &&
-              send_one(peer, proof, sizeof(proof), pdMS_TO_TICKS(stream ? 30 : 100));
+              (stream ? (stream_part(peer, data, size, deadline) &&
+                         stream_part(peer, proof, sizeof(proof), deadline)) :
+                        (send_one(peer, data, size, pdMS_TO_TICKS(100)) &&
+                         send_one(peer, proof, sizeof(proof), pdMS_TO_TICKS(100))));
     xSemaphoreGive(tx_lock);
     return ok;
 }

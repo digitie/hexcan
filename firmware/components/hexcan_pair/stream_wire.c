@@ -30,13 +30,18 @@ bool stream_matches(hexcan_subscription_t f, const hexcan_gw_frame_t *frame)
 /* HXC1 is authenticated by the same commissioned pair transport as the OTA and log packets. */
 size_t stream_encode(const stream_packet_t *p, uint8_t out[STREAM_MAX])
 {
-    if (!p || !out || !p->cookie || p->kind < STREAM_SUB || p->kind > STREAM_DATA ||
-        (p->kind == STREAM_SUB) != (p->challenge == 0)) { return 0; }
+    if (!p || !out || !p->cookie || p->kind < STREAM_SUB || p->kind > STREAM_RESUME ||
+        (p->kind == STREAM_SUB || p->kind == STREAM_RELIABLE_SUB) != (p->challenge == 0)) { return 0; }
     memset(out, 0, STREAM_HEADER);
     memcpy(out, "HXC1", 4);
     out[4] = p->kind;
     put(out + 8, p->cookie, 8);
     put(out + 16, p->challenge, 8);
+    if (p->kind == STREAM_ACK) {
+        if (!p->sample.sequence) { return 0; }
+        put(out + 24, p->sample.sequence, 4);
+        return STREAM_HEADER;
+    }
     if (p->kind != STREAM_DATA) {
         if (!stream_valid_filter(p->filter)) { return 0; }
         out[5] = p->filter.ports;
@@ -64,13 +69,18 @@ size_t stream_encode(const stream_packet_t *p, uint8_t out[STREAM_MAX])
 bool stream_decode(pair_role_t receiver, pair_role_t sender, const uint8_t *d, size_t n, stream_packet_t *out)
 {
     if (!out || !d || n < STREAM_HEADER || memcmp(d, "HXC1", 4)) { return false; }
-    bool request = d[4] == STREAM_SUB || d[4] == STREAM_CONFIRM;
+    bool sub = d[4] == STREAM_SUB || d[4] == STREAM_RELIABLE_SUB;
+    bool request = sub || d[4] == STREAM_CONFIRM || d[4] == STREAM_ACK;
     pair_role_t client = request ? sender : receiver;
     if ((request ? receiver : sender) != PAIR_ROLE_CONTROLLER ||
         (client != PAIR_ROLE_DISPLAY && client != PAIR_ROLE_DEBUG)) { return false; }
     stream_packet_t p = {.kind = d[4], .cookie = get(d + 8, 8), .challenge = get(d + 16, 8)};
-    if (!p.cookie || (request && p.kind == STREAM_SUB) != (p.challenge == 0)) { return false; }
-    if (p.kind == STREAM_DATA) {
+    if (!p.cookie || sub != (p.challenge == 0)) { return false; }
+    if (p.kind == STREAM_ACK) {
+        if (n != STREAM_HEADER || d[5] || d[6] || d[7] || get(d + 28, 4)) { return false; }
+        p.sample.sequence = get(d + 24, 4);
+        if (!p.sample.sequence) { return false; }
+    } else if (p.kind == STREAM_DATA) {
         if (n < 48) { return false; }
         hexcan_gw_frame_t *f = &p.sample.frame;
         f->port = d[5];
@@ -87,7 +97,7 @@ bool stream_decode(pair_role_t receiver, pair_role_t sender, const uint8_t *d, s
         }
         memcpy(f->data, d + 48, bytes);
     } else {
-        if ((!request && p.kind != STREAM_CHALLENGE) || n != STREAM_HEADER || d[7]) { return false; }
+        if ((!request && p.kind != STREAM_CHALLENGE && p.kind != STREAM_RESUME) || n != STREAM_HEADER || d[7]) { return false; }
         p.filter = (hexcan_subscription_t){.ports = d[5], .format = d[6],
             .id = get(d + 24, 4), .mask = get(d + 28, 4)};
         if (!stream_valid_filter(p.filter)) { return false; }

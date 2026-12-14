@@ -13,7 +13,12 @@ enum { LEASE_US = 5000000, RENEW_US = 2000000, CHALLENGE_US = 500000, MAX_AGE_US
 typedef struct {
     stream_packet_t pending, active;
     int64_t pending_until, expires;
-    uint32_t sequence, dropped;
+    uint32_t sequence, dropped, epoch;
+    stream_packet_t inflight;
+    uint32_t inflight_epoch;
+    int64_t retry_at;
+    unsigned attempts;
+    bool ack_capable, pending_ack;
     QueueHandle_t queue;
 } subscriber_t;
 
@@ -34,8 +39,15 @@ static stream_packet_t wanted, accepted, candidate;
 static int64_t candidate_until;
 static atomic_uint local_dropped;
 static int64_t renewal, accepted_until;
-static uint32_t last_sequence;
-static bool changed;
+static uint32_t last_sequence, subscription_epoch;
+static bool changed, reliable_peer;
+
+/* Called under lock. A lost renewal must never downgrade a known peer. */
+static uint8_t subscription_kind(void)
+{
+    return !reliable_peer && wanted.cookie && wanted.kind == STREAM_RELIABLE_SUB ?
+           STREAM_SUB : STREAM_RELIABLE_SUB;
+}
 
 static uint64_t nonce(void)
 {
@@ -53,6 +65,8 @@ bool hexcan_stream_subscribe(hexcan_subscription_t filter)
 {
     if (!atomic_load(&started) || !received || !stream_valid_filter(filter)) { return false; }
     portENTER_CRITICAL(&lock);
+    ++subscription_epoch;
+    reliable_peer = false;
     wanted = (stream_packet_t){.kind = STREAM_SUB, .filter = filter};
     candidate_until = accepted_until = renewal = 0;
     changed = true;
@@ -104,10 +118,10 @@ void hexcan_stream_publish(uint32_t generation, const hexcan_gw_frame_t *frame)
         subscriber_t *c = &clients[i];
         portENTER_CRITICAL(&lock);
         bool match = generation == active_generation && now < c->expires && stream_matches(c->active.filter, frame);
-        uint64_t cookie = c->active.cookie, challenge = c->active.challenge;
+        uint32_t epoch = c->epoch;
         portEXIT_CRITICAL(&lock);
         if (!match) { continue; }
-        stream_packet_t p = {.kind = STREAM_DATA, .cookie = cookie, .challenge = challenge,
+        stream_packet_t p = {.kind = STREAM_DATA, .cookie = epoch,
             .sample = {.frame = *frame, .generation = generation, .received_us = now}};
         if (xQueueSend(c->queue, &p, 0) != pdTRUE) {
             portENTER_CRITICAL(&lock);
@@ -125,8 +139,19 @@ void hexcan_stream_input(pair_role_t source, const uint8_t *data, size_t size, i
     if (now < stamp || now - stamp > MAX_AGE_US) { return; }
     if (local == PAIR_ROLE_CONTROLLER) {
         subscriber_t *c = &clients[source - PAIR_ROLE_DISPLAY];
-        if (p.kind == STREAM_SUB) {
-            p.kind = STREAM_CHALLENGE;
+        if (p.kind == STREAM_ACK) {
+            portENTER_CRITICAL(&lock);
+            if (c->ack_capable && now < c->expires && c->epoch == c->inflight_epoch &&
+                p.cookie == c->inflight.cookie && p.challenge == c->inflight.challenge &&
+                p.sample.sequence == c->inflight.sample.sequence) {
+                c->attempts = 0;
+            }
+            portEXIT_CRITICAL(&lock);
+        } else if (p.kind == STREAM_SUB || p.kind == STREAM_RELIABLE_SUB) {
+            c->pending_ack = p.kind == STREAM_RELIABLE_SUB;
+            bool resume = c->pending_ack && now < c->expires && p.cookie == c->active.challenge &&
+                          same_filter(p.filter, c->active.filter);
+            p.kind = resume ? STREAM_RESUME : STREAM_CHALLENGE;
             p.challenge = nonce();
             c->pending = p;
             c->pending_until = now + CHALLENGE_US;
@@ -135,18 +160,22 @@ void hexcan_stream_input(pair_role_t source, const uint8_t *data, size_t size, i
                    p.challenge == c->pending.challenge && same_filter(p.filter, c->pending.filter)) {
             c->pending_until = 0;
             portENTER_CRITICAL(&lock);
+            /* Queue tags survive only uninterrupted, identical renewals. */
+            if (now >= c->expires || c->pending.kind != STREAM_RESUME) { ++c->epoch; }
+            c->ack_capable = c->pending_ack;
             c->active = p;
             c->expires = p.filter.ports ? now + LEASE_US : 0;
             portEXIT_CRITICAL(&lock);
         }
         return;
     }
-    if (p.kind == STREAM_CHALLENGE) {
+    if (p.kind == STREAM_CHALLENGE || p.kind == STREAM_RESUME) {
         portENTER_CRITICAL(&lock);
         bool current = p.cookie == wanted.cookie && same_filter(p.filter, wanted.filter) &&
                        now < renewal && now >= renewal - RENEW_US && now - (renewal - RENEW_US) < CHALLENGE_US;
         if (current) {
             /* A lost confirm must not invalidate the previous live subscription. */
+            if (wanted.kind == STREAM_RELIABLE_SUB) { reliable_peer = true; }
             candidate = p;
             candidate_until = p.filter.ports ? now + LEASE_US : 0;
             wanted.cookie = 0;
@@ -161,19 +190,37 @@ void hexcan_stream_input(pair_role_t source, const uint8_t *data, size_t size, i
     portENTER_CRITICAL(&lock);
     if (now < candidate_until && p.cookie == candidate.cookie && p.challenge == candidate.challenge &&
         stream_matches(candidate.filter, &p.sample.frame)) {
+        if (candidate.kind != STREAM_RESUME || now >= accepted_until || p.cookie != accepted.challenge) {
+            ++subscription_epoch;
+            last_sequence = 0;
+        }
         accepted = candidate;
         accepted_until = candidate_until;
         candidate_until = 0;
-        last_sequence = 0;
     }
+    uint32_t delta = p.sample.sequence - last_sequence;
     bool live = now < accepted_until && p.cookie == accepted.cookie && p.challenge == accepted.challenge &&
-                p.sample.sequence > last_sequence && stream_matches(accepted.filter, &p.sample.frame);
-    if (live) { last_sequence = p.sample.sequence; }
+                stream_matches(accepted.filter, &p.sample.frame);
+    bool duplicate = live && !delta;
+    bool fresh = live && !duplicate && (!last_sequence || delta < 0x80000000U);
+    uint32_t epoch = subscription_epoch;
     portEXIT_CRITICAL(&lock);
-    if (live) {
+    if (!fresh && !duplicate) { return; }
+    stream_packet_t ack = {.kind=STREAM_ACK, .cookie=p.cookie, .challenge=p.challenge};
+    ack.sample.sequence = p.sample.sequence;
+    if (fresh) {
+        p.cookie = epoch;
         p.sample.received_us = stamp;
-        if (xQueueSend(received, &p, 0) != pdTRUE) { atomic_fetch_add(&local_dropped, 1); }
+        if (xQueueSend(received, &p, 0) != pdTRUE) {
+            atomic_fetch_add(&local_dropped, 1);
+            return;
+        }
+        /* Only the authenticated receive worker advances the sequence. */
+        portENTER_CRITICAL(&lock);
+        if (epoch == subscription_epoch) { last_sequence = p.sample.sequence; }
+        portEXIT_CRITICAL(&lock);
     }
+    reply(source, &ack);
 }
 
 bool hexcan_stream_next(hexcan_sample_t *sample)
@@ -182,8 +229,7 @@ bool hexcan_stream_next(hexcan_sample_t *sample)
     if (!sample || !received || xQueueReceive(received, &packet, 0) != pdTRUE) { return false; }
     int64_t now = esp_timer_get_time();
     portENTER_CRITICAL(&lock);
-    bool current = now < accepted_until && packet.cookie == accepted.cookie &&
-                   packet.challenge == accepted.challenge && now - packet.sample.received_us <= MAX_AGE_US;
+    bool current = now < accepted_until && packet.cookie == subscription_epoch && now - packet.sample.received_us <= MAX_AGE_US;
     portEXIT_CRITICAL(&lock);
     if (current) {
         *sample = packet.sample;
@@ -195,22 +241,44 @@ bool hexcan_stream_next(hexcan_sample_t *sample)
 static void transmit(subscriber_t *c, pair_role_t target)
 {
     stream_packet_t packet;
-    if (xQueueReceive(c->queue, &packet, 0) != pdTRUE) { return; }
     int64_t now = esp_timer_get_time();
     portENTER_CRITICAL(&lock);
-    bool current = now < c->expires && packet.cookie == c->active.cookie && packet.challenge == c->active.challenge &&
-                   packet.sample.generation == active_generation && now - packet.sample.received_us <= MAX_AGE_US;
-    if (current) {
-        packet.challenge = c->active.challenge;
-        packet.sample.sequence = ++c->sequence;
-        packet.sample.dropped = c->dropped;
-    } else { ++c->dropped; }
-    portEXIT_CRITICAL(&lock);
-    if (current && !hexcan_stream_send(target, &packet)) {
-        portENTER_CRITICAL(&lock);
+    if (c->attempts && (c->epoch != c->inflight_epoch || now >= c->expires ||
+        c->inflight.sample.generation != active_generation ||
+        now - c->inflight.sample.received_us > MAX_AGE_US ||
+        (now >= c->retry_at && c->attempts >= 3))) {
         ++c->dropped;
-        portEXIT_CRITICAL(&lock);
+        c->attempts = 0;
     }
+    if (c->attempts) {
+        if (now < c->retry_at) { portEXIT_CRITICAL(&lock); return; }
+        packet = c->inflight;
+    } else {
+        portEXIT_CRITICAL(&lock);
+        if (xQueueReceive(c->queue, &packet, 0) != pdTRUE) { return; }
+        portENTER_CRITICAL(&lock);
+        if (now >= c->expires || packet.cookie != c->epoch ||
+            packet.sample.generation != active_generation || now - packet.sample.received_us > MAX_AGE_US) {
+            ++c->dropped;
+            portEXIT_CRITICAL(&lock);
+            return;
+        }
+        if (!++c->sequence) { ++c->sequence; }
+        packet.sample.sequence = c->sequence;
+        packet.sample.dropped = c->dropped;
+    }
+    packet.cookie = c->active.cookie;
+    packet.challenge = c->active.challenge;
+    c->inflight = packet;
+    c->inflight_epoch = c->epoch;
+    c->retry_at = now + 45000;
+    ++c->attempts;
+    portEXIT_CRITICAL(&lock);
+    bool sent = hexcan_stream_send(target, &packet);
+    portENTER_CRITICAL(&lock);
+    /* Legacy SUB has no application ACK. Reliable SUB covers the first sample. */
+    if (sent && !c->ack_capable) { c->attempts = 0; }
+    portEXIT_CRITICAL(&lock);
 }
 
 static void stream_worker(void *unused)
@@ -237,7 +305,12 @@ static void stream_worker(void *unused)
             if (due) {
                 uint64_t cookie = nonce();
                 portENTER_CRITICAL(&lock);
-                wanted.cookie = cookie;
+                /* Chain only a live renewal to the last authenticated challenge.
+                 * Explicit SUB (even with the same filter) always uses a fresh nonce. */
+                /* A legacy Controller ignores the new request. Try plain SUB
+                 * after a missed challenge, then probe again next renewal. */
+                wanted.kind = subscription_kind();
+                wanted.cookie = !changed && now < accepted_until ? accepted.challenge : cookie;
                 changed = false;
                 renewal = now + RENEW_US;
                 stream_packet_t request = wanted;

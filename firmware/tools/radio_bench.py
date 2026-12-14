@@ -4,11 +4,10 @@ import io
 import json
 import time
 from contextlib import ExitStack
-import serial
-from c6_ota_serial import transfer, send_line
 
 
 def connect(name):
+    import serial
     s = serial.Serial(None, 115200, timeout=.025, write_timeout=2)
     s.dtr = s.rts = False
     s.port = name
@@ -19,13 +18,25 @@ def connect(name):
 
 def observe(display, debug, seconds, expected):
     counts = [0, 0]
+    counters = [None, None]
+    dropped = [[0, 0], [0, 0]]
+    partial = [b"", b""]
     sources = set()
     gaps = [0, 0]
     previous = [None, None]
-    end = time.monotonic()+seconds
+    last = [time.monotonic()] * 2
+    worst = [0., 0.]
+    sequences = [set(), set()]
+    end = last[0]+seconds
     while time.monotonic() < end:
         for i, port in enumerate((display, debug)):
-            row = port.readline().strip().split()
+            partial[i] += port.readline(512)
+            if len(partial[i]) > 1024:
+                raise ValueError("oversized USB record")
+            if not partial[i].endswith(b"\n"):
+                continue
+            row = partial[i].strip().split()
+            partial[i] = b""
             if not row:
                 continue
             if i and row[0] == b"HXLOG" and b"mem=" in b" ".join(row):
@@ -45,15 +56,28 @@ def observe(display, debug, seconds, expected):
                 if not 0 < delta < 32768:
                     raise ValueError("duplicate or reordered sample")
                 gaps[i] += delta-1
+            current = (int(row[3]), int(row[10]))
+            if counters[i] is not None:
+                for j in range(2):
+                    dropped[i][j] += (current[j] - counters[i][j]) % (1 << 32)
+            counters[i] = current
+            stamp = time.monotonic()
+            worst[i] = max(worst[i], stamp - last[i])
+            last[i] = stamp
+            sequences[i].add(seq)
             previous[i] = seq
             counts[i] += 1
-    result = dict(frames=counts, gaps=gaps, health=sorted(sources))
-    if min(counts) < seconds*5 or sources != {"Controller", "Display"}:
+    worst = [max(gap, end-stamp) for gap, stamp in zip(worst, last)]
+    overlap = len(sequences[0] & sequences[1])
+    result = dict(max_silence_ms=[round(g*1000) for g in worst], overlap=overlap, frames=counts, gaps=gaps, drops=dropped, health=sorted(sources))
+    if (any(gaps) or any(map(any, dropped)) or max(worst) > .5 or overlap < max(counts)-2
+            or min(counts) < seconds*8 or sources != {"Controller", "Display"}):
         raise RuntimeError(result)
     return result
 
 
 def run(args):
+    from c6_ota_serial import transfer, send_line
     with ExitStack() as stack:
         mock, display, debug = [stack.enter_context(connect(n)) for n in
                                 (args.fixture, args.display, args.debug)]
@@ -96,6 +120,6 @@ if __name__ == "__main__":
     parser.add_argument("--seconds",type=int,default=15)
     parser.add_argument("--reject",action="store_true")
     args = parser.parse_args()
-    if args.rounds < 2 or args.seconds < 10:
-        parser.error("at least two rounds of ten seconds")
+    if args.rounds < 2 or not 10 <= args.seconds <= 3600:
+        parser.error("at least two rounds, 10..3600 seconds each")
     print(json.dumps(run(args)))
