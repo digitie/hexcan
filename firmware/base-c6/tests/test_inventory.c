@@ -307,6 +307,9 @@ static void check_gateway(void)
     peers[B].refuse=true;
     assert(slot_uart_gateway_send(22,&f)); advance(12);
     assert(peers[B].direct==1 && slot_uart_gateway_status('B',&s) && s.refused==1 && s.accepted==2);
+    unsigned samples=0;
+    for (unsigned i=0;i<8;++i) { samples+=s.route_us[i]; }
+    assert(s.spi_blocks && samples==2 && s.sampled_us>0);
     peers[B].refuse=false;
     assert(slot_uart_gateway_send(22, &f));
     gateway_link_t *link = &endpoints[B].gw;

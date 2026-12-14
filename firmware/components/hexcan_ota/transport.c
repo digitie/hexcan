@@ -1,3 +1,4 @@
+#include "history.h"
 #include "profile.h"
 #include "hexcan_ota.h"
 #include "hexcan_watchdog.h"
@@ -251,7 +252,7 @@ static const char *relay(uint32_t length)
             session.challenge = p.h.challenge;
             (void)send_packet(session, HX_CLOSE, length, 0, NULL);
             if (p.h.count == HEXCAN_UPDATE_STM_APPLIED) { return "APPLIED"; }
-            return p.h.count == HEXCAN_UPDATE_C6_STAGED ? "STAGED" : "FAILED";
+            return p.h.count == HEXCAN_UPDATE_C6_STAGED ? "STAGED" : "REJECTED";
         }
         if (p.h.kind != HX_READ || !p.h.count || p.h.count > HX_DATA || p.h.offset >= length ||
             p.h.count > length - p.h.offset) { continue; }
@@ -319,7 +320,8 @@ static void wired_console(void *unused)
         }
         if (count && !discard) {
             command[count] = '\0';
-            if (!strcmp(command, "OTAWIRE")) {
+            if (!strcmp(command, "HISTORY")) { hexcan_history_print(); }
+            else if (!strcmp(command, "OTAWIRE")) {
                 if (hexcan_ota_trust_ready() && serve_file(false, true)) {
                     vTaskDelay(pdMS_TO_TICKS(250));
                     esp_restart();
@@ -346,7 +348,8 @@ static void stream_console(void *unused)
         if (c == '\n' || c == '\r') {
             if (!discard && count) {
                 line[count] = 0;
-                puts(hexcan_stream_command(line) ? "HXSUB LOCAL_OK" : "HXSUB INVALID");
+                if (!strcmp(line, "HISTORY")) { hexcan_history_print(); }
+                else puts(hexcan_stream_command(line) ? "HXSUB LOCAL_OK" : "HXSUB INVALID");
             }
             count = 0;
             discard = false;
@@ -423,6 +426,7 @@ static void debug_console(void *unused)
             observer.web(!strcmp(command, "WEB ON"));
             continue;
         }
+        if (!strcmp(command, "HISTORY")) { hexcan_history_print(); continue; }
         if (!strcmp(command, "HEALTH")) {
             char health[83];
             hexcan_health_format(health, sizeof(health));

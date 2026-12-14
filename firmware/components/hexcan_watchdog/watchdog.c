@@ -19,11 +19,22 @@ static struct {
 static portMUX_TYPE health_lock = portMUX_INITIALIZER_UNLOCKED;
 static atomic_uint minimum_stack = UINT32_MAX, maximum_gap_ms, first_fault;
 
+static _Atomic(void (*)(unsigned)) fault_callback;
+void hexcan_health_observe(void (*callback)(unsigned))
+{
+    atomic_store(&fault_callback, callback);
+}
+
 static void fault(unsigned code)
 {
     unsigned empty = 0;
-    atomic_compare_exchange_strong(&first_fault, &empty, code);
+    if (atomic_compare_exchange_strong(&first_fault, &empty, code)) {
+        void (*callback)(unsigned) = atomic_load(&fault_callback);
+        if (callback) { callback(code); }
+    }
 }
+
+unsigned hexcan_health_fault(void) { return atomic_load(&first_fault); }
 
 void hexcan_health_format(char *line, size_t capacity)
 {

@@ -1,3 +1,4 @@
+#include "history.h"
 #include "hexcan_ota.h"
 #include "hexcan_watchdog.h"
 #include "profile.h"
@@ -11,6 +12,7 @@
 #include <stdarg.h>
 #include <stdatomic.h>
 #include <stdio.h>
+#include <string.h>
 
 typedef struct { char line[97]; } diag_line_t;
 static QueueHandle_t messages;
@@ -24,6 +26,17 @@ void hexcan_diag_info(const char *tag, const char *format, ...)
     vsnprintf(message, sizeof(message), format, args);
     va_end(args);
     ESP_LOGI(tag, "%s", message);
+    if (!strcmp(tag,"park")) { hexcan_history_event(HX_POWER, !strncmp(message,"READY_RO",8)); }
+    if (!strcmp(tag,"stm")) {
+        unsigned code;
+        const char *err = strstr(message," err=");
+        static uint32_t seen[2];
+        unsigned i = message[0]=='B';
+        if (err && sscanf(err," err=%u",&code)==1 && seen[i]!=code) {
+            seen[i]=code;
+            hexcan_history_event(HX_SLOT, (i<<16) | code);
+        }
+    }
     if (messages != NULL) {
         diag_line_t line;
         snprintf(line.line, sizeof(line.line), "%.12s: %.82s", tag, message);

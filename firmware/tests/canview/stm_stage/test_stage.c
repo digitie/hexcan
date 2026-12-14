@@ -146,6 +146,15 @@ int main(void)
     upload[sizeof(upload)-1]^=1; assert(!receive()); upload[sizeof(upload)-1]^=1;
     cut_at=sizeof(upload)-2; assert(!receive()); cut_at=sizeof(upload);
     assert(calls==2);
+    const size_t cuts[] = {0,1,23,24,24+PREFIX-1,24+PREFIX,24+OFFSET-1,24+OFFSET,
+                           24+OFFSET+1,24+OFFSET+1024,sizeof(upload)-1};
+    for (size_t i=0; i<sizeof(cuts)/sizeof(cuts[0]); ++i) {
+        cut_at=cuts[i];
+        assert(!receive());
+        assert(!hexcan_stm_resume_stage('B',uid,false));
+        assert(hexcan_stm_resume_stage('A',uid,false));
+    }
+    cut_at=sizeof(upload);
     /* Prefix, three data writes, and commit. A torn commit must remain invisible. */
     for (int write=0; write<5; ++write) {
         torn_write=write;

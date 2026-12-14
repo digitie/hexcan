@@ -1,3 +1,6 @@
+#include "can_stream.h"
+#include "pair_radio.h"
+#include "esp_timer.h"
 #include "donor_gateway.h"
 #include "hexcan_ota.h"
 #include "hexcan_watchdog.h"
@@ -121,6 +124,24 @@ static void line_received(const char *line)
     (void)tpms_bench_donor_records(bytes,len);
 }
 
+/* USB opt-in. No physical CAN driver is linked to the fixture. */
+static bool streaming;
+static void stream_tick(void)
+{
+    static int64_t next;
+    static uint16_t counter;
+    int64_t now = esp_timer_get_time();
+    if (!streaming || now < next) { return; }
+    next = now + 100000;
+    hexcan_gw_frame_t f = {.id=0x5a0, .len=8, .time_us=now,
+        .data={0xa0,0x0f,0xff,0x83,65,150,(uint8_t)counter,(uint8_t)(counter>>8)}};
+    ++counter;
+    hexcan_stream_publish(1, &f);
+    f.id++;
+    f.port=3;
+    hexcan_stream_publish(1, &f);
+}
+
 void app_main(void)
 {
     hexcan_watchdog_start();
@@ -130,6 +151,8 @@ void app_main(void)
         return;
     }
     esp_err_t result = tpms_bench_start(true);
+    if (result == ESP_OK && pair_radio_local_role() == PAIR_ROLE_CONTROLLER &&
+        !hexcan_ota_display_start()) { result = ESP_ERR_NO_MEM; }
     hexcan_ota_health(result == ESP_OK);
     if (result != ESP_OK) {
         ESP_LOGE("ingress","Radio initialization failed: %s",esp_err_to_name(result));
@@ -148,7 +171,11 @@ void app_main(void)
                 if (used < sizeof(line)) {
                     if (used && line[used-1]=='\r') --used;
                     line[used]=0;
-                    line_received(line);
+                    if (!strcmp(line, "BENCH ON") || !strcmp(line, "BENCH OFF")) {
+                        streaming = !strcmp(line, "BENCH ON");
+                        hexcan_stream_generation(streaming ? 1 : 0);
+                        ESP_LOGI("fixture", "stream=%d", streaming);
+                    } else { line_received(line); }
                 } else {
                     wheel_mask=0;
                     ESP_LOGI("ingress","WHEEL ERROR invalid line; selected NONE");
@@ -161,6 +188,7 @@ void app_main(void)
             }
         }
         /* The default USB Serial/JTAG VFS polls the FIFO and returns when no host is present. */
+        stream_tick();
         hexcan_watchdog_feed();
         vTaskDelay(pdMS_TO_TICKS(10));
     }
