@@ -126,3 +126,25 @@ COM8은 M5Stack NanoC6 서명 릴리스 1이었다. COM3의 Waveshare에서 Cont
 | 시험 후 원복 | COM3·COM4의 원본 16 MiB를 복원하고 두 장 모두 전체 플래시 해시를 대조했다. NanoC6에는 Debug 릴리스 1을 남겼다. 이후 세 노드 로그를 쓰려면 상대 두 장치도 같은 HCP2 설정으로 공급해야 한다. |
 
 소요 시간에는 PC에서 COM8 USB로 파일을 공급하는 구간, ESP-NOW 교환과 수신기의 검증이 포함된다. 이 시험에서 Controller 역할은 Waveshare로 대체했다. Base PCB·STM32 Add-on 업데이트는 별도 실물 시험 항목이다.
+
+## ESP-NOW로 여는 일시적 Wi-Fi 전송
+
+HCP2로 등록된 Debug의 USB에서 `WIFIOTA controller` 또는 `WIFIOTA display`를 한 번에 하나씩 보낸다. 대상의 일반 펌웨어가 동작하고 부팅 확정과 서명 키 설정이 완료되어야 한다. 통신 불능 보드 복구에는 기존 유선 경로가 필요하다.
+
+1. Debug가 암호화된 ESP-NOW HXU1 OFFER에 특수 오프셋 0x41504F54와 길이 20을 넣는다. 대상의 새 challenge에 대응하는 DATA_REPLY로 임시 암호를 보낸다. 열기 성공 응답 뒤 Debug USB에만 접속 정보가 나온다. USB 기록과 백업은 비공개로 관리한다.
+2. PC를 해당 대상의 WPA2 AP에 연결해 http://192.168.4.1/ 에서 대상 C6용 서명 파일을 선택한다. HTTP에는 TLS가 없다. 신뢰하는 벤치에서만 사용한다. 자동화 시 POST /update에 Content-Type application/octet-stream, X-HexCAN-Update CVOTA002 및 정확한 Content-Length로 파일 자체를 전송한다. Debug의 읽기 전용 웹 서버와는 독립적이다.
+3. 같은 무선 채널을 공유하므로 로그 지연과 손실이 가능하다. 대상은 120초 후 새 업로드를 막는다. 진행 중 요청에는 최대 180초의 추가 시간을 준 뒤 AP 종료를 시도한다. OTA 중 다른 설치를 시작하지 않는다. STM32 패키지는 기존 전용 경로를 사용한다.
+4. C6는 기존 CVOTA002 검증·버전 검사·시험 부팅 절차를 사용한다. HTTP 성공만으로 설치 완료를 판정하지 않는다. 재부팅 후 INFO의 release, slot, confirmed=1과 Debug의 양쪽 heartbeat를 대조한다. 잘못된 파일을 일찍 거부하면 요청 본문 전송 중 TCP가 종료될 수 있다. 재시도 전에 기존 버전과 부트 슬롯을 확인한다.
+
+### 세 보드 벤치 결과
+
+ESP-IDF 6.1.1에서 Base 주차 구성, mock, 범용 Display, NanoC6를 빌드했다. 임시 HCP2 등록으로 COM8 NanoC6의 USB에서 차례로 열기를 요청하고 PC가 각 대상 AP로 접속했다.
+
+| 대상 | 설치 전 | 서명 패키지 | 설치 후 |
+| --- | --- | --- | --- |
+| COM3 Controller 역할 mock | factory 4 | 1,183,744 B | ota_0 5 |
+| COM4 Display | factory 2 | 1,642,496 B | ota_0 3 |
+
+각 GET과 POST는 200이었다. 설치마다 station.py inspect --fixture로 세 보드 confirmed=1, err=0 및 새 버전과 일치하는 두 heartbeat를 확인했다. COM8은 factory 1을 유지했다. 별도 잘못된 헤더 시험에서 PC는 TCP reset을 관찰했다. 이 결과만으로 거부 원인은 판정하지 않는다.
+
+실제 Base의 SPI·CAN 부하 중 전송, 만료 경계에서 업로드가 겹치는 상황, 전원 강제 차단과 롤백은 이 시험에 포함되지 않았다. 만료 처리의 마지막 원자적 상태 전환 변경은 수신 후 설치된 이미지에 포함되며, 위 전송을 시작한 버전에서는 해당 변경 전 코드를 사용했다.

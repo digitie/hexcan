@@ -8,9 +8,10 @@ if(HEXCAN_SIGNAL_VIEWER)
     set(profile_dir "${CMAKE_CURRENT_SOURCE_DIR}/../profile")
     set(generator "${CMAKE_CURRENT_SOURCE_DIR}/../../tools/dbc_profile.py")
     set(HEXCAN_PROFILE "${profile_dir}/bench" CACHE FILEPATH "Absolute DBC and JSON path without extension")
+    set(HEXCAN_EXTRA_DBC "" CACHE STRING "Additional DBC paths separated by semicolons")
     add_custom_command(OUTPUT signal_profile.h
-        COMMAND "${PYTHON}" "${generator}" "${HEXCAN_PROFILE}.dbc" "${HEXCAN_PROFILE}.json" signal_profile.h
-        DEPENDS "${generator}" "${HEXCAN_PROFILE}.dbc" "${HEXCAN_PROFILE}.json" VERBATIM)
+        COMMAND "${PYTHON}" "${generator}" "${HEXCAN_PROFILE}.dbc" "${HEXCAN_PROFILE}.json" signal_profile.h --extra ${HEXCAN_EXTRA_DBC}
+        DEPENDS "${generator}" "${HEXCAN_PROFILE}.dbc" "${HEXCAN_PROFILE}.json" ${HEXCAN_EXTRA_DBC} VERBATIM)
     target_sources(${COMPONENT_LIB} PRIVATE signal_profile.h ../app/signal_view.c ../ui/signal_screen.c)
     target_include_directories(${COMPONENT_LIB} PRIVATE ${CMAKE_CURRENT_BINARY_DIR})
     target_compile_definitions(${COMPONENT_LIB} PRIVATE HEXCAN_SIGNAL_VIEWER=1)

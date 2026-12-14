@@ -85,6 +85,61 @@ static int radio_read(void *ctx, uint32_t offset, uint8_t *data, size_t size)
     return -1;
 }
 
+/* Reserved offset outside the OTA image space. Direction policy is unchanged. */
+#define AP_OFFSET UINT32_C(0x41504f54)
+enum { AP_KEY=20 };
+
+static void hybrid_target(uint64_t source)
+{
+    pair_role_t role=pair_radio_local_role();
+    if (role!=PAIR_ROLE_DISPLAY && role!=PAIR_ROLE_CONTROLLER) { return; }
+    hx_session_t session={source,nonce()};
+    int64_t end=esp_timer_get_time()+2000000, retry=0;
+    while (esp_timer_get_time()<end) {
+        if (esp_timer_get_time()>=retry) {
+            (void)send_packet(session,HX_READ,AP_OFFSET,AP_KEY,NULL);
+            retry=esp_timer_get_time()+HX_RETRY_US;
+        }
+        hx_packet_t p;
+        if (receive_packet(&p) && p.h.kind==HX_DATA_REPLY && p.h.source==source &&
+            p.h.challenge==session.challenge && p.h.offset==AP_OFFSET && p.h.count==AP_KEY) {
+            bool opened=hexcan_hybrid_open(p.bytes,role==PAIR_ROLE_DISPLAY);
+            for (unsigned i=0;i<3;++i) {
+                (void)send_packet(session,HX_RESULT,AP_OFFSET,opened,NULL);
+                vTaskDelay(pdMS_TO_TICKS(20));
+            }
+            return;
+        }
+    }
+}
+
+static bool hybrid_debug(pair_role_t target)
+{
+    if (!pair_radio_select_update(target)) { return false; }
+    uint8_t key[AP_KEY+1]={0};
+    for (unsigned i=0;i<AP_KEY;++i) { key[i]="ABCDEFGHJKLMNPQRSTUVWXYZ23456789"[esp_random()&31]; }
+    hx_session_t session={nonce(),0};
+    int64_t end=esp_timer_get_time()+5000000, retry=0;
+    while (esp_timer_get_time()<end) {
+        if (!session.challenge && esp_timer_get_time()>=retry) {
+            (void)send_packet(session,HX_OFFER,AP_OFFSET,AP_KEY,NULL);
+            retry=esp_timer_get_time()+HX_RETRY_US;
+        }
+        hx_packet_t p;
+        if (!receive_packet(&p) || p.h.source!=session.source || !p.h.challenge ||
+            p.h.offset!=AP_OFFSET || (session.challenge && session.challenge!=p.h.challenge)) { continue; }
+        if (p.h.kind==HX_READ && p.h.count==AP_KEY) {
+            session.challenge=p.h.challenge;
+            (void)send_packet(session,HX_DATA_REPLY,AP_OFFSET,AP_KEY,key);
+        } else if (session.challenge && p.h.kind==HX_RESULT && p.h.count==1) {
+            printf("HXWIFIOTA ssid=HexCAN-%s password=%s ttl=120 url=http://192.168.4.1/\n",
+                   target==PAIR_ROLE_DISPLAY ? "Display":"Controller",(char *)key);
+            return true;
+        }
+    }
+    return false;
+}
+
 static void receive_worker(void *temporary)
 {
     hexcan_watchdog_subscribe();
@@ -93,8 +148,14 @@ static void receive_worker(void *temporary)
     for (;;) {
         if (temporary && esp_timer_get_time() >= idle_limit) { esp_restart(); }
         hx_packet_t p;
-        if (!receive_packet(&p) || p.h.kind != HX_OFFER || p.h.challenge != 0 ||
-            p.h.offset != 0 || !p.h.count || p.h.count > HX_MAX_FILE) { continue; }
+        hexcan_hybrid_tick();
+        if (!receive_packet(&p) || p.h.kind!=HX_OFFER || p.h.challenge || !p.h.count ||
+            p.h.count>HX_MAX_FILE || hexcan_hybrid_active()) { continue; }
+        if (!temporary && p.h.offset==AP_OFFSET && p.h.count==AP_KEY) {
+            hybrid_target(p.h.source);
+            continue;
+        }
+        if (p.h.offset) { continue; }
         hx_session_t session = {p.h.source, nonce()};
         uint32_t length = p.h.count;
         hexcan_diag_info("ota", "signed update offered (%" PRIu32 " bytes)", length);
@@ -320,7 +381,8 @@ static void wired_console(void *unused)
         }
         if (count && !discard) {
             command[count] = '\0';
-            if (!strcmp(command, "HISTORY")) { hexcan_history_print(); }
+            if (!strcmp(command, "INFO")) { hexcan_ota_info(); }
+            else if (!strcmp(command, "HISTORY")) { hexcan_history_print(); }
             else if (!strcmp(command, "OTAWIRE")) {
                 if (hexcan_ota_trust_ready() && serve_file(false, true)) {
                     vTaskDelay(pdMS_TO_TICKS(250));
@@ -348,7 +410,12 @@ static void stream_console(void *unused)
         if (c == '\n' || c == '\r') {
             if (!discard && count) {
                 line[count] = 0;
-                if (!strcmp(line, "HISTORY")) { hexcan_history_print(); }
+                if (!strcmp(line, "INFO")) { hexcan_ota_info(); }
+                else if (!strcmp(line, "HISTORY")) { hexcan_history_print(); }
+                else if (observer.view && !strncmp(line,"VIEW ",5)) {
+                    puts(observer.view(line+5) ? "HXVIEW OK" : "HXVIEW INVALID");
+                    fflush(stdout);
+                }
                 else puts(hexcan_stream_command(line) ? "HXSUB LOCAL_OK" : "HXSUB INVALID");
             }
             count = 0;
@@ -426,11 +493,19 @@ static void debug_console(void *unused)
             observer.web(!strcmp(command, "WEB ON"));
             continue;
         }
+        if (!strcmp(command, "INFO")) { hexcan_ota_info(); continue; }
         if (!strcmp(command, "HISTORY")) { hexcan_history_print(); continue; }
         if (!strcmp(command, "HEALTH")) {
             char health[83];
             hexcan_health_format(health, sizeof(health));
             printf("HXHEALTH %s\n", health);
+            fflush(stdout);
+            continue;
+        }
+        if (!strcmp(command,"WIFIOTA controller") || !strcmp(command,"WIFIOTA display")) {
+            if (!hybrid_debug(command[8]=='d' ? PAIR_ROLE_DISPLAY:PAIR_ROLE_CONTROLLER)) {
+                puts("HXWIFIOTA UNAVAILABLE");
+            }
             fflush(stdout);
             continue;
         }

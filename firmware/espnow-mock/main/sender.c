@@ -171,7 +171,8 @@ void app_main(void)
                 if (used < sizeof(line)) {
                     if (used && line[used-1]=='\r') --used;
                     line[used]=0;
-                    if (!strcmp(line, "BENCH ON") || !strcmp(line, "BENCH OFF")) {
+                    if (!strcmp(line,"INFO")) { hexcan_ota_info(); }
+                    else if (!strcmp(line, "BENCH ON") || !strcmp(line, "BENCH OFF")) {
                         streaming = !strcmp(line, "BENCH ON");
                         hexcan_stream_generation(streaming ? 1 : 0);
                         ESP_LOGI("fixture", "stream=%d", streaming);

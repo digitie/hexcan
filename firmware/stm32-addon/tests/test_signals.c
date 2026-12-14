@@ -22,6 +22,9 @@ static void display(const hexcan_gw_frame_t *frame)
     assert(!signal_view_start());
     role = PAIR_ROLE_DISPLAY;
     assert(signal_view_start() && hook.sample && signal_view_count() == 4 && !signal_view_definition(4));
+    assert(hook.view("312 F") && !hook.view("11 C") && !hook.view("5 F") && !hook.view("1 X"));
+    signal_layout_t v=signal_view_layout();
+    assert(v.count==3 && v.fahrenheit && v.order[0]==2);
     hexcan_reading_t values[SIGNAL_VIEW_MAX];
     hexcan_sample_t packet = {.frame=*frame, .generation=4, .received_us=12345};
     hook.sample(&packet);
@@ -71,6 +74,13 @@ int main(void)
     assert(hexcan_signal_update(&d, &r, &frame, 4) && r.quality==SIGNAL_OK && r.value==0.3);
     frame.data[0]=4;
     assert(hexcan_signal_update(&d, &r, &frame, 4) && r.quality==SIGNAL_INVALID);
+    hexcan_choice_t options[]={{3,"Three"}};
+    d.mux_bit=8; d.mux_width=2; d.mux_value=3;
+    d.choices=options; d.choice_count=1;
+    frame.data[0]=3; frame.data[1]=1;
+    assert(!hexcan_signal_update(&d,&r,&frame,4));
+    frame.data[1]=3;
+    assert(hexcan_signal_update(&d,&r,&frame,4) && r.label && !strcmp(r.label,"Three"));
     d.bit=505;
     assert(hexcan_signal_update(&d, &r, &frame, 4) && r.quality == SIGNAL_INVALID);
 }

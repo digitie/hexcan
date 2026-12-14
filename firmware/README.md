@@ -95,3 +95,18 @@ idf.py -p COM3 flash monitor
 [메모리·큐 진단, ESP-NOW 구독 및 HIL 시험 절차](../docs/diagnostics-hil.md)
 
 [NanoC6 웹 진단과 DBC 기반 Display 사용법](../docs/debug-signals.md)
+
+## 3대 등록과 출고 전 검사
+
+ESP-IDF Python 환경에서 USB Serial/JTAG 세 포트를 역할에 맞춰 지정한다. 아래 예시의 COM3는 Controller 역할을 맡은 시험용 mock이다. 실제 Base는 inspect에서 --fixture를 뺀다.
+
+```powershell
+python tools/station.py prepare --controller COM3 --display COM4 --debug COM8 --directory F:/private/new-set
+python tools/station.py inspect --controller COM3 --display COM4 --debug COM8 --fixture
+```
+
+prepare는 새 비공개 폴더에 HCP2 이미지 세 개와 MAC·SHA-256 목록 station.json을 만든다. 자동으로 보드에 기록하지 않는다. 기존 등록 보드는 inspect만 실행한다. 신규 등록은 각 보드의 파티션 표에서 paircfg 위치와 크기를 확인하고 기존 등록 절차로 같은 세트의 해당 역할 이미지를 기록한다. prepare를 다시 실행하면 다른 키가 생긴다.
+
+inspect는 세 USB를 동시에 열고 INFO로 모델, 역할, 레이아웃, 로컬 MAC과 세 노드, 부팅 확정, 서명 검증 설정 유무, 버전, 오류와 스택 여유를 확인한다. Debug에서 최대 18초 동안 두 대상의 버전이 일치하는 heartbeat를 기다린다. 서명 키 지문과 납품 버전은 별도로 대조한다. CAN 송신이나 설정 변경은 하지 않는다.
+
+[표시 프로필과 VIEW](../docs/debug-signals.md) · [WIFIOTA와 설치 확인](../docs/c6-radio-update.md)

@@ -25,10 +25,14 @@ static void render(lv_timer_t *timer)
     hexcan_reading_t snapshot[SIGNAL_VIEW_MAX];
     signal_view_copy(snapshot);
     int64_t now = esp_timer_get_time() / 1000;
-    unsigned pages = (signal_view_count() + 3) / 4;
+    signal_layout_t layout=signal_view_layout();
+    unsigned pages = (layout.count + 3) / 4;
+    if (page>=pages) { page=0; details=false; }
     lv_label_set_text_fmt(subtitle, "CAN   /   READ ONLY                  %u of %u", page+1, pages);
     for (unsigned i = 0; i < 4; ++i) {
-        unsigned index = page * 4 + i;
+        unsigned position=page*4+i;
+        if (position>=layout.count) { lv_obj_set_hidden(cards[i],true); continue; }
+        unsigned index=layout.order[position];
         const hexcan_signal_t *d = signal_view_definition(index);
         if (!d) { lv_obj_set_hidden(cards[i], true); continue; }
         lv_obj_set_hidden(cards[i], false);
@@ -36,8 +40,15 @@ static void render(lv_timer_t *timer)
         r.quality = hexcan_signal_quality(d, &r, now);
         lv_label_set_text(names[i], d->name);
         char text[32] = "--";
+        const char *unit=d->unit;
+        if (layout.fahrenheit && !strcmp(unit,"C")) {
+            r.value=r.value*1.8+32;
+            unit="F";
+        }
         if (details) {
             snprintf(text, sizeof(text), "%s %lX", d->extended ? "X" : "S", (unsigned long)d->id);
+        } else if (r.quality == SIGNAL_OK && r.label) {
+            snprintf(text,sizeof(text),"%s",r.label);
         } else if (r.quality == SIGNAL_OK) {
             int n = snprintf(text, sizeof(text), "%.5g", r.value);
             if (n > 9) { snprintf(text, sizeof(text), "%.2g", r.value); }
@@ -45,7 +56,7 @@ static void render(lv_timer_t *timer)
         lv_obj_set_style_text_font(values[i], details || strlen(text)>6 ?
                                    &lv_font_montserrat_20 : &lv_font_montserrat_32, 0);
         lv_label_set_text(values[i], text);
-        lv_label_set_text_fmt(states[i], "%s   %s", details ? ports[d->port] : d->unit, quality[r.quality]);
+        lv_label_set_text_fmt(states[i], "%s   %s", details ? ports[d->port] : unit, quality[r.quality]);
         lv_obj_set_style_text_color(states[i], lv_color_hex(r.quality == SIGNAL_OK ? 0x82dec6 :
                                     r.quality == SIGNAL_WAIT ? 0x9ab2b1 : 0xffba69), 0);
     }
@@ -55,7 +66,7 @@ static void render(lv_timer_t *timer)
 static void switch_page(lv_event_t *event)
 {
     (void)event;
-    if (details) { page = (page + 1) % ((signal_view_count() + 3) / 4); }
+    if (details) { page = (page + 1) % ((signal_view_layout().count + 3) / 4); }
     details = !details;
     render(NULL);
 }

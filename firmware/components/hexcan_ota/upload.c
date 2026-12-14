@@ -208,7 +208,7 @@ static bool install_locked(uint32_t length, hexcan_ota_reader_t reader, void *ct
 
 static atomic_flag update_busy = ATOMIC_FLAG_INIT;
 
-static bool confirmed_app(void)
+bool hexcan_confirmed_app(void)
 {
     const esp_partition_t *running = esp_ota_get_running_partition();
     esp_ota_img_states_t state = ESP_OTA_IMG_UNDEFINED;
@@ -242,7 +242,7 @@ hexcan_update_result_t hexcan_ota_receive(uint32_t length, hexcan_ota_reader_t r
     if (!reader || atomic_flag_test_and_set(&update_busy)) { return HEXCAN_UPDATE_FAILED; }
     hexcan_history_event(HX_UPDATE_BEGIN, length);
     hexcan_update_result_t result = HEXCAN_UPDATE_FAILED;
-    if (confirmed_app()) {
+    if (hexcan_confirmed_app()) {
 #if HEXCAN_HAS_STM_INSTALLER
         result = receive_package(length, reader, ctx, allow_stm);
 #else
@@ -264,7 +264,7 @@ bool hexcan_ota_install(uint32_t length, hexcan_ota_reader_t reader, void *ctx)
 static bool reuse_stm(char slot, const uint8_t uid[12], bool restore)
 {
     if (atomic_flag_test_and_set(&update_busy)) { return false; }
-    bool ok = confirmed_app() && hexcan_ota_trust_ready() && hexcan_stm_resume_stage(slot, uid, restore);
+    bool ok = hexcan_confirmed_app() && hexcan_ota_trust_ready() && hexcan_stm_resume_stage(slot, uid, restore);
     atomic_flag_clear(&update_busy);
     return ok;
 }

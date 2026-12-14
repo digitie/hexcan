@@ -28,6 +28,20 @@ class ProfileTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             generate(source.replace("BO_ 1440", "BO_ 1440 A: 8 Test\nBO_\t1450"), selection)
 
+    def test_mux(self):
+        other='BO_ 1441 Modes: 2 Test\n SG_ Mode M : 0|4@1+ (1,0) [0|15] "" D\n SG_ Gear m2 : 8|8@1+ (1,0) [0|9] "" D\nVAL_ 1441 Gear 1 "First" 2 "Second";'
+        entries=[selection[0],dict(selection[1],message=1441,signal="Gear")]
+        code=generate(source+other,entries)
+        self.assertEqual(code,generate([source,"\ufeff"+other],entries))
+        with self.assertRaises(ValueError):
+            generate([source,other.split("\n",1)[1]],entries)
+        with self.assertRaises(ValueError):
+            generate([source,"\ufeff"+other],[dict(entries[1],message=1440)])
+        self.assertIn('1LL,"First"',code)
+        for bad in (other.replace("m2","m16"),other.replace("8|8","1|8"),other.replace("Mode M","Mode")):
+            with self.assertRaises(ValueError):
+                generate(source+bad,entries)
+
     def test_extended(self):
         code = generate(source.replace("1440", str(0x80000001)),
                         [dict(selection[0], message=0x80000001, port="B.HS1")])
