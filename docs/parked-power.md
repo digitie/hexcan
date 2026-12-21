@@ -1,5 +1,7 @@
 # 주차 암전류와 대기전력 검토
 
+[주차 대기 후속 구현 순서와 인수 시험](parking-roadmap.md)
+
 ## 상시 로직 전원으로 변경한 Base
 
 U102(LMR36520ADDAR)는 입력 OR 다이오드와 TVS 뒤의 `VIN_OR`에서 직접 3.36 V를 만든다. IG1과 두 FT의 INH가 모두 해제돼 U107이 5V_CAN을 끈 뒤에도 C6, U111, 두 STM32와 네 TCAN1044AV의 VIO에 전원이 남는다. Q109 소스와 R134를 이 3.36 V에 연결해 C6 GPIO2가 5 V 차단 상태에서도 주 전원을 요청할 수 있다. R127은 5V_CAN에서 공급하므로 주차 중 배터리 측정 분압기는 꺼진다. 이때 GPIO4의 ADC 값으로 배터리 저전압을 판정할 수 없다. [Base 전원 회로](../hardware/Gateway_Base/Base_LogicRail.kicad_sch) · [HOLD 회로](../hardware/Gateway_Base/Base_Power.kicad_sch) · [TI LMR36520](https://www.ti.com/lit/ds/symlink/lmr36520.pdf)
