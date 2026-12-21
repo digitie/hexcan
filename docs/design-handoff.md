@@ -1,5 +1,7 @@
 # HexCAN 설계 인수인계
 
+[하드웨어 변경 TODO · U111 소형화, Add-on 연장과 SPI, Base 센서 추가](hardware-todo.md)
+
 [주차 대기 후속 구현 순서와 인수 시험](parking-roadmap.md)
 
 > **제작 승인 보류** · [4층 SPI 배선, 비아 충전 지시 및 RT-6080 레일 가공 사양](preflight-rt6080.md)
