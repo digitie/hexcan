@@ -1,9 +1,9 @@
 {
-  "pcb_sha256": "a9e63a6f0263a0401d54b917bee02ec1c02b2b71908c79b7265d8087969deab9",
-  "schematic_sha256": "cfcee13278e1c459badf5edc3ee2c9feabaf572e80c5b304dc0e15993daf1b04",
-  "placements": 104,
-  "populated": 96,
-  "via_count": 192,
+  "pcb_sha256": "a6f002faa9fae73d97dfc5a063752f8584d59a38903607cfba0843e00d1dbd6a",
+  "schematic_sha256": "1efa9269d8eb59a0261285bc741f38d578a458de61e31f2e8bd21b6d417af874",
+  "placements": 108,
+  "populated": 100,
+  "via_count": 193,
   "via_in_land": [
     [
       [
@@ -389,8 +389,8 @@
     ]
   ],
   "distances_pad_centers_mm": {
-    "U104.3:C111.1": 1.8745,
-    "U104.3:C110.1": 1.985,
+    "U104.3:C111.1": 1.94,
+    "U104.3:C110.1": 1.8189,
     "U102.2:C107.1": 2.1717,
     "U102.7:L102.1": 1.8074,
     "U201.48:C206.1": 1.2925,
@@ -415,7 +415,7 @@
   },
   "net_metrics": {
     "3V3_SYS": {
-      "total_track_mm": 42.4524,
+      "total_track_mm": 48.4303,
       "widths_mm": [
         0.15,
         0.19,
@@ -426,17 +426,17 @@
         0.46,
         0.7
       ],
-      "via_count": 36,
+      "via_count": 38,
       "outer_reference": {
         "F.Cu": {
-          "length_mm": 17.6163,
-          "adjacent_GND_gap_mm": 7.0654,
+          "length_mm": 17.6471,
+          "adjacent_GND_gap_mm": 7.7331,
           "gap_outside_via_0p372_mm": 0.0
         },
         "B.Cu": {
-          "length_mm": 23.9361,
-          "adjacent_GND_gap_mm": 23.9361,
-          "gap_outside_via_0p372_mm": 16.1912
+          "length_mm": 29.8832,
+          "adjacent_GND_gap_mm": 29.8832,
+          "gap_outside_via_0p372_mm": 21.5383
         }
       }
     },
@@ -571,23 +571,23 @@
       "via_count": 2,
       "outer_reference": {
         "B.Cu": {
-          "length_mm": 14.2001,
-          "adjacent_GND_gap_mm": 14.2001,
-          "gap_outside_via_0p372_mm": 13.4561
+          "length_mm": 13.988,
+          "adjacent_GND_gap_mm": 13.988,
+          "gap_outside_via_0p372_mm": 13.244
         }
       }
     },
     "ESP_EN": {
-      "total_track_mm": 11.061,
+      "total_track_mm": 13.7738,
       "widths_mm": [
         0.15
       ],
       "via_count": 0,
       "outer_reference": {
         "B.Cu": {
-          "length_mm": 11.061,
-          "adjacent_GND_gap_mm": 11.061,
-          "gap_outside_via_0p372_mm": 11.061
+          "length_mm": 13.7738,
+          "adjacent_GND_gap_mm": 13.7738,
+          "gap_outside_via_0p372_mm": 13.7738
         }
       }
     },
@@ -682,7 +682,7 @@
         0.32,
         0.7
       ],
-      "via_count": 90,
+      "via_count": 89,
       "outer_reference": {
         "F.Cu": {
           "length_mm": 21.1154,
@@ -691,8 +691,8 @@
         },
         "B.Cu": {
           "length_mm": 24.5918,
-          "adjacent_GND_gap_mm": 21.2117,
-          "gap_outside_via_0p372_mm": 13.5421
+          "adjacent_GND_gap_mm": 21.3117,
+          "gap_outside_via_0p372_mm": 13.8421
         }
       }
     },
@@ -1083,7 +1083,7 @@
       }
     },
     "MCU_NRST": {
-      "total_track_mm": 39.9339,
+      "total_track_mm": 42.4739,
       "widths_mm": [
         0.15
       ],
@@ -1095,9 +1095,9 @@
           "gap_outside_via_0p372_mm": 0.0
         },
         "B.Cu": {
-          "length_mm": 1.8385,
-          "adjacent_GND_gap_mm": 1.8385,
-          "gap_outside_via_0p372_mm": 1.0945
+          "length_mm": 4.3784,
+          "adjacent_GND_gap_mm": 4.3784,
+          "gap_outside_via_0p372_mm": 3.2624
         }
       }
     },

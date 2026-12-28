@@ -1,8 +1,8 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <export version="E">
   <design>
-    <source>F:\dev\hexcan-todo-dec22\hardware\Gateway_Base\Gateway_Base.kicad_sch</source>
-    <date>2026-12-28T21:28:21</date>
+    <source>hardware/HexCAN/Gateway_Base/Gateway_Base.kicad_sch</source>
+    <date>2026-12-29T07:08:51</date>
     <tool>Eeschema 10.0.6</tool>
     <sheet number="1" name="/" tstamps="/">
       <title_block>
@@ -10,7 +10,7 @@
         <company>CAN / ESP-NOW Gateway</company>
         <rev>Z</rev>
         <date>2026-11-26</date>
-        <source>Gateway_Base.kicad_sch</source>
+        <source>hardware/HexCAN/Gateway_Base/Gateway_Base.kicad_sch</source>
         <comment number="1" value="Engineering prototype"/>
         <comment number="2" value=""/>
         <comment number="3" value=""/>
@@ -28,7 +28,7 @@
         <company>CAN / ESP-NOW Gateway</company>
         <rev>Z</rev>
         <date>2026-11-26</date>
-        <source>Base_Power.kicad_sch</source>
+        <source>hardware/HexCAN/Gateway_Base/Gateway_Base.kicad_sch</source>
         <comment number="1" value="Engineering prototype"/>
         <comment number="2" value=""/>
         <comment number="3" value=""/>
@@ -46,7 +46,7 @@
         <company>CAN / ESP-NOW Gateway</company>
         <rev>Z</rev>
         <date>2026-11-26</date>
-        <source>Base_RF.kicad_sch</source>
+        <source>hardware/HexCAN/Gateway_Base/Gateway_Base.kicad_sch</source>
         <comment number="1" value="Engineering prototype"/>
         <comment number="2" value=""/>
         <comment number="3" value=""/>
@@ -64,7 +64,7 @@
         <company>CAN / ESP-NOW Gateway</company>
         <rev>Z</rev>
         <date>2026-11-26</date>
-        <source>Base_Harness.kicad_sch</source>
+        <source>hardware/HexCAN/Gateway_Base/Gateway_Base.kicad_sch</source>
         <comment number="1" value="Engineering prototype"/>
         <comment number="2" value=""/>
         <comment number="3" value=""/>
@@ -82,7 +82,7 @@
         <company>CAN / ESP-NOW Gateway</company>
         <rev>Z</rev>
         <date>2026-11-26</date>
-        <source>Base_Wake_Bias.kicad_sch</source>
+        <source>hardware/HexCAN/Gateway_Base/Gateway_Base.kicad_sch</source>
         <comment number="1" value="Engineering prototype"/>
         <comment number="2" value=""/>
         <comment number="3" value=""/>
@@ -100,7 +100,7 @@
         <company>CAN / ESP-NOW Gateway</company>
         <rev>Z</rev>
         <date>2026-11-26</date>
-        <source>Base_Power_Harness.kicad_sch</source>
+        <source>hardware/HexCAN/Gateway_Base/Gateway_Base.kicad_sch</source>
         <comment number="1" value="Engineering prototype"/>
         <comment number="2" value=""/>
         <comment number="3" value=""/>
@@ -118,7 +118,7 @@
         <company>CAN / ESP-NOW Gateway</company>
         <rev>Z</rev>
         <date>2026-11-26</date>
-        <source>Base_Regulators.kicad_sch</source>
+        <source>hardware/HexCAN/Gateway_Base/Gateway_Base.kicad_sch</source>
         <comment number="1" value="Engineering prototype"/>
         <comment number="2" value=""/>
         <comment number="3" value=""/>
@@ -136,7 +136,7 @@
         <company>CAN / ESP-NOW Gateway</company>
         <rev>Z</rev>
         <date>2026-11-26</date>
-        <source>Base_LogicRail.kicad_sch</source>
+        <source>hardware/HexCAN/Gateway_Base/Gateway_Base.kicad_sch</source>
         <comment number="1" value="Engineering prototype"/>
         <comment number="2" value=""/>
         <comment number="3" value=""/>
@@ -154,7 +154,7 @@
         <company>HexCAN</company>
         <rev/>
         <date/>
-        <source>Base_Sensors.kicad_sch</source>
+        <source>hardware/HexCAN/Gateway_Base/Gateway_Base.kicad_sch</source>
         <comment number="1" value=""/>
         <comment number="2" value=""/>
         <comment number="3" value=""/>
@@ -1208,16 +1208,16 @@
       </units>
     </comp>
     <comp ref="C114">
-      <value>1u</value>
+      <value>1n</value>
       <footprint>HexCAN_KiCad9:C_0603_1608Metric</footprint>
       <fields>
-        <field name="LCSC">C385893</field>
+        <field name="LCSC">C44369</field>
         <field name="Footprint">HexCAN_KiCad9:C_0603_1608Metric</field>
         <field name="Datasheet"/>
         <field name="Description"/>
       </fields>
       <libsource lib="Device" part="C" description="Unpolarized capacitor"/>
-      <property name="LCSC" value="C385893"/>
+      <property name="LCSC" value="C44369"/>
       <property name="Sheetname" value="ESP32-C6 radio, reset and service interface"/>
       <property name="Sheetfile" value="Base_RF.kicad_sch"/>
       <property name="ki_keywords" value="cap capacitor"/>
@@ -1380,6 +1380,84 @@
       <property name="ki_fp_filters" value="C_*"/>
       <sheetpath names="/ESP32-C6 radio, reset and service interface/" tstamps="/bbfb9fe6-bfaa-5554-b395-98883118e3dc/"/>
       <tstamps>ee133e19-77cf-4eef-a4b7-ac020adcd0a3</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="C161">
+      <value>22u / 10V</value>
+      <footprint>HexCAN_KiCad9:C_0805_2012Metric</footprint>
+      <fields>
+        <field name="LCSC">C380336</field>
+        <field name="Footprint">HexCAN_KiCad9:C_0805_2012Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Device" part="C" description="Unpolarized capacitor"/>
+      <property name="LCSC" value="C380336"/>
+      <property name="Sheetname" value="ESP32-C6 radio, reset and service interface"/>
+      <property name="Sheetfile" value="Base_RF.kicad_sch"/>
+      <property name="ki_keywords" value="cap capacitor"/>
+      <property name="ki_fp_filters" value="C_*"/>
+      <sheetpath names="/ESP32-C6 radio, reset and service interface/" tstamps="/bbfb9fe6-bfaa-5554-b395-98883118e3dc/"/>
+      <tstamps>98be7d50-d86f-5d9c-9038-d896e84d94e4</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="C162">
+      <value>100n</value>
+      <footprint>HexCAN_KiCad9:C_0402_1005Metric</footprint>
+      <fields>
+        <field name="LCSC">C466234</field>
+        <field name="Footprint">HexCAN_KiCad9:C_0402_1005Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Device" part="C" description="Unpolarized capacitor"/>
+      <property name="LCSC" value="C466234"/>
+      <property name="Sheetname" value="ESP32-C6 radio, reset and service interface"/>
+      <property name="Sheetfile" value="Base_RF.kicad_sch"/>
+      <property name="ki_keywords" value="cap capacitor"/>
+      <property name="ki_fp_filters" value="C_*"/>
+      <sheetpath names="/ESP32-C6 radio, reset and service interface/" tstamps="/bbfb9fe6-bfaa-5554-b395-98883118e3dc/"/>
+      <tstamps>3a7d3fd7-79c5-50e1-bda7-50bd26a26072</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="C163">
+      <value>100n</value>
+      <footprint>HexCAN_KiCad9:C_0402_1005Metric</footprint>
+      <fields>
+        <field name="LCSC">C466234</field>
+        <field name="Footprint">HexCAN_KiCad9:C_0402_1005Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Device" part="C" description="Unpolarized capacitor"/>
+      <property name="LCSC" value="C466234"/>
+      <property name="Sheetname" value="ESP32-C6 radio, reset and service interface"/>
+      <property name="Sheetfile" value="Base_RF.kicad_sch"/>
+      <property name="ki_keywords" value="cap capacitor"/>
+      <property name="ki_fp_filters" value="C_*"/>
+      <sheetpath names="/ESP32-C6 radio, reset and service interface/" tstamps="/bbfb9fe6-bfaa-5554-b395-98883118e3dc/"/>
+      <tstamps>f30e03ba-dec8-56c2-a08f-a5ef460e01be</tstamps>
       <units>
         <unit name="A">
           <pins>
@@ -2021,6 +2099,34 @@
             <pin num="8"/>
             <pin num="9"/>
             <pin num="10"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="U115">
+      <value>TPS3808G33DBVR</value>
+      <footprint>Package_TO_SOT_SMD:SOT-23-6</footprint>
+      <fields>
+        <field name="LCSC">C43698</field>
+        <field name="Footprint">Package_TO_SOT_SMD:SOT-23-6</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Gateway" part="TPS3808G33DBVR" description=""/>
+      <property name="LCSC" value="C43698"/>
+      <property name="Sheetname" value="ESP32-C6 radio, reset and service interface"/>
+      <property name="Sheetfile" value="Base_RF.kicad_sch"/>
+      <sheetpath names="/ESP32-C6 radio, reset and service interface/" tstamps="/bbfb9fe6-bfaa-5554-b395-98883118e3dc/"/>
+      <tstamps>0848f338-338d-5b52-93b4-1d1bfda379a9</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+            <pin num="3"/>
+            <pin num="4"/>
+            <pin num="5"/>
+            <pin num="6"/>
           </pins>
         </unit>
       </units>
@@ -5434,6 +5540,23 @@
         <pin num="5" name="D" type="passive"/>
       </pins>
     </libpart>
+    <libpart lib="Gateway" part="TPS3808G33DBVR">
+      <fields>
+        <field name="Reference">U</field>
+        <field name="Value">TPS3808G33DBVR</field>
+        <field name="Footprint"/>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <pins>
+        <pin num="1" name="RESET_N" type="open_collector"/>
+        <pin num="2" name="GND" type="power_in"/>
+        <pin num="3" name="MR_N" type="input"/>
+        <pin num="4" name="CT" type="passive"/>
+        <pin num="5" name="SENSE" type="input"/>
+        <pin num="6" name="VDD" type="power_in"/>
+      </pins>
+    </libpart>
     <libpart lib="Gateway" part="TPS3890_DSE">
       <docs>https://www.ti.com/lit/ds/symlink/tps3890-q1.pdf</docs>
       <fields>
@@ -5751,6 +5874,7 @@
       <node ref="R129" pin="1" pintype="passive"/>
       <node ref="U104" pin="8" pinfunction="EN/CHIP_PU_8" pintype="input"/>
       <node ref="U111" pin="1" pinfunction="~{RESET}_1" pintype="input"/>
+      <node ref="U115" pin="1" pinfunction="RESET_N_1" pintype="open_collector"/>
     </net>
     <net code="25" name="/ESP32-C6 radio, reset and service interface/RST_A_RELEASE" class="Default">
       <node ref="R119" pin="1" pintype="passive"/>
@@ -5925,6 +6049,9 @@
       <node ref="C148" pin="1" pintype="passive"/>
       <node ref="C150" pin="1" pintype="passive"/>
       <node ref="C153" pin="1" pintype="passive"/>
+      <node ref="C161" pin="1" pintype="passive"/>
+      <node ref="C162" pin="1" pintype="passive"/>
+      <node ref="C163" pin="1" pintype="passive"/>
       <node ref="J102" pin="3" pinfunction="Pin_3_3" pintype="passive"/>
       <node ref="J102" pin="4" pinfunction="Pin_4_4" pintype="passive"/>
       <node ref="J103" pin="3" pinfunction="Pin_3_3" pintype="passive"/>
@@ -5955,6 +6082,9 @@
       <node ref="U105" pin="5" pinfunction="VCC_5" pintype="power_in"/>
       <node ref="U111" pin="14" pinfunction="V_{DD}_14" pintype="power_in"/>
       <node ref="U112" pin="8" pinfunction="VCC_8" pintype="power_in"/>
+      <node ref="U115" pin="3" pinfunction="MR_N_3" pintype="input"/>
+      <node ref="U115" pin="5" pinfunction="SENSE_5" pintype="input"/>
+      <node ref="U115" pin="6" pinfunction="VDD_6" pintype="power_in"/>
     </net>
     <net code="59" name="5V_CAN" class="Default">
       <node ref="C110" pin="1" pintype="passive"/>
@@ -6147,6 +6277,9 @@
       <node ref="C158" pin="2" pintype="passive"/>
       <node ref="C159" pin="2" pintype="passive"/>
       <node ref="C160" pin="2" pintype="passive"/>
+      <node ref="C161" pin="2" pintype="passive"/>
+      <node ref="C162" pin="2" pintype="passive"/>
+      <node ref="C163" pin="2" pintype="passive"/>
       <node ref="D103" pin="2" pinfunction="A_2" pintype="passive"/>
       <node ref="D117" pin="2" pinfunction="A_2" pintype="passive"/>
       <node ref="J101" pin="2" pinfunction="Pin_2_2" pintype="passive"/>
@@ -6222,6 +6355,7 @@
       <node ref="U113" pin="7" pinfunction="GND_7" pintype="power_in"/>
       <node ref="U114" pin="6" pinfunction="GND_6" pintype="power_in"/>
       <node ref="U114" pin="8" pinfunction="GND_8" pintype="power_in"/>
+      <node ref="U115" pin="2" pinfunction="GND_2" pintype="power_in"/>
     </net>
     <net code="87" name="HUB_SCL" class="Default">
       <node ref="R163" pin="2" pintype="passive"/>
@@ -6450,6 +6584,9 @@
     </net>
     <net code="137" name="unconnected-(U114-NC-Pad12)" class="Default">
       <node ref="U114" pin="12" pinfunction="NC_12" pintype="passive+no_connect"/>
+    </net>
+    <net code="138" name="unconnected-(U115-CT-Pad4)" class="Default">
+      <node ref="U115" pin="4" pinfunction="CT_4" pintype="passive+no_connect"/>
     </net>
   </nets>
 </export>

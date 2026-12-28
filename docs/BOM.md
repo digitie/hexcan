@@ -6,11 +6,11 @@ KiCad 10.0.6에서 Base·Add-on의 루트 회로도와 하위 시트를 읽어 �
 
 | 보드 | 실장 부품 | DNP | PCB 패드 | 회로도 BOM 제외 |
 | --- | ---: | ---: | ---: | ---: |
-| Base | 162 | 1 | 13 | 0 |
+| Base | 166 | 1 | 13 | 0 |
 | 이전 A/B 통합 Add-on | 206 | 12 | 4 | 6 |
 | 공통 Add-on 1장 | 105 | 0 | 3 | 3 |
 
-Base 1장과 동일한 Add-on 2장의 실장 부품은 총 372개다(162 + 105 × 2). 아래 Add-on 표는 PCB 한 장 기준이다. 한 세트 구매 수량은 두 배이며, 두 장에서 같은 참조번호를 쓴다. 두 외부 포트 모두 J203이다. [공통 Add-on 넷리스트](../hardware/verification/Addon-netlist.xml)
+Base 1장과 동일한 Add-on 2장의 실장 부품은 총 376개다(166 + 105 × 2). 아래 Add-on 표는 PCB 한 장 기준이다. 한 세트 구매 수량은 두 배이며, 두 장에서 같은 참조번호를 쓴다. 두 외부 포트 모두 J203이다. [공통 Add-on 넷리스트](../hardware/verification/Addon-netlist.xml)
 
 Base와 Add-on의 `HexCAN_KiCad9`는 표에 적힌 원본 KiCad 풋프린트를 프로젝트 상대 경로로 제공한다. [풋프린트 출처](../hardware/HexCAN/Library/HexCAN_KiCad9.md)
 
@@ -32,9 +32,9 @@ Base와 Add-on의 `HexCAN_KiCad9`는 표에 적힌 원본 KiCad 풋프린트를 
 | C106, C107, C121, C124, C130, C134, C137, C140, C148, C152, C153, C154, C155, C157, C158 | 15 | 100n / 25V | Capacitor_SMD:C_0402_1005Metric | C466234 | — |
 | C108, C109, C111, C129, C139, C143, C150 | 7 | 22u / 16V X7R | Capacitor_SMD:C_1210_3225Metric | C417134 | — |
 | C110 | 1 | 22u / 16V | Capacitor_SMD:C_1206_3216Metric | C385906 | — |
-| C113, C115, C117, C118, C119 | 5 | 100n | Capacitor_SMD:C_0402_1005Metric | C466234 | — |
-| C114 | 1 | 1u | Capacitor_SMD:C_0603_1608Metric | C385893 | — |
-| C116 | 1 | 22u / 10V | Capacitor_SMD:C_0805_2012Metric | C380336 | — |
+| C113, C115, C117, C118, C119, C162, C163 | 7 | 100n | Capacitor_SMD:C_0402_1005Metric | C466234 | — |
+| C114 | 1 | 1n | Capacitor_SMD:C_0603_1608Metric | C44369 | — |
+| C116, C161 | 2 | 22u / 10V | Capacitor_SMD:C_0805_2012Metric | C380336 | — |
 | C120 | 1 | 10u / 16V | Capacitor_SMD:C_0805_2012Metric | C162430 | Effective C >4.7uF at rail voltage and temperature. |
 | C122, C123 | 2 | 4.7u / 16V X7R | Capacitor_SMD:C_0805_2012Metric | C5189844 | — |
 | C126 | 1 | 3.3n / 100V X7R | Capacitor_SMD:C_0805_2012Metric | C113851 | — |
@@ -103,6 +103,7 @@ Base와 Add-on의 `HexCAN_KiCad9`는 표에 적힌 원본 KiCad 풋프린트를 
 | U112 | 1 | TS5A23157DGSR | Package_SO:TSSOP-10_3x3mm_P0.5mm | C11133 | — |
 | U113 | 1 | ASM330LHHXTR | Package_LGA:LGA-14_3x2.5mm_P0.5mm_LayoutBorder3x4y | C5267398 | — |
 | U114 | 1 | LIS2MDLTR | Package_LGA:LGA-12_2x2mm_P0.5mm | C919695 | — |
+| U115 | 1 | TPS3808G33DBVR | Package_TO_SOT_SMD:SOT-23-6 | C43698 | — |
 | Y101 | 1 | 32.768kHz / 6pF | Crystal:Crystal_SMD_2012-2Pin_2.0x1.2mm | C2450098 | — |
 
 ### PCB 패드와 선택형 배선

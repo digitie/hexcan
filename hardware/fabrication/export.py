@@ -40,7 +40,7 @@ def assembly(out, parts, positions):
 
 def export(tag, cli, tmp, out):
     name = "Gateway_" + tag
-    project = Path(__file__).resolve().parents[1] / name
+    project = Path(__file__).resolve().parents[1] / "HexCAN" / name
     board_file = project / (name + ".kicad_pcb")
     sch = board_file.with_suffix(".kicad_sch")
     board = pcbnew.LoadBoard(str(board_file))
