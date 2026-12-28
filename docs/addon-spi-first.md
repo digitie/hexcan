@@ -19,7 +19,7 @@ J101은 기본 DNP다. 기존 1~4번 관통홀의 중심·직경·넷을 보존�
 
 ## 적용한 배치와 배선
 
-공통 4층 Add-on 2장에 아래 01안을 채택했다. [현재 PCB](../hardware/Gateway_Addon/Gateway_Addon.kicad_pcb)는 54.20 × 23.00 mm다. J201·J203과 지지 홀은 유지하고 U201을 J201 쪽으로, J202를 전면 쪽으로 옮겼다. U204는 U203 쪽에 배치했다. FT 전원 제어부 Q203·Q204와 주변 소자를 윗면으로 옮기고 HS2 종단 스위치와 저항 방향을 조정했다.
+공통 4층 Add-on 2장에 아래 01안을 채택했다. [현재 PCB](../hardware/HexCAN/Gateway_Addon/Gateway_Addon.kicad_pcb)는 54.20 × 23.00 mm다. J201·J203과 지지 홀은 유지하고 U201을 J201 쪽으로, J202를 전면 쪽으로 옮겼다. U204는 U203 쪽에 배치했다. FT 전원 제어부 Q203·Q204와 주변 소자를 윗면으로 옮기고 HS2 종단 스위치와 저항 방향을 조정했다.
 
 ![최종 SPI 배선과 인접 접지 동박](../hardware/verification/Addon-spi-routed.png)
 
@@ -77,6 +77,6 @@ U201의 전원·바이패스와 VDDA, 두 크리스털, SPI부터 배선했다. 
 
 ## 프로젝트 전용 심볼 검증
 
-[공용 라이브러리](../hardware/Library/Gateway.kicad_sym)에 Add-on의 TCAN1044AVDRBRQ1, SN74HCS74BQAR, MMBT3904TT1G, MMBT3906TT1G, XL7EL89CKI-111YLC-16M과 Base의 MMBT5551Q를 등록했다. JP201~JP203은 구매 부품이 없어 기판의 1 mm 개방형 납땜 점퍼 패턴을 기준으로 했다.
+[공용 라이브러리](../hardware/HexCAN/Library/Gateway.kicad_sym)에 Add-on의 TCAN1044AVDRBRQ1, SN74HCS74BQAR, MMBT3904TT1G, MMBT3906TT1G, XL7EL89CKI-111YLC-16M과 Base의 MMBT5551Q를 등록했다. JP201~JP203은 구매 부품이 없어 기판의 1 mm 개방형 납땜 점퍼 패턴을 기준으로 했다.
 
 경고 16건은 Add-on 부품 12개의 심볼 차이로 발생했다. U213·U214는 각각 세 유닛이다. Base의 Q103·Q104·Q108에서도 같은 종류의 경고 3건을 해소했다. ERC 규칙과 예외를 변경하지 않았다. [변경 전후 넷리스트 비교](../hardware/verification/project-symbols.json)에서 Add-on 380개와 Base 545개 노드의 넷·핀 번호·핀 기능·전기 유형이 일치했다. 부품값, 풋프린트와 LCSC 코드도 유지했다.

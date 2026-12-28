@@ -36,7 +36,7 @@ Base의 J105도 같은 2×3 수헤더다. 앞면에서 위쪽은 왼쪽부터 6(
 
 두 Add-on에서 J201.13은 PB8/BOOT0(U201.46)와 J202.6으로 이어진다. 14번은 슬롯 전용 IRQ이고 15–18번은 NC다. U111이 POR 또는 EN 리셋으로 입력 상태가 되면 R117·R150이 PMOS를 끄고 R202가 BOOT0를 Low로 유지한다. CPU 단독 재시작 시에는 U111의 래치를 먼저 확인된 기본 상태로 되돌린다. [리셋 종류별 상태와 초기화 순서](slot-boot.md)
 
-벤치에서 대상 슬롯의 NRST를 Low로 잡고 BOOT0 요청을 Low로 내린다. BOOT0가 High로 안정된 뒤 NRST를 해제하고 부트 샘플링이 끝날 때까지 요청을 유지한다. 해당 슬롯 SPI1의 ROM 동기 응답을 확인한 뒤 요청을 High로 놓는다. 앱으로 돌아갈 때는 BOOT0가 Low인 상태에서 슬롯을 다시 리셋한다. PB8은 펌웨어에서 입력으로 유지한다. 수동 J202.2–6 스트랩도 사용할 수 있고, 정상 앱 부팅 시에는 제거한다. 예전 J101 CAN 배선이 있는 Base와 새 Add-on을 혼용하면 13번의 용도가 맞지 않는다. [Base 구동 회로](../hardware/Gateway_Base/Base_Harness.kicad_sch)
+벤치에서 대상 슬롯의 NRST를 Low로 잡고 BOOT0 요청을 Low로 내린다. BOOT0가 High로 안정된 뒤 NRST를 해제하고 부트 샘플링이 끝날 때까지 요청을 유지한다. 해당 슬롯 SPI1의 ROM 동기 응답을 확인한 뒤 요청을 High로 놓는다. 앱으로 돌아갈 때는 BOOT0가 Low인 상태에서 슬롯을 다시 리셋한다. PB8은 펌웨어에서 입력으로 유지한다. 수동 J202.2–6 스트랩도 사용할 수 있고, 정상 앱 부팅 시에는 제거한다. 예전 J101 CAN 배선이 있는 Base와 새 Add-on을 혼용하면 13번의 용도가 맞지 않는다. [Base 구동 회로](../hardware/HexCAN/Gateway_Base/Base_Harness.kicad_sch)
 
 ## USART3로 플래시 쓰기
 

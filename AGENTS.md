@@ -143,10 +143,11 @@ HexCAN은 차량에 장착하는 다중 CAN 게이트웨이 모듈이다. 여러
 
 | 대상 | 경로 |
 | --- | --- |
-| Base | [hardware/Gateway_Base/](hardware/Gateway_Base/) |
-| 이전 A/B 통합 Add-on | [hardware/Gateway_Addon_AB/](hardware/Gateway_Addon_AB/) |
-| 공통 Add-on · A/B 각 1장 | [hardware/Gateway_Addon/](hardware/Gateway_Addon/) |
-| 공용 심볼·풋프린트 | [hardware/Library/](hardware/Library/) |
+| Base | [hardware/HexCAN/Gateway_Base/](hardware/HexCAN/Gateway_Base/) |
+| 이전 A/B 통합 Add-on | [hardware/HexCAN/Gateway_Addon_AB/](hardware/HexCAN/Gateway_Addon_AB/) |
+| 공통 Add-on · A/B 각 1장 | [hardware/HexCAN/Gateway_Addon/](hardware/HexCAN/Gateway_Addon/) |
+| HexCAN 공용 심볼·풋프린트 | [hardware/HexCAN/Library/](hardware/HexCAN/Library/) |
+| TwoCAN 단일 보드·전용 라이브러리 | [hardware/TwoCAN/](hardware/TwoCAN/) · [설계 문서](docs/TwoCAN/README.md) |
 | 검증 결과 | [hardware/verification/](hardware/verification/) |
 
 공용 라이브러리는 프로젝트 상대 경로로 참조한다. 라이브러리를 변경하면 Base와 Add-on 양쪽의 사용처를 확인한다.

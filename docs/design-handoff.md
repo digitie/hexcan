@@ -1,5 +1,7 @@
 # HexCAN 설계 인수인계
 
+HexCAN KiCad 프로젝트는 [hardware/HexCAN](../hardware/HexCAN/)에 있다. 별도 단일 보드인 [TwoCAN Rev B](TwoCAN/README.md)의 [전원 검토](TwoCAN/power.md)와 [잔여 시험](TwoCAN/checks.md)은 해당 제품 문서에서 관리한다.
+
 [J201 고정 · 공통 Add-on 배선 완료](addon-spi-first.md) · 54.20 × 23.00 mm. J101은 Base 하단 4홀 DNP다. 구리면 재충전 후 미연결 0건이며 24 MHz 실측 및 제조사 공정 확인이 남았다.
 
 [Base 센서 허브 및 리셋 분리](base-sensors.md) · GPIO16·17과 J105 서비스 UART의 전환 조건은 이 문서를 우선 적용한다.
@@ -20,7 +22,7 @@ Base의 3.36 V 로직 전원은 VIN_OR에서 상시 공급한다. 전용 주차 
 
 ## 현재 구성 · 공통 Add-on 두 장
 
-RT‑6080에는 [동일한 4층 Add-on](../hardware/Gateway_Addon/Gateway_Addon.kicad_pro)을 두 장 실장한다. 슬롯마다 MCU 한 개, HS CAN 두 채널, FT CAN 한 채널과 J203 한 개를 갖는다. J201을 A 슬롯의 J102 또는 B 슬롯의 J103에 꽂는다.
+RT‑6080에는 [동일한 4층 Add-on](../hardware/HexCAN/Gateway_Addon/Gateway_Addon.kicad_pro)을 두 장 실장한다. 슬롯마다 MCU 한 개, HS CAN 두 채널, FT CAN 한 채널과 J203 한 개를 갖는다. J201을 A 슬롯의 J102 또는 B 슬롯의 J103에 꽂는다.
 
 Base J105(ESP32-C6 UART0)와 각 Add-on J202(STM32 SWD·BOOT0)에 LXWCONN 2.54 mm 피치 2×3 수헤더 C54930135를 실장한다. Add-on의 ROM USART3 서비스 접점은 TP202·TP203이며 HS2 송신 허용 상태 입력은 PB11이다. 헤더 자리를 확보하면서 Y202와 부하 커패시터 두 개를 함께 회전·이동했고, SW201과 FT 식별 저항 R225를 재배치했다. Y202의 양쪽 MCU 신호는 앞면에서 연결된다. J202를 안쪽으로 옮긴 현재 설계에서 측면 레일 간격은 A 7.197 mm, B 5.897 mm다. 이 레일 간격은 J202 위치의 공칭 기구 검사값이다. [핀맵과 절차](stm32-programming.md) · [헤더·동박 검증 결과](../hardware/verification/service-headers.json)
 
@@ -80,7 +82,7 @@ Add-on 실물에서 BOOT0·NRST로 진입하는 ROM 복구, A/B 슬롯 독립성
 
 ## Base 최초 배선 완료 기록
 
-J102의 CAN·호스트 신호 4개와 전원부의 `OV_MID`, `HGATE`, `BB_VCC`를 연결해 마지막 미연결 7건을 해소했다. J102·J103과 리셋 버튼 위치를 유지하고 전원부를 포함한 부품 38개를 재배치했다. U107과 C124는 뒷면에서 비아 없이 1.46 mm로 연결했다. [Base KiCad 프로젝트](../hardware/Gateway_Base/Gateway_Base.kicad_pro) · [양면 배선도](../hardware/verification/RT6080-base-routing.png)
+J102의 CAN·호스트 신호 4개와 전원부의 `OV_MID`, `HGATE`, `BB_VCC`를 연결해 마지막 미연결 7건을 해소했다. J102·J103과 리셋 버튼 위치를 유지하고 전원부를 포함한 부품 38개를 재배치했다. U107과 C124는 뒷면에서 비아 없이 1.46 mm로 연결했다. [Base KiCad 프로젝트](../hardware/HexCAN/Gateway_Base/Gateway_Base.kicad_pro) · [양면 배선도](../hardware/verification/RT6080-base-routing.png)
 
 기존 4층과 관통 비아를 사용했다. KiCad 10.0.6에서 구리면을 재충전한 뒤 미연결, DRC 오류·경고, 회로도–PCB 불일치, ERC 오류가 모두 0건이었다. 기존 ERC 경고 3건은 저장된 심볼과 라이브러리의 차이다. L2 접지면은 한 영역으로 이어지고, 기존 패드 470개의 넷 할당도 유지됐다. 선택형 J101 하네스에서 보호소자 패드와 A/B 소켓까지 여섯 CAN 채널의 H/L 12경로를 최종 동박에서 추적했다. Gerber·드릴과 IPC-D-356 넷리스트의 패드·비아 999개를 대조해 단선·단락·동박 누락·드릴 누락이 모두 0건임을 확인했다. [Base DRC](../hardware/verification/Base-drc.json) · [Base ERC](../hardware/verification/Base-erc.txt) · [동박 및 기구 검사](../hardware/verification/Base-routing.json)
 
@@ -90,7 +92,7 @@ J102의 CAN·호스트 신호 4개와 전원부의 `OV_MID`, `HGATE`, `BB_VCC`�
 
 **재사용 주의.** 이 형상의 A/B 송신 드라이버 시트와 PCB에는 이전 TXU 심볼의 2·3번 핀 오류가 남아 있다. 재사용 시 양 뱅크에서 실제 2번 GND·3번 입력을 회로도와 PCB에 반영하고 다시 검사해야 한다. 아래는 당시 측정 기록이다.
 
-이전 RT‑6080 통합 설계는 한 장으로 두 슬롯에 체결하는 [A/B 통합 KiCad 프로젝트](../hardware/Gateway_Addon_AB/Gateway_Addon_AB.kicad_pro)다. A측 J201은 Base J102, B측 J301은 J103과 체결한다. MCU 두 개와 뱅크별 HS CAN 두 채널·FT CAN 한 채널을 유지한다. 외부 포트는 각각 J203·J303이다. 두 회로 사이에서 PCB가 직접 공유하는 넷은 GND 하나이며, 전원·리셋·송신 인터록은 뱅크별로 분리했다.
+이전 RT‑6080 통합 설계는 한 장으로 두 슬롯에 체결하는 [A/B 통합 KiCad 프로젝트](../hardware/HexCAN/Gateway_Addon_AB/Gateway_Addon_AB.kicad_pro)다. A측 J201은 Base J102, B측 J301은 J103과 체결한다. MCU 두 개와 뱅크별 HS CAN 두 채널·FT CAN 한 채널을 유지한다. 외부 포트는 각각 J203·J303이다. 두 회로 사이에서 PCB가 직접 공유하는 넷은 GND 하나이며, 전원·리셋·송신 인터록은 뱅크별로 분리했다.
 
 단일 슬롯 회로의 넷 97개와 핀 연결 388개를 두 뱅크에 각각 대조했다. FT에는 양쪽 모두 PB3(FDCAN3_RX)와 PB4(FDCAN3_TX)를 사용한다. 보드 외곽은 50.20 × 50.50 mm이고 이전 두 기판 사이에 종단 저항 네 개를 배치했다. [통합 넷리스트](../hardware/verification/Addon-AB-netlist.xml) · [양면 배치](../hardware/verification/RT6080-addon-AB-layout.png) · [기구 검증](mechanical/RT6080-fit.md)
 
@@ -293,8 +295,8 @@ FT 바이어스 저항을 U203 가까이 옮긴 뒤 측정한 동박 경로는 �
 
 | 경로 | 내용 |
 | --- | --- |
-| `hardware/Gateway_Addon/Gateway_Addon.kicad_pro` | 공통 Add-on KiCad 프로젝트 |
-| `hardware/Gateway_Base/Gateway_Base.kicad_pro` | Base KiCad 프로젝트 |
+| `hardware/HexCAN/Gateway_Addon/Gateway_Addon.kicad_pro` | 공통 Add-on KiCad 프로젝트 |
+| `hardware/HexCAN/Gateway_Base/Gateway_Base.kicad_pro` | Base KiCad 프로젝트 |
 | `hardware/verification/Addon-drc.json`, `Base-drc.json` | 보드별 마지막 DRC 결과 |
 | `hardware/verification/path-check.json` | CAN 신호 경로 연결 검사 |
 | `hardware/verification/mechanical-check.json` | 기구 검사 산출물 |

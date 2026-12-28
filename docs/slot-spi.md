@@ -24,7 +24,7 @@ Controller의 OTA 보드 ID는 `hexcan-base-c6-h4-spi-irq`다. GPIO3·14를 리�
 
 Add-on의 HS1_STB·HS2_STB는 PA0·PA1, FT_STB_CTL은 PB10, FT_ERR_N은 PB7이다. GPIO16·17은 P4 Low에서 J105 서비스 UART0, High에서 [센서 I²C](base-sensors.md)에 사용한다. J104 네이티브 USB는 별도 콘솔 설정에서 사용한다. Add-on J202의 SWD·BOOT0와 TP202/TP203 USART3는 직접 서비스 접점이다.
 
-KiCad 10.0.6에서 [Base](../hardware/Gateway_Base/Gateway_Base.kicad_sch)와 [공통 Add-on](../hardware/Gateway_Addon/Gateway_Addon.kicad_sch)을 XML netlist로 다시 내보내 U111, U104, J102·J103·J201, U201의 연결을 대조했다. 현재 [PCB와 제조 파일 해시](../hardware/verification/fabrication-package.json)를 함께 확인한다.
+KiCad 10.0.6에서 [Base](../hardware/HexCAN/Gateway_Base/Gateway_Base.kicad_sch)와 [공통 Add-on](../hardware/HexCAN/Gateway_Addon/Gateway_Addon.kicad_sch)을 XML netlist로 다시 내보내 U111, U104, J102·J103·J201, U201의 연결을 대조했다. 현재 [PCB와 제조 파일 해시](../hardware/verification/fabrication-package.json)를 함께 확인한다.
 
 ## 클럭
 

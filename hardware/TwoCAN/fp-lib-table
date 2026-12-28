@@ -1,0 +1,1 @@
+(fp_lib_table (version 7) (lib (name "TwoCAN")(type "KiCad")(uri "${KIPRJMOD}/TwoCAN.pretty")(options "")(descr "From HexCAN")))

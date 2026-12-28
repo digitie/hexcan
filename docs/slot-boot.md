@@ -1,6 +1,6 @@
 # 슬롯 리셋과 GPIO 확장 IC 부팅 검토
 
-Base의 U111(NXP PCA9538ABSHP)이 두 STM32의 NRST 해제와 BOOT0 요청을 담당한다. A/B 인터럽트는 각각 C6의 GPIO3·GPIO14에 직결한다. **전원 인가와 Base EN 리셋에서는 두 슬롯 모두 리셋 상태로 시작한다. C6만 재시작하면 U111의 출력이 유지될 수 있다.** CPU 단독 리셋에서 소프트웨어가 다시 동작하기 전까지의 CAN 송신 차단 시간은 보장되지 않는다. [Base 회로도](../hardware/Gateway_Base/Base_RF.kicad_sch) · [송신 인터록 검토 S24](checklist-review.md)
+Base의 U111(NXP PCA9538ABSHP)이 두 STM32의 NRST 해제와 BOOT0 요청을 담당한다. A/B 인터럽트는 각각 C6의 GPIO3·GPIO14에 직결한다. **전원 인가와 Base EN 리셋에서는 두 슬롯 모두 리셋 상태로 시작한다. C6만 재시작하면 U111의 출력이 유지될 수 있다.** CPU 단독 리셋에서 소프트웨어가 다시 동작하기 전까지의 CAN 송신 차단 시간은 보장되지 않는다. [Base 회로도](../hardware/HexCAN/Gateway_Base/Base_RF.kicad_sch) · [송신 인터록 검토 S24](checklist-review.md)
 
 | U111 | Base 연결 | POR 또는 EN 리셋 시 |
 | --- | --- | --- |

@@ -12,13 +12,13 @@ KiCad 10.0.6에서 Base·Add-on의 루트 회로도와 하위 시트를 읽어 �
 
 Base 1장과 동일한 Add-on 2장의 실장 부품은 총 372개다(162 + 105 × 2). 아래 Add-on 표는 PCB 한 장 기준이다. 한 세트 구매 수량은 두 배이며, 두 장에서 같은 참조번호를 쓴다. 두 외부 포트 모두 J203이다. [공통 Add-on 넷리스트](../hardware/verification/Addon-netlist.xml)
 
-Base와 Add-on의 `HexCAN_KiCad9`는 표에 적힌 원본 KiCad 풋프린트를 프로젝트 상대 경로로 제공한다. [풋프린트 출처](../hardware/Library/HexCAN_KiCad9.md)
+Base와 Add-on의 `HexCAN_KiCad9`는 표에 적힌 원본 KiCad 풋프린트를 프로젝트 상대 경로로 제공한다. [풋프린트 출처](../hardware/HexCAN/Library/HexCAN_KiCad9.md)
 
 외부 CAN은 각 Add-on의 J203에 연결한다. Base의 Q110·Q111은 슬롯별 BOOT0를 구동하고 R150은 B 슬롯 제어 입력을 풀업한다. Base R151·R152는 각 슬롯의 SCK 직렬저항(22 Ω), Add-on R256은 SPI1 NSS 풀업(10 kΩ)이다.
 
 ## Base
 
-원본 [Gateway_Base 회로도](../hardware/Gateway_Base/Gateway_Base.kicad_sch)
+원본 [Gateway_Base 회로도](../hardware/HexCAN/Gateway_Base/Gateway_Base.kicad_sch)
 
 ### 실장 부품
 
@@ -126,7 +126,7 @@ Base와 Add-on의 `HexCAN_KiCad9`는 표에 적힌 원본 KiCad 풋프린트를 
 
 ## Add-on
 
-원본 [Gateway_Addon 회로도](../hardware/Gateway_Addon/Gateway_Addon.kicad_sch)
+원본 [Gateway_Addon 회로도](../hardware/HexCAN/Gateway_Addon/Gateway_Addon.kicad_sch)
 
 ### 실장 부품
 
