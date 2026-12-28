@@ -15,7 +15,7 @@ J101은 기본 DNP다. 기존 1~4번 관통홀의 중심·직경·넷을 보존�
 
 피치 2.50 mm, 드릴 1.00 mm다. 관통홀이라 윗면에도 납과 심선이 돌출될 수 있다. 연장안에서 2·4번은 Add-on 아래에 들어간다. 보드 사이 공칭 1.50 mm를 기준으로 실제 돌출 높이와 휨, 아래쪽 케이블 굽힘과 케이스 절연 간격을 검증해야 한다.
 
-기존 배선과 비아 4,700개를 비교했다. [DRC](../hardware/verification/Base-drc.json)에서 구리면 재충전 후 위반·미연결·회로도 불일치 각 0건, [ERC](../hardware/verification/Base-erc.txt) 오류 0건과 기존 경고 3건을 확인했다. [Base 제조 출력](../hardware/fabrication/Base/Base-PCB.zip)을 다시 생성해 [IPC-D-356과 대조](../hardware/verification/fabrication-package.json)했다. 총 1,132개 패드·비아에서 단선·단락·동박 누락·드릴 누락은 각각 0건이다.
+기존 배선과 비아 4,700개를 비교했다. [DRC](../hardware/verification/Base-drc.json)에서 구리면 재충전 후 위반·미연결·회로도 불일치 각 0건, [ERC](../hardware/verification/Base-erc.txt) 오류·경고 각 0건을 확인했다. [Base 제조 출력](../hardware/fabrication/Base/Base-PCB.zip)을 다시 생성해 [IPC-D-356과 대조](../hardware/verification/fabrication-package.json)했다. 총 1,132개 패드·비아에서 단선·단락·동박 누락·드릴 누락은 각각 0건이다.
 
 ## 적용한 배치와 배선
 
@@ -39,7 +39,7 @@ J101은 기본 DNP다. 기존 1~4번 관통홀의 중심·직경·넷을 보존�
 - STM32 전원 핀과 C206의 대응 패드 중심은 1.273 mm 떨어져 있다. C207·C208은 반대면에서 해당 핀과 XY 좌표를 맞췄다. VDDA의 C204는 1.223 mm 거리다. 두 크리스털은 MCU와 같은 면에 두었다.
 - 5V_CAN은 총 65.45 mm 중 58.80 mm를 0.30 mm로 배선했다. 패드와 커넥터 주변은 0.21~0.22 mm다. 3V3_SYS는 L3 전원면과 0.20~0.245 mm 배선을 사용한다. FT_BAT_AON은 0.18~0.25 mm다. 최대 부하에서 슬롯별 전압강하·온도 상승을 확인한다.
 - J203에서 D201~D203까지 대응 패드 중심의 평면 거리는 0.45~1.21 mm다. 여섯 CAN 선의 커넥터·보호소자·트랜시버가 각각 같은 동박 경로로 연결된다. HS2 종단 분기는 주 경로와 구분한다.
-- [DRC](../hardware/verification/Addon-drc.json) 위반·미연결·회로도 불일치 각 0건, [ERC](../hardware/verification/Addon-erc.txt) 오류 0건, 기존 경고 16건이다. [CAM 대조](../hardware/verification/fabrication-package.json) 결과 653개 패드·비아에서 단락·단선·누락 0건이다. [비아 265개](../hardware/verification/vippo.csv) 중 160개는 드릴과 SMD 랜드가 겹치므로 충전·평탄화·동도금 캡 확인이 중요하다. 실측과 조립 검증 전까지 제작 승인은 보류한다.
+- [DRC](../hardware/verification/Addon-drc.json) 위반·미연결·회로도 불일치 각 0건, [ERC](../hardware/verification/Addon-erc.txt) 오류·경고 각 0건이다. [CAM 대조](../hardware/verification/fabrication-package.json) 결과 653개 패드·비아에서 단락·단선·누락 0건이다. [비아 265개](../hardware/verification/vippo.csv) 중 160개는 드릴과 SMD 랜드가 겹치므로 충전·평탄화·동도금 캡 확인이 중요하다. 실측과 조립 검증 전까지 제작 승인은 보류한다.
 
 ## 이전 시험 배치 비교
 
@@ -74,3 +74,9 @@ KiCad 배선 중심선 합계로 NSS의 R256 분기를 포함하고 비아 수�
 U201의 전원·바이패스와 VDDA, 두 크리스털, SPI부터 배선했다. CAN 트랜시버에서 J203으로 가는 주 경로와 보호소자를 유지했다. 보관한 두 시험본은 DRC 위반과 회로도 불일치가 각각 0건이나 **미연결 168건**이다. 선택한 01안의 후속 배선 결과는 위 표를 따른다.
 
 [좌표와 검사 결과](../hardware/verification/Addon-spi-first.json)에서 두 안 모두 동번호 패드 40쌍의 최대 중심 차이는 0.035 mm다. J203의 패널 돌출은 기존 설계와 같다. RT-6080 기존 STEP에 각 2 mm 연장부만 추가해 슬롯별 54건을 비교했다. 공칭 교차 체적 0 mm³, 6 mm 사각 리셋 공구 간격 0.60 mm, 가공 케이스와 최소 0.6408 mm다. 이동한 부품과 소켓의 실물 높이, 케이블과 조립 공차까지 포함한 체결 검증은 남아 있다.
+
+## 프로젝트 전용 심볼 검증
+
+[공용 라이브러리](../hardware/Library/Gateway.kicad_sym)에 Add-on의 TCAN1044AVDRBRQ1, SN74HCS74BQAR, MMBT3904TT1G, MMBT3906TT1G, XL7EL89CKI-111YLC-16M과 Base의 MMBT5551Q를 등록했다. JP201~JP203은 구매 부품이 없어 기판의 1 mm 개방형 납땜 점퍼 패턴을 기준으로 했다.
+
+경고 16건은 Add-on 부품 12개의 심볼 차이로 발생했다. U213·U214는 각각 세 유닛이다. Base의 Q103·Q104·Q108에서도 같은 종류의 경고 3건을 해소했다. ERC 규칙과 예외를 변경하지 않았다. [변경 전후 넷리스트 비교](../hardware/verification/project-symbols.json)에서 Add-on 380개와 Base 545개 노드의 넷·핀 번호·핀 기능·전기 유형이 일치했다. 부품값, 풋프린트와 LCSC 코드도 유지했다.

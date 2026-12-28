@@ -2,7 +2,7 @@
 (uuid af57cde4-56fb-53e5-8154-349c6c6d3035) (paper "A3")
 (title_block (title "Add-on / dual HS and fault-tolerant PHY") (date "2026-11-26") (rev "Z") (company "CAN / ESP-NOW Gateway") (comment 1 "Engineering prototype"))
 (lib_symbols
-(symbol "Interface_CAN_LIN:TJA1042TK-3"
+(symbol "Gateway:TCAN1044AVDRBRQ1"
 		(exclude_from_sim no)
 		(in_bom yes)
 		(on_board yes)
@@ -15,7 +15,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "TJA1042TK-3"
+		(property "Value" "TCAN1044AVDRBRQ1"
 			(at 1.27 8.89 0)
 			(effects
 				(font
@@ -24,7 +24,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "Package_DFN_QFN:DFN-8-1EP_3x3mm_P0.65mm_EP1.55x2.4mm"
+		(property "Footprint" "HexCAN_KiCad9:VSON-8-1EP_3x3mm_P0.65mm_EP1.65x2.4mm"
 			(at 0 -12.7 0)
 			(effects
 				(font
@@ -34,7 +34,7 @@
 				(hide yes)
 			)
 		)
-		(property "Datasheet" "http://www.nxp.com/docs/en/data-sheet/TJA1042.pdf"
+		(property "Datasheet" "https://www.ti.com/lit/ds/symlink/tcan1044a-q1.pdf"
 			(at 0 0 0)
 			(effects
 				(font
@@ -43,7 +43,7 @@
 				(hide yes)
 			)
 		)
-		(property "Description" "High-Speed CAN Transceiver, separate VIO, standby mode, DFN-8-1EP"
+		(property "Description" "TI CAN FD transceiver with VIO and standby, DRB VSON-8, GND exposed pad 9"
 			(at 0 0 0)
 			(effects
 				(font
@@ -52,7 +52,7 @@
 				(hide yes)
 			)
 		)
-		(property "ki_keywords" "High-Speed CAN Transceiver HVSON-8"
+		(property "ki_keywords" "TCAN CAN FD VIO DRB"
 			(at 0 0 0)
 			(effects
 				(font
@@ -61,7 +61,7 @@
 				(hide yes)
 			)
 		)
-		(property "ki_fp_filters" "DFN*1EP*3x3mm*P0.65mm* HVSON*"
+		(property "ki_fp_filters" "VSON-8-1EP_3x3*"
 			(at 0 0 0)
 			(effects
 				(font
@@ -70,7 +70,8 @@
 				(hide yes)
 			)
 		)
-		(symbol "TJA1042TK-3_0_1"
+		(property "LCSC" "C3234119" (at 0 0 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(symbol "TCAN1044AVDRBRQ1_0_1"
 			(rectangle
 				(start -10.16 7.62)
 				(end 10.16 -7.62)
@@ -83,7 +84,7 @@
 				)
 			)
 		)
-		(symbol "TJA1042TK-3_1_1"
+		(symbol "TCAN1044AVDRBRQ1_1_1"
 			(pin input line
 				(at -12.7 5.08 0)
 				(length 2.54)
@@ -629,7 +630,7 @@
 		)
 		(embedded_fonts no)
 	)
-(symbol "Transistor_BJT:Q_PNP_BEC"
+(symbol "Gateway:MMBT3906TT1G"
 		(pin_names
 			(offset 0)
 			(hide yes)
@@ -646,7 +647,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "Q_PNP_BEC"
+		(property "Value" "MMBT3906TT1G"
 			(at 5.08 -1.27 0)
 			(effects
 				(font
@@ -655,7 +656,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" ""
+		(property "Footprint" "Package_TO_SOT_SMD:SOT-416"
 			(at 5.08 2.54 0)
 			(effects
 				(font
@@ -664,7 +665,7 @@
 				(hide yes)
 			)
 		)
-		(property "Datasheet" "~"
+		(property "Datasheet" "https://www.onsemi.com/pdf/datasheet/mmbt3906tt1-d.pdf"
 			(at 0 0 0)
 			(effects
 				(font
@@ -673,7 +674,7 @@
 				(hide yes)
 			)
 		)
-		(property "Description" "PNP transistor, base/emitter/collector"
+		(property "Description" "onsemi PNP transistor, SOT-416, 1 base, 2 emitter, 3 collector"
 			(at 0 0 0)
 			(effects
 				(font
@@ -682,7 +683,7 @@
 				(hide yes)
 			)
 		)
-		(property "ki_keywords" "BJT"
+		(property "ki_keywords" "PNP BJT"
 			(at 0 0 0)
 			(effects
 				(font
@@ -691,7 +692,9 @@
 				(hide yes)
 			)
 		)
-		(symbol "Q_PNP_BEC_0_1"
+		(property "ki_fp_filters" "SOT-416" (at 0 0 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(property "LCSC" "C82042" (at 0 0 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(symbol "MMBT3906TT1G_0_1"
 			(polyline
 				(pts
 					(xy -2.54 0) (xy 0.635 0)
@@ -764,7 +767,7 @@
 				)
 			)
 		)
-		(symbol "Q_PNP_BEC_1_1"
+		(symbol "MMBT3906TT1G_1_1"
 			(pin input line
 				(at -5.08 0 0)
 				(length 2.54)
@@ -822,7 +825,7 @@
 		)
 		(embedded_fonts no)
 	)
-(symbol "Transistor_BJT:Q_NPN_BEC"
+(symbol "Gateway:MMBT3904TT1G"
 		(pin_names
 			(offset 0)
 			(hide yes)
@@ -839,7 +842,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "Q_NPN_BEC"
+		(property "Value" "MMBT3904TT1G"
 			(at 5.08 -1.27 0)
 			(effects
 				(font
@@ -848,7 +851,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" ""
+		(property "Footprint" "Package_TO_SOT_SMD:SOT-416"
 			(at 5.08 2.54 0)
 			(effects
 				(font
@@ -857,7 +860,7 @@
 				(hide yes)
 			)
 		)
-		(property "Datasheet" "~"
+		(property "Datasheet" "https://www.onsemi.com/pdf/datasheet/mmbt3904tt1-d.pdf"
 			(at 0 0 0)
 			(effects
 				(font
@@ -866,7 +869,7 @@
 				(hide yes)
 			)
 		)
-		(property "Description" "NPN transistor, base/emitter/collector"
+		(property "Description" "onsemi NPN transistor, SOT-416, 1 base, 2 emitter, 3 collector"
 			(at 0 0 0)
 			(effects
 				(font
@@ -875,7 +878,7 @@
 				(hide yes)
 			)
 		)
-		(property "ki_keywords" "BJT"
+		(property "ki_keywords" "NPN BJT"
 			(at 0 0 0)
 			(effects
 				(font
@@ -884,7 +887,9 @@
 				(hide yes)
 			)
 		)
-		(symbol "Q_NPN_BEC_0_1"
+		(property "ki_fp_filters" "SOT-416" (at 0 0 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(property "LCSC" "C242260" (at 0 0 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(symbol "MMBT3904TT1G_0_1"
 			(polyline
 				(pts
 					(xy -2.54 0) (xy 0.635 0)
@@ -921,7 +926,7 @@
 				)
 			)
 		)
-		(symbol "Q_NPN_BEC_1_1"
+		(symbol "MMBT3904TT1G_1_1"
 			(polyline
 				(pts
 					(xy 0.635 0.635) (xy 2.54 2.54)
@@ -1519,7 +1524,7 @@
 (instances (project "Gateway_Addon" (path "/bd5a44bb-2cbf-52c8-9a3e-cb33bee23c6b/3fa2a80c-f937-5547-bfea-e0a1516fc402" (reference "#FLG206") (unit 1)))))
 (wire (pts (xy 115.57 229.87) (xy 115.57 233.68)) (stroke (width 0) (type default)) (uuid 6e0ce527-2856-53be-bc0e-f9346a3863ed))
 (label "FT_VBAT" (at 115.57 233.68 90) (effects (font (size 0.95 0.95)) (justify left bottom)) (uuid 461e3b38-e219-5381-866c-49917edf38cc))
-(symbol (lib_id "Transistor_BJT:Q_PNP_BEC") (at 251.46 176.53 0) (unit 1) (in_bom yes) (on_board yes) (dnp no) (uuid dd9affc3-f8b6-5837-b9a1-d9a79da1711c)
+(symbol (lib_id "Gateway:MMBT3906TT1G") (at 251.46 176.53 0) (unit 1) (in_bom yes) (on_board yes) (dnp no) (uuid dd9affc3-f8b6-5837-b9a1-d9a79da1711c)
 (property "Reference" "Q201" (at 256.54 175.26 0) (effects (font (size 1.13 1.13)) (justify left)))
 (property "Value" "MMBT3906TT1G" (at 256.54 177.8 0) (effects (font (size 1.13 1.13)) (justify left)))
 (property "Footprint" "Package_TO_SOT_SMD:SOT-416" (at 251.46 176.53 0) (effects (font (size 1.27 1.27)) (hide yes)))
@@ -1536,7 +1541,7 @@
 (label "FT_STB_5V" (at 254 167.64 90) (effects (font (size 0.95 0.95)) (justify left bottom)) (uuid 26e42110-b12f-59aa-9f86-9edd3cb04d8c))
 (wire (pts (xy 254 181.61) (xy 254 185.42)) (stroke (width 0) (type default)) (uuid 1a0010b8-51c0-505f-8db9-2316f5a37cd2))
 (global_label "5V_CAN" (shape passive) (at 254 185.42 270) (effects (font (size 0.95 0.95)) (justify right)) (uuid 5443d8e5-d17c-5d8b-af92-f336bae26ddf) (property "Intersheetrefs" "${INTERSHEET_REFS}" (at 254 185.42 0) (effects (font (size 0.95 0.95)) (hide yes))))
-(symbol (lib_id "Transistor_BJT:Q_NPN_BEC") (at 215.9 226.06 0) (unit 1) (in_bom yes) (on_board yes) (dnp no) (uuid aa4e2a3c-6771-5c2a-acd9-8ff5211e26ec)
+(symbol (lib_id "Gateway:MMBT3904TT1G") (at 215.9 226.06 0) (unit 1) (in_bom yes) (on_board yes) (dnp no) (uuid aa4e2a3c-6771-5c2a-acd9-8ff5211e26ec)
 (property "Reference" "Q202" (at 220.98 224.79 0) (effects (font (size 1.13 1.13)) (justify left)))
 (property "Value" "MMBT3904TT1G" (at 220.98 227.33 0) (effects (font (size 1.13 1.13)) (justify left)))
 (property "Footprint" "Package_TO_SOT_SMD:SOT-416" (at 215.9 226.06 0) (effects (font (size 1.27 1.27)) (hide yes)))
@@ -1708,7 +1713,7 @@
 (wire (pts (xy 387.35 208.28) (xy 387.35 212.09)) (stroke (width 0) (type default)) (uuid 2726ef1f-2e22-5311-bcac-166a197a5879))
 (global_label "GND" (shape passive) (at 387.35 212.09 270) (effects (font (size 0.95 0.95)) (justify right)) (uuid 559bc670-19b7-5d3d-9126-23d070e05bec) (property "Intersheetrefs" "${INTERSHEET_REFS}" (at 387.35 212.09 0) (effects (font (size 0.95 0.95)) (hide yes))))
 
-(symbol (lib_id "Interface_CAN_LIN:TJA1042TK-3") (at 55.88 71.12 0) (unit 1) (in_bom yes) (on_board yes) (dnp no) (uuid 2d5ac234-8bac-5e6f-ba99-dbe5876fab04)
+(symbol (lib_id "Gateway:TCAN1044AVDRBRQ1") (at 55.88 71.12 0) (unit 1) (in_bom yes) (on_board yes) (dnp no) (uuid 2d5ac234-8bac-5e6f-ba99-dbe5876fab04)
 (property "Reference" "U202" (at 58.42 54.61 0) (effects (font (size 1.13 1.13)) (justify left)))
 (property "Value" "TCAN1044AVDRBRQ1" (at 58.42 57.15 0) (effects (font (size 1.13 1.13)) (justify left)))
 (property "Footprint" "HexCAN_KiCad9:VSON-8-1EP_3x3mm_P0.65mm_EP1.65x2.4mm" (at 55.88 71.12 0) (effects (font (size 1.27 1.27)) (hide yes)))
@@ -1743,7 +1748,7 @@
 (global_label "HS1_H" (shape passive) (at 72.39 68.58 0) (effects (font (size 0.95 0.95)) (justify left)) (uuid 4f6b9145-4e08-55cd-ae1a-dab97426eae4) (property "Intersheetrefs" "${INTERSHEET_REFS}" (at 72.39 68.58 0) (effects (font (size 0.95 0.95)) (hide yes))))
 (wire (pts (xy 68.58 73.66) (xy 72.39 73.66)) (stroke (width 0) (type default)) (uuid d550a93f-b042-5948-a38c-ab430bbacc2e))
 (global_label "HS1_L" (shape passive) (at 72.39 73.66 0) (effects (font (size 0.95 0.95)) (justify left)) (uuid 86dc2bb0-5742-5617-accf-a2cef8008944) (property "Intersheetrefs" "${INTERSHEET_REFS}" (at 72.39 73.66 0) (effects (font (size 0.95 0.95)) (hide yes))))
-(symbol (lib_id "Interface_CAN_LIN:TJA1042TK-3") (at 124.46 71.12 0) (unit 1) (in_bom yes) (on_board yes) (dnp no) (uuid fb89694c-7eab-5180-b38f-81dac24016e8)
+(symbol (lib_id "Gateway:TCAN1044AVDRBRQ1") (at 124.46 71.12 0) (unit 1) (in_bom yes) (on_board yes) (dnp no) (uuid fb89694c-7eab-5180-b38f-81dac24016e8)
 (property "Reference" "U215" (at 127 54.61 0) (effects (font (size 1.13 1.13)) (justify left)))
 (property "Value" "TCAN1044AVDRBRQ1" (at 127 57.15 0) (effects (font (size 1.13 1.13)) (justify left)))
 (property "Footprint" "Gateway:VSON-8-1EP_3x3_U215_Pin1Silk" (at 124.46 71.12 0) (effects (font (size 1.27 1.27)) (hide yes)))

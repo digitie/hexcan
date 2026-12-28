@@ -1296,7 +1296,7 @@
 		)
 		(embedded_fonts no)
 	)
-(symbol "Transistor_BJT:Q_NPN_BEC"
+(symbol "Gateway:MMBT5551Q"
 		(pin_names
 			(offset 0)
 			(hide yes)
@@ -1313,7 +1313,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "Q_NPN_BEC"
+		(property "Value" "MMBT5551Q"
 			(at 5.08 -1.27 0)
 			(effects
 				(font
@@ -1322,7 +1322,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" ""
+		(property "Footprint" "Package_TO_SOT_SMD:SOT-23"
 			(at 5.08 2.54 0)
 			(effects
 				(font
@@ -1331,7 +1331,7 @@
 				(hide yes)
 			)
 		)
-		(property "Datasheet" "~"
+		(property "Datasheet" "https://allchips-img.oss-cn-shanghai.aliyuncs.com/online/product/pdf/MMBT5551Q-SOT23.pdf"
 			(at 0 0 0)
 			(effects
 				(font
@@ -1340,7 +1340,7 @@
 				(hide yes)
 			)
 		)
-		(property "Description" "NPN transistor, base/emitter/collector"
+		(property "Description" "High-voltage NPN transistor, SOT-23, 1 base, 2 emitter, 3 collector"
 			(at 0 0 0)
 			(effects
 				(font
@@ -1349,7 +1349,7 @@
 				(hide yes)
 			)
 		)
-		(property "ki_keywords" "BJT"
+		(property "ki_keywords" "NPN BJT"
 			(at 0 0 0)
 			(effects
 				(font
@@ -1358,7 +1358,9 @@
 				(hide yes)
 			)
 		)
-		(symbol "Q_NPN_BEC_0_1"
+		(property "ki_fp_filters" "SOT-23" (at 0 0 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(property "LCSC" "C2942587" (at 0 0 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(symbol "MMBT5551Q_0_1"
 			(polyline
 				(pts
 					(xy -2.54 0) (xy 0.635 0)
@@ -1395,7 +1397,7 @@
 				)
 			)
 		)
-		(symbol "Q_NPN_BEC_1_1"
+		(symbol "MMBT5551Q_1_1"
 			(polyline
 				(pts
 					(xy 0.635 0.635) (xy 2.54 2.54)
@@ -2235,7 +2237,7 @@
 (label "VIN_ADC_SW" (at 95.25 173.99 90) (effects (font (size 0.95 0.95)) (justify left bottom)) (uuid 67c3c198-737d-52c9-9af6-6f092f0bd588))
 (wire (pts (xy 95.25 187.96) (xy 95.25 191.77)) (stroke (width 0) (type default)) (uuid ef71b7ee-8a47-56af-8ef0-a271af32d848))
 (global_label "VIN_OR" (shape passive) (at 95.25 191.77 270) (effects (font (size 0.95 0.95)) (justify right)) (uuid 8f2d002d-8575-59db-a765-ba28de72f862) (property "Intersheetrefs" "${INTERSHEET_REFS}" (at 95.25 191.77 0) (effects (font (size 0.95 0.95)) (hide yes))))
-(symbol (lib_id "Transistor_BJT:Q_NPN_BEC") (at 50.8 226.06 0) (unit 1) (in_bom yes) (on_board yes) (dnp no) (uuid c4ad2e03-e8a6-5fda-a166-8aeee71cfb57)
+(symbol (lib_id "Gateway:MMBT5551Q") (at 50.8 226.06 0) (unit 1) (in_bom yes) (on_board yes) (dnp no) (uuid c4ad2e03-e8a6-5fda-a166-8aeee71cfb57)
 (property "Reference" "Q103" (at 55.88 224.79 0) (effects (font (size 1.13 1.13)) (justify left)))
 (property "Value" "MMBT5551Q" (at 55.88 227.33 0) (effects (font (size 1.13 1.13)) (justify left)))
 (property "Footprint" "HexCAN_KiCad9:SOT-23" (at 50.8 226.06 0) (effects (font (size 1.27 1.27)) (hide yes)))

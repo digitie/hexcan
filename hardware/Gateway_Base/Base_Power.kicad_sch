@@ -813,7 +813,7 @@
 		)
 		(embedded_fonts no)
 	)
-(symbol "Transistor_BJT:Q_NPN_BEC"
+(symbol "Gateway:MMBT5551Q"
 		(pin_names
 			(offset 0)
 			(hide yes)
@@ -830,7 +830,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "Q_NPN_BEC"
+		(property "Value" "MMBT5551Q"
 			(at 5.08 -1.27 0)
 			(effects
 				(font
@@ -839,7 +839,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" ""
+		(property "Footprint" "Package_TO_SOT_SMD:SOT-23"
 			(at 5.08 2.54 0)
 			(effects
 				(font
@@ -848,7 +848,7 @@
 				(hide yes)
 			)
 		)
-		(property "Datasheet" "~"
+		(property "Datasheet" "https://allchips-img.oss-cn-shanghai.aliyuncs.com/online/product/pdf/MMBT5551Q-SOT23.pdf"
 			(at 0 0 0)
 			(effects
 				(font
@@ -857,7 +857,7 @@
 				(hide yes)
 			)
 		)
-		(property "Description" "NPN transistor, base/emitter/collector"
+		(property "Description" "High-voltage NPN transistor, SOT-23, 1 base, 2 emitter, 3 collector"
 			(at 0 0 0)
 			(effects
 				(font
@@ -866,7 +866,7 @@
 				(hide yes)
 			)
 		)
-		(property "ki_keywords" "BJT"
+		(property "ki_keywords" "NPN BJT"
 			(at 0 0 0)
 			(effects
 				(font
@@ -875,7 +875,9 @@
 				(hide yes)
 			)
 		)
-		(symbol "Q_NPN_BEC_0_1"
+		(property "ki_fp_filters" "SOT-23" (at 0 0 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(property "LCSC" "C2942587" (at 0 0 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(symbol "MMBT5551Q_0_1"
 			(polyline
 				(pts
 					(xy -2.54 0) (xy 0.635 0)
@@ -912,7 +914,7 @@
 				)
 			)
 		)
-		(symbol "Q_NPN_BEC_1_1"
+		(symbol "MMBT5551Q_1_1"
 			(polyline
 				(pts
 					(xy 0.635 0.635) (xy 2.54 2.54)
@@ -1773,7 +1775,7 @@
 (label "IG_MON_B" (at 107.95 194.31 0) (effects (font (size 0.95 0.95)) (justify left bottom)) (uuid c527dff0-4c2c-5896-acc7-dd756186f2bb))
 (wire (pts (xy 107.95 205.74) (xy 107.95 209.55)) (stroke (width 0) (type default)) (uuid 97d40bef-6b59-5e1c-ae0d-c61b4ba9841c))
 (global_label "GND" (shape passive) (at 107.95 209.55 270) (effects (font (size 0.95 0.95)) (justify right)) (uuid 6934d65d-6d95-56c7-8023-9dfd1d60c4a7) (property "Intersheetrefs" "${INTERSHEET_REFS}" (at 107.95 209.55 0) (effects (font (size 0.95 0.95)) (hide yes))))
-(symbol (lib_id "Transistor_BJT:Q_NPN_BEC") (at 142.24 204.47 0) (unit 1) (in_bom yes) (on_board yes) (dnp no) (uuid d1934f9c-2870-5a66-8fa6-76d546524949)
+(symbol (lib_id "Gateway:MMBT5551Q") (at 142.24 204.47 0) (unit 1) (in_bom yes) (on_board yes) (dnp no) (uuid d1934f9c-2870-5a66-8fa6-76d546524949)
 (property "Reference" "Q104" (at 147.32 203.2 0) (effects (font (size 1.13 1.13)) (justify left)))
 (property "Value" "MMBT5551Q" (at 147.32 205.74 0) (effects (font (size 1.13 1.13)) (justify left)))
 (property "Footprint" "HexCAN_KiCad9:SOT-23" (at 142.24 204.47 0) (effects (font (size 1.27 1.27)) (hide yes)))
@@ -1850,7 +1852,7 @@
 (label "HOLD_B" (at 88.9 227.33 0) (effects (font (size 0.95 0.95)) (justify left bottom)) (uuid b524db06-6235-5342-8f48-4867a6e42510))
 (wire (pts (xy 88.9 238.76) (xy 88.9 242.57)) (stroke (width 0) (type default)) (uuid 49c4b920-21d9-52be-ae15-389e4c13a9ce))
 (global_label "GND" (shape passive) (at 88.9 242.57 270) (effects (font (size 0.95 0.95)) (justify right)) (uuid 013daff6-1ccd-5782-ab3f-7b7004c3b8e5) (property "Intersheetrefs" "${INTERSHEET_REFS}" (at 88.9 242.57 0) (effects (font (size 0.95 0.95)) (hide yes))))
-(symbol (lib_id "Transistor_BJT:Q_NPN_BEC") (at 132.08 237.49 0) (unit 1) (in_bom yes) (on_board yes) (dnp no) (uuid cc5ada43-4009-5b6e-8f27-f2c3615db89a)
+(symbol (lib_id "Gateway:MMBT5551Q") (at 132.08 237.49 0) (unit 1) (in_bom yes) (on_board yes) (dnp no) (uuid cc5ada43-4009-5b6e-8f27-f2c3615db89a)
 (property "Reference" "Q108" (at 137.16 236.22 0) (effects (font (size 1.13 1.13)) (justify left)))
 (property "Value" "MMBT5551Q" (at 137.16 238.76 0) (effects (font (size 1.13 1.13)) (justify left)))
 (property "Footprint" "HexCAN_KiCad9:SOT-23" (at 132.08 237.49 0) (effects (font (size 1.27 1.27)) (hide yes)))

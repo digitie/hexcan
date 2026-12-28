@@ -2,7 +2,7 @@
 (uuid 0d76a13b-1422-55ad-871b-057bbff35dbc) (paper "A3")
 (title_block (title "Add-on / FT independent sleep-mode control") (date "2026-11-26") (rev "Z") (company "CAN / ESP-NOW Gateway") (comment 1 "Engineering prototype"))
 (lib_symbols
-(symbol "Transistor_BJT:Q_PNP_BEC"
+(symbol "Gateway:MMBT3906TT1G"
 		(pin_names
 			(offset 0)
 			(hide yes)
@@ -19,7 +19,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "Q_PNP_BEC"
+		(property "Value" "MMBT3906TT1G"
 			(at 5.08 -1.27 0)
 			(effects
 				(font
@@ -28,7 +28,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" ""
+		(property "Footprint" "Package_TO_SOT_SMD:SOT-416"
 			(at 5.08 2.54 0)
 			(effects
 				(font
@@ -37,7 +37,7 @@
 				(hide yes)
 			)
 		)
-		(property "Datasheet" "~"
+		(property "Datasheet" "https://www.onsemi.com/pdf/datasheet/mmbt3906tt1-d.pdf"
 			(at 0 0 0)
 			(effects
 				(font
@@ -46,7 +46,7 @@
 				(hide yes)
 			)
 		)
-		(property "Description" "PNP transistor, base/emitter/collector"
+		(property "Description" "onsemi PNP transistor, SOT-416, 1 base, 2 emitter, 3 collector"
 			(at 0 0 0)
 			(effects
 				(font
@@ -55,7 +55,7 @@
 				(hide yes)
 			)
 		)
-		(property "ki_keywords" "BJT"
+		(property "ki_keywords" "PNP BJT"
 			(at 0 0 0)
 			(effects
 				(font
@@ -64,7 +64,9 @@
 				(hide yes)
 			)
 		)
-		(symbol "Q_PNP_BEC_0_1"
+		(property "ki_fp_filters" "SOT-416" (at 0 0 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(property "LCSC" "C82042" (at 0 0 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(symbol "MMBT3906TT1G_0_1"
 			(polyline
 				(pts
 					(xy -2.54 0) (xy 0.635 0)
@@ -137,7 +139,7 @@
 				)
 			)
 		)
-		(symbol "Q_PNP_BEC_1_1"
+		(symbol "MMBT3906TT1G_1_1"
 			(pin input line
 				(at -5.08 0 0)
 				(length 2.54)
@@ -195,7 +197,7 @@
 		)
 		(embedded_fonts no)
 	)
-(symbol "Transistor_BJT:Q_NPN_BEC"
+(symbol "Gateway:MMBT3904TT1G"
 		(pin_names
 			(offset 0)
 			(hide yes)
@@ -212,7 +214,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "Q_NPN_BEC"
+		(property "Value" "MMBT3904TT1G"
 			(at 5.08 -1.27 0)
 			(effects
 				(font
@@ -221,7 +223,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" ""
+		(property "Footprint" "Package_TO_SOT_SMD:SOT-416"
 			(at 5.08 2.54 0)
 			(effects
 				(font
@@ -230,7 +232,7 @@
 				(hide yes)
 			)
 		)
-		(property "Datasheet" "~"
+		(property "Datasheet" "https://www.onsemi.com/pdf/datasheet/mmbt3904tt1-d.pdf"
 			(at 0 0 0)
 			(effects
 				(font
@@ -239,7 +241,7 @@
 				(hide yes)
 			)
 		)
-		(property "Description" "NPN transistor, base/emitter/collector"
+		(property "Description" "onsemi NPN transistor, SOT-416, 1 base, 2 emitter, 3 collector"
 			(at 0 0 0)
 			(effects
 				(font
@@ -248,7 +250,7 @@
 				(hide yes)
 			)
 		)
-		(property "ki_keywords" "BJT"
+		(property "ki_keywords" "NPN BJT"
 			(at 0 0 0)
 			(effects
 				(font
@@ -257,7 +259,9 @@
 				(hide yes)
 			)
 		)
-		(symbol "Q_NPN_BEC_0_1"
+		(property "ki_fp_filters" "SOT-416" (at 0 0 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(property "LCSC" "C242260" (at 0 0 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(symbol "MMBT3904TT1G_0_1"
 			(polyline
 				(pts
 					(xy -2.54 0) (xy 0.635 0)
@@ -294,7 +298,7 @@
 				)
 			)
 		)
-		(symbol "Q_NPN_BEC_1_1"
+		(symbol "MMBT3904TT1G_1_1"
 			(polyline
 				(pts
 					(xy 0.635 0.635) (xy 2.54 2.54)
@@ -527,7 +531,7 @@
 (text "Use the application-specific CAN wake frame from the vehicle network." (at 208 127 0) (effects (font (size 1.27 1.27)) (justify left)) (uuid b42ebcb9-5b0a-5076-9f4b-7bbc60e6ced2))
 (text "After a battery-attach boot with IG1 off, complete one sleep sequence." (at 208 135 0) (effects (font (size 1.27 1.27)) (justify left)) (uuid d7fde05b-9c2c-5ca2-9a64-2c870febc808))
 (text "For mode and wake qualification, see NXP TJA1055 Table 5." (at 208 143 0) (effects (font (size 1.27 1.27)) (justify left)) (uuid a1fdfe26-0224-5f0a-a341-2d8508f62dad))
-(symbol (lib_id "Transistor_BJT:Q_PNP_BEC") (at 102.87 85.09 0) (unit 1) (in_bom yes) (on_board yes) (dnp no) (uuid 45fd6906-49cd-5816-ad31-eff385fdd1f2)
+(symbol (lib_id "Gateway:MMBT3906TT1G") (at 102.87 85.09 0) (unit 1) (in_bom yes) (on_board yes) (dnp no) (uuid 45fd6906-49cd-5816-ad31-eff385fdd1f2)
 (property "Reference" "Q203" (at 107.95 83.82 0) (effects (font (size 1.13 1.13)) (justify left)))
 (property "Value" "MMBT3906TT1G" (at 107.95 86.36 0) (effects (font (size 1.13 1.13)) (justify left)))
 (property "Footprint" "Package_TO_SOT_SMD:SOT-416" (at 102.87 85.09 0) (effects (font (size 1.27 1.27)) (hide yes)))
@@ -544,7 +548,7 @@
 (global_label "FT_EN_5V" (shape passive) (at 105.41 76.2 90) (effects (font (size 0.95 0.95)) (justify left)) (uuid 8eff6de3-f392-540f-97f8-cc04bffd3af2) (property "Intersheetrefs" "${INTERSHEET_REFS}" (at 105.41 76.2 0) (effects (font (size 0.95 0.95)) (hide yes))))
 (wire (pts (xy 105.41 90.17) (xy 105.41 93.98)) (stroke (width 0) (type default)) (uuid 9a9b8431-4a4c-5f4d-93c8-f38e9437528c))
 (global_label "5V_CAN" (shape passive) (at 105.41 93.98 270) (effects (font (size 0.95 0.95)) (justify right)) (uuid 81b1099f-8994-5ab7-96c0-e319ea5c8634) (property "Intersheetrefs" "${INTERSHEET_REFS}" (at 105.41 93.98 0) (effects (font (size 0.95 0.95)) (hide yes))))
-(symbol (lib_id "Transistor_BJT:Q_NPN_BEC") (at 102.87 153.67 0) (unit 1) (in_bom yes) (on_board yes) (dnp no) (uuid 50f9d7b9-6437-51ce-a0b4-33c791d783a5)
+(symbol (lib_id "Gateway:MMBT3904TT1G") (at 102.87 153.67 0) (unit 1) (in_bom yes) (on_board yes) (dnp no) (uuid 50f9d7b9-6437-51ce-a0b4-33c791d783a5)
 (property "Reference" "Q204" (at 107.95 152.4 0) (effects (font (size 1.13 1.13)) (justify left)))
 (property "Value" "MMBT3904TT1G" (at 107.95 154.94 0) (effects (font (size 1.13 1.13)) (justify left)))
 (property "Footprint" "Package_TO_SOT_SMD:SOT-416" (at 102.87 153.67 0) (effects (font (size 1.27 1.27)) (hide yes)))

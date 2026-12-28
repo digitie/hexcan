@@ -30,7 +30,7 @@ Base J105(ESP32-C6 UART0)와 각 Add-on J202(STM32 SWD·BOOT0)에 LXWCONN 2.54 m
 
 장당 54.20 × 23.00 mm 안에 종단 저항과 모든 배선을 수용했다. 간격 4.50 mm로 두 장을 설치했을 때 네 지지 홀의 중심이 일치하고 후면 CAN 개구 두 개와 리셋 버튼에 접근할 수 있다. [이전 50.20 mm 조립 배치도](../hardware/verification/RT6080-dual-addon.png) · [이전 공칭 조립 검사](../hardware/verification/Addon-slot-review.json)
 
-KiCad 10.0.6에서 공통 PCB의 구리면 재충전 후 미연결, DRC 위반, 회로도–PCB 불일치 및 ERC 오류는 모두 0건이었다. ERC 경고 16건은 심볼 라이브러리 차이다. 현재 PCB의 GND 패드는 다층 동박에서 연결된다. FT RX·송신 게이트 전후 3경로와 J203–보호소자–트랜시버의 CAN H/L 6경로를 실동박에서 확인했다. 현용 Add-on U201.49 노출 패드에는 외경 0.40 mm·드릴 0.20 mm 관통 비아가 여덟 개 있다. Base U111의 HVQFN 전환으로 해당 패드 내 비아 겹침은 해소했다. 양 보드의 4층 시제품 견적에서 비아 충전·동도금 캡과 페이스트 조건을 확인한다. 실물 체결 및 6채널 통신 시험은 남아 있다. [DRC](../hardware/verification/Addon-drc.json) · [ERC](../hardware/verification/Addon-erc.txt)
+KiCad 10.0.6에서 공통 PCB의 구리면 재충전 후 미연결, DRC 위반, 회로도–PCB 불일치 및 ERC 오류는 모두 0건이었다. 전용 심볼 적용 후 ERC 경고도 0건이다. 현재 PCB의 GND 패드는 다층 동박에서 연결된다. FT RX·송신 게이트 전후 3경로와 J203–보호소자–트랜시버의 CAN H/L 6경로를 실동박에서 확인했다. 현용 Add-on U201.49 노출 패드에는 외경 0.40 mm·드릴 0.20 mm 관통 비아가 여덟 개 있다. Base U111의 HVQFN 전환으로 해당 패드 내 비아 겹침은 해소했다. 양 보드의 4층 시제품 견적에서 비아 충전·동도금 캡과 페이스트 조건을 확인한다. 실물 체결 및 6채널 통신 시험은 남아 있다. [DRC](../hardware/verification/Addon-drc.json) · [ERC](../hardware/verification/Addon-erc.txt)
 
 USB D+/D−는 7.110 / 7.110 mm, 기본 J203 HS2 H/L은 12.697 / 12.697 mm다. Y202 32.768 kHz는 양쪽 슬롯 모두 기본 실장이다. [이전 배선 개선 전후 비교와 잔여 실측 항목](routing-review.md) · [당시 검증 원자료](../hardware/verification/routing-rework.json)
 

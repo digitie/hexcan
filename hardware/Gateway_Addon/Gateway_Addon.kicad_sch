@@ -4888,7 +4888,7 @@
 		)
 		(embedded_fonts no)
 	)
-(symbol "Device:Crystal_GND24"
+(symbol "Gateway:XL7EL89CKI-111YLC-16M"
 		(pin_names
 			(offset 1.016)
 			(hide yes)
@@ -4905,7 +4905,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "Crystal_GND24"
+		(property "Value" "XL7EL89CKI-111YLC-16M"
 			(at 3.175 3.175 0)
 			(effects
 				(font
@@ -4914,7 +4914,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" ""
+		(property "Footprint" "Crystal:Crystal_SMD_2016-4Pin_2.0x1.6mm"
 			(at 0 0 0)
 			(effects
 				(font
@@ -4923,7 +4923,7 @@
 				(hide yes)
 			)
 		)
-		(property "Datasheet" "~"
+		(property "Datasheet" "https://jlcpcb.com/partdetail/YangxingTech-XL7EL89CKI_111YLC16M/C2965577"
 			(at 0 0 0)
 			(effects
 				(font
@@ -4932,7 +4932,7 @@
 				(hide yes)
 			)
 		)
-		(property "Description" "Four pin crystal, GND on pins 2 and 4"
+		(property "Description" "YXC 16 MHz crystal, CL 8 pF, 2016, case ground on pads 2 and 4"
 			(at 0 0 0)
 			(effects
 				(font
@@ -4941,7 +4941,7 @@
 				(hide yes)
 			)
 		)
-		(property "ki_keywords" "quartz ceramic resonator oscillator"
+		(property "ki_keywords" "YXC 16MHz 8pF crystal"
 			(at 0 0 0)
 			(effects
 				(font
@@ -4950,7 +4950,7 @@
 				(hide yes)
 			)
 		)
-		(property "ki_fp_filters" "Crystal*"
+		(property "ki_fp_filters" "Crystal_SMD_2016-4Pin*"
 			(at 0 0 0)
 			(effects
 				(font
@@ -4959,7 +4959,8 @@
 				(hide yes)
 			)
 		)
-		(symbol "Crystal_GND24_0_1"
+		(property "LCSC" "C2965577" (at 0 0 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(symbol "XL7EL89CKI-111YLC-16M_0_1"
 			(polyline
 				(pts
 					(xy -2.54 2.286) (xy -2.54 3.556) (xy 2.54 3.556) (xy 2.54 2.286)
@@ -5068,7 +5069,7 @@
 				)
 			)
 		)
-		(symbol "Crystal_GND24_1_1"
+		(symbol "XL7EL89CKI-111YLC-16M_1_1"
 			(pin passive line
 				(at -3.81 0 0)
 				(length 1.27)
@@ -5500,7 +5501,7 @@
 (label "HS_PRESENT_N" (at 372.11 156.21 90) (effects (font (size 0.95 0.95)) (justify left bottom)) (uuid db74dd7e-f244-5091-babe-79620e3a8cd9))
 (wire (pts (xy 372.11 167.64) (xy 372.11 171.45)) (stroke (width 0) (type default)) (uuid a08e7e5f-bd98-5a35-8639-a64d9b52b559))
 (global_label "GND" (shape passive) (at 372.11 171.45 270) (effects (font (size 0.95 0.95)) (justify right)) (uuid 77a00849-65d7-5edc-bf4b-ad99adf29e73) (property "Intersheetrefs" "${INTERSHEET_REFS}" (at 372.11 171.45 0) (effects (font (size 0.95 0.95)) (hide yes))))
-(symbol (lib_id "Device:Crystal_GND24") (at 71.12 165.1 0) (unit 1) (in_bom yes) (on_board yes) (dnp no) (uuid 8d43cfbe-403a-5ed6-80bf-f02c1eae0e94)
+(symbol (lib_id "Gateway:XL7EL89CKI-111YLC-16M") (at 71.12 165.1 0) (unit 1) (in_bom yes) (on_board yes) (dnp no) (uuid 8d43cfbe-403a-5ed6-80bf-f02c1eae0e94)
 (property "Reference" "Y201" (at 71.12 160.8 0) (effects (font (size 1.13 1.13))))
 (property "Value" "16MHz / 8pF" (at 71.12 158.5 0) (effects (font (size 1.13 1.13))))
 (property "Footprint" "Crystal:Crystal_SMD_2016-4Pin_2.0x1.6mm" (at 71.12 165.1 0) (effects (font (size 1.27 1.27)) (hide yes)))

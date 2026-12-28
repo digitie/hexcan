@@ -2,7 +2,7 @@
 <export version="E">
   <design>
     <source>F:\dev\hexcan-todo-dec22\hardware\Gateway_Base\Gateway_Base.kicad_sch</source>
-    <date>2026-12-28T20:51:01</date>
+    <date>2026-12-28T21:28:21</date>
     <tool>Eeschema 10.0.6</tool>
     <sheet number="1" name="/" tstamps="/">
       <title_block>
@@ -656,11 +656,12 @@
         <field name="Datasheet">https://www.21yangjie.com/pdf/qiche/xxhsjg/MMBT5551Q-SOT23.pdf</field>
         <field name="Description"/>
       </fields>
-      <libsource lib="Transistor_BJT" part="Q_NPN_BEC" description="NPN transistor, base/emitter/collector"/>
+      <libsource lib="Gateway" part="MMBT5551Q" description="High-voltage NPN transistor, SOT-23, 1 base, 2 emitter, 3 collector"/>
       <property name="LCSC" value="C2942587"/>
       <property name="Sheetname" value="Input protection and wake / hold"/>
       <property name="Sheetfile" value="Base_Power.kicad_sch"/>
-      <property name="ki_keywords" value="BJT"/>
+      <property name="ki_keywords" value="NPN BJT"/>
+      <property name="ki_fp_filters" value="SOT-23"/>
       <sheetpath names="/Input protection and wake / hold/" tstamps="/2c43af1c-64b5-5b3a-924a-ef8336f7147a/"/>
       <tstamps>d1934f9c-2870-5a66-8fa6-76d546524949</tstamps>
       <units>
@@ -739,11 +740,12 @@
         <field name="Datasheet">https://www.21yangjie.com/pdf/qiche/xxhsjg/MMBT5551Q-SOT23.pdf</field>
         <field name="Description"/>
       </fields>
-      <libsource lib="Transistor_BJT" part="Q_NPN_BEC" description="NPN transistor, base/emitter/collector"/>
+      <libsource lib="Gateway" part="MMBT5551Q" description="High-voltage NPN transistor, SOT-23, 1 base, 2 emitter, 3 collector"/>
       <property name="LCSC" value="C2942587"/>
       <property name="Sheetname" value="Input protection and wake / hold"/>
       <property name="Sheetfile" value="Base_Power.kicad_sch"/>
-      <property name="ki_keywords" value="BJT"/>
+      <property name="ki_keywords" value="NPN BJT"/>
+      <property name="ki_fp_filters" value="SOT-23"/>
       <sheetpath names="/Input protection and wake / hold/" tstamps="/2c43af1c-64b5-5b3a-924a-ef8336f7147a/"/>
       <tstamps>cc5ada43-4009-5b6e-8f27-f2c3615db89a</tstamps>
       <units>
@@ -2619,11 +2621,12 @@
         <field name="Datasheet">https://www.21yangjie.com/pdf/qiche/xxhsjg/MMBT5551Q-SOT23.pdf</field>
         <field name="Description"/>
       </fields>
-      <libsource lib="Transistor_BJT" part="Q_NPN_BEC" description="NPN transistor, base/emitter/collector"/>
+      <libsource lib="Gateway" part="MMBT5551Q" description="High-voltage NPN transistor, SOT-23, 1 base, 2 emitter, 3 collector"/>
       <property name="LCSC" value="C2942587"/>
       <property name="Sheetname" value="FT keep-alive supply and switched ADC"/>
       <property name="Sheetfile" value="Base_Wake_Bias.kicad_sch"/>
-      <property name="ki_keywords" value="BJT"/>
+      <property name="ki_keywords" value="NPN BJT"/>
+      <property name="ki_fp_filters" value="SOT-23"/>
       <sheetpath names="/FT keep-alive supply and switched ADC/" tstamps="/b22e59a4-958f-5443-b07b-ca6a6b6e80ed/"/>
       <tstamps>c4ad2e03-e8a6-5fda-a166-8aeee71cfb57</tstamps>
       <units>
@@ -5394,6 +5397,26 @@
         <pin num="9" name="EP" type="passive"/>
       </pins>
     </libpart>
+    <libpart lib="Gateway" part="MMBT5551Q">
+      <description>High-voltage NPN transistor, SOT-23, 1 base, 2 emitter, 3 collector</description>
+      <docs>https://allchips-img.oss-cn-shanghai.aliyuncs.com/online/product/pdf/MMBT5551Q-SOT23.pdf</docs>
+      <footprints>
+        <fp>SOT-23</fp>
+      </footprints>
+      <fields>
+        <field name="Reference">Q</field>
+        <field name="Value">MMBT5551Q</field>
+        <field name="Footprint">Package_TO_SOT_SMD:SOT-23</field>
+        <field name="Datasheet">https://allchips-img.oss-cn-shanghai.aliyuncs.com/online/product/pdf/MMBT5551Q-SOT23.pdf</field>
+        <field name="Description">High-voltage NPN transistor, SOT-23, 1 base, 2 emitter, 3 collector</field>
+        <field name="LCSC">C2942587</field>
+      </fields>
+      <pins>
+        <pin num="1" name="B" type="input"/>
+        <pin num="2" name="E" type="passive"/>
+        <pin num="3" name="C" type="passive"/>
+      </pins>
+    </libpart>
     <libpart lib="Gateway" part="SQSA12CENW">
       <docs>https://www.vishay.com/docs/78974/sqsa12cenw.pdf</docs>
       <fields>
@@ -5553,21 +5576,6 @@
         <pin num="2" name="2" type="passive"/>
       </pins>
     </libpart>
-    <libpart lib="Transistor_BJT" part="Q_NPN_BEC">
-      <description>NPN transistor, base/emitter/collector</description>
-      <fields>
-        <field name="Reference">Q</field>
-        <field name="Value">Q_NPN_BEC</field>
-        <field name="Footprint"/>
-        <field name="Datasheet"/>
-        <field name="Description">NPN transistor, base/emitter/collector</field>
-      </fields>
-      <pins>
-        <pin num="1" name="B" type="input"/>
-        <pin num="2" name="E" type="passive"/>
-        <pin num="3" name="C" type="passive"/>
-      </pins>
-    </libpart>
     <libpart lib="Transistor_FET" part="BSS84">
       <description>-0.13A Id, -50V Vds, P-Channel MOSFET, SOT-23</description>
       <docs>http://assets.nexperia.com/documents/data-sheet/BSS84.pdf</docs>
@@ -5618,9 +5626,6 @@
     </library>
     <library logical="Switch">
       <uri>${KICAD10_SYMBOL_DIR}/Switch.kicad_sym</uri>
-    </library>
-    <library logical="Transistor_BJT">
-      <uri>${KICAD10_SYMBOL_DIR}/Transistor_BJT.kicad_sym</uri>
     </library>
     <library logical="Transistor_FET">
       <uri>${KICAD10_SYMBOL_DIR}/Transistor_FET.kicad_sym</uri>
