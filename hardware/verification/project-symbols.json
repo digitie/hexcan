@@ -1,0 +1,35 @@
+{
+  "Addon": {
+    "baseline": "3998e47",
+    "components": 111,
+    "value_footprint_LCSC_changes": 0,
+    "netlist_nodes": 380,
+    "net_pin_function_type_changes": 0,
+    "project_symbols": {
+      "Y201": "Gateway:XL7EL89CKI-111YLC-16M",
+      "Q201": "Gateway:MMBT3906TT1G",
+      "Q202": "Gateway:MMBT3904TT1G",
+      "U202": "Gateway:TCAN1044AVDRBRQ1",
+      "U215": "Gateway:TCAN1044AVDRBRQ1",
+      "Q203": "Gateway:MMBT3906TT1G",
+      "Q204": "Gateway:MMBT3904TT1G",
+      "JP201": "Gateway:SolderJumper_1mm_Open",
+      "JP202": "Gateway:SolderJumper_1mm_Open",
+      "JP203": "Gateway:SolderJumper_1mm_Open",
+      "U213": "Gateway:SN74HCS74BQAR",
+      "U214": "Gateway:SN74HCS74BQAR"
+    }
+  },
+  "Base": {
+    "baseline": "3998e47",
+    "components": 176,
+    "value_footprint_LCSC_changes": 0,
+    "netlist_nodes": 545,
+    "net_pin_function_type_changes": 0,
+    "project_symbols": {
+      "Q104": "Gateway:MMBT5551Q",
+      "Q108": "Gateway:MMBT5551Q",
+      "Q103": "Gateway:MMBT5551Q"
+    }
+  }
+}

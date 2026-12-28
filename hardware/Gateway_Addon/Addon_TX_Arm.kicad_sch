@@ -2,7 +2,7 @@
 (uuid 3dc179da-00f1-59b5-94e4-5ffea3b15423) (paper "A3")
 (title_block (title "Add-on / TX arm and hardware latch") (date "2026-11-26") (rev "Z") (company "CAN / ESP-NOW Gateway") (comment 1 "Engineering prototype"))
 (lib_symbols
-(symbol "Jumper:SolderJumper_2_Open"
+(symbol "Gateway:SolderJumper_1mm_Open"
 		(pin_numbers
 			(hide yes)
 		)
@@ -21,7 +21,7 @@
 				)
 			)
 		)
-		(property "Value" "SolderJumper_2_Open"
+		(property "Value" "SolderJumper_1mm_Open"
 			(at 0 -2.54 0)
 			(effects
 				(font
@@ -29,7 +29,7 @@
 				)
 			)
 		)
-		(property "Footprint" ""
+		(property "Footprint" "Gateway:SolderJumper_1mm_Open"
 			(at 0 0 0)
 			(effects
 				(font
@@ -47,7 +47,7 @@
 				(hide yes)
 			)
 		)
-		(property "Description" "Solder Jumper, 2-pole, open"
+		(property "Description" "Normally open 1 mm solder bridge, PCB artwork only"
 			(at 0 0 0)
 			(effects
 				(font
@@ -56,7 +56,7 @@
 				(hide yes)
 			)
 		)
-		(property "ki_keywords" "solder jumper SPST"
+		(property "ki_keywords" "Solder bridge open"
 			(at 0 0 0)
 			(effects
 				(font
@@ -65,7 +65,7 @@
 				(hide yes)
 			)
 		)
-		(property "ki_fp_filters" "SolderJumper*Open*"
+		(property "ki_fp_filters" "SolderJumper_1mm_Open"
 			(at 0 0 0)
 			(effects
 				(font
@@ -74,7 +74,7 @@
 				(hide yes)
 			)
 		)
-		(symbol "SolderJumper_2_Open_0_1"
+		(symbol "SolderJumper_1mm_Open_0_1"
 			(polyline
 				(pts
 					(xy -0.254 1.016) (xy -0.254 -1.016)
@@ -148,7 +148,7 @@
 				)
 			)
 		)
-		(symbol "SolderJumper_2_Open_1_1"
+		(symbol "SolderJumper_1mm_Open_1_1"
 			(pin passive line
 				(at -3.81 0 0)
 				(length 2.54)
@@ -312,7 +312,7 @@
 		)
 		(embedded_fonts no)
 	)
-(symbol "74xx:74HC74"
+(symbol "Gateway:SN74HCS74BQAR"
 		(pin_names
 			(offset 1.016)
 		)
@@ -327,7 +327,7 @@
 				)
 			)
 		)
-		(property "Value" "74HC74"
+		(property "Value" "SN74HCS74BQAR"
 			(at -7.62 -8.89 0)
 			(effects
 				(font
@@ -335,7 +335,7 @@
 				)
 			)
 		)
-		(property "Footprint" ""
+		(property "Footprint" "Gateway:TI_BQA0014A"
 			(at 0 0 0)
 			(effects
 				(font
@@ -344,7 +344,7 @@
 				(hide yes)
 			)
 		)
-		(property "Datasheet" "74xx/74hc_hct74.pdf"
+		(property "Datasheet" "https://www.ti.com/lit/ds/symlink/sn74hcs74.pdf"
 			(at 0 0 0)
 			(effects
 				(font
@@ -353,7 +353,7 @@
 				(hide yes)
 			)
 		)
-		(property "Description" "Dual D Flip-flop, Set & Reset"
+		(property "Description" "TI dual D flip-flop with Schmitt-trigger inputs, active-low clear and preset, BQA WQFN-14"
 			(at 0 0 0)
 			(effects
 				(font
@@ -370,7 +370,7 @@
 				)
 			)
 		)
-		(property "ki_keywords" "TTL DFF"
+		(property "ki_keywords" "CMOS DFF Schmitt"
 			(at 0 0 0)
 			(effects
 				(font
@@ -379,7 +379,7 @@
 				(hide yes)
 			)
 		)
-		(property "ki_fp_filters" "DIP*W7.62mm*"
+		(property "ki_fp_filters" "TI_BQA0014A"
 			(at 0 0 0)
 			(effects
 				(font
@@ -388,7 +388,8 @@
 				(hide yes)
 			)
 		)
-		(symbol "74HC74_1_0"
+		(property "LCSC" "C2919014" (at 0 0 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(symbol "SN74HCS74BQAR_1_0"
 			(pin input line
 				(at -7.62 2.54 0)
 				(length 2.54)
@@ -498,7 +499,7 @@
 				)
 			)
 		)
-		(symbol "74HC74_1_1"
+		(symbol "SN74HCS74BQAR_1_1"
 			(rectangle
 				(start -5.08 5.08)
 				(end 5.08 -5.08)
@@ -511,7 +512,7 @@
 				)
 			)
 		)
-		(symbol "74HC74_2_0"
+		(symbol "SN74HCS74BQAR_2_0"
 			(pin input line
 				(at -7.62 2.54 0)
 				(length 2.54)
@@ -621,7 +622,7 @@
 				)
 			)
 		)
-		(symbol "74HC74_2_1"
+		(symbol "SN74HCS74BQAR_2_1"
 			(rectangle
 				(start -5.08 5.08)
 				(end 5.08 -5.08)
@@ -634,7 +635,7 @@
 				)
 			)
 		)
-		(symbol "74HC74_3_0"
+		(symbol "SN74HCS74BQAR_3_0"
 			(pin power_in line
 				(at 0 10.16 270)
 				(length 2.54)
@@ -672,7 +673,7 @@
 				)
 			)
 		)
-		(symbol "74HC74_3_1"
+		(symbol "SN74HCS74BQAR_3_1"
 			(rectangle
 				(start -5.08 7.62)
 				(end 5.08 -7.62)
@@ -836,7 +837,7 @@
 (text "After RESET or a bad rail, the Q outputs stay low until a fresh valid commit edge." (at 25 232 0) (effects (font (size 1.27 1.27)) (justify left)) (uuid 95de2411-6416-5ea8-9348-7419718d66d7))
 (text "Firmware reads back READY and all three Q outputs. Require IWDG and no auto re-arm." (at 25 240 0) (effects (font (size 1.27 1.27)) (justify left)) (uuid 90c2a115-4a48-5782-9412-7a2675d6768b))
 (text "Each PHY TXD stays recessive with its existing local pull-up. See A2 for voltage domains." (at 25 248 0) (effects (font (size 1.27 1.27)) (justify left)) (uuid 95e3edb9-7d1c-52bb-b3d2-aef79effc9cb))
-(symbol (lib_id "Jumper:SolderJumper_2_Open") (at 62.23 59.69 0) (unit 1) (in_bom no) (on_board yes) (dnp no) (uuid c8fdd546-42fc-5eea-b519-6c3978833c52)
+(symbol (lib_id "Gateway:SolderJumper_1mm_Open") (at 62.23 59.69 0) (unit 1) (in_bom no) (on_board yes) (dnp no) (uuid c8fdd546-42fc-5eea-b519-6c3978833c52)
 (property "Reference" "JP201" (at 62.23 55.39 0) (effects (font (size 1.13 1.13))))
 (property "Value" "TX ARM - OPEN" (at 62.23 53.09 0) (effects (font (size 1.13 1.13))))
 (property "Footprint" "Gateway:SolderJumper_1mm_Open" (at 62.23 59.69 0) (effects (font (size 1.27 1.27)) (hide yes)))
@@ -862,7 +863,7 @@
 (label "HS1_TX_ARMED_REQ" (at 114.3 52.07 90) (effects (font (size 0.95 0.95)) (justify left bottom)) (uuid 703a770e-0451-501f-aeb7-70f11602e80c))
 (wire (pts (xy 114.3 63.5) (xy 114.3 67.31)) (stroke (width 0) (type default)) (uuid dea5b358-f3bb-5065-96a7-985b7519085c))
 (global_label "GND" (shape passive) (at 114.3 67.31 270) (effects (font (size 0.95 0.95)) (justify right)) (uuid fde7f3fe-732a-537e-9775-a43ff8410195) (property "Intersheetrefs" "${INTERSHEET_REFS}" (at 114.3 67.31 0) (effects (font (size 0.95 0.95)) (hide yes))))
-(symbol (lib_id "74xx:74HC74") (at 86.36 105.41 0) (unit 1) (in_bom yes) (on_board yes) (dnp no) (uuid f36a824b-62bd-5f17-a57c-88abb7b78e4c)
+(symbol (lib_id "Gateway:SN74HCS74BQAR") (at 86.36 105.41 0) (unit 1) (in_bom yes) (on_board yes) (dnp no) (uuid f36a824b-62bd-5f17-a57c-88abb7b78e4c)
 (property "Reference" "U213" (at 86.36 101.11 0) (effects (font (size 1.13 1.13))))
 (property "Value" "SN74HCS74BQAR" (at 86.36 98.81 0) (effects (font (size 1.13 1.13))))
 (property "Footprint" "Gateway:TI_BQA0014A" (at 86.36 105.41 0) (effects (font (size 1.27 1.27)) (hide yes)))
@@ -886,7 +887,7 @@
 (wire (pts (xy 93.98 102.87) (xy 97.79 102.87)) (stroke (width 0) (type default)) (uuid dedb549e-7ada-57d2-8264-a7b19af6708e))
 (global_label "HS1_TX_OE" (shape passive) (at 97.79 102.87 0) (effects (font (size 0.95 0.95)) (justify left)) (uuid 417b2110-cef0-575d-b59a-6895e3a32dd2) (property "Intersheetrefs" "${INTERSHEET_REFS}" (at 97.79 102.87 0) (effects (font (size 0.95 0.95)) (hide yes))))
 (no_connect (at 93.98 107.95) (uuid 66462990-d92f-5022-8d7e-5c9cc84ef3b4))
-(symbol (lib_id "Jumper:SolderJumper_2_Open") (at 176.53 59.69 0) (unit 1) (in_bom no) (on_board yes) (dnp no) (uuid 254b313b-2004-5eec-a2be-8d0da9bc234a)
+(symbol (lib_id "Gateway:SolderJumper_1mm_Open") (at 176.53 59.69 0) (unit 1) (in_bom no) (on_board yes) (dnp no) (uuid 254b313b-2004-5eec-a2be-8d0da9bc234a)
 (property "Reference" "JP202" (at 176.53 55.39 0) (effects (font (size 1.13 1.13))))
 (property "Value" "TX ARM - OPEN" (at 176.53 53.09 0) (effects (font (size 1.13 1.13))))
 (property "Footprint" "Gateway:SolderJumper_1mm_Open" (at 176.53 59.69 0) (effects (font (size 1.27 1.27)) (hide yes)))
@@ -912,7 +913,7 @@
 (label "HS2_TX_ARMED_REQ" (at 228.6 52.07 90) (effects (font (size 0.95 0.95)) (justify left bottom)) (uuid 351c7ec3-99bc-5f8d-a8ca-7aab50cb04ff))
 (wire (pts (xy 228.6 63.5) (xy 228.6 67.31)) (stroke (width 0) (type default)) (uuid 6dd6e8b0-5b23-56be-abc3-42c36ad5285d))
 (global_label "GND" (shape passive) (at 228.6 67.31 270) (effects (font (size 0.95 0.95)) (justify right)) (uuid cd600d14-64ad-5a59-af0f-591adb8d6d60) (property "Intersheetrefs" "${INTERSHEET_REFS}" (at 228.6 67.31 0) (effects (font (size 0.95 0.95)) (hide yes))))
-(symbol (lib_id "74xx:74HC74") (at 200.66 105.41 0) (unit 2) (in_bom yes) (on_board yes) (dnp no) (uuid 7d2dbf33-4fd8-5ce1-ad99-bb163b5a7af6)
+(symbol (lib_id "Gateway:SN74HCS74BQAR") (at 200.66 105.41 0) (unit 2) (in_bom yes) (on_board yes) (dnp no) (uuid 7d2dbf33-4fd8-5ce1-ad99-bb163b5a7af6)
 (property "Reference" "U213" (at 200.66 101.11 0) (effects (font (size 1.13 1.13))))
 (property "Value" "SN74HCS74BQAR" (at 200.66 98.81 0) (effects (font (size 1.13 1.13)) (hide yes)))
 (property "Footprint" "Gateway:TI_BQA0014A" (at 200.66 105.41 0) (effects (font (size 1.27 1.27)) (hide yes)))
@@ -936,7 +937,7 @@
 (wire (pts (xy 208.28 102.87) (xy 212.09 102.87)) (stroke (width 0) (type default)) (uuid 6dde78c1-5577-5bf2-8027-6a147a18345a))
 (global_label "HS2_TX_OE" (shape passive) (at 212.09 102.87 0) (effects (font (size 0.95 0.95)) (justify left)) (uuid 6c9d67d2-3adc-58db-8e74-5b9eb450b6e3) (property "Intersheetrefs" "${INTERSHEET_REFS}" (at 212.09 102.87 0) (effects (font (size 0.95 0.95)) (hide yes))))
 (no_connect (at 208.28 107.95) (uuid 6c5ccb78-da18-5983-a517-942437535325))
-(symbol (lib_id "Jumper:SolderJumper_2_Open") (at 290.83 59.69 0) (unit 1) (in_bom no) (on_board yes) (dnp no) (uuid 79315573-56da-5ae2-a409-18c51896cb8f)
+(symbol (lib_id "Gateway:SolderJumper_1mm_Open") (at 290.83 59.69 0) (unit 1) (in_bom no) (on_board yes) (dnp no) (uuid 79315573-56da-5ae2-a409-18c51896cb8f)
 (property "Reference" "JP203" (at 290.83 55.39 0) (effects (font (size 1.13 1.13))))
 (property "Value" "TX ARM - OPEN" (at 290.83 53.09 0) (effects (font (size 1.13 1.13))))
 (property "Footprint" "Gateway:SolderJumper_1mm_Open" (at 290.83 59.69 0) (effects (font (size 1.27 1.27)) (hide yes)))
@@ -962,7 +963,7 @@
 (label "FT_TX_ARMED_REQ" (at 342.9 52.07 90) (effects (font (size 0.95 0.95)) (justify left bottom)) (uuid 60825b4f-4f92-50e3-ab19-57264c0915b8))
 (wire (pts (xy 342.9 63.5) (xy 342.9 67.31)) (stroke (width 0) (type default)) (uuid 89e4c56b-e972-5c88-b66a-f3f678270fdd))
 (global_label "GND" (shape passive) (at 342.9 67.31 270) (effects (font (size 0.95 0.95)) (justify right)) (uuid 81e98524-f5d0-51a7-9dee-b93eb28989ee) (property "Intersheetrefs" "${INTERSHEET_REFS}" (at 342.9 67.31 0) (effects (font (size 0.95 0.95)) (hide yes))))
-(symbol (lib_id "74xx:74HC74") (at 314.96 105.41 0) (unit 1) (in_bom yes) (on_board yes) (dnp no) (uuid 7787d3e1-2b55-53c4-8fc2-32698f1eaadc)
+(symbol (lib_id "Gateway:SN74HCS74BQAR") (at 314.96 105.41 0) (unit 1) (in_bom yes) (on_board yes) (dnp no) (uuid 7787d3e1-2b55-53c4-8fc2-32698f1eaadc)
 (property "Reference" "U214" (at 314.96 101.11 0) (effects (font (size 1.13 1.13))))
 (property "Value" "SN74HCS74BQAR" (at 314.96 98.81 0) (effects (font (size 1.13 1.13))))
 (property "Footprint" "Gateway:TI_BQA0014A" (at 314.96 105.41 0) (effects (font (size 1.27 1.27)) (hide yes)))
@@ -999,7 +1000,7 @@
 (global_label "TX_COMMIT" (shape passive) (at 57.15 168.91 90) (effects (font (size 0.95 0.95)) (justify left)) (uuid bbed1524-05ff-55d4-b544-cc999fd39f2e) (property "Intersheetrefs" "${INTERSHEET_REFS}" (at 57.15 168.91 0) (effects (font (size 0.95 0.95)) (hide yes))))
 (wire (pts (xy 57.15 180.34) (xy 57.15 184.15)) (stroke (width 0) (type default)) (uuid b0b4a10d-31a2-5072-8c15-2720afc2efb8))
 (global_label "GND" (shape passive) (at 57.15 184.15 270) (effects (font (size 0.95 0.95)) (justify right)) (uuid 80457874-cfe3-590f-af8a-11eec0feb80b) (property "Intersheetrefs" "${INTERSHEET_REFS}" (at 57.15 184.15 0) (effects (font (size 0.95 0.95)) (hide yes))))
-(symbol (lib_id "74xx:74HC74") (at 119.38 181.61 0) (unit 2) (in_bom yes) (on_board yes) (dnp no) (uuid d9d55a6d-123e-52de-a54e-4ce2b5d34d05)
+(symbol (lib_id "Gateway:SN74HCS74BQAR") (at 119.38 181.61 0) (unit 2) (in_bom yes) (on_board yes) (dnp no) (uuid d9d55a6d-123e-52de-a54e-4ce2b5d34d05)
 (property "Reference" "U214" (at 119.38 177.31 0) (effects (font (size 1.13 1.13))))
 (property "Value" "SN74HCS74BQAR" (at 119.38 175.01 0) (effects (font (size 1.13 1.13)) (hide yes)))
 (property "Footprint" "Gateway:TI_BQA0014A" (at 119.38 181.61 0) (effects (font (size 1.27 1.27)) (hide yes)))
@@ -1022,7 +1023,7 @@
 (global_label "GND" (shape passive) (at 119.38 193.04 270) (effects (font (size 0.95 0.95)) (justify right)) (uuid 80f3b145-36f3-51d0-aaea-e0eef2e48066) (property "Intersheetrefs" "${INTERSHEET_REFS}" (at 119.38 193.04 0) (effects (font (size 0.95 0.95)) (hide yes))))
 (no_connect (at 127 179.07) (uuid 02e3580b-7609-5471-9417-a570430b03e4))
 (no_connect (at 127 184.15) (uuid d4f644e6-3885-5086-91c4-93860c773118))
-(symbol (lib_id "74xx:74HC74") (at 213.36 180.34 0) (unit 3) (in_bom yes) (on_board yes) (dnp no) (uuid bf20d63e-eba9-557c-9ae3-7635c94d5a4f)
+(symbol (lib_id "Gateway:SN74HCS74BQAR") (at 213.36 180.34 0) (unit 3) (in_bom yes) (on_board yes) (dnp no) (uuid bf20d63e-eba9-557c-9ae3-7635c94d5a4f)
 (property "Reference" "U213" (at 213.36 176.04 0) (effects (font (size 1.13 1.13))))
 (property "Value" "SN74HCS74BQAR" (at 213.36 173.74 0) (effects (font (size 1.13 1.13)) (hide yes)))
 (property "Footprint" "Gateway:TI_BQA0014A" (at 213.36 180.34 0) (effects (font (size 1.27 1.27)) (hide yes)))
@@ -1048,7 +1049,7 @@
 (global_label "3V3_SYS" (shape passive) (at 250.19 172.72 90) (effects (font (size 0.95 0.95)) (justify left)) (uuid e8f4c7b1-357d-5e01-8cc5-b5bb6b8ecc47) (property "Intersheetrefs" "${INTERSHEET_REFS}" (at 250.19 172.72 0) (effects (font (size 0.95 0.95)) (hide yes))))
 (wire (pts (xy 250.19 184.15) (xy 250.19 187.96)) (stroke (width 0) (type default)) (uuid 344ad2d2-eba4-519d-9e28-8b781521da0f))
 (global_label "GND" (shape passive) (at 250.19 187.96 270) (effects (font (size 0.95 0.95)) (justify right)) (uuid 8ca3e60d-2f94-5030-9a25-3d763e92d665) (property "Intersheetrefs" "${INTERSHEET_REFS}" (at 250.19 187.96 0) (effects (font (size 0.95 0.95)) (hide yes))))
-(symbol (lib_id "74xx:74HC74") (at 306.07 180.34 0) (unit 3) (in_bom yes) (on_board yes) (dnp no) (uuid 7137a279-d97f-564a-a1ca-27624702748a)
+(symbol (lib_id "Gateway:SN74HCS74BQAR") (at 306.07 180.34 0) (unit 3) (in_bom yes) (on_board yes) (dnp no) (uuid 7137a279-d97f-564a-a1ca-27624702748a)
 (property "Reference" "U214" (at 306.07 176.04 0) (effects (font (size 1.13 1.13))))
 (property "Value" "SN74HCS74BQAR" (at 306.07 173.74 0) (effects (font (size 1.13 1.13)) (hide yes)))
 (property "Footprint" "Gateway:TI_BQA0014A" (at 306.07 180.34 0) (effects (font (size 1.27 1.27)) (hide yes)))

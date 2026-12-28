@@ -300,7 +300,7 @@
 		)
 		(embedded_fonts no)
 	)
-(symbol "Connector_Generic:Conn_02x08_Odd_Even"
+(symbol "Connector_Generic:Conn_02x02_Odd_Even"
 		(pin_names
 			(offset 1.016)
 			(hide yes)
@@ -308,16 +308,22 @@
 		(exclude_from_sim no)
 		(in_bom yes)
 		(on_board yes)
+		(in_pos_files yes)
+		(duplicate_pin_numbers_are_jumpers no)
 		(property "Reference" "J"
-			(at 1.27 10.16 0)
+			(at 1.27 2.54 0)
+			(show_name no)
+			(do_not_autoplace no)
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
 			)
 		)
-		(property "Value" "Conn_02x08_Odd_Even"
-			(at 1.27 -12.7 0)
+		(property "Value" "Conn_02x02_Odd_Even"
+			(at 1.27 -5.08 0)
+			(show_name no)
+			(do_not_autoplace no)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -326,92 +332,69 @@
 		)
 		(property "Footprint" ""
 			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
-				(hide yes)
 			)
 		)
-		(property "Datasheet" "~"
+		(property "Datasheet" ""
 			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
-				(hide yes)
 			)
 		)
-		(property "Description" "Generic connector, double row, 02x08, odd/even pin numbering scheme (row 1 odd numbers, row 2 even numbers), script generated (kicad-library-utils/schlib/autogen/connector/)"
+		(property "Description" "Generic connector, double row, 02x02, odd/even pin numbering scheme (row 1 odd numbers, row 2 even numbers), script generated (kicad-library-utils/schlib/autogen/connector/)"
 			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
-				(hide yes)
 			)
 		)
 		(property "ki_keywords" "connector"
 			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
-				(hide yes)
 			)
 		)
 		(property "ki_fp_filters" "Connector*:*_2x??_*"
 			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
-				(hide yes)
 			)
 		)
-		(symbol "Conn_02x08_Odd_Even_1_1"
+		(symbol "Conn_02x02_Odd_Even_1_1"
 			(rectangle
-				(start -1.27 8.89)
-				(end 3.81 -11.43)
+				(start -1.27 1.27)
+				(end 3.81 -3.81)
 				(stroke
 					(width 0.254)
 					(type default)
 				)
 				(fill
 					(type background)
-				)
-			)
-			(rectangle
-				(start -1.27 7.747)
-				(end 0 7.493)
-				(stroke
-					(width 0.1524)
-					(type default)
-				)
-				(fill
-					(type none)
-				)
-			)
-			(rectangle
-				(start -1.27 5.207)
-				(end 0 4.953)
-				(stroke
-					(width 0.1524)
-					(type default)
-				)
-				(fill
-					(type none)
-				)
-			)
-			(rectangle
-				(start -1.27 2.667)
-				(end 0 2.413)
-				(stroke
-					(width 0.1524)
-					(type default)
-				)
-				(fill
-					(type none)
 				)
 			)
 			(rectangle
@@ -428,72 +411,6 @@
 			(rectangle
 				(start -1.27 -2.413)
 				(end 0 -2.667)
-				(stroke
-					(width 0.1524)
-					(type default)
-				)
-				(fill
-					(type none)
-				)
-			)
-			(rectangle
-				(start -1.27 -4.953)
-				(end 0 -5.207)
-				(stroke
-					(width 0.1524)
-					(type default)
-				)
-				(fill
-					(type none)
-				)
-			)
-			(rectangle
-				(start -1.27 -7.493)
-				(end 0 -7.747)
-				(stroke
-					(width 0.1524)
-					(type default)
-				)
-				(fill
-					(type none)
-				)
-			)
-			(rectangle
-				(start -1.27 -10.033)
-				(end 0 -10.287)
-				(stroke
-					(width 0.1524)
-					(type default)
-				)
-				(fill
-					(type none)
-				)
-			)
-			(rectangle
-				(start 3.81 7.747)
-				(end 2.54 7.493)
-				(stroke
-					(width 0.1524)
-					(type default)
-				)
-				(fill
-					(type none)
-				)
-			)
-			(rectangle
-				(start 3.81 5.207)
-				(end 2.54 4.953)
-				(stroke
-					(width 0.1524)
-					(type default)
-				)
-				(fill
-					(type none)
-				)
-			)
-			(rectangle
-				(start 3.81 2.667)
-				(end 2.54 2.413)
 				(stroke
 					(width 0.1524)
 					(type default)
@@ -524,41 +441,8 @@
 					(type none)
 				)
 			)
-			(rectangle
-				(start 3.81 -4.953)
-				(end 2.54 -5.207)
-				(stroke
-					(width 0.1524)
-					(type default)
-				)
-				(fill
-					(type none)
-				)
-			)
-			(rectangle
-				(start 3.81 -7.493)
-				(end 2.54 -7.747)
-				(stroke
-					(width 0.1524)
-					(type default)
-				)
-				(fill
-					(type none)
-				)
-			)
-			(rectangle
-				(start 3.81 -10.033)
-				(end 2.54 -10.287)
-				(stroke
-					(width 0.1524)
-					(type default)
-				)
-				(fill
-					(type none)
-				)
-			)
 			(pin passive line
-				(at -5.08 7.62 0)
+				(at -5.08 0 0)
 				(length 3.81)
 				(name "Pin_1"
 					(effects
@@ -576,133 +460,7 @@
 				)
 			)
 			(pin passive line
-				(at -5.08 5.08 0)
-				(length 3.81)
-				(name "Pin_3"
-					(effects
-						(font
-							(size 1.27 1.27)
-						)
-					)
-				)
-				(number "3"
-					(effects
-						(font
-							(size 1.27 1.27)
-						)
-					)
-				)
-			)
-			(pin passive line
-				(at -5.08 2.54 0)
-				(length 3.81)
-				(name "Pin_5"
-					(effects
-						(font
-							(size 1.27 1.27)
-						)
-					)
-				)
-				(number "5"
-					(effects
-						(font
-							(size 1.27 1.27)
-						)
-					)
-				)
-			)
-			(pin passive line
-				(at -5.08 0 0)
-				(length 3.81)
-				(name "Pin_7"
-					(effects
-						(font
-							(size 1.27 1.27)
-						)
-					)
-				)
-				(number "7"
-					(effects
-						(font
-							(size 1.27 1.27)
-						)
-					)
-				)
-			)
-			(pin passive line
-				(at -5.08 -2.54 0)
-				(length 3.81)
-				(name "Pin_9"
-					(effects
-						(font
-							(size 1.27 1.27)
-						)
-					)
-				)
-				(number "9"
-					(effects
-						(font
-							(size 1.27 1.27)
-						)
-					)
-				)
-			)
-			(pin passive line
-				(at -5.08 -5.08 0)
-				(length 3.81)
-				(name "Pin_11"
-					(effects
-						(font
-							(size 1.27 1.27)
-						)
-					)
-				)
-				(number "11"
-					(effects
-						(font
-							(size 1.27 1.27)
-						)
-					)
-				)
-			)
-			(pin passive line
-				(at -5.08 -7.62 0)
-				(length 3.81)
-				(name "Pin_13"
-					(effects
-						(font
-							(size 1.27 1.27)
-						)
-					)
-				)
-				(number "13"
-					(effects
-						(font
-							(size 1.27 1.27)
-						)
-					)
-				)
-			)
-			(pin passive line
-				(at -5.08 -10.16 0)
-				(length 3.81)
-				(name "Pin_15"
-					(effects
-						(font
-							(size 1.27 1.27)
-						)
-					)
-				)
-				(number "15"
-					(effects
-						(font
-							(size 1.27 1.27)
-						)
-					)
-				)
-			)
-			(pin passive line
-				(at 7.62 7.62 180)
+				(at 7.62 0 180)
 				(length 3.81)
 				(name "Pin_2"
 					(effects
@@ -720,52 +478,16 @@
 				)
 			)
 			(pin passive line
-				(at 7.62 5.08 180)
+				(at -5.08 -2.54 0)
 				(length 3.81)
-				(name "Pin_4"
+				(name "Pin_3"
 					(effects
 						(font
 							(size 1.27 1.27)
 						)
 					)
 				)
-				(number "4"
-					(effects
-						(font
-							(size 1.27 1.27)
-						)
-					)
-				)
-			)
-			(pin passive line
-				(at 7.62 2.54 180)
-				(length 3.81)
-				(name "Pin_6"
-					(effects
-						(font
-							(size 1.27 1.27)
-						)
-					)
-				)
-				(number "6"
-					(effects
-						(font
-							(size 1.27 1.27)
-						)
-					)
-				)
-			)
-			(pin passive line
-				(at 7.62 0 180)
-				(length 3.81)
-				(name "Pin_8"
-					(effects
-						(font
-							(size 1.27 1.27)
-						)
-					)
-				)
-				(number "8"
+				(number "3"
 					(effects
 						(font
 							(size 1.27 1.27)
@@ -776,68 +498,14 @@
 			(pin passive line
 				(at 7.62 -2.54 180)
 				(length 3.81)
-				(name "Pin_10"
+				(name "Pin_4"
 					(effects
 						(font
 							(size 1.27 1.27)
 						)
 					)
 				)
-				(number "10"
-					(effects
-						(font
-							(size 1.27 1.27)
-						)
-					)
-				)
-			)
-			(pin passive line
-				(at 7.62 -5.08 180)
-				(length 3.81)
-				(name "Pin_12"
-					(effects
-						(font
-							(size 1.27 1.27)
-						)
-					)
-				)
-				(number "12"
-					(effects
-						(font
-							(size 1.27 1.27)
-						)
-					)
-				)
-			)
-			(pin passive line
-				(at 7.62 -7.62 180)
-				(length 3.81)
-				(name "Pin_14"
-					(effects
-						(font
-							(size 1.27 1.27)
-						)
-					)
-				)
-				(number "14"
-					(effects
-						(font
-							(size 1.27 1.27)
-						)
-					)
-				)
-			)
-			(pin passive line
-				(at 7.62 -10.16 180)
-				(length 3.81)
-				(name "Pin_16"
-					(effects
-						(font
-							(size 1.27 1.27)
-						)
-					)
-				)
-				(number "16"
+				(number "4"
 					(effects
 						(font
 							(size 1.27 1.27)
@@ -2024,56 +1692,32 @@
 	)
 )
 (text "Vehicle interface and mezzanine sockets" (at 15.24 15.24 0) (effects (font (size 2.55 2.55) (bold yes)) (justify left)) (uuid d132ad9b-a690-56bd-a5ff-0a636296b7f2))
-(text "J101 legacy wire pads   |   Standard J106 Pico-Lock power on B6   |   Rear CAN on A4" (at 15.24 22.86 0) (effects (font (size 1.25 1.25)) (justify left)) (uuid fede28c2-eefd-5aa4-97b1-0ee1c8835a22))
-(text "01  Legacy harness pads (alternate front plate)" (at 25 37 0) (effects (font (size 1.62 1.62) (bold yes)) (justify left)) (uuid 7602bb55-f0ba-523c-aa87-17dc22ed8530))
+(text "J101 optional bottom power pads   |   Standard J106 Pico-Lock power on B6   |   Rear CAN on A4" (at 15.24 22.86 0) (effects (font (size 1.25 1.25)) (justify left)) (uuid fede28c2-eefd-5aa4-97b1-0ee1c8835a22))
+(text "01  J101 bottom wiring (DNP)" (at 25 37 0) (effects (font (size 1.62 1.62) (bold yes)) (justify left)) (uuid 7602bb55-f0ba-523c-aa87-17dc22ed8530))
 (text "02  Slot A / top-side receptacle" (at 140 37 0) (effects (font (size 1.62 1.62) (bold yes)) (justify left)) (uuid 29589051-ad6c-5ec7-bccf-a885b4d497e8))
 (text "03  Slot B / top-side receptacle" (at 273 37 0) (effects (font (size 1.62 1.62) (bold yes)) (justify left)) (uuid 5a14a11b-230b-5837-92e4-4b4116b87803))
 (text "04  Independent BOOT0 high-side drivers" (at 25 110 0) (effects (font (size 1.62 1.62) (bold yes)) (justify left)) (uuid 96e908bc-a315-5e1c-8ea7-cd281aeb8bae))
 (text "Pin 13 drives BOOT0 high when U111 pulls the selected BOOT request low. Pin 14 is the direct host IRQ. Pins 15-18 are reserved." (at 25 235 0) (effects (font (size 1.27 1.27)) (justify left)) (uuid c4e551f7-d901-5096-8261-d5c040730d46))
-(text "Use the active power input return: J106 pin 2 standard, J101 pins 2/4 legacy. Keep TVS return out of the RF area." (at 25 241 0) (effects (font (size 1.27 1.27)) (justify left)) (uuid ab5297a8-e0dd-5b80-ad16-a4ddf797a680))
+(text "Use the active power input return: J106 pin 2 standard, J101 pins 2/4 optional. Keep TVS return out of the RF area." (at 25 241 0) (effects (font (size 1.27 1.27)) (justify left)) (uuid ab5297a8-e0dd-5b80-ad16-a4ddf797a680))
 (text "Pin 12 carries FT_INH. Pin 19 carries always-on FT battery bias. De-energize before mating." (at 25 247 0) (effects (font (size 1.27 1.27)) (justify left)) (uuid c7c89621-c5db-5fed-9582-f1d6c166cf69))
-(symbol (lib_id "Connector_Generic:Conn_02x08_Odd_Even") (at 57.15 73.66 0) (unit 1) (in_bom yes) (on_board yes) (dnp no) (uuid 0b33c831-1727-5c46-9dc3-76964401cca3)
+(symbol (lib_id "Connector_Generic:Conn_02x02_Odd_Even") (at 57.15 66.04 0) (unit 1) (in_bom yes) (on_board yes) (dnp yes) (uuid 0b33c831-1727-5c46-9dc3-76964401cca3)
 (property "Reference" "J101" (at 57.15 62.64 0) (effects (font (size 1.13 1.13))))
-(property "Value" "Harness / wire solder pads 16p" (at 57.15 60.24 0) (effects (font (size 1.13 1.13))))
-(property "Footprint" "Gateway:Wire_Pigtail_2x08_P2.5" (at 57.15 73.66 0) (effects (font (size 1.27 1.27)) (hide yes)))
-(property "Datasheet" "~" (at 57.15 73.66 0) (effects (font (size 1.27 1.27)) (hide yes)))
+(property "Value" "Power / bottom wire pads 4p" (at 57.15 60.24 0) (effects (font (size 1.13 1.13))))
+(property "Footprint" "Gateway:Wire_Pigtail_2x02_P2.5" (at 57.15 66.04 0) (effects (font (size 1.27 1.27)) (hide yes)))
+(property "Datasheet" "~" (at 57.15 66.04 0) (effects (font (size 1.27 1.27)) (hide yes)))
 (pin "1" (uuid ecf41f3f-defe-54c9-91b2-42424a508c93))
 (pin "3" (uuid 72f3d7db-1176-53dd-a768-df46139505c2))
-(pin "5" (uuid 92c48275-c261-518d-89bb-a687bb03f1c0))
-(pin "7" (uuid 0664ec92-ffaf-5104-818a-66fee91ad370))
-(pin "9" (uuid 8be2c18c-4991-55ae-82a8-f76c0bcc265b))
-(pin "11" (uuid 7ba998d7-ecec-524b-9fd0-0a073fe59270))
-(pin "13" (uuid 37e520e2-d502-568b-9bc5-c87e0d6b5c45))
-(pin "15" (uuid 3921af4b-ad17-5167-a684-be447cf7623e))
 (pin "2" (uuid b3bab9c7-c4b8-5a77-9f77-4bdb6263665e))
 (pin "4" (uuid fab9ca59-aa30-5a00-a982-2673d5ae36e8))
-(pin "6" (uuid 33217873-2ecb-50a0-907c-c5decccf8c39))
-(pin "8" (uuid 94e289fd-f3b2-5197-83a8-8cb7e63c49ab))
-(pin "10" (uuid 351f1213-5ff5-5a5a-909f-2ea8269d87de))
-(pin "12" (uuid 7a6f9901-e82c-59d0-b046-27a37e15df42))
-(pin "14" (uuid 7d9a0cd5-b220-5cb5-bff2-a2c158657f94))
-(pin "16" (uuid 2a131e22-7607-5312-8091-bf23b3949dd2))
 (instances (project "Gateway_Base" (path "/487b91a8-2803-53d7-85fb-b3f7e0f9ed71/ef94885e-75cd-5847-8e85-ab51d0667d4f" (reference "J101") (unit 1)))))
 (wire (pts (xy 52.07 66.04) (xy 48.26 66.04)) (stroke (width 0) (type default)) (uuid 0cff1cc4-d0f5-5320-868c-3e443936c7a4))
 (global_label "BPLUS_IN" (shape passive) (at 48.26 66.04 180) (effects (font (size 0.95 0.95)) (justify right)) (uuid b337e3e6-32f5-5f0f-8e5b-b85d3b5fc053) (property "Intersheetrefs" "${INTERSHEET_REFS}" (at 48.26 66.04 0) (effects (font (size 0.95 0.95)) (hide yes))))
 (wire (pts (xy 52.07 68.58) (xy 48.26 68.58)) (stroke (width 0) (type default)) (uuid 175b561a-9da8-504b-8e33-196fed20a9b2))
 (global_label "IG1_IN" (shape passive) (at 48.26 68.58 180) (effects (font (size 0.95 0.95)) (justify right)) (uuid c454838a-b6dd-5a3c-9980-348fb0288330) (property "Intersheetrefs" "${INTERSHEET_REFS}" (at 48.26 68.58 0) (effects (font (size 0.95 0.95)) (hide yes))))
-(no_connect (at 52.07 71.12) (uuid f0c6bb5f-a1c6-5e73-808b-78b2dced13e3))
-(no_connect (at 52.07 73.66) (uuid eae49914-8ca9-57fc-a264-c8e89a1f8c4f))
-(no_connect (at 52.07 76.2) (uuid 01bd0c6c-8c52-53b3-9f7e-4ba75b49cce2))
-(no_connect (at 52.07 78.74) (uuid a70800ec-db72-5270-9778-951bfa48fe45))
-(no_connect (at 52.07 81.28) (uuid e20dff08-2a57-50b0-8844-53b1e405c7a5))
-(no_connect (at 52.07 83.82) (uuid a25f524c-60e6-5c56-adc6-25472a0dd3b8))
 (wire (pts (xy 64.77 66.04) (xy 68.58 66.04)) (stroke (width 0) (type default)) (uuid 1f6ae8f7-c691-51df-9385-d18cc8f5c08b))
 (global_label "GND" (shape passive) (at 68.58 66.04 0) (effects (font (size 0.95 0.95)) (justify left)) (uuid 9b434673-d350-549e-916e-0a2752355c01) (property "Intersheetrefs" "${INTERSHEET_REFS}" (at 68.58 66.04 0) (effects (font (size 0.95 0.95)) (hide yes))))
 (wire (pts (xy 64.77 68.58) (xy 68.58 68.58)) (stroke (width 0) (type default)) (uuid e50f09ae-cf27-5bbe-8151-f69568fc3909))
 (global_label "GND" (shape passive) (at 68.58 68.58 0) (effects (font (size 0.95 0.95)) (justify left)) (uuid a69f00b2-b277-5b24-b9a2-cd3498b325a4) (property "Intersheetrefs" "${INTERSHEET_REFS}" (at 68.58 68.58 0) (effects (font (size 0.95 0.95)) (hide yes))))
-(no_connect (at 64.77 71.12) (uuid 027b28d4-1dc7-592c-9c18-e783ecad086f))
-(no_connect (at 64.77 73.66) (uuid f0c50c42-beaa-5eb0-b92e-22e1341f43b3))
-(no_connect (at 64.77 76.2) (uuid 474a38f5-8e64-546f-b13e-627882221e13))
-(no_connect (at 64.77 78.74) (uuid 4840c237-99cf-5099-9467-5678c7088e31))
-(no_connect (at 64.77 81.28) (uuid 3d665f71-5e95-5bc2-9bf9-56075ee2745c))
-(no_connect (at 64.77 83.82) (uuid fa72fe3b-fb70-5054-9f77-017b2d75570b))
 (symbol (lib_id "Connector_Generic:Conn_02x10_Odd_Even") (at 180.34 76.2 0) (unit 1) (in_bom yes) (on_board yes) (dnp no) (uuid 7408df6b-26fb-5b08-bf29-2732ec907bca)
 (property "Reference" "J102" (at 180.34 62.64 0) (effects (font (size 1.13 1.13))))
 (property "Value" "DF40C-20DS-0.4V(51)" (at 180.34 60.24 0) (effects (font (size 1.13 1.13))))

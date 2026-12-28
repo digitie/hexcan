@@ -2,7 +2,7 @@
 <export version="E">
   <design>
     <source>F:\dev\hexcan-todo-dec22\hardware\Gateway_Base\Gateway_Base.kicad_sch</source>
-    <date>2026-12-28T20:07:44</date>
+    <date>2026-12-28T21:28:21</date>
     <tool>Eeschema 10.0.6</tool>
     <sheet number="1" name="/" tstamps="/">
       <title_block>
@@ -656,11 +656,12 @@
         <field name="Datasheet">https://www.21yangjie.com/pdf/qiche/xxhsjg/MMBT5551Q-SOT23.pdf</field>
         <field name="Description"/>
       </fields>
-      <libsource lib="Transistor_BJT" part="Q_NPN_BEC" description="NPN transistor, base/emitter/collector"/>
+      <libsource lib="Gateway" part="MMBT5551Q" description="High-voltage NPN transistor, SOT-23, 1 base, 2 emitter, 3 collector"/>
       <property name="LCSC" value="C2942587"/>
       <property name="Sheetname" value="Input protection and wake / hold"/>
       <property name="Sheetfile" value="Base_Power.kicad_sch"/>
-      <property name="ki_keywords" value="BJT"/>
+      <property name="ki_keywords" value="NPN BJT"/>
+      <property name="ki_fp_filters" value="SOT-23"/>
       <sheetpath names="/Input protection and wake / hold/" tstamps="/2c43af1c-64b5-5b3a-924a-ef8336f7147a/"/>
       <tstamps>d1934f9c-2870-5a66-8fa6-76d546524949</tstamps>
       <units>
@@ -739,11 +740,12 @@
         <field name="Datasheet">https://www.21yangjie.com/pdf/qiche/xxhsjg/MMBT5551Q-SOT23.pdf</field>
         <field name="Description"/>
       </fields>
-      <libsource lib="Transistor_BJT" part="Q_NPN_BEC" description="NPN transistor, base/emitter/collector"/>
+      <libsource lib="Gateway" part="MMBT5551Q" description="High-voltage NPN transistor, SOT-23, 1 base, 2 emitter, 3 collector"/>
       <property name="LCSC" value="C2942587"/>
       <property name="Sheetname" value="Input protection and wake / hold"/>
       <property name="Sheetfile" value="Base_Power.kicad_sch"/>
-      <property name="ki_keywords" value="BJT"/>
+      <property name="ki_keywords" value="NPN BJT"/>
+      <property name="ki_fp_filters" value="SOT-23"/>
       <sheetpath names="/Input protection and wake / hold/" tstamps="/2c43af1c-64b5-5b3a-924a-ef8336f7147a/"/>
       <tstamps>cc5ada43-4009-5b6e-8f27-f2c3615db89a</tstamps>
       <units>
@@ -2103,16 +2105,17 @@
       </units>
     </comp>
     <comp ref="J101">
-      <value>Harness / wire solder pads 16p</value>
-      <footprint>Gateway:Wire_Pigtail_2x08_P2.5</footprint>
+      <value>Power / bottom wire pads 4p</value>
+      <footprint>Gateway:Wire_Pigtail_2x02_P2.5</footprint>
       <fields>
-        <field name="Footprint">Gateway:Wire_Pigtail_2x08_P2.5</field>
+        <field name="Footprint">Gateway:Wire_Pigtail_2x02_P2.5</field>
         <field name="Datasheet"/>
         <field name="Description"/>
       </fields>
-      <libsource lib="Connector_Generic" part="Conn_02x08_Odd_Even" description="Generic connector, double row, 02x08, odd/even pin numbering scheme (row 1 odd numbers, row 2 even numbers), script generated (kicad-library-utils/schlib/autogen/connector/)"/>
+      <libsource lib="Connector_Generic" part="Conn_02x02_Odd_Even" description="Generic connector, double row, 02x02, odd/even pin numbering scheme (row 1 odd numbers, row 2 even numbers), script generated (kicad-library-utils/schlib/autogen/connector/)"/>
       <property name="Sheetname" value="Vehicle interface and mezzanine sockets"/>
       <property name="Sheetfile" value="Base_Harness.kicad_sch"/>
+      <property name="dnp"/>
       <property name="ki_keywords" value="connector"/>
       <property name="ki_fp_filters" value="Connector*:*_2x??_*"/>
       <sheetpath names="/Vehicle interface and mezzanine sockets/" tstamps="/ef94885e-75cd-5847-8e85-ab51d0667d4f/"/>
@@ -2122,20 +2125,8 @@
           <pins>
             <pin num="1"/>
             <pin num="3"/>
-            <pin num="5"/>
-            <pin num="7"/>
-            <pin num="9"/>
-            <pin num="11"/>
-            <pin num="13"/>
-            <pin num="15"/>
             <pin num="2"/>
             <pin num="4"/>
-            <pin num="6"/>
-            <pin num="8"/>
-            <pin num="10"/>
-            <pin num="12"/>
-            <pin num="14"/>
-            <pin num="16"/>
           </pins>
         </unit>
       </units>
@@ -2630,11 +2621,12 @@
         <field name="Datasheet">https://www.21yangjie.com/pdf/qiche/xxhsjg/MMBT5551Q-SOT23.pdf</field>
         <field name="Description"/>
       </fields>
-      <libsource lib="Transistor_BJT" part="Q_NPN_BEC" description="NPN transistor, base/emitter/collector"/>
+      <libsource lib="Gateway" part="MMBT5551Q" description="High-voltage NPN transistor, SOT-23, 1 base, 2 emitter, 3 collector"/>
       <property name="LCSC" value="C2942587"/>
       <property name="Sheetname" value="FT keep-alive supply and switched ADC"/>
       <property name="Sheetfile" value="Base_Wake_Bias.kicad_sch"/>
-      <property name="ki_keywords" value="BJT"/>
+      <property name="ki_keywords" value="NPN BJT"/>
+      <property name="ki_fp_filters" value="SOT-23"/>
       <sheetpath names="/FT keep-alive supply and switched ADC/" tstamps="/b22e59a4-958f-5443-b07b-ca6a6b6e80ed/"/>
       <tstamps>c4ad2e03-e8a6-5fda-a166-8aeee71cfb57</tstamps>
       <units>
@@ -5055,6 +5047,25 @@
         <pin num="3" name="Pin_3" type="passive"/>
       </pins>
     </libpart>
+    <libpart lib="Connector_Generic" part="Conn_02x02_Odd_Even">
+      <description>Generic connector, double row, 02x02, odd/even pin numbering scheme (row 1 odd numbers, row 2 even numbers), script generated (kicad-library-utils/schlib/autogen/connector/)</description>
+      <footprints>
+        <fp>Connector*:*_2x??_*</fp>
+      </footprints>
+      <fields>
+        <field name="Reference">J</field>
+        <field name="Value">Conn_02x02_Odd_Even</field>
+        <field name="Footprint"/>
+        <field name="Datasheet"/>
+        <field name="Description">Generic connector, double row, 02x02, odd/even pin numbering scheme (row 1 odd numbers, row 2 even numbers), script generated (kicad-library-utils/schlib/autogen/connector/)</field>
+      </fields>
+      <pins>
+        <pin num="1" name="Pin_1" type="passive"/>
+        <pin num="2" name="Pin_2" type="passive"/>
+        <pin num="3" name="Pin_3" type="passive"/>
+        <pin num="4" name="Pin_4" type="passive"/>
+      </pins>
+    </libpart>
     <libpart lib="Connector_Generic" part="Conn_02x03_Odd_Even">
       <description>Generic connector, double row, 02x03, odd/even pin numbering scheme (row 1 odd numbers, row 2 even numbers), script generated (kicad-library-utils/schlib/autogen/connector/)</description>
       <footprints>
@@ -5074,37 +5085,6 @@
         <pin num="4" name="Pin_4" type="passive"/>
         <pin num="5" name="Pin_5" type="passive"/>
         <pin num="6" name="Pin_6" type="passive"/>
-      </pins>
-    </libpart>
-    <libpart lib="Connector_Generic" part="Conn_02x08_Odd_Even">
-      <description>Generic connector, double row, 02x08, odd/even pin numbering scheme (row 1 odd numbers, row 2 even numbers), script generated (kicad-library-utils/schlib/autogen/connector/)</description>
-      <footprints>
-        <fp>Connector*:*_2x??_*</fp>
-      </footprints>
-      <fields>
-        <field name="Reference">J</field>
-        <field name="Value">Conn_02x08_Odd_Even</field>
-        <field name="Footprint"/>
-        <field name="Datasheet"/>
-        <field name="Description">Generic connector, double row, 02x08, odd/even pin numbering scheme (row 1 odd numbers, row 2 even numbers), script generated (kicad-library-utils/schlib/autogen/connector/)</field>
-      </fields>
-      <pins>
-        <pin num="1" name="Pin_1" type="passive"/>
-        <pin num="2" name="Pin_2" type="passive"/>
-        <pin num="3" name="Pin_3" type="passive"/>
-        <pin num="4" name="Pin_4" type="passive"/>
-        <pin num="5" name="Pin_5" type="passive"/>
-        <pin num="6" name="Pin_6" type="passive"/>
-        <pin num="7" name="Pin_7" type="passive"/>
-        <pin num="8" name="Pin_8" type="passive"/>
-        <pin num="9" name="Pin_9" type="passive"/>
-        <pin num="10" name="Pin_10" type="passive"/>
-        <pin num="11" name="Pin_11" type="passive"/>
-        <pin num="12" name="Pin_12" type="passive"/>
-        <pin num="13" name="Pin_13" type="passive"/>
-        <pin num="14" name="Pin_14" type="passive"/>
-        <pin num="15" name="Pin_15" type="passive"/>
-        <pin num="16" name="Pin_16" type="passive"/>
       </pins>
     </libpart>
     <libpart lib="Connector_Generic" part="Conn_02x10_Odd_Even">
@@ -5417,6 +5397,26 @@
         <pin num="9" name="EP" type="passive"/>
       </pins>
     </libpart>
+    <libpart lib="Gateway" part="MMBT5551Q">
+      <description>High-voltage NPN transistor, SOT-23, 1 base, 2 emitter, 3 collector</description>
+      <docs>https://allchips-img.oss-cn-shanghai.aliyuncs.com/online/product/pdf/MMBT5551Q-SOT23.pdf</docs>
+      <footprints>
+        <fp>SOT-23</fp>
+      </footprints>
+      <fields>
+        <field name="Reference">Q</field>
+        <field name="Value">MMBT5551Q</field>
+        <field name="Footprint">Package_TO_SOT_SMD:SOT-23</field>
+        <field name="Datasheet">https://allchips-img.oss-cn-shanghai.aliyuncs.com/online/product/pdf/MMBT5551Q-SOT23.pdf</field>
+        <field name="Description">High-voltage NPN transistor, SOT-23, 1 base, 2 emitter, 3 collector</field>
+        <field name="LCSC">C2942587</field>
+      </fields>
+      <pins>
+        <pin num="1" name="B" type="input"/>
+        <pin num="2" name="E" type="passive"/>
+        <pin num="3" name="C" type="passive"/>
+      </pins>
+    </libpart>
     <libpart lib="Gateway" part="SQSA12CENW">
       <docs>https://www.vishay.com/docs/78974/sqsa12cenw.pdf</docs>
       <fields>
@@ -5576,21 +5576,6 @@
         <pin num="2" name="2" type="passive"/>
       </pins>
     </libpart>
-    <libpart lib="Transistor_BJT" part="Q_NPN_BEC">
-      <description>NPN transistor, base/emitter/collector</description>
-      <fields>
-        <field name="Reference">Q</field>
-        <field name="Value">Q_NPN_BEC</field>
-        <field name="Footprint"/>
-        <field name="Datasheet"/>
-        <field name="Description">NPN transistor, base/emitter/collector</field>
-      </fields>
-      <pins>
-        <pin num="1" name="B" type="input"/>
-        <pin num="2" name="E" type="passive"/>
-        <pin num="3" name="C" type="passive"/>
-      </pins>
-    </libpart>
     <libpart lib="Transistor_FET" part="BSS84">
       <description>-0.13A Id, -50V Vds, P-Channel MOSFET, SOT-23</description>
       <docs>http://assets.nexperia.com/documents/data-sheet/BSS84.pdf</docs>
@@ -5641,9 +5626,6 @@
     </library>
     <library logical="Switch">
       <uri>${KICAD10_SYMBOL_DIR}/Switch.kicad_sym</uri>
-    </library>
-    <library logical="Transistor_BJT">
-      <uri>${KICAD10_SYMBOL_DIR}/Transistor_BJT.kicad_sym</uri>
     </library>
     <library logical="Transistor_FET">
       <uri>${KICAD10_SYMBOL_DIR}/Transistor_FET.kicad_sym</uri>
@@ -6367,142 +6349,106 @@
       <node ref="U114" pin="3" pinfunction="CS_3" pintype="input"/>
       <node ref="U114" pin="9" pinfunction="VDD_9" pintype="passive"/>
     </net>
-    <net code="104" name="unconnected-(J101-Pin_5-Pad5)" class="Default">
-      <node ref="J101" pin="5" pinfunction="Pin_5_5" pintype="passive+no_connect"/>
-    </net>
-    <net code="105" name="unconnected-(J101-Pin_6-Pad6)" class="Default">
-      <node ref="J101" pin="6" pinfunction="Pin_6_6" pintype="passive+no_connect"/>
-    </net>
-    <net code="106" name="unconnected-(J101-Pin_7-Pad7)" class="Default">
-      <node ref="J101" pin="7" pinfunction="Pin_7_7" pintype="passive+no_connect"/>
-    </net>
-    <net code="107" name="unconnected-(J101-Pin_8-Pad8)" class="Default">
-      <node ref="J101" pin="8" pinfunction="Pin_8_8" pintype="passive+no_connect"/>
-    </net>
-    <net code="108" name="unconnected-(J101-Pin_9-Pad9)" class="Default">
-      <node ref="J101" pin="9" pinfunction="Pin_9_9" pintype="passive+no_connect"/>
-    </net>
-    <net code="109" name="unconnected-(J101-Pin_10-Pad10)" class="Default">
-      <node ref="J101" pin="10" pinfunction="Pin_10_10" pintype="passive+no_connect"/>
-    </net>
-    <net code="110" name="unconnected-(J101-Pin_11-Pad11)" class="Default">
-      <node ref="J101" pin="11" pinfunction="Pin_11_11" pintype="passive+no_connect"/>
-    </net>
-    <net code="111" name="unconnected-(J101-Pin_12-Pad12)" class="Default">
-      <node ref="J101" pin="12" pinfunction="Pin_12_12" pintype="passive+no_connect"/>
-    </net>
-    <net code="112" name="unconnected-(J101-Pin_13-Pad13)" class="Default">
-      <node ref="J101" pin="13" pinfunction="Pin_13_13" pintype="passive+no_connect"/>
-    </net>
-    <net code="113" name="unconnected-(J101-Pin_14-Pad14)" class="Default">
-      <node ref="J101" pin="14" pinfunction="Pin_14_14" pintype="passive+no_connect"/>
-    </net>
-    <net code="114" name="unconnected-(J101-Pin_15-Pad15)" class="Default">
-      <node ref="J101" pin="15" pinfunction="Pin_15_15" pintype="passive+no_connect"/>
-    </net>
-    <net code="115" name="unconnected-(J101-Pin_16-Pad16)" class="Default">
-      <node ref="J101" pin="16" pinfunction="Pin_16_16" pintype="passive+no_connect"/>
-    </net>
-    <net code="116" name="unconnected-(J102-Pin_15-Pad15)" class="Default">
+    <net code="104" name="unconnected-(J102-Pin_15-Pad15)" class="Default">
       <node ref="J102" pin="15" pinfunction="Pin_15_15" pintype="passive+no_connect"/>
     </net>
-    <net code="117" name="unconnected-(J102-Pin_16-Pad16)" class="Default">
+    <net code="105" name="unconnected-(J102-Pin_16-Pad16)" class="Default">
       <node ref="J102" pin="16" pinfunction="Pin_16_16" pintype="passive+no_connect"/>
     </net>
-    <net code="118" name="unconnected-(J102-Pin_17-Pad17)" class="Default">
+    <net code="106" name="unconnected-(J102-Pin_17-Pad17)" class="Default">
       <node ref="J102" pin="17" pinfunction="Pin_17_17" pintype="passive+no_connect"/>
     </net>
-    <net code="119" name="unconnected-(J102-Pin_18-Pad18)" class="Default">
+    <net code="107" name="unconnected-(J102-Pin_18-Pad18)" class="Default">
       <node ref="J102" pin="18" pinfunction="Pin_18_18" pintype="passive+no_connect"/>
     </net>
-    <net code="120" name="unconnected-(J103-Pin_15-Pad15)" class="Default">
+    <net code="108" name="unconnected-(J103-Pin_15-Pad15)" class="Default">
       <node ref="J103" pin="15" pinfunction="Pin_15_15" pintype="passive+no_connect"/>
     </net>
-    <net code="121" name="unconnected-(J103-Pin_16-Pad16)" class="Default">
+    <net code="109" name="unconnected-(J103-Pin_16-Pad16)" class="Default">
       <node ref="J103" pin="16" pinfunction="Pin_16_16" pintype="passive+no_connect"/>
     </net>
-    <net code="122" name="unconnected-(J103-Pin_17-Pad17)" class="Default">
+    <net code="110" name="unconnected-(J103-Pin_17-Pad17)" class="Default">
       <node ref="J103" pin="17" pinfunction="Pin_17_17" pintype="passive+no_connect"/>
     </net>
-    <net code="123" name="unconnected-(J103-Pin_18-Pad18)" class="Default">
+    <net code="111" name="unconnected-(J103-Pin_18-Pad18)" class="Default">
       <node ref="J103" pin="18" pinfunction="Pin_18_18" pintype="passive+no_connect"/>
     </net>
-    <net code="124" name="unconnected-(U101-CC-Pad4)" class="Default">
+    <net code="112" name="unconnected-(U101-CC-Pad4)" class="Default">
       <node ref="U101" pin="4" pinfunction="CC_4" pintype="open_collector+no_connect"/>
     </net>
-    <net code="125" name="unconnected-(U101-CDC-Pad16)" class="Default">
+    <net code="113" name="unconnected-(U101-CDC-Pad16)" class="Default">
       <node ref="U101" pin="16" pinfunction="CDC_16" pintype="output+no_connect"/>
     </net>
-    <net code="126" name="unconnected-(U101-EXTVCC-Pad21)" class="Default">
+    <net code="114" name="unconnected-(U101-EXTVCC-Pad21)" class="Default">
       <node ref="U101" pin="21" pinfunction="EXTVCC_21" pintype="input+no_connect"/>
     </net>
-    <net code="127" name="unconnected-(U101-PG-Pad3)" class="Default">
+    <net code="115" name="unconnected-(U101-PG-Pad3)" class="Default">
       <node ref="U101" pin="3" pinfunction="PG_3" pintype="open_collector+no_connect"/>
     </net>
-    <net code="128" name="unconnected-(U104-NC-Pad4)" class="Default">
+    <net code="116" name="unconnected-(U104-NC-Pad4)" class="Default">
       <node ref="U104" pin="4" pinfunction="NC_4" pintype="no_connect"/>
     </net>
-    <net code="129" name="unconnected-(U104-NC-Pad7)" class="Default">
+    <net code="117" name="unconnected-(U104-NC-Pad7)" class="Default">
       <node ref="U104" pin="7" pinfunction="NC_7" pintype="no_connect"/>
     </net>
-    <net code="130" name="unconnected-(U104-NC-Pad21)" class="Default">
+    <net code="118" name="unconnected-(U104-NC-Pad21)" class="Default">
       <node ref="U104" pin="21" pinfunction="NC_21" pintype="no_connect"/>
     </net>
-    <net code="131" name="unconnected-(U104-NC-Pad32)" class="Default">
+    <net code="119" name="unconnected-(U104-NC-Pad32)" class="Default">
       <node ref="U104" pin="32" pinfunction="NC_32" pintype="no_connect"/>
     </net>
-    <net code="132" name="unconnected-(U104-NC-Pad33)" class="Default">
+    <net code="120" name="unconnected-(U104-NC-Pad33)" class="Default">
       <node ref="U104" pin="33" pinfunction="NC_33" pintype="no_connect"/>
     </net>
-    <net code="133" name="unconnected-(U104-NC-Pad34)" class="Default">
+    <net code="121" name="unconnected-(U104-NC-Pad34)" class="Default">
       <node ref="U104" pin="34" pinfunction="NC_34" pintype="no_connect"/>
     </net>
-    <net code="134" name="unconnected-(U104-NC-Pad35)" class="Default">
+    <net code="122" name="unconnected-(U104-NC-Pad35)" class="Default">
       <node ref="U104" pin="35" pinfunction="NC_35" pintype="no_connect"/>
     </net>
-    <net code="135" name="unconnected-(U106-NC-Pad5)" class="Default">
+    <net code="123" name="unconnected-(U106-NC-Pad5)" class="Default">
       <node ref="U106" pin="5" pinfunction="NC_5" pintype="no_connect"/>
     </net>
-    <net code="136" name="unconnected-(U107-RTN_{slash}_FLOAT-Pad13)" class="Default">
+    <net code="124" name="unconnected-(U107-RTN_{slash}_FLOAT-Pad13)" class="Default">
       <node ref="U107" pin="13" pinfunction="RTN_/_FLOAT_13" pintype="no_connect"/>
     </net>
-    <net code="137" name="unconnected-(U111-IO5-Pad8)" class="Default">
+    <net code="125" name="unconnected-(U111-IO5-Pad8)" class="Default">
       <node ref="U111" pin="8" pinfunction="IO5_8" pintype="bidirectional+no_connect"/>
     </net>
-    <net code="138" name="unconnected-(U111-IO6-Pad9)" class="Default">
+    <net code="126" name="unconnected-(U111-IO6-Pad9)" class="Default">
       <node ref="U111" pin="9" pinfunction="IO6_9" pintype="bidirectional+no_connect"/>
     </net>
-    <net code="139" name="unconnected-(U111-IO7-Pad10)" class="Default">
+    <net code="127" name="unconnected-(U111-IO7-Pad10)" class="Default">
       <node ref="U111" pin="10" pinfunction="IO7_10" pintype="bidirectional+no_connect"/>
     </net>
-    <net code="140" name="unconnected-(U111-~{INT}-Pad11)" class="Default">
+    <net code="128" name="unconnected-(U111-~{INT}-Pad11)" class="Default">
       <node ref="U111" pin="11" pinfunction="~{INT}_11" pintype="open_collector+no_connect"/>
     </net>
-    <net code="141" name="unconnected-(U113-INT1-Pad4)" class="Default">
+    <net code="129" name="unconnected-(U113-INT1-Pad4)" class="Default">
       <node ref="U113" pin="4" pinfunction="INT1_4" pintype="output+no_connect"/>
     </net>
-    <net code="142" name="unconnected-(U113-INT2-Pad9)" class="Default">
+    <net code="130" name="unconnected-(U113-INT2-Pad9)" class="Default">
       <node ref="U113" pin="9" pinfunction="INT2_9" pintype="output+no_connect"/>
     </net>
-    <net code="143" name="unconnected-(U113-NC-Pad6)" class="Default">
+    <net code="131" name="unconnected-(U113-NC-Pad6)" class="Default">
       <node ref="U113" pin="6" pinfunction="NC_6" pintype="passive+no_connect"/>
     </net>
-    <net code="144" name="unconnected-(U113-NC-Pad10)" class="Default">
+    <net code="132" name="unconnected-(U113-NC-Pad10)" class="Default">
       <node ref="U113" pin="10" pinfunction="NC_10" pintype="passive+no_connect"/>
     </net>
-    <net code="145" name="unconnected-(U113-NC-Pad11)" class="Default">
+    <net code="133" name="unconnected-(U113-NC-Pad11)" class="Default">
       <node ref="U113" pin="11" pinfunction="NC_11" pintype="passive+no_connect"/>
     </net>
-    <net code="146" name="unconnected-(U114-INT-Pad7)" class="Default">
+    <net code="134" name="unconnected-(U114-INT-Pad7)" class="Default">
       <node ref="U114" pin="7" pinfunction="INT_7" pintype="output+no_connect"/>
     </net>
-    <net code="147" name="unconnected-(U114-NC-Pad2)" class="Default">
+    <net code="135" name="unconnected-(U114-NC-Pad2)" class="Default">
       <node ref="U114" pin="2" pinfunction="NC_2" pintype="passive+no_connect"/>
     </net>
-    <net code="148" name="unconnected-(U114-NC-Pad11)" class="Default">
+    <net code="136" name="unconnected-(U114-NC-Pad11)" class="Default">
       <node ref="U114" pin="11" pinfunction="NC_11" pintype="passive+no_connect"/>
     </net>
-    <net code="149" name="unconnected-(U114-NC-Pad12)" class="Default">
+    <net code="137" name="unconnected-(U114-NC-Pad12)" class="Default">
       <node ref="U114" pin="12" pinfunction="NC_12" pintype="passive+no_connect"/>
     </net>
   </nets>

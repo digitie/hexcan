@@ -1,16 +1,7 @@
-ERC report (2026-12-28T20:07:43, Encoding UTF8)
+ERC report (2026-12-28T21:28:20, Encoding UTF8)
 Report includes: Errors, Warnings, Exclusions
 
 ***** Sheet /
-[lib_symbol_mismatch]: 심볼 'Q_NPN_BEC'가 라이브러리 'Transistor_BJT'의 복사본과 일치하지 않음
-    ; warning
-    @(132.08 mm, 237.49 mm): Symbol Q108 [Q_NPN_BEC]
-[lib_symbol_mismatch]: 심볼 'Q_NPN_BEC'가 라이브러리 'Transistor_BJT'의 복사본과 일치하지 않음
-    ; warning
-    @(142.24 mm, 204.47 mm): Symbol Q104 [Q_NPN_BEC]
-[lib_symbol_mismatch]: 심볼 'Q_NPN_BEC'가 라이브러리 'Transistor_BJT'의 복사본과 일치하지 않음
-    ; warning
-    @(50.80 mm, 226.06 mm): Symbol Q103 [Q_NPN_BEC]
 
 ***** Sheet /Input protection and wake / hold/
 
@@ -28,7 +19,7 @@ Report includes: Errors, Warnings, Exclusions
 
 ***** Sheet /Motion, compass and UART selection/
 
- ** ERC messages: 3  Errors 0  Warnings 3
+ ** ERC messages: 0  Errors 0  Warnings 0
 
  ** Ignored checks:
     - Global label only appears once in the schematic

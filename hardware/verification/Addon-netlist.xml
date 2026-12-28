@@ -2,7 +2,7 @@
 <export version="E">
   <design>
     <source>F:\dev\hexcan-todo-dec22\hardware\Gateway_Addon\Gateway_Addon.kicad_sch</source>
-    <date>2026-12-28T20:08:36</date>
+    <date>2026-12-28T21:28:15</date>
     <tool>Eeschema 10.0.6</tool>
     <sheet number="1" name="/" tstamps="/">
       <title_block>
@@ -866,12 +866,12 @@
         <field name="Datasheet"/>
         <field name="Description"/>
       </fields>
-      <libsource lib="Device" part="Crystal_GND24" description="Four pin crystal, GND on pins 2 and 4"/>
+      <libsource lib="Gateway" part="XL7EL89CKI-111YLC-16M" description="YXC 16 MHz crystal, CL 8 pF, 2016, case ground on pads 2 and 4"/>
       <property name="LCSC" value="C2965577"/>
       <property name="Sheetname" value="Gateway_Addon"/>
       <property name="Sheetfile" value="Gateway_Addon.kicad_sch"/>
-      <property name="ki_keywords" value="quartz ceramic resonator oscillator"/>
-      <property name="ki_fp_filters" value="Crystal*"/>
+      <property name="ki_keywords" value="YXC 16MHz 8pF crystal"/>
+      <property name="ki_fp_filters" value="Crystal_SMD_2016-4Pin*"/>
       <sheetpath names="/" tstamps="/"/>
       <tstamps>8d43cfbe-403a-5ed6-80bf-f02c1eae0e94</tstamps>
       <units>
@@ -1119,12 +1119,13 @@
         <field name="Datasheet">https://www.onsemi.com/pdf/datasheet/mmbt3906tt1-d.pdf</field>
         <field name="Description"/>
       </fields>
-      <libsource lib="Transistor_BJT" part="Q_PNP_BEC" description="PNP transistor, base/emitter/collector"/>
+      <libsource lib="Gateway" part="MMBT3906TT1G" description="onsemi PNP transistor, SOT-416, 1 base, 2 emitter, 3 collector"/>
       <property name="Assembly" value="Both slots / fit"/>
       <property name="LCSC" value="C82042"/>
       <property name="Sheetname" value="Add-on / dual HS and fault-tolerant PHY"/>
       <property name="Sheetfile" value="Addon_CAN.kicad_sch"/>
-      <property name="ki_keywords" value="BJT"/>
+      <property name="ki_keywords" value="PNP BJT"/>
+      <property name="ki_fp_filters" value="SOT-416"/>
       <sheetpath names="/Add-on / dual HS and fault-tolerant PHY/" tstamps="/3fa2a80c-f937-5547-bfea-e0a1516fc402/"/>
       <tstamps>dd9affc3-f8b6-5837-b9a1-d9a79da1711c</tstamps>
       <units>
@@ -1148,12 +1149,13 @@
         <field name="Datasheet">https://www.onsemi.com/pdf/datasheet/mmbt3904tt1-d.pdf</field>
         <field name="Description"/>
       </fields>
-      <libsource lib="Transistor_BJT" part="Q_NPN_BEC" description="NPN transistor, base/emitter/collector"/>
+      <libsource lib="Gateway" part="MMBT3904TT1G" description="onsemi NPN transistor, SOT-416, 1 base, 2 emitter, 3 collector"/>
       <property name="Assembly" value="Both slots / fit"/>
       <property name="LCSC" value="C242260"/>
       <property name="Sheetname" value="Add-on / dual HS and fault-tolerant PHY"/>
       <property name="Sheetfile" value="Addon_CAN.kicad_sch"/>
-      <property name="ki_keywords" value="BJT"/>
+      <property name="ki_keywords" value="NPN BJT"/>
+      <property name="ki_fp_filters" value="SOT-416"/>
       <sheetpath names="/Add-on / dual HS and fault-tolerant PHY/" tstamps="/3fa2a80c-f937-5547-bfea-e0a1516fc402/"/>
       <tstamps>aa4e2a3c-6771-5c2a-acd9-8ff5211e26ec</tstamps>
       <units>
@@ -1597,13 +1599,13 @@
         <field name="Datasheet">https://www.ti.com/lit/ds/symlink/tcan1044a-q1.pdf</field>
         <field name="Description"/>
       </fields>
-      <libsource lib="Interface_CAN_LIN" part="TJA1042TK-3" description="High-Speed CAN Transceiver, separate VIO, standby mode, DFN-8-1EP"/>
+      <libsource lib="Gateway" part="TCAN1044AVDRBRQ1" description="TI CAN FD transceiver with VIO and standby, DRB VSON-8, GND exposed pad 9"/>
       <property name="Assembly" value="Both slots / fit"/>
       <property name="LCSC" value="C3234119"/>
       <property name="Sheetname" value="Add-on / dual HS and fault-tolerant PHY"/>
       <property name="Sheetfile" value="Addon_CAN.kicad_sch"/>
-      <property name="ki_keywords" value="High-Speed CAN Transceiver HVSON-8"/>
-      <property name="ki_fp_filters" value="DFN*1EP*3x3mm*P0.65mm* HVSON*"/>
+      <property name="ki_keywords" value="TCAN CAN FD VIO DRB"/>
+      <property name="ki_fp_filters" value="VSON-8-1EP_3x3*"/>
       <sheetpath names="/Add-on / dual HS and fault-tolerant PHY/" tstamps="/3fa2a80c-f937-5547-bfea-e0a1516fc402/"/>
       <tstamps>2d5ac234-8bac-5e6f-ba99-dbe5876fab04</tstamps>
       <units>
@@ -1713,13 +1715,13 @@
         <field name="Datasheet">https://www.ti.com/lit/ds/symlink/tcan1044a-q1.pdf</field>
         <field name="Description"/>
       </fields>
-      <libsource lib="Interface_CAN_LIN" part="TJA1042TK-3" description="High-Speed CAN Transceiver, separate VIO, standby mode, DFN-8-1EP"/>
+      <libsource lib="Gateway" part="TCAN1044AVDRBRQ1" description="TI CAN FD transceiver with VIO and standby, DRB VSON-8, GND exposed pad 9"/>
       <property name="Assembly" value="Both slots / fit"/>
       <property name="LCSC" value="C3234119"/>
       <property name="Sheetname" value="Add-on / dual HS and fault-tolerant PHY"/>
       <property name="Sheetfile" value="Addon_CAN.kicad_sch"/>
-      <property name="ki_keywords" value="High-Speed CAN Transceiver HVSON-8"/>
-      <property name="ki_fp_filters" value="DFN*1EP*3x3mm*P0.65mm* HVSON*"/>
+      <property name="ki_keywords" value="TCAN CAN FD VIO DRB"/>
+      <property name="ki_fp_filters" value="VSON-8-1EP_3x3*"/>
       <sheetpath names="/Add-on / dual HS and fault-tolerant PHY/" tstamps="/3fa2a80c-f937-5547-bfea-e0a1516fc402/"/>
       <tstamps>fb89694c-7eab-5180-b38f-81dac24016e8</tstamps>
       <units>
@@ -1749,12 +1751,13 @@
         <field name="Datasheet">https://www.onsemi.com/pdf/datasheet/mmbt3906tt1-d.pdf</field>
         <field name="Description"/>
       </fields>
-      <libsource lib="Transistor_BJT" part="Q_PNP_BEC" description="PNP transistor, base/emitter/collector"/>
+      <libsource lib="Gateway" part="MMBT3906TT1G" description="onsemi PNP transistor, SOT-416, 1 base, 2 emitter, 3 collector"/>
       <property name="Assembly" value="Both slots / fit"/>
       <property name="LCSC" value="C82042"/>
       <property name="Sheetname" value="Add-on / FT independent sleep-mode control"/>
       <property name="Sheetfile" value="Addon_FT_Sleep.kicad_sch"/>
-      <property name="ki_keywords" value="BJT"/>
+      <property name="ki_keywords" value="PNP BJT"/>
+      <property name="ki_fp_filters" value="SOT-416"/>
       <sheetpath names="/Add-on / FT independent sleep-mode control/" tstamps="/3fb6e545-23d2-51ee-8a50-aa31e2126daf/"/>
       <tstamps>45fd6906-49cd-5816-ad31-eff385fdd1f2</tstamps>
       <units>
@@ -1778,12 +1781,13 @@
         <field name="Datasheet">https://www.onsemi.com/pdf/datasheet/mmbt3904tt1-d.pdf</field>
         <field name="Description"/>
       </fields>
-      <libsource lib="Transistor_BJT" part="Q_NPN_BEC" description="NPN transistor, base/emitter/collector"/>
+      <libsource lib="Gateway" part="MMBT3904TT1G" description="onsemi NPN transistor, SOT-416, 1 base, 2 emitter, 3 collector"/>
       <property name="Assembly" value="Both slots / fit"/>
       <property name="LCSC" value="C242260"/>
       <property name="Sheetname" value="Add-on / FT independent sleep-mode control"/>
       <property name="Sheetfile" value="Addon_FT_Sleep.kicad_sch"/>
-      <property name="ki_keywords" value="BJT"/>
+      <property name="ki_keywords" value="NPN BJT"/>
+      <property name="ki_fp_filters" value="SOT-416"/>
       <sheetpath names="/Add-on / FT independent sleep-mode control/" tstamps="/3fb6e545-23d2-51ee-8a50-aa31e2126daf/"/>
       <tstamps>50f9d7b9-6437-51ce-a0b4-33c791d783a5</tstamps>
       <units>
@@ -3054,13 +3058,13 @@
         <field name="Datasheet"/>
         <field name="Description"/>
       </fields>
-      <libsource lib="Jumper" part="SolderJumper_2_Open" description="Solder Jumper, 2-pole, open"/>
+      <libsource lib="Gateway" part="SolderJumper_1mm_Open" description="Normally open 1 mm solder bridge, PCB artwork only"/>
       <property name="Assembly" value="Default physically open. Bridge only with power removed for an authorized bench channel."/>
       <property name="Sheetname" value="Add-on / TX arm and hardware latch"/>
       <property name="Sheetfile" value="Addon_TX_Arm.kicad_sch"/>
       <property name="exclude_from_bom"/>
-      <property name="ki_keywords" value="solder jumper SPST"/>
-      <property name="ki_fp_filters" value="SolderJumper*Open*"/>
+      <property name="ki_keywords" value="Solder bridge open"/>
+      <property name="ki_fp_filters" value="SolderJumper_1mm_Open"/>
       <sheetpath names="/Add-on / TX arm and hardware latch/" tstamps="/16fa60b5-8aa9-59ef-9160-f43045ea9b95/"/>
       <tstamps>c8fdd546-42fc-5eea-b519-6c3978833c52</tstamps>
       <units>
@@ -3081,13 +3085,13 @@
         <field name="Datasheet"/>
         <field name="Description"/>
       </fields>
-      <libsource lib="Jumper" part="SolderJumper_2_Open" description="Solder Jumper, 2-pole, open"/>
+      <libsource lib="Gateway" part="SolderJumper_1mm_Open" description="Normally open 1 mm solder bridge, PCB artwork only"/>
       <property name="Assembly" value="Default physically open. Bridge only with power removed for an authorized bench channel."/>
       <property name="Sheetname" value="Add-on / TX arm and hardware latch"/>
       <property name="Sheetfile" value="Addon_TX_Arm.kicad_sch"/>
       <property name="exclude_from_bom"/>
-      <property name="ki_keywords" value="solder jumper SPST"/>
-      <property name="ki_fp_filters" value="SolderJumper*Open*"/>
+      <property name="ki_keywords" value="Solder bridge open"/>
+      <property name="ki_fp_filters" value="SolderJumper_1mm_Open"/>
       <sheetpath names="/Add-on / TX arm and hardware latch/" tstamps="/16fa60b5-8aa9-59ef-9160-f43045ea9b95/"/>
       <tstamps>254b313b-2004-5eec-a2be-8d0da9bc234a</tstamps>
       <units>
@@ -3108,13 +3112,13 @@
         <field name="Datasheet"/>
         <field name="Description"/>
       </fields>
-      <libsource lib="Jumper" part="SolderJumper_2_Open" description="Solder Jumper, 2-pole, open"/>
+      <libsource lib="Gateway" part="SolderJumper_1mm_Open" description="Normally open 1 mm solder bridge, PCB artwork only"/>
       <property name="Assembly" value="Default physically open. Bridge only with power removed for an authorized bench channel."/>
       <property name="Sheetname" value="Add-on / TX arm and hardware latch"/>
       <property name="Sheetfile" value="Addon_TX_Arm.kicad_sch"/>
       <property name="exclude_from_bom"/>
-      <property name="ki_keywords" value="solder jumper SPST"/>
-      <property name="ki_fp_filters" value="SolderJumper*Open*"/>
+      <property name="ki_keywords" value="Solder bridge open"/>
+      <property name="ki_fp_filters" value="SolderJumper_1mm_Open"/>
       <sheetpath names="/Add-on / TX arm and hardware latch/" tstamps="/16fa60b5-8aa9-59ef-9160-f43045ea9b95/"/>
       <tstamps>79315573-56da-5ae2-a409-18c51896cb8f</tstamps>
       <units>
@@ -3240,12 +3244,12 @@
         <field name="Datasheet">https://www.ti.com/lit/ds/symlink/sn74hcs74.pdf</field>
         <field name="Description"/>
       </fields>
-      <libsource lib="74xx" part="74HC74" description="Dual D Flip-flop, Set &amp; Reset"/>
+      <libsource lib="Gateway" part="SN74HCS74BQAR" description="TI dual D flip-flop with Schmitt-trigger inputs, active-low clear and preset, BQA WQFN-14"/>
       <property name="LCSC" value="C2919014"/>
       <property name="Sheetname" value="Add-on / TX arm and hardware latch"/>
       <property name="Sheetfile" value="Addon_TX_Arm.kicad_sch"/>
-      <property name="ki_keywords" value="TTL DFF"/>
-      <property name="ki_fp_filters" value="DIP*W7.62mm*"/>
+      <property name="ki_keywords" value="CMOS DFF Schmitt"/>
+      <property name="ki_fp_filters" value="TI_BQA0014A"/>
       <sheetpath names="/Add-on / TX arm and hardware latch/" tstamps="/16fa60b5-8aa9-59ef-9160-f43045ea9b95/"/>
       <tstamps>f36a824b-62bd-5f17-a57c-88abb7b78e4c bf20d63e-eba9-557c-9ae3-7635c94d5a4f 7d2dbf33-4fd8-5ce1-ad99-bb163b5a7af6</tstamps>
       <units>
@@ -3287,12 +3291,12 @@
         <field name="Datasheet">https://www.ti.com/lit/ds/symlink/sn74hcs74.pdf</field>
         <field name="Description"/>
       </fields>
-      <libsource lib="74xx" part="74HC74" description="Dual D Flip-flop, Set &amp; Reset"/>
+      <libsource lib="Gateway" part="SN74HCS74BQAR" description="TI dual D flip-flop with Schmitt-trigger inputs, active-low clear and preset, BQA WQFN-14"/>
       <property name="LCSC" value="C2919014"/>
       <property name="Sheetname" value="Add-on / TX arm and hardware latch"/>
       <property name="Sheetfile" value="Addon_TX_Arm.kicad_sch"/>
-      <property name="ki_keywords" value="TTL DFF"/>
-      <property name="ki_fp_filters" value="DIP*W7.62mm*"/>
+      <property name="ki_keywords" value="CMOS DFF Schmitt"/>
+      <property name="ki_fp_filters" value="TI_BQA0014A"/>
       <sheetpath names="/Add-on / TX arm and hardware latch/" tstamps="/16fa60b5-8aa9-59ef-9160-f43045ea9b95/"/>
       <tstamps>d9d55a6d-123e-52de-a54e-4ce2b5d34d05 7787d3e1-2b55-53c4-8fc2-32698f1eaadc 7137a279-d97f-564a-a1ca-27624702748a</tstamps>
       <units>
@@ -3347,36 +3351,6 @@
         <pin num="4" name="" type="output"/>
         <pin num="5" name="VCC" type="power_in"/>
         <pin num="6" name="" type="output"/>
-      </pins>
-    </libpart>
-    <libpart lib="74xx" part="74HC74">
-      <description>Dual D Flip-flop, Set &amp; Reset</description>
-      <docs>74xx/74hc_hct74.pdf</docs>
-      <footprints>
-        <fp>DIP*W7.62mm*</fp>
-      </footprints>
-      <fields>
-        <field name="Reference">U</field>
-        <field name="Value">74HC74</field>
-        <field name="Footprint"/>
-        <field name="Datasheet">74xx/74hc_hct74.pdf</field>
-        <field name="Description">Dual D Flip-flop, Set &amp; Reset</field>
-      </fields>
-      <pins>
-        <pin num="1" name="~{R}" type="input"/>
-        <pin num="2" name="D" type="input"/>
-        <pin num="3" name="C" type="input"/>
-        <pin num="4" name="~{S}" type="input"/>
-        <pin num="5" name="Q" type="output"/>
-        <pin num="6" name="~{Q}" type="output"/>
-        <pin num="7" name="GND" type="power_in"/>
-        <pin num="8" name="~{Q}" type="output"/>
-        <pin num="9" name="Q" type="output"/>
-        <pin num="10" name="~{S}" type="input"/>
-        <pin num="11" name="C" type="input"/>
-        <pin num="12" name="D" type="input"/>
-        <pin num="13" name="~{R}" type="input"/>
-        <pin num="14" name="VCC" type="power_in"/>
       </pins>
     </libpart>
     <libpart lib="Connector" part="TestPoint">
@@ -3508,25 +3482,6 @@
         <pin num="2" name="2" type="passive"/>
       </pins>
     </libpart>
-    <libpart lib="Device" part="Crystal_GND24">
-      <description>Four pin crystal, GND on pins 2 and 4</description>
-      <footprints>
-        <fp>Crystal*</fp>
-      </footprints>
-      <fields>
-        <field name="Reference">Y</field>
-        <field name="Value">Crystal_GND24</field>
-        <field name="Footprint"/>
-        <field name="Datasheet"/>
-        <field name="Description">Four pin crystal, GND on pins 2 and 4</field>
-      </fields>
-      <pins>
-        <pin num="1" name="1" type="passive"/>
-        <pin num="2" name="2" type="passive"/>
-        <pin num="3" name="3" type="passive"/>
-        <pin num="4" name="4" type="passive"/>
-      </pins>
-    </libpart>
     <libpart lib="Device" part="R">
       <description>Resistor</description>
       <footprints>
@@ -3542,6 +3497,120 @@
       <pins>
         <pin num="1" name="" type="passive"/>
         <pin num="2" name="" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="Gateway" part="MMBT3904TT1G">
+      <description>onsemi NPN transistor, SOT-416, 1 base, 2 emitter, 3 collector</description>
+      <docs>https://www.onsemi.com/pdf/datasheet/mmbt3904tt1-d.pdf</docs>
+      <footprints>
+        <fp>SOT-416</fp>
+      </footprints>
+      <fields>
+        <field name="Reference">Q</field>
+        <field name="Value">MMBT3904TT1G</field>
+        <field name="Footprint">Package_TO_SOT_SMD:SOT-416</field>
+        <field name="Datasheet">https://www.onsemi.com/pdf/datasheet/mmbt3904tt1-d.pdf</field>
+        <field name="Description">onsemi NPN transistor, SOT-416, 1 base, 2 emitter, 3 collector</field>
+        <field name="LCSC">C242260</field>
+      </fields>
+      <pins>
+        <pin num="1" name="B" type="input"/>
+        <pin num="2" name="E" type="passive"/>
+        <pin num="3" name="C" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="Gateway" part="MMBT3906TT1G">
+      <description>onsemi PNP transistor, SOT-416, 1 base, 2 emitter, 3 collector</description>
+      <docs>https://www.onsemi.com/pdf/datasheet/mmbt3906tt1-d.pdf</docs>
+      <footprints>
+        <fp>SOT-416</fp>
+      </footprints>
+      <fields>
+        <field name="Reference">Q</field>
+        <field name="Value">MMBT3906TT1G</field>
+        <field name="Footprint">Package_TO_SOT_SMD:SOT-416</field>
+        <field name="Datasheet">https://www.onsemi.com/pdf/datasheet/mmbt3906tt1-d.pdf</field>
+        <field name="Description">onsemi PNP transistor, SOT-416, 1 base, 2 emitter, 3 collector</field>
+        <field name="LCSC">C82042</field>
+      </fields>
+      <pins>
+        <pin num="1" name="B" type="input"/>
+        <pin num="2" name="E" type="passive"/>
+        <pin num="3" name="C" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="Gateway" part="SN74HCS74BQAR">
+      <description>TI dual D flip-flop with Schmitt-trigger inputs, active-low clear and preset, BQA WQFN-14</description>
+      <docs>https://www.ti.com/lit/ds/symlink/sn74hcs74.pdf</docs>
+      <footprints>
+        <fp>TI_BQA0014A</fp>
+      </footprints>
+      <fields>
+        <field name="Reference">U</field>
+        <field name="Value">SN74HCS74BQAR</field>
+        <field name="Footprint">Gateway:TI_BQA0014A</field>
+        <field name="Datasheet">https://www.ti.com/lit/ds/symlink/sn74hcs74.pdf</field>
+        <field name="Description">TI dual D flip-flop with Schmitt-trigger inputs, active-low clear and preset, BQA WQFN-14</field>
+        <field name="LCSC">C2919014</field>
+      </fields>
+      <pins>
+        <pin num="1" name="~{R}" type="input"/>
+        <pin num="2" name="D" type="input"/>
+        <pin num="3" name="C" type="input"/>
+        <pin num="4" name="~{S}" type="input"/>
+        <pin num="5" name="Q" type="output"/>
+        <pin num="6" name="~{Q}" type="output"/>
+        <pin num="7" name="GND" type="power_in"/>
+        <pin num="8" name="~{Q}" type="output"/>
+        <pin num="9" name="Q" type="output"/>
+        <pin num="10" name="~{S}" type="input"/>
+        <pin num="11" name="C" type="input"/>
+        <pin num="12" name="D" type="input"/>
+        <pin num="13" name="~{R}" type="input"/>
+        <pin num="14" name="VCC" type="power_in"/>
+      </pins>
+    </libpart>
+    <libpart lib="Gateway" part="SolderJumper_1mm_Open">
+      <description>Normally open 1 mm solder bridge, PCB artwork only</description>
+      <footprints>
+        <fp>SolderJumper_1mm_Open</fp>
+      </footprints>
+      <fields>
+        <field name="Reference">JP</field>
+        <field name="Value">SolderJumper_1mm_Open</field>
+        <field name="Footprint">Gateway:SolderJumper_1mm_Open</field>
+        <field name="Datasheet"/>
+        <field name="Description">Normally open 1 mm solder bridge, PCB artwork only</field>
+      </fields>
+      <pins>
+        <pin num="1" name="A" type="passive"/>
+        <pin num="2" name="B" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="Gateway" part="TCAN1044AVDRBRQ1">
+      <description>TI CAN FD transceiver with VIO and standby, DRB VSON-8, GND exposed pad 9</description>
+      <docs>https://www.ti.com/lit/ds/symlink/tcan1044a-q1.pdf</docs>
+      <footprints>
+        <fp>VSON-8-1EP_3x3*</fp>
+      </footprints>
+      <fields>
+        <field name="Reference">U</field>
+        <field name="Value">TCAN1044AVDRBRQ1</field>
+        <field name="Footprint">HexCAN_KiCad9:VSON-8-1EP_3x3mm_P0.65mm_EP1.65x2.4mm</field>
+        <field name="Datasheet">https://www.ti.com/lit/ds/symlink/tcan1044a-q1.pdf</field>
+        <field name="Description">TI CAN FD transceiver with VIO and standby, DRB VSON-8, GND exposed pad 9</field>
+        <field name="LCSC">C3234119</field>
+      </fields>
+      <pins>
+        <pin num="1" name="TXD" type="input"/>
+        <pin num="2" name="GND" type="power_in"/>
+        <pin num="3" name="VCC" type="power_in"/>
+        <pin num="4" name="RXD" type="output"/>
+        <pin num="5" name="VIO" type="power_in"/>
+        <pin num="6" name="CANL" type="bidirectional"/>
+        <pin num="7" name="CANH" type="bidirectional"/>
+        <pin num="8" name="STB" type="input"/>
+        <pin num="9" name="GND" type="power_in"/>
       </pins>
     </libpart>
     <libpart lib="Gateway" part="TJA1055T_3">
@@ -3606,47 +3675,25 @@
         <pin num="6" name="VCCB" type="power_in"/>
       </pins>
     </libpart>
-    <libpart lib="Interface_CAN_LIN" part="TJA1042TK-3">
-      <description>High-Speed CAN Transceiver, separate VIO, standby mode, DFN-8-1EP</description>
-      <docs>http://www.nxp.com/docs/en/data-sheet/TJA1042.pdf</docs>
+    <libpart lib="Gateway" part="XL7EL89CKI-111YLC-16M">
+      <description>YXC 16 MHz crystal, CL 8 pF, 2016, case ground on pads 2 and 4</description>
+      <docs>https://jlcpcb.com/partdetail/YangxingTech-XL7EL89CKI_111YLC16M/C2965577</docs>
       <footprints>
-        <fp>DFN*1EP*3x3mm*P0.65mm*</fp>
-        <fp>HVSON*</fp>
+        <fp>Crystal_SMD_2016-4Pin*</fp>
       </footprints>
       <fields>
-        <field name="Reference">U</field>
-        <field name="Value">TJA1042TK-3</field>
-        <field name="Footprint">Package_DFN_QFN:DFN-8-1EP_3x3mm_P0.65mm_EP1.55x2.4mm</field>
-        <field name="Datasheet">http://www.nxp.com/docs/en/data-sheet/TJA1042.pdf</field>
-        <field name="Description">High-Speed CAN Transceiver, separate VIO, standby mode, DFN-8-1EP</field>
+        <field name="Reference">Y</field>
+        <field name="Value">XL7EL89CKI-111YLC-16M</field>
+        <field name="Footprint">Crystal:Crystal_SMD_2016-4Pin_2.0x1.6mm</field>
+        <field name="Datasheet">https://jlcpcb.com/partdetail/YangxingTech-XL7EL89CKI_111YLC16M/C2965577</field>
+        <field name="Description">YXC 16 MHz crystal, CL 8 pF, 2016, case ground on pads 2 and 4</field>
+        <field name="LCSC">C2965577</field>
       </fields>
       <pins>
-        <pin num="1" name="TXD" type="input"/>
-        <pin num="2" name="GND" type="power_in"/>
-        <pin num="3" name="VCC" type="power_in"/>
-        <pin num="4" name="RXD" type="output"/>
-        <pin num="5" name="VIO" type="power_in"/>
-        <pin num="6" name="CANL" type="bidirectional"/>
-        <pin num="7" name="CANH" type="bidirectional"/>
-        <pin num="8" name="STB" type="input"/>
-        <pin num="9" name="GND" type="power_in"/>
-      </pins>
-    </libpart>
-    <libpart lib="Jumper" part="SolderJumper_2_Open">
-      <description>Solder Jumper, 2-pole, open</description>
-      <footprints>
-        <fp>SolderJumper*Open*</fp>
-      </footprints>
-      <fields>
-        <field name="Reference">JP</field>
-        <field name="Value">SolderJumper_2_Open</field>
-        <field name="Footprint"/>
-        <field name="Datasheet"/>
-        <field name="Description">Solder Jumper, 2-pole, open</field>
-      </fields>
-      <pins>
-        <pin num="1" name="A" type="passive"/>
-        <pin num="2" name="B" type="passive"/>
+        <pin num="1" name="1" type="passive"/>
+        <pin num="2" name="2" type="passive"/>
+        <pin num="3" name="3" type="passive"/>
+        <pin num="4" name="4" type="passive"/>
       </pins>
     </libpart>
     <libpart lib="MCU_ST_STM32G4" part="STM32G473CEUx">
@@ -3768,43 +3815,10 @@
         <pin num="2" name="2" type="passive"/>
       </pins>
     </libpart>
-    <libpart lib="Transistor_BJT" part="Q_NPN_BEC">
-      <description>NPN transistor, base/emitter/collector</description>
-      <fields>
-        <field name="Reference">Q</field>
-        <field name="Value">Q_NPN_BEC</field>
-        <field name="Footprint"/>
-        <field name="Datasheet"/>
-        <field name="Description">NPN transistor, base/emitter/collector</field>
-      </fields>
-      <pins>
-        <pin num="1" name="B" type="input"/>
-        <pin num="2" name="E" type="passive"/>
-        <pin num="3" name="C" type="passive"/>
-      </pins>
-    </libpart>
-    <libpart lib="Transistor_BJT" part="Q_PNP_BEC">
-      <description>PNP transistor, base/emitter/collector</description>
-      <fields>
-        <field name="Reference">Q</field>
-        <field name="Value">Q_PNP_BEC</field>
-        <field name="Footprint"/>
-        <field name="Datasheet"/>
-        <field name="Description">PNP transistor, base/emitter/collector</field>
-      </fields>
-      <pins>
-        <pin num="1" name="B" type="input"/>
-        <pin num="2" name="E" type="passive"/>
-        <pin num="3" name="C" type="passive"/>
-      </pins>
-    </libpart>
   </libparts>
   <libraries>
     <library logical="74xGxx">
       <uri>${KICAD10_SYMBOL_DIR}/74xGxx.kicad_sym</uri>
-    </library>
-    <library logical="74xx">
-      <uri>${KICAD10_SYMBOL_DIR}/74xx.kicad_sym</uri>
     </library>
     <library logical="Connector">
       <uri>${KICAD10_SYMBOL_DIR}/Connector.kicad_sym</uri>
@@ -3818,12 +3832,6 @@
     <library logical="Gateway">
       <uri>${KIPRJMOD}/../Library/Gateway.kicad_sym</uri>
     </library>
-    <library logical="Interface_CAN_LIN">
-      <uri>${KICAD10_SYMBOL_DIR}/Interface_CAN_LIN.kicad_sym</uri>
-    </library>
-    <library logical="Jumper">
-      <uri>${KICAD10_SYMBOL_DIR}/Jumper.kicad_sym</uri>
-    </library>
     <library logical="MCU_ST_STM32G4">
       <uri>${KICAD10_SYMBOL_DIR}/MCU_ST_STM32G4.kicad_sym</uri>
     </library>
@@ -3832,9 +3840,6 @@
     </library>
     <library logical="Switch">
       <uri>${KICAD10_SYMBOL_DIR}/Switch.kicad_sym</uri>
-    </library>
-    <library logical="Transistor_BJT">
-      <uri>${KICAD10_SYMBOL_DIR}/Transistor_BJT.kicad_sym</uri>
     </library>
   </libraries>
   <nets>

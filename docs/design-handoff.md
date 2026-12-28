@@ -1,5 +1,7 @@
 # HexCAN 설계 인수인계
 
+[J201 고정 · 공통 Add-on 배선 완료](addon-spi-first.md) · 54.20 × 23.00 mm. J101은 Base 하단 4홀 DNP다. 구리면 재충전 후 미연결 0건이며 24 MHz 실측 및 제조사 공정 확인이 남았다.
+
 [Base 센서 허브 및 리셋 분리](base-sensors.md) · GPIO16·17과 J105 서비스 UART의 전환 조건은 이 문서를 우선 적용한다.
 
 [하드웨어 변경 TODO · U111 소형화, Add-on 연장과 SPI, Base 센서 추가](hardware-todo.md)
@@ -22,13 +24,13 @@ RT‑6080에는 [동일한 4층 Add-on](../hardware/Gateway_Addon/Gateway_Addon.
 
 Base J105(ESP32-C6 UART0)와 각 Add-on J202(STM32 SWD·BOOT0)에 LXWCONN 2.54 mm 피치 2×3 수헤더 C54930135를 실장한다. Add-on의 ROM USART3 서비스 접점은 TP202·TP203이며 HS2 송신 허용 상태 입력은 PB11이다. 헤더 자리를 확보하면서 Y202와 부하 커패시터 두 개를 함께 회전·이동했고, SW201과 FT 식별 저항 R225를 재배치했다. Y202의 양쪽 MCU 신호는 앞면에서 연결된다. J202를 안쪽으로 옮긴 현재 설계에서 측면 레일 간격은 A 7.197 mm, B 5.897 mm다. 이 레일 간격은 J202 위치의 공칭 기구 검사값이다. [핀맵과 절차](stm32-programming.md) · [헤더·동박 검증 결과](../hardware/verification/service-headers.json)
 
-외부 CAN은 J203, BOOT0는 J201.13, 전용 IRQ는 J201.14를 사용한다. J201.15~18과 J101.5~16은 NC다. C6의 GPIO3·GPIO14는 각각 A/B IRQ로 연결하고, U111이 슬롯별 NRST와 BOOT0를 제어한다. CPU 단독 재시작 시 초기화 이전의 송신 차단 시간은 실물 확인이 필요하다. [확장 IC 부팅 검토](slot-boot.md) · [슬롯 IRQ 구현 당시 검증](../hardware/verification/slot-irq-expander.json)
+외부 CAN은 J203, BOOT0는 J201.13, 전용 IRQ는 J201.14를 사용한다. J201.15~18은 NC다. J101은 Base 하단 2×2 전원 직결용 패드로, 기본 DNP다. 기존 5~16번 홀은 삭제했다. C6의 GPIO3·GPIO14는 각각 A/B IRQ로 연결하고, U111이 슬롯별 NRST와 BOOT0를 제어한다. CPU 단독 재시작 시 초기화 이전의 송신 차단 시간은 실물 확인이 필요하다. [확장 IC 부팅 검토](slot-boot.md) · [슬롯 IRQ 구현 당시 검증](../hardware/verification/slot-irq-expander.json)
 
-현재 4층 원본에서 C6 SPI2와 각 STM32 SPI1은 슬롯별 SCK·MISO·MOSI·NSS로 연결된다. Add-on U208·U209·U210의 실제 DCK 핀표에 맞춰 2번을 GND, 3번을 MCU 송신 입력으로 재배선했다. 두 보드 모두 미연결·DRC 위반·회로도 불일치·ERC 오류 0건이고 Gerber·드릴과 IPC-D-356에서 Base 1,035개, Add-on 678개 패드·비아가 일치했다. 제작 승인은 보류한다. 24 MHz 앱 통신과 송신 인터록 고장 상태는 실측이 남았고 일부 SPI 신호에 인접 GND 기준면 공백이 있다. [체크리스트 리뷰와 수정 내역](checklist-review.md) · [슬롯 핀맵과 타이밍](slot-spi.md) · [현재 PCB 및 제조 ZIP 해시](../hardware/verification/fabrication-package.json)
+현재 4층 원본에서 C6 SPI2와 각 STM32 SPI1은 슬롯별 SCK·MISO·MOSI·NSS로 연결된다. Add-on U208·U209·U210의 실제 DCK 핀표에 맞춰 2번을 GND, 3번을 MCU 송신 입력으로 재배선했다. 두 보드 모두 미연결·DRC 위반·회로도 불일치·ERC 오류와 경고 0건이고 Gerber·드릴과 IPC-D-356에서 Base 1,133개, Add-on 653개 패드·비아가 일치했다. 제작 승인은 보류한다. 24 MHz 앱 통신과 송신 인터록 고장 상태는 실측이 남았고 일부 SPI 신호에 인접 GND 기준면 공백이 있다. [체크리스트 리뷰와 수정 내역](checklist-review.md) · [슬롯 핀맵과 타이밍](slot-spi.md) · [현재 PCB 및 제조 ZIP 해시](../hardware/verification/fabrication-package.json)
 
-장당 52.20 × 23.00 mm 안에 종단 저항과 모든 배선을 수용했다. 간격 4.50 mm로 두 장을 설치했을 때 네 지지 홀의 중심이 일치하고 후면 CAN 개구 두 개와 리셋 버튼에 접근할 수 있다. [이전 50.20 mm 조립 배치도](../hardware/verification/RT6080-dual-addon.png) · [이전 공칭 조립 검사](../hardware/verification/Addon-slot-review.json)
+장당 54.20 × 23.00 mm 안에 종단 저항과 모든 배선을 수용했다. 간격 4.50 mm로 두 장을 설치했을 때 네 지지 홀의 중심이 일치하고 후면 CAN 개구 두 개와 리셋 버튼에 접근할 수 있다. [이전 50.20 mm 조립 배치도](../hardware/verification/RT6080-dual-addon.png) · [이전 공칭 조립 검사](../hardware/verification/Addon-slot-review.json)
 
-KiCad 10.0.6에서 공통 PCB의 구리면 재충전 후 미연결, DRC 위반, 회로도–PCB 불일치 및 ERC 오류는 모두 0건이었다. ERC 경고 16건은 심볼 라이브러리 차이다. 현재 PCB의 GND 패드는 다층 동박에서 연결된다. FT RX·송신 게이트 전후 3경로와 J203–보호소자–트랜시버의 CAN H/L 6경로를 실동박에서 확인했다. 현용 Add-on U201.49 노출 패드에는 외경 0.42 mm·드릴 0.20 mm 관통 비아가 세 개 있다. Base U111의 HVQFN 전환으로 해당 패드 내 비아 겹침은 해소했다. 양 보드의 4층 시제품 견적에서 비아 충전·동도금 캡과 페이스트 조건을 확인한다. 실물 체결 및 6채널 통신 시험은 남아 있다. [DRC](../hardware/verification/Addon-drc.json) · [ERC](../hardware/verification/Addon-erc.txt)
+KiCad 10.0.6에서 공통 PCB의 구리면 재충전 후 미연결, DRC 위반, 회로도–PCB 불일치 및 ERC 오류는 모두 0건이었다. 전용 심볼 적용 후 ERC 경고도 0건이다. 현재 PCB의 GND 패드는 다층 동박에서 연결된다. FT RX·송신 게이트 전후 3경로와 J203–보호소자–트랜시버의 CAN H/L 6경로를 실동박에서 확인했다. 현용 Add-on U201.49 노출 패드에는 외경 0.40 mm·드릴 0.20 mm 관통 비아가 여덟 개 있다. Base U111의 HVQFN 전환으로 해당 패드 내 비아 겹침은 해소했다. 양 보드의 4층 시제품 견적에서 비아 충전·동도금 캡과 페이스트 조건을 확인한다. 실물 체결 및 6채널 통신 시험은 남아 있다. [DRC](../hardware/verification/Addon-drc.json) · [ERC](../hardware/verification/Addon-erc.txt)
 
 USB D+/D−는 7.110 / 7.110 mm, 기본 J203 HS2 H/L은 12.697 / 12.697 mm다. Y202 32.768 kHz는 양쪽 슬롯 모두 기본 실장이다. [이전 배선 개선 전후 비교와 잔여 실측 항목](routing-review.md) · [당시 검증 원자료](../hardware/verification/routing-rework.json)
 
@@ -205,7 +207,7 @@ Q204.3–R222.2의 `FT_EN_NPN_C`를 연결했다. R245를 뒷면의 `FT_TX_OE` �
 | --- | --- |
 | 케이스 | Case4U RT‑6080, 80 × 60 × 30 mm |
 | Base PCB | 최대 외형 76.30 × 54.70 mm, 4,030.375 mm² |
-| 공통 Add-on PCB | 외형 52.20 × 23.00 mm, 장당 1,200.60 mm² |
+| 공통 Add-on PCB | 외형 54.20 × 23.00 mm, 장당 1,246.60 mm² |
 | 후면 CAN 포트와 A/B 슬롯 중심 간격 | 27.50 mm |
 | 전면 PWR–SMA 가로 간격 | 25.10 mm, SMA 위치는 검토용 |
 

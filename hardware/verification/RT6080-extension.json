@@ -1,7 +1,23 @@
 {
+  "J202_A": {
+    "center_xy_mm": [
+      39.7,
+      41.7
+    ],
+    "distance_to_machined_case_mm": 6.85,
+    "intersections_with_case": 0
+  },
+  "J202_B": {
+    "center_xy_mm": [
+      39.7,
+      14.2
+    ],
+    "distance_to_machined_case_mm": 4.6465,
+    "intersections_with_case": 0
+  },
   "A": {
     "step_bounds_mm": [
-      24.55,
+      22.55,
       32.25,
       10.95,
       76.75,
@@ -11,12 +27,12 @@
     "extension_volume_mm3": 46,
     "extension_tests": 54,
     "max_intersection_mm3": 0.0,
-    "reset_6mm_square_gap_mm": 2.6,
+    "reset_6mm_square_gap_mm": 0.6,
     "case_2mm_gap_mm": 0.6409
   },
   "B": {
     "step_bounds_mm": [
-      24.55,
+      22.55,
       4.75,
       10.95,
       76.75,
@@ -26,8 +42,8 @@
     "extension_volume_mm3": 46,
     "extension_tests": 54,
     "max_intersection_mm3": 0.0,
-    "reset_6mm_square_gap_mm": 2.6,
+    "reset_6mm_square_gap_mm": 0.6,
     "case_2mm_gap_mm": 0.6408
   },
-  "scope": "Only new 2 mm edge strips vs existing assembly solids, reset tool and 2 mm rail housing. Nominal, no wiring or component tolerances."
+  "scope": "J202 header translation and new 2 mm edge strips to 54.20 mm overall vs existing assembly solids, reset tool and 2 mm rail housing. Nominal, no wiring or component tolerances."
 }
