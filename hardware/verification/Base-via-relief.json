@@ -1,0 +1,361 @@
+{
+  "baseline": "078dff1",
+  "board_sha256": "aaf61c6b08a63c00b10634eb1a3a2942628510583d9f99a0ae0aa17c7ab1e959",
+  "units": "mm",
+  "smd_bore_overlaps_before": 62,
+  "smd_bore_overlaps_after": 37,
+  "unchanged_component_drills_in_pad": 8,
+  "unchanged_SPI_tracks_and_vias": true,
+  "moved_vias": [
+    {
+      "old_land": "C110.2",
+      "net": "GND",
+      "from_mm": [
+        56.35,
+        99.725
+      ],
+      "to_mm": [
+        56.35,
+        98.875
+      ],
+      "bore_to_closest_land_mm": 0.175,
+      "closest_land": "C110.2"
+    },
+    {
+      "old_land": "R125.2",
+      "net": "GND",
+      "from_mm": [
+        63.9,
+        104.14
+      ],
+      "to_mm": [
+        63.9,
+        103.615
+      ],
+      "bore_to_closest_land_mm": 0.155,
+      "closest_land": "R125.2"
+    },
+    {
+      "old_land": "R124.1",
+      "net": "FT_BIAS_6V5",
+      "from_mm": [
+        66.41,
+        105.2
+      ],
+      "to_mm": [
+        66.41,
+        104.625
+      ],
+      "bore_to_closest_land_mm": 0.155,
+      "closest_land": "R124.1"
+    },
+    {
+      "old_land": "C123.2",
+      "net": "GND",
+      "from_mm": [
+        69.85,
+        102.55
+      ],
+      "to_mm": [
+        70.625,
+        102.55
+      ],
+      "bore_to_closest_land_mm": 0.175,
+      "closest_land": "C123.2"
+    },
+    {
+      "old_land": "C103.2",
+      "net": "GND",
+      "from_mm": [
+        70.275,
+        93.5
+      ],
+      "to_mm": [
+        69.425,
+        93.5
+      ],
+      "bore_to_closest_land_mm": 0.175,
+      "closest_land": "C103.2"
+    },
+    {
+      "old_land": "R133.2",
+      "net": "GND",
+      "from_mm": [
+        87.2,
+        98.195
+      ],
+      "to_mm": [
+        87.2,
+        97.87
+      ],
+      "bore_to_closest_land_mm": 0.155,
+      "closest_land": "R133.2"
+    },
+    {
+      "old_land": "D105.2",
+      "net": "IG_POS",
+      "from_mm": [
+        88.105,
+        77.344
+      ],
+      "to_mm": [
+        88.205,
+        77.119
+      ],
+      "bore_to_closest_land_mm": 0.10102,
+      "closest_land": "D105.2"
+    },
+    {
+      "old_land": "C111.2",
+      "net": "GND",
+      "from_mm": [
+        93.08,
+        94.59
+      ],
+      "to_mm": [
+        92.655,
+        95.315
+      ],
+      "bore_to_closest_land_mm": 0.165,
+      "closest_land": "C111.2"
+    },
+    {
+      "old_land": "TP105.1",
+      "net": "IGN_REQ",
+      "from_mm": [
+        93.64,
+        97.04
+      ],
+      "to_mm": [
+        94.69,
+        97.04
+      ],
+      "bore_to_closest_land_mm": 0.1522,
+      "closest_land": "TP105.1"
+    },
+    {
+      "old_land": "C146.2",
+      "net": "GND",
+      "from_mm": [
+        94.66,
+        87.79
+      ],
+      "to_mm": [
+        95.235,
+        87.79
+      ],
+      "bore_to_closest_land_mm": 0.165,
+      "closest_land": "C146.2"
+    },
+    {
+      "old_land": "D117.1",
+      "net": "IGN_REQ",
+      "from_mm": [
+        98.16,
+        74.92
+      ],
+      "to_mm": [
+        98.16,
+        74.57
+      ],
+      "bore_to_closest_land_mm": 0.155,
+      "closest_land": "D117.1"
+    },
+    {
+      "old_land": "Q104.1",
+      "net": "IG_MON_B",
+      "from_mm": [
+        99.11,
+        87.1975
+      ],
+      "to_mm": [
+        99.11,
+        88.1975
+      ],
+      "bore_to_closest_land_mm": 0.1625,
+      "closest_land": "Q104.1"
+    },
+    {
+      "old_land": "R119.2",
+      "net": "GND",
+      "from_mm": [
+        102.03,
+        89.87
+      ],
+      "to_mm": [
+        101.83,
+        90.095
+      ],
+      "bore_to_closest_land_mm": 0.10116,
+      "closest_land": "R119.2"
+    },
+    {
+      "old_land": "R108.1",
+      "net": "HOLD_B",
+      "from_mm": [
+        102.2,
+        97.55
+      ],
+      "to_mm": [
+        102.2,
+        98.225
+      ],
+      "bore_to_closest_land_mm": 0.145,
+      "closest_land": "R108.1"
+    },
+    {
+      "old_land": "R119.1",
+      "net": "RST_A_RELEASE",
+      "from_mm": [
+        103.44,
+        89.84
+      ],
+      "to_mm": [
+        103.765,
+        89.515
+      ],
+      "bore_to_closest_land_mm": 0.165,
+      "closest_land": "R119.1"
+    },
+    {
+      "old_land": "R128.1",
+      "net": "ADC_NBASE",
+      "from_mm": [
+        103.848,
+        76.642
+      ],
+      "to_mm": [
+        103.448,
+        76.442
+      ],
+      "bore_to_closest_land_mm": 0.15396,
+      "closest_land": "R128.1"
+    },
+    {
+      "old_land": "U104.31",
+      "net": "ESP_U0TXD",
+      "from_mm": [
+        105.2,
+        74.4
+      ],
+      "to_mm": [
+        104.925,
+        75.325
+      ],
+      "bore_to_closest_land_mm": 0.165,
+      "closest_land": "U104.31"
+    },
+    {
+      "old_land": "U111.2",
+      "net": "RST_A_RELEASE",
+      "from_mm": [
+        106.8,
+        65.24
+      ],
+      "to_mm": [
+        106.8,
+        65.59
+      ],
+      "bore_to_closest_land_mm": 0.155,
+      "closest_land": "U111.2"
+    },
+    {
+      "old_land": "U111.12",
+      "net": "IO_SCL",
+      "from_mm": [
+        107.24,
+        62.36
+      ],
+      "to_mm": [
+        107.64,
+        61.96
+      ],
+      "bore_to_closest_land_mm": 0.145,
+      "closest_land": "U111.12"
+    },
+    {
+      "old_land": "R120.2",
+      "net": "GND",
+      "from_mm": [
+        107.53,
+        84.355
+      ],
+      "to_mm": [
+        107.505,
+        83.005
+      ],
+      "bore_to_closest_land_mm": 0.54646,
+      "closest_land": "U104.49"
+    },
+    {
+      "old_land": "R101.1",
+      "net": "IGN_WIRE_OR",
+      "from_mm": [
+        107.88,
+        91.08
+      ],
+      "to_mm": [
+        107.88,
+        90.73
+      ],
+      "bore_to_closest_land_mm": 0.16,
+      "closest_land": "R101.1"
+    },
+    {
+      "old_land": "Q103.3",
+      "net": "ADC_NCOL",
+      "from_mm": [
+        111.12,
+        84.48
+      ],
+      "to_mm": [
+        111.345,
+        85.405
+      ],
+      "bore_to_closest_land_mm": 0.14851,
+      "closest_land": "Q103.3"
+    },
+    {
+      "old_land": "U105.2",
+      "net": "GND",
+      "from_mm": [
+        114.12,
+        84.891017
+      ],
+      "to_mm": [
+        103.73,
+        73.495
+      ],
+      "bore_to_closest_land_mm": 0.65741,
+      "closest_land": "R152.1"
+    },
+    {
+      "old_land": "Q109.1",
+      "net": "HOLD_G",
+      "from_mm": [
+        114.162,
+        73.268
+      ],
+      "to_mm": [
+        113.862,
+        72.968
+      ],
+      "bore_to_closest_land_mm": 0.16824,
+      "closest_land": "Q109.1"
+    },
+    {
+      "old_land": "U105.1",
+      "net": "RST_A_RELEASE",
+      "from_mm": [
+        114.84,
+        85.16
+      ],
+      "to_mm": [
+        114.665,
+        85.51
+      ],
+      "bore_to_closest_land_mm": 0.15505,
+      "closest_land": "U105.1"
+    }
+  ]
+}

@@ -1,7 +1,7 @@
 {
   "Base": {
-    "board_sha256": "061afe4e9da867ec89cd48c9663cb83504979423cff990d390fe40531e0c6159",
-    "zip_sha256": "d6712aa04608c34aefe363d7cbf279d09550cb827b22ef0eb682186681da8554",
+    "board_sha256": "aaf61c6b08a63c00b10634eb1a3a2942628510583d9f99a0ae0aa17c7ab1e959",
+    "zip_sha256": "a0232dc4e1ecd7e228bf93f084e1a0190ee0f0a71449598730d718869666ea9f",
     "zip_files": 14,
     "cpl_parts": 162,
     "boards_per_set": 1,
