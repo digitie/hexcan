@@ -10,20 +10,27 @@ Base와 Add-on 모두 F.Cu / In1.Cu / In2.Cu / B.Cu 4층으로 제작한다. L2�
 | --- | ---: | ---: | ---: | ---: | ---: |
 | Base `A_SPI_MISO` | 26.45 | 3.24 | 1.225 | 5.75 | 0.97 |
 | Base `A_SPI_MOSI` | 24.55 | 4.68 | 1.952 | 5.66 | 1.42 |
-| Base `A_SPI_NSS` | 40.39 | 3.85 | 1.252 | 8.84 | 1.34 |
-| Base `A_SPI_SCK` | 43.15 | 6.48 | 1.301 | 5.22 | 1.32 |
-| Base `A_SPI_SCK_SRC` | 1.58 | 0.43 | 0.350 | 0.70 | 1.17 |
+| Base `A_SPI_NSS` | 40.39 | 3.85 | 1.252 | 8.84 | 1.11 |
+| Base `A_SPI_SCK` | 26.67 | 6.48 | 0.371 | 2.76 | 1.22 |
+| Base `A_SPI_SCK_SRC` | 1.98 | 0.43 | 0.355 | 0.71 | 0.56 |
 | Base `B_SPI_MISO` | 18.75 | 0.49 | 0.363 | 1.14 | 1.54 |
 | Base `B_SPI_MOSI` | 12.86 | 8.48 | 2.104 | 5.96 | 1.46 |
 | Base `B_SPI_NSS` | 17.51 | 6.53 | 2.633 | 8.61 | 1.26 |
-| Base `B_SPI_SCK` | 10.89 | 0.63 | 0.360 | 1.38 | 0.97 |
-| Base `B_SPI_SCK_SRC` | 5.05 | 1.39 | 1.151 | 1.87 | 2.42 |
+| Base `B_SPI_SCK` | 10.96 | 0.63 | 0.360 | 1.41 | 0.97 |
+| Base `B_SPI_SCK_SRC` | 5.14 | 1.39 | 1.151 | 2.20 | 2.42 |
 | Addon `SPI_MISO` | 3.88 | 1.40 | 0.341 | 0.671 | 0.791 |
 | Addon `SPI_MOSI` | 4.52 | 3.62 | 0.341 | 0.671 | 0.604 |
 | Addon `SPI_NSS` | 6.59 | 10.26 | 0.341 | 0.671 | 0.595 |
 | Addon `SPI_SCK` | 4.51 | 2.47 | 0.341 | 0.671 | 0.796 |
 
 [구간별 측정](../hardware/verification/spi-reference.json)은 PR #20의 4층판과 같은 방식으로 계산했다. 배선 중심선 바로 위·아래층의 GND 채움면·배선·패드·비아를 합친 후 드릴을 빼고 투영했다. 신호 비아의 필수 절연부도 포함한다. 인접층 중 하나가 덮더라도 기준면 전환이나 국부 접지의 실제 귀환 임피던스는 확인되지 않는다.
+
+### Base SCK 직렬저항 재배치
+
+- R151을 (97.35, 82.90)으로 이동하고 −90°로 회전했다. A SCK에서 R151 뒤 구간의 폭은 0.15이며 F.Cu와 L3만 사용한다. 길이는 43.155에서 26.668로, 비아는 5개에서 4개로 줄었다. R151 앞 구간을 더한 Base 배선은 44.734에서 28.646으로 줄었다.
+- R152를 (102.735, 70.63)으로 옮기고 패드 1 안에 있던 드릴을 패드 밖으로 뺐다. B SCK 전체 길이는 15.94에서 16.10으로 늘었다. R152 앞 공백 합은 1.87에서 2.20으로 증가했고 최장 공백은 1.151로 같다.
+- GND 비아를 (98.35, 83.125)와 (99.525, 89.675)에 추가했다. 두 번째 비아는 GND 시험점 TP103의 가장자리와 겹치므로 충전과 동도금 캡 평탄도를 확인한다. 두 보드의 적층 위치와 전체 패드 넷은 그대로다. 두 저항의 외곽과 양 슬롯의 Add-on 하면 부품을 투영해 겹침이 없음을 확인했다.
+- 3V3_SYS 전원면을 0.40만큼 축소했을 때 연결 그룹이 분리된 A NSS 단축안은 제외했다. 채택한 안에서는 3V3_SYS와 5V_CAN 모두 0.15·0.25·0.40 축소 검사를 통과했다. NSS·MISO·MOSI의 배선은 유지했다. [타이밍 계산](slot-spi.md#nss-타이밍과-배선-길이)은 실측 전 추정치다.
 
 [J201 고정 배선](addon-spi-first.md)에서 Add-on의 각 신호 비아 절연부 외 SPI 중심선 공백과 HSE·LSE 공백은 모두 0 mm다. 아래 이전 변경 이력의 수치는 당시 PCB 기준이다.
 
@@ -56,7 +63,7 @@ PR #23의 PCB와 비교했다. 부품과 기판 외곽은 유지했다.
 
 - Base 1.60은 JLC04161H-7628 기준이다. 유전체 순서는 0.2104 / 1.065 / 0.2104다. 동박 포함 1.5862이며 양면 마스크 모델까지 단순 합산하면 1.6268이다. 완성판 공칭 1.60과 구분해 레일 검사에는 최대 1.76을 적용했다. USB 외층과 L2 사이 거리를 유지했다. 90 Ω은 제조사 확인 대상이다.
 - Add-on 1.00은 0.2104 / 0.4382 / 0.2104 대칭 적층을 설계 가정으로 사용했다. 공급사 표준으로 확정되지 않았다. 견적 시 실제 적층과 1.00 완성 두께, 비아 공정 가능 여부를 확인한다.
-- KiCad 10.0.6에서 두 보드의 구리면 재충전 후 DRC 위반·미연결·회로도 불일치·ERC 오류 각 0건. 두 보드의 ERC 경고도 모두 해소했다. 4층 Gerber·드릴과 IPC-D-356의 패드·비아는 각각 1,132개 및 653개가 일치했다. 단락·단선·동박 누락·드릴 누락 0건이다.
+- KiCad 10.0.6에서 두 보드의 구리면 재충전 후 DRC 위반·미연결·회로도 불일치·ERC 오류 각 0건. 두 보드의 ERC 경고도 모두 해소했다. 4층 Gerber·드릴과 IPC-D-356의 패드·비아는 각각 1,133개 및 653개가 일치했다. 단락·단선·동박 누락·드릴 누락 0건이다.
 
 ## 2. 패드 내 비아 제조 지시
 
@@ -64,7 +71,7 @@ PR #23의 PCB와 비교했다. 부품과 기판 외곽은 유지했다.
 
 | 4층 PCB 1장 | 충전·캡 대상 | 합계 | SMD 동박과 홀 단면이 겹치는 수 |
 | --- | --- | ---: | ---: |
-| Base 1.60 | T1 Ø0.20 × 390, T2 Ø0.20 × 8, T3 Ø0.25 × 32, T4 Ø0.30 × 143 | 573 | 48 |
+| Base 1.60 | T1 Ø0.20 × 391, T2 Ø0.20 × 8, T3 Ø0.25 × 32, T4 Ø0.30 × 143 | 574 | 48 |
 | Add-on 1.00 | T1 Ø0.20 × 259, T2 Ø0.30 × 6 | 265 | 160 |
 
 - PCB 좌표 (x, y)를 CAM (x−80, 100−y)로 변환하고 드릴 반올림을 고려해 같은 직경, 거리 0.00072 이내에서 일대일 대조했다. Base T5 Ø1.00 4개와 양 보드 NPTH는 제외한다. 겹침 수는 홀 원과 SMD 랜드의 교차 기준이며 솔더마스크 개구 수와 다르다.
@@ -73,7 +80,7 @@ PR #23의 PCB와 비교했다. 부품과 기판 외곽은 유지했다.
 
 Add-on U215.9 GND 홀은 PCB (97.25, 99.80), CAM (17.25, 0.20)이다. Base C111.2의 GND 홀은 PCB (93.08, 93.22), (93.08, 94.59)다. 양쪽 모두 충전·평탄화·동도금 캡과 스텐실 정렬을 확인한다.
 
-> Epoxy fill, planarize and copper cap all listed plated holes on both boards, including all eight Base U102 pad 9 component drills. Confirm 573 holes per Base and 265 per Add-on. Exclude all NPTH and Base 1.00 mm lead holes. Preserve solder mask and paste artwork. No tenting-only or ink plugging substitution. Please confirm the drill map and flat solderable lands before production.
+> Epoxy fill, planarize and copper cap all listed plated holes on both boards, including all eight Base U102 pad 9 component drills. Confirm 574 holes per Base and 265 per Add-on. Exclude all NPTH and Base 1.00 mm lead holes. Preserve solder mask and paste artwork. No tenting-only or ink plugging substitution. Please confirm the drill map and flat solderable lands before production.
 
 ## 3. RT-6080 조립 시뮬레이션
 

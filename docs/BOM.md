@@ -168,14 +168,14 @@ Base와 Add-on의 `HexCAN_KiCad9`는 표에 적힌 원본 KiCad 풋프린트를 
 | SW201 | 1 | KXT 321 LHS | Button_Switch_SMD:SW_SPST_CK_KXT3 | C221821 | Top access with enclosure open |
 | SW202 | 1 | CAS-220TB1 | Gateway:Nidec_CAS-220TB1 | C2921541 | Both slots / fit |
 | U201 | 1 | STM32G473CEU6 | Package_DFN_QFN:QFN-48-1EP_7x7mm_P0.5mm_EP5.6x5.6mm | C1342773 | — |
-| U202 | 1 | TCAN1044AVDRBRQ1 | Package_SON:VSON-8-1EP_3x3mm_P0.65mm_EP1.65x2.4mm | C3234119 | Both slots / fit |
+| U202 | 1 | TCAN1044AVDRBRQ1 | HexCAN_KiCad9:VSON-8-1EP_3x3mm_P0.65mm_EP1.65x2.4mm | C3234119 | Both slots / fit |
 | U203 | 1 | TJA1055T/3/1J | Package_SO:SOIC-14_3.9x8.7mm_P1.27mm | C2998207 | Both slots / fit |
 | U204 | 1 | SN74LVC2G17QDCKRQ1 | Package_TO_SOT_SMD:SOT-363_SC-70-6 | C2867022 | Both slots / fit |
 | U208, U209, U210 | 3 | TXU0101DCKR | Package_TO_SOT_SMD:SOT-363_SC-70-6 | C5217868 | Common interlock; each PHY TXD has its own pull-up |
 | U211, U212 | 2 | TPS389001DSER | Package_SON:WSON-6_1.5x1.5mm_P0.5mm | C1509297 | Open-drain reset is wired to the latch CLR only |
 | U213, U214 | 2 | SN74HCS74BQAR | Gateway:TI_BQA0014A | C2919014 | — |
 | U215 | 1 | TCAN1044AVDRBRQ1 | Gateway:VSON-8-1EP_3x3_U215_Pin1Silk | C3234119 | Both slots / fit |
-| Y201 | 1 | 16MHz / 8pF | Crystal:Crystal_SMD_2016-4Pin_2.0x1.6mm | C2965577 | — |
+| Y201 | 1 | 16MHz / 8pF | Crystal:Crystal_SMD_2016-4Pin_2.0x1.6mm | C2965577 | XL7EL89CKI-111YLC-16M |
 | Y202 | 1 | 32.768kHz / 6pF | Crystal:Crystal_SMD_2012-2Pin_2.0x1.2mm | C2450098 | — |
 
 ### PCB 패드
