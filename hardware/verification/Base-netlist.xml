@@ -1,8 +1,8 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <export version="E">
   <design>
-    <source>F:\dev\hexcan\.codex\local\fab-review-pr\hardware\Gateway_Base\Gateway_Base.kicad_sch</source>
-    <date>2026-12-12T09:37:39</date>
+    <source>F:\dev\hexcan-todo-dec22\hardware\Gateway_Base\Gateway_Base.kicad_sch</source>
+    <date>2026-12-28T18:48:38</date>
     <tool>Eeschema 10.0.6</tool>
     <sheet number="1" name="/" tstamps="/">
       <title_block>
@@ -1964,42 +1964,43 @@
       </units>
     </comp>
     <comp ref="U111">
-      <value>TCA9538PWR</value>
-      <footprint>Package_SO:TSSOP-16_4.4x5mm_P0.65mm</footprint>
-      <datasheet>https://www.ti.com/lit/ds/symlink/tca9538.pdf</datasheet>
+      <value>PCA9538ABSHP</value>
+      <footprint>Package_DFN_QFN:HVQFN-16-1EP_3x3mm_P0.5mm_EP1.5x1.5mm</footprint>
+      <datasheet>https://www.nxp.com/docs/en/data-sheet/PCA9538A.pdf</datasheet>
       <fields>
-        <field name="LCSC">C2652286</field>
-        <field name="Footprint">Package_SO:TSSOP-16_4.4x5mm_P0.65mm</field>
-        <field name="Datasheet">https://www.ti.com/lit/ds/symlink/tca9538.pdf</field>
+        <field name="LCSC">C128391</field>
+        <field name="Footprint">Package_DFN_QFN:HVQFN-16-1EP_3x3mm_P0.5mm_EP1.5x1.5mm</field>
+        <field name="Datasheet">https://www.nxp.com/docs/en/data-sheet/PCA9538A.pdf</field>
         <field name="Description"/>
       </fields>
-      <libsource lib="Interface_Expansion" part="PCA9538D" description="8-bit I/O expander, I2C / SMBus interface, interrupt and reset pins, SOIC-16"/>
-      <property name="LCSC" value="C2652286"/>
+      <libsource lib="Interface_Expansion" part="PCA9538BS" description="8-bit I/O expander, I2C / SMBus interface, interrupt and reset pins, VQFN-16"/>
+      <property name="LCSC" value="C128391"/>
       <property name="Sheetname" value="ESP32-C6 radio, reset and service interface"/>
       <property name="Sheetfile" value="Base_RF.kicad_sch"/>
       <property name="ki_keywords" value="NXP IO-expander"/>
-      <property name="ki_fp_filters" value="SO*3.9x9.9mm?P1.27mm*"/>
+      <property name="ki_fp_filters" value="*VQFN*4x4mm?P0.65mm?EP2.1x2.1mm*"/>
       <sheetpath names="/ESP32-C6 radio, reset and service interface/" tstamps="/bbfb9fe6-bfaa-5554-b395-98883118e3dc/"/>
       <tstamps>f981ddae-ea2a-48d7-a004-5843c91aa31c</tstamps>
       <units>
         <unit name="A">
           <pins>
-            <pin num="14"/>
-            <pin num="15"/>
+            <pin num="12"/>
             <pin num="13"/>
-            <pin num="3"/>
+            <pin num="11"/>
             <pin num="1"/>
-            <pin num="2"/>
+            <pin num="15"/>
             <pin num="16"/>
-            <pin num="8"/>
+            <pin num="14"/>
+            <pin num="6"/>
+            <pin num="17"/>
+            <pin num="2"/>
+            <pin num="3"/>
             <pin num="4"/>
             <pin num="5"/>
-            <pin num="6"/>
             <pin num="7"/>
+            <pin num="8"/>
             <pin num="9"/>
             <pin num="10"/>
-            <pin num="11"/>
-            <pin num="12"/>
           </pins>
         </unit>
       </units>
@@ -4895,36 +4896,37 @@
         <pin num="21" name="EXTVCC" type="input"/>
       </pins>
     </libpart>
-    <libpart lib="Interface_Expansion" part="PCA9538D">
-      <description>8-bit I/O expander, I2C / SMBus interface, interrupt and reset pins, SOIC-16</description>
+    <libpart lib="Interface_Expansion" part="PCA9538BS">
+      <description>8-bit I/O expander, I2C / SMBus interface, interrupt and reset pins, VQFN-16</description>
       <docs>https://www.nxp.com/docs/en/data-sheet/PCA9538.pdf</docs>
       <footprints>
-        <fp>SO*3.9x9.9mm?P1.27mm*</fp>
+        <fp>*VQFN*4x4mm?P0.65mm?EP2.1x2.1mm*</fp>
       </footprints>
       <fields>
         <field name="Reference">U</field>
-        <field name="Value">PCA9538D</field>
-        <field name="Footprint">Package_SO:SO-16_3.9x9.9mm_P1.27mm</field>
+        <field name="Value">PCA9538BS</field>
+        <field name="Footprint">Package_DFN_QFN:NXP_VQFN-16-1EP_4x4mm_P0.65mm_EP2.1x2.1mm</field>
         <field name="Datasheet">https://www.nxp.com/docs/en/data-sheet/PCA9538.pdf</field>
-        <field name="Description">8-bit I/O expander, I2C / SMBus interface, interrupt and reset pins, SOIC-16</field>
+        <field name="Description">8-bit I/O expander, I2C / SMBus interface, interrupt and reset pins, VQFN-16</field>
       </fields>
       <pins>
-        <pin num="1" name="A0" type="input"/>
-        <pin num="2" name="A1" type="input"/>
-        <pin num="3" name="~{RESET}" type="input"/>
-        <pin num="4" name="IO0" type="bidirectional"/>
-        <pin num="5" name="IO1" type="bidirectional"/>
-        <pin num="6" name="IO2" type="bidirectional"/>
-        <pin num="7" name="IO3" type="bidirectional"/>
-        <pin num="8" name="V_{SS}" type="power_in"/>
-        <pin num="9" name="IO4" type="bidirectional"/>
-        <pin num="10" name="IO5" type="bidirectional"/>
-        <pin num="11" name="IO6" type="bidirectional"/>
-        <pin num="12" name="IO7" type="bidirectional"/>
-        <pin num="13" name="~{INT}" type="open_collector"/>
-        <pin num="14" name="SCL" type="input"/>
-        <pin num="15" name="SDA" type="bidirectional"/>
-        <pin num="16" name="V_{DD}" type="power_in"/>
+        <pin num="1" name="~{RESET}" type="input"/>
+        <pin num="2" name="IO0" type="bidirectional"/>
+        <pin num="3" name="IO1" type="bidirectional"/>
+        <pin num="4" name="IO2" type="bidirectional"/>
+        <pin num="5" name="IO3" type="bidirectional"/>
+        <pin num="6" name="V_{SS}" type="power_in"/>
+        <pin num="7" name="IO4" type="bidirectional"/>
+        <pin num="8" name="IO5" type="bidirectional"/>
+        <pin num="9" name="IO6" type="bidirectional"/>
+        <pin num="10" name="IO7" type="bidirectional"/>
+        <pin num="11" name="~{INT}" type="open_collector"/>
+        <pin num="12" name="SCL" type="input"/>
+        <pin num="13" name="SDA" type="bidirectional"/>
+        <pin num="14" name="V_{DD}" type="power_in"/>
+        <pin num="15" name="A0" type="input"/>
+        <pin num="16" name="A1" type="input"/>
+        <pin num="17" name="V_{SS}" type="passive"/>
       </pins>
     </libpart>
     <libpart lib="Regulator_Switching" part="TPS61040DRV">
@@ -5155,7 +5157,7 @@
       <node ref="R116" pin="2" pintype="passive"/>
       <node ref="R129" pin="1" pintype="passive"/>
       <node ref="U104" pin="8" pinfunction="EN/CHIP_PU_8" pintype="input"/>
-      <node ref="U111" pin="3" pinfunction="~{RESET}_3" pintype="input"/>
+      <node ref="U111" pin="1" pinfunction="~{RESET}_1" pintype="input"/>
     </net>
     <net code="25" name="/ESP32-C6 radio, reset and service interface/ESP_U0RXD" class="Default">
       <node ref="J105" pin="4" pinfunction="Pin_4_4" pintype="passive"/>
@@ -5168,12 +5170,12 @@
     <net code="27" name="/ESP32-C6 radio, reset and service interface/RST_A_RELEASE" class="Default">
       <node ref="R119" pin="1" pintype="passive"/>
       <node ref="U105" pin="1" pintype="input"/>
-      <node ref="U111" pin="4" pinfunction="IO0_4" pintype="bidirectional"/>
+      <node ref="U111" pin="2" pinfunction="IO0_2" pintype="bidirectional"/>
     </net>
     <net code="28" name="/ESP32-C6 radio, reset and service interface/RST_B_RELEASE" class="Default">
       <node ref="R120" pin="1" pintype="passive"/>
       <node ref="U105" pin="3" pintype="input"/>
-      <node ref="U111" pin="5" pinfunction="IO1_5" pintype="bidirectional"/>
+      <node ref="U111" pin="3" pinfunction="IO1_3" pintype="bidirectional"/>
     </net>
     <net code="29" name="/ESP32-C6 radio, reset and service interface/RTC32_N" class="Default">
       <node ref="C147" pin="1" pintype="passive"/>
@@ -5364,7 +5366,7 @@
       <node ref="U103" pin="5" pinfunction="V+_5" pintype="power_in"/>
       <node ref="U104" pin="3" pinfunction="3V3_3" pintype="power_in"/>
       <node ref="U105" pin="5" pinfunction="VCC_5" pintype="power_in"/>
-      <node ref="U111" pin="16" pinfunction="V_{DD}_16" pintype="power_in"/>
+      <node ref="U111" pin="14" pinfunction="V_{DD}_14" pintype="power_in"/>
     </net>
     <net code="61" name="5V_CAN" class="Default">
       <node ref="C110" pin="1" pintype="passive"/>
@@ -5397,7 +5399,7 @@
     <net code="63" name="A_BOOT_REQ_N" class="Default">
       <node ref="Q110" pin="1" pinfunction="G_1" pintype="input"/>
       <node ref="R117" pin="2" pintype="passive"/>
-      <node ref="U111" pin="6" pinfunction="IO2_6" pintype="bidirectional"/>
+      <node ref="U111" pin="4" pinfunction="IO2_4" pintype="bidirectional"/>
     </net>
     <net code="64" name="A_FT_INH" class="Default">
       <node ref="D106" pin="2" pinfunction="A_2" pintype="passive"/>
@@ -5444,7 +5446,7 @@
     <net code="74" name="B_BOOT_REQ_N" class="Default">
       <node ref="Q111" pin="1" pinfunction="G_1" pintype="input"/>
       <node ref="R150" pin="2" pintype="passive"/>
-      <node ref="U111" pin="7" pinfunction="IO3_7" pintype="bidirectional"/>
+      <node ref="U111" pin="5" pinfunction="IO3_5" pintype="bidirectional"/>
     </net>
     <net code="75" name="B_FT_INH" class="Default">
       <node ref="D114" pin="2" pinfunction="A_2" pintype="passive"/>
@@ -5598,9 +5600,10 @@
       <node ref="U106" pin="1" pinfunction="GND_1" pintype="power_in"/>
       <node ref="U107" pin="7" pinfunction="GND_7" pintype="power_in"/>
       <node ref="U110" pin="2" pinfunction="GND_2" pintype="power_in"/>
-      <node ref="U111" pin="1" pinfunction="A0_1" pintype="input"/>
-      <node ref="U111" pin="2" pinfunction="A1_2" pintype="input"/>
-      <node ref="U111" pin="8" pinfunction="V_{SS}_8" pintype="power_in"/>
+      <node ref="U111" pin="15" pinfunction="A0_15" pintype="input"/>
+      <node ref="U111" pin="16" pinfunction="A1_16" pintype="input"/>
+      <node ref="U111" pin="17" pinfunction="V_{SS}_17" pintype="passive"/>
+      <node ref="U111" pin="6" pinfunction="V_{SS}_6" pintype="power_in"/>
     </net>
     <net code="85" name="IG1_IN" class="Main power">
       <node ref="D102" pin="2" pinfunction="A_2" pintype="passive"/>
@@ -5618,12 +5621,12 @@
     <net code="87" name="IO_SCL" class="Default">
       <node ref="R153" pin="2" pintype="passive"/>
       <node ref="U104" pin="22" pinfunction="GPIO8_22" pintype="bidirectional"/>
-      <node ref="U111" pin="14" pinfunction="SCL_14" pintype="input"/>
+      <node ref="U111" pin="12" pinfunction="SCL_12" pintype="input"/>
     </net>
     <net code="88" name="IO_SDA" class="Default">
       <node ref="R154" pin="2" pintype="passive"/>
       <node ref="U104" pin="20" pinfunction="GPIO15_20" pintype="bidirectional"/>
-      <node ref="U111" pin="15" pinfunction="SDA_15" pintype="bidirectional"/>
+      <node ref="U111" pin="13" pinfunction="SDA_13" pintype="bidirectional"/>
     </net>
     <net code="89" name="PWR_HOLD" class="Default">
       <node ref="R107" pin="1" pintype="passive"/>
@@ -5770,20 +5773,20 @@
     <net code="125" name="unconnected-(U107-RTN_{slash}_FLOAT-Pad13)" class="Default">
       <node ref="U107" pin="13" pinfunction="RTN_/_FLOAT_13" pintype="no_connect"/>
     </net>
-    <net code="126" name="unconnected-(U111-IO4-Pad9)" class="Default">
-      <node ref="U111" pin="9" pinfunction="IO4_9" pintype="bidirectional+no_connect"/>
+    <net code="126" name="unconnected-(U111-IO4-Pad7)" class="Default">
+      <node ref="U111" pin="7" pinfunction="IO4_7" pintype="bidirectional+no_connect"/>
     </net>
-    <net code="127" name="unconnected-(U111-IO5-Pad10)" class="Default">
-      <node ref="U111" pin="10" pinfunction="IO5_10" pintype="bidirectional+no_connect"/>
+    <net code="127" name="unconnected-(U111-IO5-Pad8)" class="Default">
+      <node ref="U111" pin="8" pinfunction="IO5_8" pintype="bidirectional+no_connect"/>
     </net>
-    <net code="128" name="unconnected-(U111-IO6-Pad11)" class="Default">
-      <node ref="U111" pin="11" pinfunction="IO6_11" pintype="bidirectional+no_connect"/>
+    <net code="128" name="unconnected-(U111-IO6-Pad9)" class="Default">
+      <node ref="U111" pin="9" pinfunction="IO6_9" pintype="bidirectional+no_connect"/>
     </net>
-    <net code="129" name="unconnected-(U111-IO7-Pad12)" class="Default">
-      <node ref="U111" pin="12" pinfunction="IO7_12" pintype="bidirectional+no_connect"/>
+    <net code="129" name="unconnected-(U111-IO7-Pad10)" class="Default">
+      <node ref="U111" pin="10" pinfunction="IO7_10" pintype="bidirectional+no_connect"/>
     </net>
-    <net code="130" name="unconnected-(U111-~{INT}-Pad13)" class="Default">
-      <node ref="U111" pin="13" pinfunction="~{INT}_13" pintype="open_collector+no_connect"/>
+    <net code="130" name="unconnected-(U111-~{INT}-Pad11)" class="Default">
+      <node ref="U111" pin="11" pinfunction="~{INT}_11" pintype="open_collector+no_connect"/>
     </net>
   </nets>
 </export>

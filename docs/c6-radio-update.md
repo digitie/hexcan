@@ -38,7 +38,7 @@ $out = "$env:LOCALAPPDATA/hexcan-build/controller-1"
 idf.py -B $out -D "SDKCONFIG=$out/sdkconfig" -D "SDKCONFIG_DEFAULTS=sdkconfig.defaults;$keys/base/release-1.defaults" build
 ```
 
-출고용 Display는 보드 인자 `display`, 키 하위 경로 `viewer`를 사용한다. XIAO는 두 값이 모두 `debug`다. XIAO에서는 `CONFIG_HEXCAN_DEBUG_FIXED_ANTENNA_TEST_FIXTURE`의 기본값(꺼짐)을 유지한다. 이 옵션은 고정 안테나의 대체 시험 보드에서 GPIO3·14 제어를 건너뛰는 용도다. 공장 초기 설치에는 해당 보드 빌드의 부트로더, 파티션표, factory 앱과 초기 otadata를 함께 사용한다. IRQ PCB에서 부팅·롤백 가능한 모든 Controller 앱에는 TCA9538 핀맵을 사용한다. 첫 부팅 시 빈 paircfg의 Controller는 유선으로 서비스할 수 있다.
+출고용 Display는 보드 인자 `display`, 키 하위 경로 `viewer`를 사용한다. XIAO는 두 값이 모두 `debug`다. XIAO에서는 `CONFIG_HEXCAN_DEBUG_FIXED_ANTENNA_TEST_FIXTURE`의 기본값(꺼짐)을 유지한다. 이 옵션은 고정 안테나의 대체 시험 보드에서 GPIO3·14 제어를 건너뛰는 용도다. 공장 초기 설치에는 해당 보드 빌드의 부트로더, 파티션표, factory 앱과 초기 otadata를 함께 사용한다. IRQ PCB에서 부팅·롤백 가능한 모든 Controller 앱에는 PCA9538A 핀맵을 사용한다. 첫 부팅 시 빈 paircfg의 Controller는 유선으로 서비스할 수 있다.
 
 순정 XIAO의 최초 설치 예시다. 위의 `$fw`, `$keys`를 사용하고 `$debugPort`에는 XIAO USB-C를 연결해 확인한 COM 포트를 지정한다. 마지막 플래시 단계는 해당 포트의 보드에 초기 이미지를 기록한다.
 

@@ -4,7 +4,7 @@ HexCAN Debug(XIAO ESP32-C6)가 서명된 Add-on 패키지를 ESP-NOW로 보내�
 
 ## 부트 핀과 유지보수
 
-Base의 TCA9538 P0/P1로 A/B NRST를, P2/P3으로 A/B BOOT0 요청을 제어한다. Base PMOS가 BOOT0 요청을 반전한다. 선택한 STM의 NRST가 Low인 동안 BOOT0 요청을 Low로 구동하고, NSS를 High에 유지한 채 해당 NRST를 해제한다. ROM 설치가 끝나면 대상 NRST를 다시 Low로 두고 BOOT0 요청을 High로 복원한 뒤 NRST를 해제한다. ROM 통신은 애플리케이션 IRQ 대신 기존 8 MHz SPI 절차를 사용한다. [핀맵과 클럭](slot-spi.md)
+Base의 PCA9538A P0/P1로 A/B NRST를, P2/P3으로 A/B BOOT0 요청을 제어한다. Base PMOS가 BOOT0 요청을 반전한다. 선택한 STM의 NRST가 Low인 동안 BOOT0 요청을 Low로 구동하고, NSS를 High에 유지한 채 해당 NRST를 해제한다. ROM 설치가 끝나면 대상 NRST를 다시 Low로 두고 BOOT0 요청을 High로 복원한 뒤 NRST를 해제한다. ROM 통신은 애플리케이션 IRQ 대신 기존 8 MHz SPI 절차를 사용한다. [핀맵과 클럭](slot-spi.md)
 
 1. PC는 릴리스 파일에 설치할 슬롯 A/B와 96비트 UID를 붙인다. UID는 STM의 주소 증가 방향 12바이트를 24자리 hex로 적는다. 연결된 정상 릴리스 앱의 `STM INFO A` 또는 지그의 UID 측정값을 쓴다. 동일 모델의 A/B는 칩 기종 ID만으로 구분할 수 없다.
 2. Controller는 C6 자체 OTA와 공유하는 잠금을 얻고 등록된 암호화 피어 또는 로컬 서비스 세션에서 패키지를 받는다. 제품·레이아웃·릴리스, 외부 매니페스트 서명, native 서명, 전체 해시와 앱 내 고정 식별자를 확인한다. STM에서 실행할 영역은 MCUboot 서명 컨테이너의 본문이다. 헤더·TLV를 제외한 본문 시작이 벡터 테이블이다.

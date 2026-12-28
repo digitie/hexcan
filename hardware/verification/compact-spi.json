@@ -1,0 +1,55 @@
+{
+  "Base": {
+    "unchanged_pad_net_and_position_excluding_U111": 521,
+    "functionally_matched_netlist_pins": 488,
+    "new_netlist_pins": 1,
+    "cam": [
+      "pads and vias in the netlist 1051, on copper 1051; plated hits touching < 2 layers 0",
+      "SUMMARY shorts 0, opens 0, pads without copper 0, undrilled 0"
+    ],
+    "board_sha256": "fd928e7f4427dd940f35819501c33eac9724807f2fd6c48a87e3e0621d466115",
+    "U111": {
+      "1": "/ESP32-C6 radio, reset and service interface/ESP_EN",
+      "2": "/ESP32-C6 radio, reset and service interface/RST_A_RELEASE",
+      "3": "/ESP32-C6 radio, reset and service interface/RST_B_RELEASE",
+      "4": "A_BOOT_REQ_N",
+      "5": "B_BOOT_REQ_N",
+      "6": "GND",
+      "7": "unconnected-(U111-IO4-Pad7)",
+      "8": "unconnected-(U111-IO5-Pad8)",
+      "9": "unconnected-(U111-IO6-Pad9)",
+      "10": "unconnected-(U111-IO7-Pad10)",
+      "11": "unconnected-(U111-~{INT}-Pad11)",
+      "12": "IO_SCL",
+      "13": "IO_SDA",
+      "14": "3V3_SYS",
+      "15": "GND",
+      "16": "GND",
+      "17": "GND"
+    }
+  },
+  "Addon": {
+    "unchanged_pad_net_and_position_excluding_U111": 530,
+    "functionally_matched_netlist_pins": 380,
+    "new_netlist_pins": 0,
+    "cam": [
+      "pads and vias in the netlist 680, on copper 680; plated hits touching < 2 layers 0",
+      "SUMMARY shorts 0, opens 0, pads without copper 0, undrilled 0"
+    ],
+    "board_sha256": "4c589d858b492c20b4626f8c34eb8bb39cb26412c606a4098f27962e845e2f85",
+    "A": {
+      "max_pin_offset_mm": 0.035,
+      "mount_offset_mm": [
+        0.0,
+        0.0
+      ]
+    },
+    "B": {
+      "max_pin_offset_mm": 0.035,
+      "mount_offset_mm": [
+        0.0,
+        0.0
+      ]
+    }
+  }
+}

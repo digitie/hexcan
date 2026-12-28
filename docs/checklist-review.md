@@ -16,7 +16,7 @@
 
 **격리 벤치용 초도 시제품은 제조 조건 확인 후 진행 가능하다. 차량 장착과 양산 승인은 보류한다.** KiCad 10.0.6에서 두 PCB의 DRC 위반·미연결·회로도 불일치와 ERC 오류는 모두 0건이다. 기존 ERC 경고는 Base 3건, Add-on 16건이다. [현용 PCB 해시 및 제조 동박 검사](../hardware/verification/slot-irq-expander.json)
 
-- 하드웨어 독립 리뷰에서 Add-on U201.49의 Ø0.20 mm 관통 비아 3개와 Base U111.6의 패드 내 비아를 확인했다. 두 보드 모두 4층 견적에서 비아 충전·동도금 캡, 스텐실 조건, BOM/CPL의 핀 1과 실장 회전을 확인한다. Base USB 90 Ω 목표는 제조 적층으로 재확인한다. [JLCPCB 공정 사양](https://jlcpcb.com/capabilities/pcb-capabilities) · [USB 단면 계산](routing-review.md)
+- 하드웨어 독립 리뷰에서 Add-on U201.49의 Ø0.20 mm 관통 비아 3개와 당시 Base U111.6의 패드 내 비아를 확인했다. 이후 U111을 HVQFN으로 교체해 이 겹침은 해소됐다. 두 보드 모두 4층 견적에서 비아 충전·동도금 캡, 스텐실 조건, BOM/CPL의 핀 1과 실장 회전을 확인한다. Base USB 90 Ω 목표는 제조 적층으로 재확인한다. [JLCPCB 공정 사양](https://jlcpcb.com/capabilities/pcb-capabilities) · [USB 단면 계산](routing-review.md)
 - 펌웨어 독립 리뷰에서 C6 단독 재시작 후 SCL Low를 해제하는 과정에 클럭 하나가 생길 수 있는 경로를 찾았다. 출력 래치 변경 전에 두 선을 읽도록 수정했고, GPIO 초기 상태 네 조합을 재시험했다. 정상 전압에서 MCU 정지·링크 단절 시 기존 CAN 송신 허용을 정해진 시간 안에 해제하는 독립 경로는 검증되지 않았다. [부팅 검토와 실측 지점](slot-boot.md)
 - 전류 제한 12 V 전원에서 Base 단독, Add-on 1장, 2장 순서로 기동 전류·레일·발열을 확인한다. 24 MHz 슬롯 SPI 타이밍과 차량 전원 과도 내성은 미측정이다. [SPI 배선과 실물 합격 조건](slot-spi.md)
 

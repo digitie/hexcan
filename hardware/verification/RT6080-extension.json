@@ -1,0 +1,33 @@
+{
+  "A": {
+    "step_bounds_mm": [
+      24.55,
+      32.25,
+      10.95,
+      76.75,
+      55.25,
+      11.95
+    ],
+    "extension_volume_mm3": 46,
+    "extension_tests": 54,
+    "max_intersection_mm3": 0.0,
+    "reset_6mm_square_gap_mm": 2.6,
+    "case_2mm_gap_mm": 0.6409
+  },
+  "B": {
+    "step_bounds_mm": [
+      24.55,
+      4.75,
+      10.95,
+      76.75,
+      27.75,
+      11.95
+    ],
+    "extension_volume_mm3": 46,
+    "extension_tests": 54,
+    "max_intersection_mm3": 0.0,
+    "reset_6mm_square_gap_mm": 2.6,
+    "case_2mm_gap_mm": 0.6408
+  },
+  "scope": "Only new 2 mm edge strips vs existing assembly solids, reset tool and 2 mm rail housing. Nominal, no wiring or component tolerances."
+}
