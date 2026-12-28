@@ -13,8 +13,8 @@
     "copper_layers": 4
   },
   "Addon": {
-    "board_sha256": "cef1ec96436917cff544a2a8ec4b17a87a079baefc4cced8fa431dabe32184bc",
-    "zip_sha256": "278e2f51d6566f456142450f73c0a8e55c5d35c1b62cd13b6129e1135e68e1bd",
+    "board_sha256": "9af4304797a198e9a4ad82ec2335d83a3510f8e8aa1a127cc6313aa4545ed7fb",
+    "zip_sha256": "595ce290d031f333966b8bd08dbb54b3722c60d388fd520908b8f42c7c207116",
     "zip_files": 14,
     "cpl_parts": 105,
     "boards_per_set": 2,
@@ -28,7 +28,7 @@
       "JP202",
       "JP203"
     ],
-    "ipc_d356_pads_and_vias": 682,
+    "ipc_d356_pads_and_vias": 653,
     "opens": 0,
     "shorts": 0,
     "pads_without_copper": 0,

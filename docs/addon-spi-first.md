@@ -17,9 +17,33 @@ J101은 기본 DNP다. 기존 1~4번 관통홀의 중심·직경·넷을 보존�
 
 기존 배선과 비아 4,700개를 비교했다. [DRC](../hardware/verification/Base-drc.json)에서 구리면 재충전 후 위반·미연결·회로도 불일치 각 0건, [ERC](../hardware/verification/Base-erc.txt) 오류 0건과 기존 경고 3건을 확인했다. [Base 제조 출력](../hardware/fabrication/Base/Base-PCB.zip)을 다시 생성해 [IPC-D-356과 대조](../hardware/verification/fabrication-package.json)했다. 총 1,132개 패드·비아에서 단선·단락·동박 누락·드릴 누락은 각각 0건이다.
 
-## Add-on 시험 배치
+## 적용한 배치와 배선
 
-**01을 권장한다.** 02와 동일한 SPI 길이를 얻으면서 메인 소켓과 전원부를 유지할 수 있다. 두 안 모두 54.20 × 23.00 mm인 시험본이며 52.20 mm 원본과 제조 파일은 유지했다. [KiCad 시험본과 DRC 보고서](../hardware/verification/Addon-spi-first.zip)를 프로젝트 루트에서 풀면 두 안은 각각 `hardware/layout-studies/spi-first/fixed`와 `front`에 생성된다.
+공통 4층 Add-on 2장에 아래 01안을 채택했다. [현재 PCB](../hardware/Gateway_Addon/Gateway_Addon.kicad_pcb)는 54.20 × 23.00 mm다. J201·J203과 지지 홀은 유지하고 U201을 J201 쪽으로, J202를 전면 쪽으로 옮겼다. U204는 U203 쪽에 배치했다. FT 전원 제어부 Q203·Q204와 주변 소자를 윗면으로 옮기고 HS2 종단 스위치와 저항 방향을 조정했다.
+
+![최종 SPI 배선과 인접 접지 동박](../hardware/verification/Addon-spi-routed.png)
+
+양쪽 모두 위에서 본 투영이다. 왼쪽은 L2 위의 앞면 배선, 오른쪽은 L3의 국부 접지면 위를 지나는 뒷면 배선이다. 녹색은 GND 동박, 민트색 원은 GND 비아다.
+
+| 신호 | 전체 배선 길이 (mm) | 신호 비아 | 가장 가까운 GND 비아 (mm) | 인접 GND 공백 합 (mm) |
+| --- | ---: | ---: | ---: | ---: |
+| SCK | 4.511 | 1 | 0.796 | 0.671 |
+| MISO | 3.881 | 1 | 0.791 | 0.671 |
+| MOSI | 4.525 | 1 | 0.604 | 0.671 |
+| NSS | 6.595 | 1 | 0.595 | 0.671 |
+| HSE IN / OUT | 5.165 / 3.862 | 0 | — | 0 / 0 |
+| LSE IN / OUT | 5.169 / 4.619 | 0 | — | 0 / 0 |
+
+길이는 해당 넷의 전체 배선 합이다. NSS에는 R256 분기 1.253 mm가 들어 있다. J201은 B.Cu, U201은 F.Cu에 있어 SPI마다 1개의 관통 비아로 면을 바꾼다. 자기 신호 비아의 절연부에서 앞면 0.3405 mm, 뒷면 0.3305 mm가 비며 그 밖의 중심선 공백은 0 mm다. L2 GND는 한 영역이다. L3 전원면은 4개 영역으로 나뉘며 비아와 배선을 통해 연결된다. [최종 동박 측정](../hardware/verification/Addon-spi-routed.json) · [SPI 공백 좌표](../hardware/verification/spi-reference.json)
+
+- STM32 전원 핀과 C206의 대응 패드 중심은 1.273 mm 떨어져 있다. C207·C208은 반대면에서 해당 핀과 XY 좌표를 맞췄다. VDDA의 C204는 1.223 mm 거리다. 두 크리스털은 MCU와 같은 면에 두었다.
+- 5V_CAN은 총 65.45 mm 중 58.80 mm를 0.30 mm로 배선했다. 패드와 커넥터 주변은 0.21~0.22 mm다. 3V3_SYS는 L3 전원면과 0.20~0.245 mm 배선을 사용한다. FT_BAT_AON은 0.18~0.25 mm다. 최대 부하에서 슬롯별 전압강하·온도 상승을 확인한다.
+- J203에서 D201~D203까지 대응 패드 중심의 평면 거리는 0.45~1.21 mm다. 여섯 CAN 선의 커넥터·보호소자·트랜시버가 각각 같은 동박 경로로 연결된다. HS2 종단 분기는 주 경로와 구분한다.
+- [DRC](../hardware/verification/Addon-drc.json) 위반·미연결·회로도 불일치 각 0건, [ERC](../hardware/verification/Addon-erc.txt) 오류 0건, 기존 경고 16건이다. [CAM 대조](../hardware/verification/fabrication-package.json) 결과 653개 패드·비아에서 단락·단선·누락 0건이다. [비아 265개](../hardware/verification/vippo.csv) 중 160개는 드릴과 SMD 랜드가 겹치므로 충전·평탄화·동도금 캡 확인이 중요하다. 실측과 조립 검증 전까지 제작 승인은 보류한다.
+
+## 이전 시험 배치 비교
+
+**01을 선택했다.** 02와 동일한 SPI 길이를 얻으면서 메인 소켓과 전원부를 유지할 수 있다. 두 안 모두 54.20 × 23.00 mm인 시험본이며 비교 당시 원본은 52.20 mm였다. [KiCad 시험본과 DRC 보고서](../hardware/verification/Addon-spi-first.zip)를 프로젝트 루트에서 풀면 두 안은 각각 `hardware/layout-studies/spi-first/fixed`와 `front`에 생성된다.
 
 ![두 Add-on과 Base의 대응 소켓 위치](../hardware/verification/Addon-spi-first.png)
 
@@ -47,6 +71,6 @@ J101은 기본 DNP다. 기존 1~4번 관통홀의 중심·직경·넷을 보존�
 
 KiCad 배선 중심선 합계로 NSS의 R256 분기를 포함하고 비아 수직 길이는 제외했다. 공백은 인접층 GND 구리면과 겹치지 않는 중심선 길이로, 비아 주변 절연 간격도 포함한다. 신호 무결성이나 동작 주파수를 보증하는 수치는 아니다.
 
-U201의 전원·바이패스와 VDDA, 두 크리스털, SPI부터 배선했다. CAN 트랜시버에서 J203으로 가는 주 경로와 보호소자를 유지했다. 두 시험본은 DRC 위반과 회로도 불일치가 각각 0건이나 **미연결 168건**이다. 남은 전원과 리셋, IRQ, BOOT0, 송신 인터록, CAN 제어 및 HS2 종단 분기를 연결한 뒤 구리면과 SPI 기준면을 다시 검사한다.
+U201의 전원·바이패스와 VDDA, 두 크리스털, SPI부터 배선했다. CAN 트랜시버에서 J203으로 가는 주 경로와 보호소자를 유지했다. 보관한 두 시험본은 DRC 위반과 회로도 불일치가 각각 0건이나 **미연결 168건**이다. 선택한 01안의 후속 배선 결과는 위 표를 따른다.
 
 [좌표와 검사 결과](../hardware/verification/Addon-spi-first.json)에서 두 안 모두 동번호 패드 40쌍의 최대 중심 차이는 0.035 mm다. J203의 패널 돌출은 기존 설계와 같다. RT-6080 기존 STEP에 각 2 mm 연장부만 추가해 슬롯별 54건을 비교했다. 공칭 교차 체적 0 mm³, 6 mm 사각 리셋 공구 간격 0.60 mm, 가공 케이스와 최소 0.6408 mm다. 이동한 부품과 소켓의 실물 높이, 케이블과 조립 공차까지 포함한 체결 검증은 남아 있다.

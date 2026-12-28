@@ -1,0 +1,433 @@
+{
+  "board_sha256": "9af4304797a198e9a4ad82ec2335d83a3510f8e8aa1a127cc6313aa4545ed7fb",
+  "bounds_mm": [
+    60.35,
+    82.75,
+    114.55,
+    105.75
+  ],
+  "padmap_unchanged": true,
+  "can": {
+    "HS1_H": {
+      "connector": "J203.2",
+      "protection": "D201.1",
+      "transceiver": "U202.7",
+      "connector_to_esd_xy_mm": 0.9014,
+      "connected_pads": [
+        "D201.1",
+        "J203.2",
+        "U202.7"
+      ]
+    },
+    "HS1_L": {
+      "connector": "J203.3",
+      "protection": "D201.2",
+      "transceiver": "U202.6",
+      "connector_to_esd_xy_mm": 0.6727,
+      "connected_pads": [
+        "D201.2",
+        "J203.3",
+        "U202.6"
+      ]
+    },
+    "HS2_H": {
+      "connector": "J203.4",
+      "protection": "D202.1",
+      "transceiver": "U215.7",
+      "connector_to_esd_xy_mm": 0.5025,
+      "connected_pads": [
+        "D202.1",
+        "J203.4",
+        "SW202.2",
+        "SW202.5",
+        "U215.7"
+      ]
+    },
+    "HS2_L": {
+      "connector": "J203.5",
+      "protection": "D202.2",
+      "transceiver": "U215.6",
+      "connector_to_esd_xy_mm": 0.6103,
+      "connected_pads": [
+        "D202.2",
+        "J203.5",
+        "R264.2",
+        "R265.2",
+        "U215.6"
+      ]
+    },
+    "FT_H": {
+      "connector": "J203.6",
+      "protection": "D203.1",
+      "transceiver": "U203.11",
+      "connector_to_esd_xy_mm": 1.2042,
+      "connected_pads": [
+        "D203.1",
+        "J203.6",
+        "R211.1",
+        "U203.11"
+      ]
+    },
+    "FT_L": {
+      "connector": "J203.7",
+      "protection": "D203.2",
+      "transceiver": "U203.12",
+      "connector_to_esd_xy_mm": 0.4472,
+      "connected_pads": [
+        "D203.2",
+        "J203.7",
+        "R212.1",
+        "U203.12"
+      ]
+    }
+  },
+  "supply_mm": {
+    "FT_BAT_AON": {
+      "0.18": 1.9849,
+      "0.25": 5.95,
+      "0.21": 2.8749
+    },
+    "3V3_SYS": {
+      "0.21": 14.6897,
+      "0.245": 6.8256,
+      "0.24": 2.2448,
+      "0.2": 5.5482
+    },
+    "5V_CAN": {
+      "0.3": 58.7952,
+      "0.21": 2.2364,
+      "0.22": 4.4218
+    },
+    "GND": {
+      "0.245": 2.967,
+      "0.2": 5.0344,
+      "0.23": 0.7975
+    },
+    "/VDDA_REF": {
+      "0.22": 4.3827
+    }
+  },
+  "clocks_and_spi": {
+    "SPI_NSS": {
+      "length": 6.5948,
+      "vias": 1,
+      "gap_mm": 0.671,
+      "gap_beyond_own_antipads_mm": 0.0,
+      "gaps": [
+        [
+          0.3405,
+          "F.Cu",
+          [
+            [
+              97.55923,
+              94.96827
+            ],
+            [
+              97.8,
+              94.7275
+            ]
+          ]
+        ],
+        [
+          0.3305,
+          "B.Cu",
+          [
+            [
+              97.8,
+              94.7275
+            ],
+            [
+              97.8,
+              95.058
+            ]
+          ]
+        ]
+      ],
+      "signal_via_distance_gnd_via": [
+        [
+          [
+            97.8,
+            94.7275
+          ],
+          0.5947,
+          [
+            98.18,
+            94.27
+          ]
+        ]
+      ]
+    },
+    "SPI_SCK": {
+      "length": 4.5106,
+      "vias": 1,
+      "gap_mm": 0.671,
+      "gap_beyond_own_antipads_mm": 0.0,
+      "gaps": [
+        [
+          0.3405,
+          "F.Cu",
+          [
+            [
+              96.95923,
+              94.46077
+            ],
+            [
+              97.2,
+              94.22
+            ]
+          ]
+        ],
+        [
+          0.3305,
+          "B.Cu",
+          [
+            [
+              97.2,
+              94.22
+            ],
+            [
+              97.2,
+              93.8895
+            ]
+          ]
+        ]
+      ],
+      "signal_via_distance_gnd_via": [
+        [
+          [
+            97.2,
+            94.22
+          ],
+          0.7956,
+          [
+            96.43,
+            94.02
+          ]
+        ]
+      ]
+    },
+    "SPI_MOSI": {
+      "length": 4.5249,
+      "vias": 1,
+      "gap_mm": 0.671,
+      "gap_beyond_own_antipads_mm": 0.0,
+      "gaps": [
+        [
+          0.3405,
+          "F.Cu",
+          [
+            [
+              97.4595,
+              93.8
+            ],
+            [
+              97.8,
+              93.8
+            ]
+          ]
+        ],
+        [
+          0.3305,
+          "B.Cu",
+          [
+            [
+              97.8,
+              93.8
+            ],
+            [
+              97.8,
+              93.4695
+            ]
+          ]
+        ]
+      ],
+      "signal_via_distance_gnd_via": [
+        [
+          [
+            97.8,
+            93.8
+          ],
+          0.6044,
+          [
+            98.18,
+            94.27
+          ]
+        ]
+      ]
+    },
+    "SPI_MISO": {
+      "length": 3.8813,
+      "vias": 1,
+      "gap_mm": 0.671,
+      "gap_beyond_own_antipads_mm": 0.0,
+      "gaps": [
+        [
+          0.3405,
+          "F.Cu",
+          [
+            [
+              95.3495,
+              94.3
+            ],
+            [
+              95.69,
+              94.3
+            ]
+          ]
+        ],
+        [
+          0.3305,
+          "B.Cu",
+          [
+            [
+              95.69,
+              94.3
+            ],
+            [
+              96.0205,
+              94.3
+            ]
+          ]
+        ]
+      ],
+      "signal_via_distance_gnd_via": [
+        [
+          [
+            95.69,
+            94.3
+          ],
+          0.7912,
+          [
+            96.43,
+            94.02
+          ]
+        ]
+      ]
+    },
+    "LSE_IN": {
+      "length": 5.1692,
+      "vias": 0,
+      "gap_mm": 0,
+      "gap_beyond_own_antipads_mm": 0.0,
+      "gaps": [],
+      "signal_via_distance_gnd_via": []
+    },
+    "LSE_OUT": {
+      "length": 4.6191,
+      "vias": 0,
+      "gap_mm": 0,
+      "gap_beyond_own_antipads_mm": 0.0,
+      "gaps": [],
+      "signal_via_distance_gnd_via": []
+    },
+    "HSE_IN": {
+      "length": 5.1651,
+      "vias": 0,
+      "gap_mm": 0,
+      "gap_beyond_own_antipads_mm": 0.0,
+      "gaps": [],
+      "signal_via_distance_gnd_via": []
+    },
+    "HSE_OUT": {
+      "length": 3.8624,
+      "vias": 0,
+      "gap_mm": 0,
+      "gap_beyond_own_antipads_mm": 0.0,
+      "gaps": [],
+      "signal_via_distance_gnd_via": []
+    }
+  },
+  "bypass_mm": {
+    "C206.1": {
+      "xy_mm": 1.2725,
+      "closest_same_net_pin": "U201.48"
+    },
+    "C207.1": {
+      "xy_mm": 0.0,
+      "closest_same_net_pin": "U201.35"
+    },
+    "C208.1": {
+      "xy_mm": 0.0,
+      "closest_same_net_pin": "U201.23"
+    },
+    "C209.1": {
+      "xy_mm": 3.44,
+      "closest_same_net_pin": "U201.35"
+    },
+    "C204.1": {
+      "xy_mm": 1.223,
+      "closest_same_net_pin": "U201.20"
+    },
+    "C205.1": {
+      "xy_mm": 2.3715,
+      "closest_same_net_pin": "U201.21"
+    },
+    "C211.1": {
+      "xy_mm": 1.6514,
+      "closest_same_net_pin": "U202.3"
+    },
+    "C212.1": {
+      "xy_mm": 1.6546,
+      "closest_same_net_pin": "U202.5"
+    },
+    "C232.1": {
+      "xy_mm": 0.0971,
+      "closest_same_net_pin": "U215.3"
+    },
+    "C216.1": {
+      "xy_mm": 0.748,
+      "closest_same_net_pin": "U215.5"
+    },
+    "C215.1": {
+      "xy_mm": 0.1,
+      "closest_same_net_pin": "U203.10"
+    },
+    "C221.1": {
+      "xy_mm": 1.2903,
+      "closest_same_net_pin": "U204.5"
+    },
+    "C222.1": {
+      "xy_mm": 1.2557,
+      "closest_same_net_pin": "U208.1"
+    },
+    "C223.1": {
+      "xy_mm": 1.4375,
+      "closest_same_net_pin": "U209.6"
+    },
+    "C225.1": {
+      "xy_mm": 1.2322,
+      "closest_same_net_pin": "U210.6"
+    },
+    "C226.1": {
+      "xy_mm": 1.1743,
+      "closest_same_net_pin": "U210.1"
+    },
+    "C228.1": {
+      "xy_mm": 2.175,
+      "closest_same_net_pin": "U211.4"
+    },
+    "C230.1": {
+      "xy_mm": 2.1939,
+      "closest_same_net_pin": "U213.10"
+    },
+    "C233.1": {
+      "xy_mm": 1.7084,
+      "closest_same_net_pin": "U214.14"
+    },
+    "C220.1": {
+      "xy_mm": 1.6424,
+      "closest_same_net_pin": "U212.4"
+    }
+  },
+  "mating": {
+    "J102": {
+      "pairs": 20,
+      "max_xy_error_mm": 0.035
+    },
+    "J103": {
+      "pairs": 20,
+      "max_xy_error_mm": 0.035
+    }
+  },
+  "layer2_gnd_regions": 1
+}
