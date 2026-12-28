@@ -96,7 +96,7 @@ Base와 Add-on의 `HexCAN_KiCad9`는 표에 적힌 원본 KiCad 풋프린트를 
 | U106 | 1 | TPS61040DRVR | Gateway:TI_DRV0006A_GND_EP | C2678534 | — |
 | U107 | 1 | LM74800QDRRRQ1 | Gateway:TI_DRR0012E | C3215600 | Pad 13 is floating; keep isolated copper with no thermal vias. |
 | U110 | 1 | TPS389001DSER | Package_SON:WSON-6_1.5x1.5mm_P0.5mm | C1509297 | — |
-| U111 | 1 | TCA9538PWR | Package_SO:TSSOP-16_4.4x5mm_P0.65mm | C2652286 | [JLCPCB 부품](https://jlcpcb.com/partdetail/TCA9538PWR/C2652286) |
+| U111 | 1 | PCA9538ABSHP | Package_DFN_QFN:HVQFN-16-1EP_3x3mm_P0.5mm_EP1.5x1.5mm | C128391 | [JLCPCB 부품](https://jlcpcb.com/partdetail/PCA9538ABSHP/C128391) |
 | Y101 | 1 | 32.768kHz / 6pF | Crystal:Crystal_SMD_2012-2Pin_2.0x1.2mm | C2450098 | — |
 
 ### PCB 패드

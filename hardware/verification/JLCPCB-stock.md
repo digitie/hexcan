@@ -4,6 +4,8 @@
 
 ## GPIO 확장 IC
 
+2026-12-28 U111 교체품은 [NXP PCA9538ABSHP · C128391](https://jlcpcb.com/partdetail/C128391)이다. 해외 재고와 사전구매 가능 수량은 각각 399개였다. 세트당 1개이며 예약 수량은 없다. 아래는 교체 전 기록이다.
+
 2026-12-11 기준 Base U111은 TI TCA9538PWR, TSSOP-16, JLCPCB C2652286(Extended)이며 한 세트에 한 개가 필요하다. JLCPCB 상세 데이터의 해외 재고는 1,973개, 사전구매 가능 수량은 1,956개다. 조립 창고 배정 수량은 주문 시 확인한다. 현재 세트의 실장 수량은 349개다. [JLCPCB 부품 상세](https://jlcpcb.com/partdetail/TCA9538PWR/C2652286) · [현재 BOM](../../docs/BOM.md)
 
 ## 발주 전 확인할 품목

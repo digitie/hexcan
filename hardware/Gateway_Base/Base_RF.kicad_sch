@@ -2,7 +2,7 @@
 (uuid f5860045-75b6-5d73-bbaf-778c554e4309) (paper "A2")
 (title_block (title "ESP32-C6 radio, reset and service interface") (date "2026-11-26") (rev "Z") (company "CAN / ESP-NOW Gateway") (comment 1 "Engineering prototype"))
 (lib_symbols
-(symbol "Interface_Expansion:PCA9538D"
+(symbol "Interface_Expansion:PCA9538BS"
 		(exclude_from_sim no)
 		(in_bom yes)
 		(on_board yes)
@@ -19,7 +19,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "PCA9538D"
+		(property "Value" "PCA9538BS"
 			(at 2.54 13.97 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -30,7 +30,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "Package_SO:SO-16_3.9x9.9mm_P1.27mm"
+		(property "Footprint" "Package_DFN_QFN:NXP_VQFN-16-1EP_4x4mm_P0.65mm_EP2.1x2.1mm"
 			(at 2.54 -13.97 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -53,7 +53,7 @@
 				)
 			)
 		)
-		(property "Description" "8-bit I/O expander, I2C / SMBus interface, interrupt and reset pins, SOIC-16"
+		(property "Description" "8-bit I/O expander, I2C / SMBus interface, interrupt and reset pins, VQFN-16"
 			(at 0 1.27 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -75,7 +75,7 @@
 				)
 			)
 		)
-		(property "ki_fp_filters" "SO*3.9x9.9mm?P1.27mm*"
+		(property "ki_fp_filters" "*VQFN*4x4mm?P0.65mm?EP2.1x2.1mm*"
 			(at 0 0 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -86,7 +86,7 @@
 				)
 			)
 		)
-		(symbol "PCA9538D_0_1"
+		(symbol "PCA9538BS_0_1"
 			(rectangle
 				(start -7.62 12.7)
 				(end 7.62 -10.16)
@@ -99,43 +99,7 @@
 				)
 			)
 		)
-		(symbol "PCA9538D_1_1"
-			(pin input line
-				(at -10.16 -5.08 0)
-				(length 2.54)
-				(name "A0"
-					(effects
-						(font
-							(size 1.27 1.27)
-						)
-					)
-				)
-				(number "1"
-					(effects
-						(font
-							(size 1.27 1.27)
-						)
-					)
-				)
-			)
-			(pin input line
-				(at -10.16 -7.62 0)
-				(length 2.54)
-				(name "A1"
-					(effects
-						(font
-							(size 1.27 1.27)
-						)
-					)
-				)
-				(number "2"
-					(effects
-						(font
-							(size 1.27 1.27)
-						)
-					)
-				)
-			)
+		(symbol "PCA9538BS_1_1"
 			(pin input line
 				(at -10.16 0 0)
 				(length 2.54)
@@ -146,7 +110,7 @@
 						)
 					)
 				)
-				(number "3"
+				(number "1"
 					(effects
 						(font
 							(size 1.27 1.27)
@@ -164,7 +128,7 @@
 						)
 					)
 				)
-				(number "4"
+				(number "2"
 					(effects
 						(font
 							(size 1.27 1.27)
@@ -182,7 +146,7 @@
 						)
 					)
 				)
-				(number "5"
+				(number "3"
 					(effects
 						(font
 							(size 1.27 1.27)
@@ -200,7 +164,7 @@
 						)
 					)
 				)
-				(number "6"
+				(number "4"
 					(effects
 						(font
 							(size 1.27 1.27)
@@ -218,7 +182,7 @@
 						)
 					)
 				)
-				(number "7"
+				(number "5"
 					(effects
 						(font
 							(size 1.27 1.27)
@@ -236,7 +200,7 @@
 						)
 					)
 				)
-				(number "8"
+				(number "6"
 					(effects
 						(font
 							(size 1.27 1.27)
@@ -254,7 +218,7 @@
 						)
 					)
 				)
-				(number "9"
+				(number "7"
 					(effects
 						(font
 							(size 1.27 1.27)
@@ -272,7 +236,7 @@
 						)
 					)
 				)
-				(number "10"
+				(number "8"
 					(effects
 						(font
 							(size 1.27 1.27)
@@ -290,7 +254,7 @@
 						)
 					)
 				)
-				(number "11"
+				(number "9"
 					(effects
 						(font
 							(size 1.27 1.27)
@@ -308,7 +272,7 @@
 						)
 					)
 				)
-				(number "12"
+				(number "10"
 					(effects
 						(font
 							(size 1.27 1.27)
@@ -326,7 +290,7 @@
 						)
 					)
 				)
-				(number "13"
+				(number "11"
 					(effects
 						(font
 							(size 1.27 1.27)
@@ -344,7 +308,7 @@
 						)
 					)
 				)
-				(number "14"
+				(number "12"
 					(effects
 						(font
 							(size 1.27 1.27)
@@ -362,7 +326,7 @@
 						)
 					)
 				)
-				(number "15"
+				(number "13"
 					(effects
 						(font
 							(size 1.27 1.27)
@@ -380,7 +344,62 @@
 						)
 					)
 				)
+				(number "14"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+			(pin input line
+				(at -10.16 -5.08 0)
+				(length 2.54)
+				(name "A0"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "15"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+			(pin input line
+				(at -10.16 -7.62 0)
+				(length 2.54)
+				(name "A1"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
 				(number "16"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+			(pin passive line
+				(at 0 -12.7 90)
+				(length 2.54)
+				(hide yes)
+				(name "V_{SS}"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "17"
 					(effects
 						(font
 							(size 1.27 1.27)
@@ -3473,28 +3492,29 @@
 (wire (pts (xy 83.82 146.05) (xy 87.63 146.05)) (stroke (width 0) (type default)) (uuid a4bd01da-683e-5aef-9242-defcf9b4d2bb))
 (global_label "B_SPI_SCK" (shape passive) (at 87.63 146.05 0) (effects (font (size 0.95 0.95)) (justify left)) (uuid 41660d40-20ad-5efb-954c-d742555c641b) (property "Intersheetrefs" "${INTERSHEET_REFS}" (at 87.63 146.05 0) (effects (font (size 0.95 0.95)) (hide yes))))
 (text "05  Slot boot control and direct host interrupts" (at 426.72 35.56 0) (effects (font (size 1.62 1.62) (bold yes)) (justify left)) (uuid 64a4d0d6-9a4f-4822-bb0b-b5fdf5d4c7ad))
-(symbol (lib_id "Interface_Expansion:PCA9538D") (at 464.82 72.39 0) (unit 1) (in_bom yes) (on_board yes) (dnp no) (uuid f981ddae-ea2a-48d7-a004-5843c91aa31c)
+(symbol (lib_id "Interface_Expansion:PCA9538BS") (at 464.82 72.39 0) (unit 1) (in_bom yes) (on_board yes) (dnp no) (uuid f981ddae-ea2a-48d7-a004-5843c91aa31c)
 (property "Reference" "U111" (at 464.82 53.34 0) (effects (font (size 1.13 1.13))))
-(property "Value" "TCA9538PWR" (at 464.82 50.8 0) (effects (font (size 1.13 1.13))))
-(property "Footprint" "Package_SO:TSSOP-16_4.4x5mm_P0.65mm" (at 464.82 72.39 0) (effects (font (size 1.13 1.13)) (hide yes)))
-(property "Datasheet" "https://www.ti.com/lit/ds/symlink/tca9538.pdf" (at 464.82 72.39 0) (effects (font (size 1.13 1.13)) (hide yes)))
-(property "LCSC" "C2652286" (at 464.82 72.39 0) (effects (font (size 1.13 1.13)) (hide yes)))
-(pin "1" (uuid 48f72c30-c0a8-4ce7-a7e0-08750e15144c))
-(pin "2" (uuid aff6ab1f-b839-4649-bc7d-b21f7fffd8bc))
-(pin "3" (uuid a0f3483a-e4ca-4534-bd2e-7be83a213a10))
-(pin "4" (uuid 9d2d4725-057e-402d-a01c-ea1fcb37cb4b))
-(pin "5" (uuid 3fae57b8-b403-4ca2-a362-9330fdc340a3))
-(pin "6" (uuid 8eb39e0c-4acd-4bc4-ae5b-1bcd6d284d51))
-(pin "7" (uuid 8f60cb38-ff31-4c3e-918b-3308c2b747c0))
-(pin "8" (uuid d4023362-42dd-4ecb-b4e2-8dde85f563a1))
-(pin "9" (uuid 3a12ffa1-cac3-4a6d-9aa5-ff120ed2843c))
-(pin "10" (uuid 284b6305-cccd-4e2e-a3d8-4d88952283b7))
-(pin "11" (uuid 84d3b29f-67f8-4952-b180-2e5ffd8934bf))
-(pin "12" (uuid 2407a3ff-ef6c-435f-bbbd-65f8238614bb))
-(pin "13" (uuid 1b24264c-47ce-445a-8e9a-39c28872fe42))
-(pin "14" (uuid 094fdec2-b65d-425b-88f7-919c88161809))
-(pin "15" (uuid 804aa0c8-48cf-44f1-8418-5c4a93786d3d))
-(pin "16" (uuid eef85664-39b7-47e4-b388-86bb3c872c06))
+(property "Value" "PCA9538ABSHP" (at 464.82 50.8 0) (effects (font (size 1.13 1.13))))
+(property "Footprint" "Package_DFN_QFN:HVQFN-16-1EP_3x3mm_P0.5mm_EP1.5x1.5mm" (at 464.82 72.39 0) (effects (font (size 1.13 1.13)) (hide yes)))
+(property "Datasheet" "https://www.nxp.com/docs/en/data-sheet/PCA9538A.pdf" (at 464.82 72.39 0) (effects (font (size 1.13 1.13)) (hide yes)))
+(property "LCSC" "C128391" (at 464.82 72.39 0) (effects (font (size 1.13 1.13)) (hide yes)))
+(pin "15" (uuid 48f72c30-c0a8-4ce7-a7e0-08750e15144c))
+(pin "16" (uuid aff6ab1f-b839-4649-bc7d-b21f7fffd8bc))
+(pin "1" (uuid a0f3483a-e4ca-4534-bd2e-7be83a213a10))
+(pin "2" (uuid 9d2d4725-057e-402d-a01c-ea1fcb37cb4b))
+(pin "3" (uuid 3fae57b8-b403-4ca2-a362-9330fdc340a3))
+(pin "4" (uuid 8eb39e0c-4acd-4bc4-ae5b-1bcd6d284d51))
+(pin "5" (uuid 8f60cb38-ff31-4c3e-918b-3308c2b747c0))
+(pin "6" (uuid d4023362-42dd-4ecb-b4e2-8dde85f563a1))
+(pin "7" (uuid 3a12ffa1-cac3-4a6d-9aa5-ff120ed2843c))
+(pin "8" (uuid 284b6305-cccd-4e2e-a3d8-4d88952283b7))
+(pin "9" (uuid 84d3b29f-67f8-4952-b180-2e5ffd8934bf))
+(pin "10" (uuid 2407a3ff-ef6c-435f-bbbd-65f8238614bb))
+(pin "11" (uuid 1b24264c-47ce-445a-8e9a-39c28872fe42))
+(pin "12" (uuid 094fdec2-b65d-425b-88f7-919c88161809))
+(pin "13" (uuid 804aa0c8-48cf-44f1-8418-5c4a93786d3d))
+(pin "14" (uuid eef85664-39b7-47e4-b388-86bb3c872c06))
+(pin "17" (uuid f0f27abc-e638-4509-a982-389aabd98c19))
 (instances (project "Gateway_Base" (path "/487b91a8-2803-53d7-85fb-b3f7e0f9ed71/bbfb9fe6-bfaa-5554-b395-98883118e3dc" (reference "U111") (unit 1)))))
 (wire (pts (xy 454.66 77.47) (xy 450.85 77.47)) (stroke (width 0) (type default)) (uuid 97e2e5f9-8940-46a4-b0d6-ca9b2e36aef2))
 (global_label "GND" (shape passive) (at 450.85 77.47 180) (effects (font (size 0.95 0.95)) (justify right)) (uuid 49309491-8f59-52b4-a1d1-18afff6de20e) (property "Intersheetrefs" "${INTERSHEET_REFS}" (at 450.85 77.47 0) (effects (font (size 0.95 0.95)) (hide yes))))

@@ -1,5 +1,5 @@
-ERC report (2026-12-13T13:51:42, Encoding UTF8)
-Report includes: Errors, Warnings, Exclusions
+ERC report (2026-12-28T18:48:36, Encoding UTF8)
+Report includes: Errors, Warnings
 
 ***** Sheet /
 [lib_symbol_mismatch]: 심볼 'Q_NPN_BEC'가 라이브러리 'Transistor_BJT'의 복사본과 일치하지 않음
