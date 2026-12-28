@@ -1,0 +1,239 @@
+{
+  "J101": {
+    "layer": "B.Cu",
+    "DNP": true,
+    "removed_NC_holes": [
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16
+    ],
+    "pads": {
+      "1": [
+        "BPLUS_IN",
+        [
+          73.25,
+          101.55
+        ],
+        1.0
+      ],
+      "2": [
+        "GND",
+        [
+          75.75,
+          101.55
+        ],
+        1.0
+      ],
+      "3": [
+        "IG1_IN",
+        [
+          73.25,
+          99.05
+        ],
+        1.0
+      ],
+      "4": [
+        "GND",
+        [
+          75.75,
+          99.05
+        ],
+        1.0
+      ]
+    },
+    "unchanged_tracks_and_vias": 4700
+  },
+  "step_54_2mm": {
+    "A": {
+      "step_bounds_mm": [
+        22.55,
+        32.25,
+        10.95,
+        76.75,
+        55.25,
+        11.95
+      ],
+      "extension_volume_mm3": 46,
+      "extension_tests": 54,
+      "max_intersection_mm3": 0.0,
+      "reset_6mm_square_gap_mm": 0.6,
+      "case_2mm_gap_mm": 0.6409
+    },
+    "B": {
+      "step_bounds_mm": [
+        22.55,
+        4.75,
+        10.95,
+        76.75,
+        27.75,
+        11.95
+      ],
+      "extension_volume_mm3": 46,
+      "extension_tests": 54,
+      "max_intersection_mm3": 0.0,
+      "reset_6mm_square_gap_mm": 0.6,
+      "case_2mm_gap_mm": 0.6408
+    },
+    "scope": "Only new 2 mm edge strips vs existing assembly solids, reset tool and 2 mm rail housing. Nominal, no wiring or component tolerances."
+  },
+  "orig": {
+    "bounds_mm": [
+      62.35,
+      82.75,
+      114.55,
+      105.75
+    ],
+    "spi_mm_vias_adjacent_ground_gap_mm": {
+      "SPI_NSS": [
+        36.537,
+        4,
+        11.442
+      ],
+      "SPI_SCK": [
+        19.725,
+        2,
+        5.953
+      ],
+      "SPI_MISO": [
+        18.846,
+        2,
+        4.434
+      ],
+      "SPI_MOSI": [
+        20.174,
+        2,
+        3.742
+      ]
+    },
+    "parts": 113
+  },
+  "fixed-final": {
+    "bounds_mm": [
+      60.35,
+      82.75,
+      114.55,
+      105.75
+    ],
+    "spi_mm_vias_adjacent_ground_gap_mm": {
+      "SPI_NSS": [
+        6.595,
+        1,
+        0.671
+      ],
+      "SPI_SCK": [
+        4.511,
+        1,
+        0.671
+      ],
+      "SPI_MISO": [
+        3.881,
+        1,
+        0.671
+      ],
+      "SPI_MOSI": [
+        4.481,
+        1,
+        0.694
+      ]
+    },
+    "parts": 113,
+    "drc": {
+      "unconnected_items": 168,
+      "violations": 0,
+      "schematic_parity": 0
+    },
+    "J102": {
+      "target_xy": [
+        113.0,
+        94.0
+      ],
+      "rotation_deg": 0.0,
+      "max_pad_offset_mm": 0.035,
+      "nearest_courtyard": [
+        0.32,
+        "Q110"
+      ]
+    },
+    "J103": {
+      "target_xy": [
+        113.0,
+        66.5
+      ],
+      "rotation_deg": 0.0,
+      "max_pad_offset_mm": 0.035,
+      "nearest_courtyard": [
+        0.26,
+        "Q111"
+      ]
+    }
+  },
+  "front-final": {
+    "bounds_mm": [
+      60.35,
+      82.75,
+      114.55,
+      105.75
+    ],
+    "spi_mm_vias_adjacent_ground_gap_mm": {
+      "SPI_NSS": [
+        6.595,
+        1,
+        0.671
+      ],
+      "SPI_SCK": [
+        4.511,
+        1,
+        0.671
+      ],
+      "SPI_MISO": [
+        3.881,
+        1,
+        0.671
+      ],
+      "SPI_MOSI": [
+        4.481,
+        1,
+        0.694
+      ]
+    },
+    "parts": 113,
+    "drc": {
+      "unconnected_items": 168,
+      "violations": 0,
+      "schematic_parity": 0
+    },
+    "J102": {
+      "target_xy": [
+        86.2,
+        89.85
+      ],
+      "rotation_deg": 180.0,
+      "max_pad_offset_mm": 0.035,
+      "nearest_courtyard": [
+        0.27,
+        "R106"
+      ]
+    },
+    "J103": {
+      "target_xy": [
+        86.2,
+        62.35
+      ],
+      "rotation_deg": 180.0,
+      "max_pad_offset_mm": 0.035,
+      "nearest_courtyard": [
+        1.5074,
+        "H103"
+      ]
+    }
+  }
+}

@@ -9,6 +9,8 @@
 | Base | [Gerber·드릴](Base/Base-PCB.zip) | [BOM](Base/BOM.csv) · [CPL](Base/CPL.csv) | 1장 | 162개 |
 | Add-on A·B 공통 송수신형 | [Gerber·드릴](Addon/Addon-PCB.zip) | [BOM](Addon/BOM.csv) · [CPL](Addon/CPL.csv) | 2장 | 105개 |
 
+J101은 [Base 하단 4홀](../verification/J101-bottom.png)로 기본 DNP다. 직결 사양에서는 J106을 실장하지 않고 아래에서 1 B+, 2 GND, 3 IG1, 4 GND를 배선한다. 두 입력은 같은 넷이다.
+
 한 세트의 CPL 실장 수는 372개다. 수작업 납 브리지 6곳은 별도다.
 
 ## PCB 및 조립 업체 전달 사항

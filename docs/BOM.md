@@ -6,7 +6,7 @@ KiCad 10.0.6에서 Base·Add-on의 루트 회로도와 하위 시트를 읽어 �
 
 | 보드 | 실장 부품 | DNP | PCB 패드 | 회로도 BOM 제외 |
 | --- | ---: | ---: | ---: | ---: |
-| Base | 162 | 0 | 14 | 0 |
+| Base | 162 | 1 | 13 | 0 |
 | 이전 A/B 통합 Add-on | 206 | 12 | 4 | 6 |
 | 공통 Add-on 1장 | 105 | 0 | 3 | 3 |
 
@@ -105,11 +105,13 @@ Base와 Add-on의 `HexCAN_KiCad9`는 표에 적힌 원본 KiCad 풋프린트를 
 | U114 | 1 | LIS2MDLTR | Package_LGA:LGA-12_2x2mm_P0.5mm | C919695 | — |
 | Y101 | 1 | 32.768kHz / 6pF | Crystal:Crystal_SMD_2012-2Pin_2.0x1.2mm | C2450098 | — |
 
-### PCB 패드
+### PCB 패드와 선택형 배선
+
+기본 조립은 J106을 사용한다. 아래 14개 중 J101은 DNP로 별도 집계한다. 선택 시 J106을 비우고 Base 아랫면에서 1 B+, 2 GND, 3 IG1, 4 GND 순으로 연결한다. [하단 실크](../hardware/verification/J101-bottom.png)
 
 | 참조번호 | 수량 | 값·품번 | KiCad 풋프린트 | LCSC | 실장 메모 |
 | --- | ---: | --- | --- | --- | --- |
-| J101 | 1 | Harness / wire solder pads 16p | Gateway:Wire_Pigtail_2x08_P2.5 | — | — |
+| J101 | 1 | Power / bottom wire pads 4p | Gateway:Wire_Pigtail_2x02_P2.5 | — | DNP · 하단 직결용 패드, 구매·실장 제외 |
 | J104 | 1 | USB Serial/JTAG pads | Gateway:Service_1x03_P1.27 | — | — |
 | TP101, TP108 | 2 | 5V_CAN | TestPoint:TestPoint_Pad_D1.0mm | — | — |
 | TP102, TP112 | 2 | 3V3_SYS | TestPoint:TestPoint_Pad_D1.0mm | — | — |

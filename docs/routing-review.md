@@ -105,7 +105,7 @@ KiCad 접점 번호 순서다. Base 68개, 공통 Add-on 33개 전기 접점의 
 | Base J102/J103 ↔ Add-on J201 | 1·2 = 5 V, 3·4 = 3.3 V, 5·6 = GND. 7 = SPI SCK, 8 = MISO, 9 = MOSI, 10 = NSS. 11 = 모듈 리셋, 12 = FT INH. 13 = BOOT0, 14 = 슬롯 IRQ, 15–18 = NC. 19 = FT_BAT_AON, 20 = GND |
 | Add-on 외부 CAN J203 | 1 GND, 2/3 HS1 H/L, 4/5 HS2 H/L, 6/7 FT H/L. 양쪽 슬롯 동일 |
 | Base 전원 J106 | 1 BPLUS_IN, 2 GND, 3 IG1_IN |
-| Base 선택형 J101 | 1 BPLUS_IN, 2 GND, 3 IG1_IN, 4 GND. 5–16은 NC. 외부 CAN은 J203으로 연결 |
+| Base 선택형 J101 | 1 BPLUS_IN, 2 GND, 3 IG1_IN, 4 GND. 하단 2×2 DNP, 5–16은 삭제. 외부 CAN은 J203으로 연결 |
 | Base 서비스 J104 / J105 | J104는 1 D−, 2 D+, 3 GND. J105는 1 GND, 2 3.3 V, 3 ESP TX, 4 ESP RX, 5 ESP EN, 6 ESP BOOT_N |
 | Add-on 서비스 J202 | 1 GND, 2 3.3 V, 3 SWDIO, 4 SWCLK, 5 NRST, 6 BOOT0 |
 
