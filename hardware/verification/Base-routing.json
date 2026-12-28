@@ -1,5 +1,5 @@
 {
-  "source": "hardware/Gateway_Base/Gateway_Base.kicad_pcb",
+  "source": "hardware/HexCAN/Gateway_Base/Gateway_Base.kicad_pcb",
   "sha256": "a02b5dcc9471e59cde0f83f7a321f0f130ee3e63ddd343b5d2736548b8d8cbf5",
   "kicad_version": "10.0.6",
   "copper_layers": 4,

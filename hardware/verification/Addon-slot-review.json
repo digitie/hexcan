@@ -1,5 +1,5 @@
 {
-  "source": "hardware/Gateway_Addon/Gateway_Addon.kicad_pcb",
+  "source": "hardware/HexCAN/Gateway_Addon/Gateway_Addon.kicad_pcb",
   "configuration": "2 identical PCBs",
   "size_mm": [
     50.2,

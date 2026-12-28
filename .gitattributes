@@ -2,7 +2,14 @@
 *.docx binary
 
 # Preserve the byte hashes recorded by the manufacturing checks.
-hardware/Gateway_Base/Gateway_Base.kicad_pcb -text
-hardware/Gateway_Addon/Gateway_Addon.kicad_pcb -text
+hardware/HexCAN/Gateway_Base/Gateway_Base.kicad_pcb -text
+hardware/HexCAN/Gateway_Addon/Gateway_Addon.kicad_pcb -text
 hardware/verification/Base-netlist.xml text eol=lf
 hardware/verification/Addon-netlist.xml text eol=lf
+
+# Preserve TwoCAN design and verification hashes across checkouts.
+hardware/TwoCAN/** text=auto eol=lf
+hardware/TwoCAN/*.kicad_pcb -text
+hardware/TwoCAN/*.kicad_sch -text
+hardware/TwoCAN/**/*.step binary
+hardware/verification/TwoCAN/** text=auto eol=lf

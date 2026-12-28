@@ -1,6 +1,6 @@
 # Base 관성·지자기 센서와 슬롯 리셋 분리
 
-[회로도 원본](../hardware/Gateway_Base/Base_Sensors.kicad_sch) · [전체 회로도 PDF](schematics/Gateway_Base_Schematic.pdf) · [BOM](BOM.md) · [슬롯 부팅 절차](slot-boot.md)
+[회로도 원본](../hardware/HexCAN/Gateway_Base/Base_Sensors.kicad_sch) · [전체 회로도 PDF](schematics/HexCAN/Gateway_Base_Schematic.pdf) · [BOM](BOM.md) · [슬롯 부팅 절차](slot-boot.md)
 
 ## 연결과 선택
 

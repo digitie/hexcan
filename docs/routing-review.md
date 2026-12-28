@@ -1,6 +1,6 @@
 # HexCAN Base·공통 Add-on 배선 점검
 
-2026-12-09 · RT‑6080 · Base 1장과 동일한 Add-on 2장 · KiCad 10.0.6. Add-on의 U201은 **STM32G473CEU6**(UFQFPN48), 장당 1개다. [회로도](../hardware/Gateway_Addon/Gateway_Addon.kicad_sch) · [BOM](BOM.md)
+2026-12-09 · RT‑6080 · Base 1장과 동일한 Add-on 2장 · KiCad 10.0.6. Add-on의 U201은 **STM32G473CEU6**(UFQFPN48), 장당 1개다. [회로도](../hardware/HexCAN/Gateway_Addon/Gateway_Addon.kicad_sch) · [BOM](BOM.md)
 
 현재 제작 원본의 BOOT0 변경과 독립 동박 검사는 [인수인계 문서](design-handoff.md)에, 슬롯 UART를 대체하는 SPI 검토는 [슬롯 SPI 설계 검토](slot-spi.md)에 기록했다.
 

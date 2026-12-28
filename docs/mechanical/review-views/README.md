@@ -26,7 +26,7 @@ A 슬롯은 Base J102, B 슬롯은 J103에 공통 Add-on의 J201을 체결한다
 | 4 HS2_H · 5 HS2_L | U215 |
 | 6 FT_H · 7 FT_L | U203 |
 
-외부 CAN은 J203에만 연결한다. J201.13은 슬롯별 STM32 BOOT0이며 J201.14는 슬롯 IRQ, J201.15–18은 NC다. [회로도](../../../hardware/Gateway_Addon/Addon_CAN_Ingress.kicad_sch) · [슬롯 제어](../../stm32-programming.md)
+외부 CAN은 J203에만 연결한다. J201.13은 슬롯별 STM32 BOOT0이며 J201.14는 슬롯 IRQ, J201.15–18은 NC다. [회로도](../../../hardware/HexCAN/Gateway_Addon/Addon_CAN_Ingress.kicad_sch) · [슬롯 제어](../../stm32-programming.md)
 
 ## 조립체와 케이스
 

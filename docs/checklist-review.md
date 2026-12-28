@@ -30,7 +30,7 @@
 | 전원·클럭·커넥터 보호 | GND 패드 중심부터 가장 가까운 GND 비아까지 Base C133은 4.743 → 0.720 mm, Add-on HSE 부하캡 C202는 3.216 → 1.368 mm, FT 커넥터 보호소자 D203은 1.385 → 0.556 mm로 줄였다. |
 | 실장 데이터 | 납땜 패드인 Base J101·J104를 자동실장 좌표에서 제외하고 공용 풋프린트 기본값도 수정했다. BOM과 좌표 파일의 부품 참조번호 집합이 Base 133개, Add-on 105개로 일치한다. 각 행의 좌표와 면을 PCB와 대조했다. |
 
-실장품과 원제조사 DCK 핀표를 기준으로 확인했다. 1번과 6번은 U208·U209에서 모두 3.3 V이고 U210에서는 각각 3.3 V와 5 V다. 5번은 각 채널의 송신 허용 신호다. 아래 입력과 출력은 최종 PCB의 동박을 따라 확인했다. [TI TXU0101 데이터시트 표 4-1](https://www.ti.com/lit/ds/symlink/txu0101.pdf) · [현용 송신 회로도](../hardware/Gateway_Addon/Addon_TX_Drivers.kicad_sch)
+실장품과 원제조사 DCK 핀표를 기준으로 확인했다. 1번과 6번은 U208·U209에서 모두 3.3 V이고 U210에서는 각각 3.3 V와 5 V다. 5번은 각 채널의 송신 허용 신호다. 아래 입력과 출력은 최종 PCB의 동박을 따라 확인했다. [TI TXU0101 데이터시트 표 4-1](https://www.ti.com/lit/ds/symlink/txu0101.pdf) · [현용 송신 회로도](../hardware/HexCAN/Gateway_Addon/Addon_TX_Drivers.kicad_sch)
 
 | 채널 | STM32 → 버퍼 입력 | 버퍼 출력 → 트랜시버 |
 | --- | --- | --- |
