@@ -22,9 +22,9 @@ Base GPIO8(SCL)·GPIO15(SDA)는 약 100 kHz의 오픈드레인 I²C로 U111(PCA9
 
 Controller의 OTA 보드 ID는 `hexcan-base-c6-h4-spi-irq`다. GPIO3·14를 리셋 출력으로 쓰던 펌웨어는 이 PCB의 공장 이미지, OTA 파티션 및 롤백 후보에서 제외한다.
 
-Add-on의 HS1_STB·HS2_STB는 PA0·PA1, FT_STB_CTL은 PB10, FT_ERR_N은 PB7이다. J105의 GPIO16·17은 서비스 UART0으로 계속 쓸 수 있다. J104 네이티브 USB는 별도 콘솔 설정에서 사용한다. Add-on J202의 SWD·BOOT0와 TP202/TP203 USART3는 직접 서비스 접점이다.
+Add-on의 HS1_STB·HS2_STB는 PA0·PA1, FT_STB_CTL은 PB10, FT_ERR_N은 PB7이다. GPIO16·17은 P4 Low에서 J105 서비스 UART0, High에서 [센서 I²C](base-sensors.md)에 사용한다. J104 네이티브 USB는 별도 콘솔 설정에서 사용한다. Add-on J202의 SWD·BOOT0와 TP202/TP203 USART3는 직접 서비스 접점이다.
 
-KiCad 10.0.6에서 [Base](../hardware/Gateway_Base/Gateway_Base.kicad_sch)와 [공통 Add-on](../hardware/Gateway_Addon/Gateway_Addon.kicad_sch)을 XML netlist로 다시 내보내 U111, U104, J102·J103·J201, U201의 연결을 대조했다. 대조한 Base·Add-on PCB SHA-256은 각각 `63ad6bca49ddc8eef33c8d28fe92e13f050c24ddb368387faadc780da630a3c0`, `3c5a2f1f5ac44845101e418fb0293955a0b32797f8666156337cc19b548a9ec0`다.
+KiCad 10.0.6에서 [Base](../hardware/Gateway_Base/Gateway_Base.kicad_sch)와 [공통 Add-on](../hardware/Gateway_Addon/Gateway_Addon.kicad_sch)을 XML netlist로 다시 내보내 U111, U104, J102·J103·J201, U201의 연결을 대조했다. 현재 [PCB와 제조 파일 해시](../hardware/verification/fabrication-package.json)를 함께 확인한다.
 
 ## 클럭
 
@@ -66,6 +66,12 @@ Sleep 중에도 SPI1·DMA1·DMAMUX1, FDCAN, TIM2와 SysTick이 계속 동작하�
 ## 4층 PCB 배선 결과
 
 L2는 GND 중심, L3는 전원 및 국부 GND로 구성한다. 두 내층에도 신호가 있어 기준면 공백이 남아 있다. SCK 초기 직렬저항은 22 Ω이다. C6 구동 강도와 수신단 파형에 따라 조절한다. [신호별 길이와 기준면 검사](preflight-rt6080.md)를 참조한다.
+
+### NSS 타이밍과 배선 길이
+
+NSS는 한 블록 내내 Low를 유지한다. SCK와 등길이로 맞추기보다 U201의 PA4에서 첫·마지막 SCK 에지에 대한 여유와 블록 중 재전환 유무를 확인한다. [STM32G473CE 데이터시트의 SPI 타이밍](https://www.st.com/resource/en/datasheet/stm32g473ce.pdf#page=167)에 따른 슬레이브 최소 셋업은 PCLK 4주기, 홀드는 2주기다. PCLK2 96 MHz 앱 기준 각각 41.67 ns, 20.83 ns다. 24 MHz의 한 주기는 41.67 ns이므로 딱 한 주기의 셋업에는 여유가 없다. 실제 핀에서 이 최솟값보다 충분히 길게 유지한다. ROM은 클럭과 프로토콜이 달라 따로 확인한다.
+
+Base와 Add-on 동박 길이를 더하면 A 슬롯 NSS는 76.93 mm, SCK는 직렬저항 양쪽을 포함해 64.46 mm다. B 슬롯은 각각 54.04 mm와 35.66 mm다. 6 ps/mm 가정에서 NSS가 늦게 도착하는 길이 차이의 기여분은 A 약 0.075 ns, B 약 0.110 ns다. 커넥터·비아·드라이버와 부하 차이는 제외한 추정치다. 두 슬롯을 모두 장착해 빠른 에지에서 링잉이나 누화로 NSS가 수신 임계값을 재통과하지 않는지 측정한다.
 
 ## 운용 클럭 결정
 

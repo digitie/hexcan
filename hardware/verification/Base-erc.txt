@@ -1,5 +1,5 @@
-ERC report (2026-12-28T18:48:36, Encoding UTF8)
-Report includes: Errors, Warnings
+ERC report (2026-12-28T20:07:43, Encoding UTF8)
+Report includes: Errors, Warnings, Exclusions
 
 ***** Sheet /
 [lib_symbol_mismatch]: 심볼 'Q_NPN_BEC'가 라이브러리 'Transistor_BJT'의 복사본과 일치하지 않음
@@ -25,6 +25,8 @@ Report includes: Errors, Warnings
 ***** Sheet /5.137 V buck-boost and output filter/
 
 ***** Sheet /Always-on 3.36 V and 5 V monitor/
+
+***** Sheet /Motion, compass and UART selection/
 
  ** ERC messages: 3  Errors 0  Warnings 3
 
