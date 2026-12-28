@@ -67,6 +67,12 @@ Sleep 중에도 SPI1·DMA1·DMAMUX1, FDCAN, TIM2와 SysTick이 계속 동작하�
 
 L2는 GND 중심, L3는 전원 및 국부 GND로 구성한다. 두 내층에도 신호가 있어 기준면 공백이 남아 있다. SCK 초기 직렬저항은 22 Ω이다. C6 구동 강도와 수신단 파형에 따라 조절한다. [신호별 길이와 기준면 검사](preflight-rt6080.md)를 참조한다.
 
+### NSS 타이밍과 배선 길이
+
+NSS는 한 블록 내내 Low를 유지한다. SCK와 등길이로 맞추기보다 U201의 PA4에서 첫·마지막 SCK 에지에 대한 여유와 블록 중 재전환 유무를 확인한다. [STM32G473CE 데이터시트의 SPI 타이밍](https://www.st.com/resource/en/datasheet/stm32g473ce.pdf#page=167)에 따른 슬레이브 최소 셋업은 PCLK 4주기, 홀드는 2주기다. PCLK2 96 MHz 앱 기준 각각 41.67 ns, 20.83 ns다. 24 MHz의 한 주기는 41.67 ns이므로 딱 한 주기의 셋업에는 여유가 없다. 실제 핀에서 이 최솟값보다 충분히 길게 유지한다. ROM은 클럭과 프로토콜이 달라 따로 확인한다.
+
+Base와 Add-on 동박 길이를 더하면 A 슬롯 NSS는 76.93 mm, SCK는 직렬저항 양쪽을 포함해 64.46 mm다. B 슬롯은 각각 54.04 mm와 35.66 mm다. 6 ps/mm 가정에서 NSS가 늦게 도착하는 길이 차이의 기여분은 A 약 0.075 ns, B 약 0.110 ns다. 커넥터·비아·드라이버와 부하 차이는 제외한 추정치다. 두 슬롯을 모두 장착해 빠른 에지에서 링잉이나 누화로 NSS가 수신 임계값을 재통과하지 않는지 측정한다.
+
 ## 운용 클럭 결정
 
 SCK 편도와 MISO 귀로의 보드 배선 합은 A 109.11 mm, B 72.61 mm다. 전파 지연을 6 ps/mm로 가정하면 각각 0.65 ns와 0.44 ns다. 40 MHz에서 반 주기와 STM32의 최대 MISO 출력 지연 차이는 0.50 ns이므로 이 조건에서 두 슬롯 모두 타이밍 여유가 부족하다. 이 추정에는 커넥터·비아 지연, C6 입력 셋업과 지터가 빠져 있다. 실물에서 C6 수신 샘플 시점과 듀티를 조정할 때는 MISO 셋업과 홀드를 모두 측정한다. [Espressif SPI 샘플링 및 클럭 설정](https://docs.espressif.com/projects/esp-idf/en/stable/esp32c6/api-reference/peripherals/spi_master.html)
