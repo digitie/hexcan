@@ -9,7 +9,8 @@ Base의 U111(NXP PCA9538ABSHP)이 두 STM32의 NRST 해제와 BOOT0 요청을 �
 | 2 P0, 3 P1 | RST_A_RELEASE, RST_B_RELEASE → U105 → 각 슬롯 11번 | R119·R120 각 47 kΩ 풀다운이 U105를 통해 NRST를 Low로 유지 |
 | 4 P2, 5 P3 | A_BOOT_REQ_N, B_BOOT_REQ_N → Q110·Q111 → 각 슬롯 13번 | R117·R150 각 10 kΩ 풀업으로 PMOS OFF. Add-on R202가 BOOT0를 Low로 유지 |
 | 12 SCL, 13 SDA | C6 GPIO8, GPIO15. R153·R154 각 4.7 kΩ을 같은 3V3_SYS에 연결 | 버스 유휴 High. U111의 SCL은 입력 |
-| 7–10 P4–P7, 11 INT | 미사용 | 초기화가 끝나면 P4–P7을 Low 출력으로 둠 |
+| 7 P4 | SENSOR_SEL → U112.1·5 | R157이 Low로 유지해 J105 선택. High에서 [센서 I²C](base-sensors.md) 선택 |
+| 8–10 P5–P7, 11 INT | 미사용 | 초기화 후 P5–P7은 Low 출력 |
 
 각 Add-on의 PC4(U201.16)는 J201.14로 나간다. Base J102.14는 GPIO3, J103.14는 GPIO14에 연결된다. R155·R156 각 10 kΩ 풀업으로 빈 슬롯과 리셋 중인 슬롯은 비활성 High다. STM32는 데이터 준비 상태에서 오픈드레인 Low를 유지한다. C6는 인터럽트를 활성화한 직후에도 핀을 읽어 이미 Low인 슬롯을 처리하고, FIFO 처리 후 다시 확인한다. U111의 초기화·복구 중에는 IRQ를 슬롯 리셋 해제나 CAN 송신 승인으로 사용하지 않는다. [슬롯 핀맵](slot-spi.md)
 
@@ -17,8 +18,8 @@ Base의 U111(NXP PCA9538ABSHP)이 두 STM32의 NRST 해제와 BOOT0 요청을 �
 
 1. EN 상승 시 GPIO8·GPIO15를 해제한 상태로 스트랩 유지 시간 3 ms를 보장한다. C6의 ROM 다운로드는 GPIO9 Low와 GPIO8 High가 필요하다. 기본 eFuse에서 JTAG는 USB Serial/JTAG를 사용한다. JTAG 선택 eFuse를 사용하는 제품에서는 GPIO15 Low 고장이 JTAG 경로까지 바꿀 수 있다. [Espressif 데이터시트 §3, 표 3-2·3-3·3-7](https://documentation.espressif.com/esp32-c6_datasheet_en.pdf) · [Espressif EN·전원 설계 지침](https://docs.espressif.com/projects/esp-hardware-design-guidelines/en/latest/esp32c6/schematic-checklist.html)
 2. 두 NSS를 High로 유지하고, I²C를 오픈드레인 100 kHz로 초기화한다. Standard-mode 상승시간 한도 1 µs에 대해 4.7 kΩ의 계산상 허용 버스 용량은 약 251 pF다(30–70% 상승시간 = 0.8473 RC). SCL과 SDA는 Base 내부에만 있다. 실제 부하에서 상승시간과 Low 레벨을 측정한다. [TI I²C 풀업 계산 SLVA689](https://www.ti.com/lit/an/slva689/slva689.pdf)
-3. U111 출력 래치(0x01)에 **0x0C**를 먼저 쓰고 읽어 확인한다. 반전 레지스터(0x02)를 0으로 초기화하고, 방향 레지스터(0x03)에 0x00을 써서 출력으로 바꾼다. 두 레지스터와 실제 포트(0x00)를 읽어 확인한다. POR 직후의 출력 래치 0xFF를 그대로 출력으로 바꾸면 두 NRST가 먼저 풀린다. CPU 단독 재시작에서도 첫 쓰기가 두 리셋을 요청하도록 순서를 통일했다. [NXP PCA9538A](https://www.nxp.com/docs/en/data-sheet/PCA9538A.pdf) · [BSP 초기화 함수](../firmware/bsp/hexcan_base/slot_boot.c)
-4. 정상 부팅은 BOOT0 Low와 STM32 리셋 최소 펄스 폭을 확보한 후 대상 슬롯의 P0 또는 P1만 High로 변경한다. ROM 부팅은 NRST Low에서 해당 P2 또는 P3만 Low로 바꿔 BOOT0가 안정된 후 NRST를 해제한다. 포트 전체를 쓸 때는 두 슬롯을 한 소유자가 직렬화해 상대 슬롯 비트를 보존한다. U111 포트 읽기는 J201의 NRST·BOOT0 전압을 직접 측정하지 않는다. [STM32 서비스 절차](stm32-programming.md)
+3. U111 출력 래치(0x01)에 **0x0C**를 먼저 쓰고 읽어 확인한다. 반전 레지스터(0x02)를 0으로 초기화하고, 방향 레지스터(0x03)에 0x00을 써서 출력으로 바꾼다. 두 레지스터와 실제 포트(0x00)의 P0–P3을 읽어 확인한다. POR 직후의 출력 래치 0xFF를 그대로 출력으로 바꾸면 두 NRST가 먼저 풀린다. CPU 단독 재시작에서도 첫 쓰기가 두 리셋을 요청하도록 순서를 통일했다. [NXP PCA9538A](https://www.nxp.com/docs/en/data-sheet/PCA9538A.pdf) · [BSP 초기화 함수](../firmware/bsp/hexcan_base/slot_boot.c)
+4. 정상 부팅은 BOOT0 Low와 STM32 리셋 최소 펄스 폭을 확보한 후 대상 슬롯의 P0 또는 P1만 High로 변경한다. ROM 부팅은 NRST Low에서 해당 P2 또는 P3만 Low로 바꿔 BOOT0가 안정된 후 NRST를 해제한다. 포트 전체를 쓸 때는 두 슬롯을 한 소유자가 직렬화해 상대 슬롯 및 P4 비트를 보존한다. P4 실핀 오류는 센서 전환에서 검사하며 슬롯 리셋을 막지 않는다. U111 포트 읽기는 J201의 NRST·BOOT0 전압을 직접 측정하지 않는다. [STM32 서비스 절차](stm32-programming.md)
 
 ## 고장 시 동작과 실물 합격 조건
 

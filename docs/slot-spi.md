@@ -22,9 +22,9 @@ Base GPIO8(SCL)·GPIO15(SDA)는 약 100 kHz의 오픈드레인 I²C로 U111(PCA9
 
 Controller의 OTA 보드 ID는 `hexcan-base-c6-h4-spi-irq`다. GPIO3·14를 리셋 출력으로 쓰던 펌웨어는 이 PCB의 공장 이미지, OTA 파티션 및 롤백 후보에서 제외한다.
 
-Add-on의 HS1_STB·HS2_STB는 PA0·PA1, FT_STB_CTL은 PB10, FT_ERR_N은 PB7이다. J105의 GPIO16·17은 서비스 UART0으로 계속 쓸 수 있다. J104 네이티브 USB는 별도 콘솔 설정에서 사용한다. Add-on J202의 SWD·BOOT0와 TP202/TP203 USART3는 직접 서비스 접점이다.
+Add-on의 HS1_STB·HS2_STB는 PA0·PA1, FT_STB_CTL은 PB10, FT_ERR_N은 PB7이다. GPIO16·17은 P4 Low에서 J105 서비스 UART0, High에서 [센서 I²C](base-sensors.md)에 사용한다. J104 네이티브 USB는 별도 콘솔 설정에서 사용한다. Add-on J202의 SWD·BOOT0와 TP202/TP203 USART3는 직접 서비스 접점이다.
 
-KiCad 10.0.6에서 [Base](../hardware/Gateway_Base/Gateway_Base.kicad_sch)와 [공통 Add-on](../hardware/Gateway_Addon/Gateway_Addon.kicad_sch)을 XML netlist로 다시 내보내 U111, U104, J102·J103·J201, U201의 연결을 대조했다. 대조한 Base·Add-on PCB SHA-256은 각각 `63ad6bca49ddc8eef33c8d28fe92e13f050c24ddb368387faadc780da630a3c0`, `3c5a2f1f5ac44845101e418fb0293955a0b32797f8666156337cc19b548a9ec0`다.
+KiCad 10.0.6에서 [Base](../hardware/Gateway_Base/Gateway_Base.kicad_sch)와 [공통 Add-on](../hardware/Gateway_Addon/Gateway_Addon.kicad_sch)을 XML netlist로 다시 내보내 U111, U104, J102·J103·J201, U201의 연결을 대조했다. 현재 [PCB와 제조 파일 해시](../hardware/verification/fabrication-package.json)를 함께 확인한다.
 
 ## 클럭
 

@@ -10,6 +10,7 @@ typedef struct {
     uint8_t fail_step;
     bool corrupt_read;
     bool pin_fault;
+    bool select_stuck_high;
     bool check_startup;
 } model_t;
 
@@ -39,11 +40,14 @@ static bool model_read(void *context, uint8_t reg, uint8_t *value)
         assert(model->step < sizeof(sequence));
         assert(reg == sequence[model->step]);
     }
-    /* Inputs P0/P1 are pulled low and P2/P3 high by the board.
+    /* Inputs P0/P1 are pulled low and P2/P3 high and P4 low by the board.
      * Model unused, undriven inputs high to catch incomplete configuration. */
     uint8_t direction = model->reg[3];
-    uint8_t pins = (model->reg[1] & (uint8_t)~direction) | (0xfcu & direction);
+    uint8_t pins = (model->reg[1] & (uint8_t)~direction) | (0xecu & direction);
     *value = reg == 0 ? (pins ^ model->reg[2]) : model->reg[reg];
+    if (reg == 0 && model->select_stuck_high) {
+        *value |= 0x10;
+    }
     if (reg == 0 && model->pin_fault) {
         *value ^= 1;
     }
@@ -92,5 +96,28 @@ int main(void)
         assert(!slot_boot_reset(&bus, 'A', false));
         assert((model.reg[1] & 0x0e) == 0x0e); /* The other slot stays released and in flash mode. */
     }
+    for (uint8_t pins = 0; pins < 16; ++pins) {
+        model = (model_t){.reg = {0, pins, 0, 0}};
+        assert(slot_boot_select_sensors(&bus, true));
+        assert(model.reg[1] == (pins | 0x10));
+        assert(slot_boot_reset(&bus, 'A', true));
+        assert(model.reg[1] == ((pins & ~1u) | 0x10));
+        assert(slot_boot_select_rom(&bus, 'A', true));
+        assert(model.reg[1] == ((pins & ~5u) | 0x10));
+        assert(slot_boot_reset(&bus, 'B', true));
+        assert(model.reg[1] == ((pins & ~7u) | 0x10));
+        assert(slot_boot_select_sensors(&bus, false));
+        assert(model.reg[1] == (pins & ~7u));
+    }
+    model = (model_t){.reg = {0, 0x2c, 0, 0}};
+    assert(!slot_boot_select_sensors(&bus, true) && model.reg[1] == 0x2c);
+    assert(!slot_boot_reset(&bus, 'A', false));
+    model = (model_t){.select_stuck_high = true};
+    assert(slot_boot_hold_both(&bus));
+    assert(!slot_boot_select_sensors(&bus, false));
+    assert(slot_boot_reset(&bus, 'A', false) && model.reg[1] == 0x0d);
+    assert(slot_boot_reset(&bus, 'B', false) && model.reg[1] == 0x0f);
+    assert(slot_boot_reset(&bus, 'A', true) && model.reg[1] == 0x0e);
+    assert(slot_boot_reset(&bus, 'B', true) && model.reg[1] == 0x0c);
     return 0;
 }

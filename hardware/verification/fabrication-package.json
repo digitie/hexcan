@@ -1,11 +1,11 @@
 {
   "Base": {
-    "board_sha256": "fd928e7f4427dd940f35819501c33eac9724807f2fd6c48a87e3e0621d466115",
-    "zip_sha256": "83a0fac8ca03807115c4d6287cacbc88a7ef6741f682c0586e0861f6f6e06c23",
+    "board_sha256": "c38fa7041bac30d3c39b3a788d750b06fee0b363d56e4c940a67efea74947c19",
+    "zip_sha256": "57a2832301120211708fd8f1acb03b2e85ed15cb12d97e13ca8fc5d352a3e0c7",
     "zip_files": 14,
-    "cpl_parts": 143,
+    "cpl_parts": 162,
     "boards_per_set": 1,
-    "ipc_d356_pads_and_vias": 1051,
+    "ipc_d356_pads_and_vias": 1143,
     "opens": 0,
     "shorts": 0,
     "pads_without_copper": 0,
@@ -13,8 +13,8 @@
     "copper_layers": 4
   },
   "Addon": {
-    "board_sha256": "4c589d858b492c20b4626f8c34eb8bb39cb26412c606a4098f27962e845e2f85",
-    "zip_sha256": "09c80ad64b89e53705710647198b30826c29646ccb04aaf0ecc30feae56df669",
+    "board_sha256": "4146df0c05cb5046d24b28b39ecf0458850011c0b5077872125d674ad2530252",
+    "zip_sha256": "eef5c52516fde9fb91105dcb6ac1d88cdef49d6a1c787d80df1b3b2f3692a47b",
     "zip_files": 14,
     "cpl_parts": 105,
     "boards_per_set": 2,

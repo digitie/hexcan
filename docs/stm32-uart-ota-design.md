@@ -1,5 +1,7 @@
 # 이전 슬롯 UART 구성의 Add-on STM32 OTA 설계
 
+[센서 탑재 Base](base-sensors.md)에서 J105 UART를 사용하려면 먼저 U111 P4 Low를 확인한다. CPU 단독 재시작 후 서비스 연결이 안 되면 EN 리셋으로 복구한다.
+
 이 문서의 슬롯 UART 핀표와 절차는 이전 PCB용이다. 현재 PCB는 앱 트래픽과 시스템 ROM 플래싱에 슬롯 SPI1을 사용하도록 배선했다. [현재 SPI 핀맵과 플래싱 조건](slot-spi.md)
 
 대시보드 안의 **HexCAN Controller**(Base PCB의 ESP32-C6와 슬롯 A/B)가 버튼 조작 없이 펌웨어를 받아 지정한 Add-on 한 장을 갱신하는 설계다. Controller의 ESP32-C6는 ESP-NOW 또는 J105 UART에서 서명 패키지를 받고, 슬롯 A 또는 B의 STM32G473CEU6에 전송한다. 초기 출고 시 설치한 상주 부트매니저가 정상 앱보다 먼저 실행되어 갱신 요청을 받는다. **현재 구현된 C6 자체 OTA와 별도로 STM32 부트매니저·플래셔·실물 시험은 개발 전이다. 현 회로에서 차량 CAN을 연결한 원격 갱신은 승인 전이다.**

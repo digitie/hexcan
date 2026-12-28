@@ -1,5 +1,7 @@
 # HexCAN 설계 인수인계
 
+[Base 센서 허브 및 리셋 분리](base-sensors.md) · GPIO16·17과 J105 서비스 UART의 전환 조건은 이 문서를 우선 적용한다.
+
 [하드웨어 변경 TODO · U111 소형화, Add-on 연장과 SPI, Base 센서 추가](hardware-todo.md)
 
 [주차 대기 후속 구현 순서와 인수 시험](parking-roadmap.md)

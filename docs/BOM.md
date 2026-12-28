@@ -6,11 +6,11 @@ KiCad 10.0.6에서 Base·Add-on의 루트 회로도와 하위 시트를 읽어 �
 
 | 보드 | 실장 부품 | DNP | PCB 패드 | 회로도 BOM 제외 |
 | --- | ---: | ---: | ---: | ---: |
-| Base | 143 | 0 | 14 | 0 |
+| Base | 162 | 0 | 14 | 0 |
 | 이전 A/B 통합 Add-on | 206 | 12 | 4 | 6 |
 | 공통 Add-on 1장 | 105 | 0 | 3 | 3 |
 
-Base 1장과 동일한 Add-on 2장의 실장 부품은 총 353개다(143 + 105 × 2). 아래 Add-on 표는 PCB 한 장 기준이다. 한 세트 구매 수량은 두 배이며, 두 장에서 같은 참조번호를 쓴다. 두 외부 포트 모두 J203이다. [공통 Add-on 넷리스트](../hardware/verification/Addon-netlist.xml)
+Base 1장과 동일한 Add-on 2장의 실장 부품은 총 372개다(162 + 105 × 2). 아래 Add-on 표는 PCB 한 장 기준이다. 한 세트 구매 수량은 두 배이며, 두 장에서 같은 참조번호를 쓴다. 두 외부 포트 모두 J203이다. [공통 Add-on 넷리스트](../hardware/verification/Addon-netlist.xml)
 
 Base와 Add-on의 `HexCAN_KiCad9`는 표에 적힌 원본 KiCad 풋프린트를 프로젝트 상대 경로로 제공한다. [풋프린트 출처](../hardware/Library/HexCAN_KiCad9.md)
 
@@ -29,7 +29,7 @@ Base와 Add-on의 `HexCAN_KiCad9`는 표에 적힌 원본 KiCad 풋프린트를 
 | C103 | 1 | 10u / 50V | Capacitor_SMD:C_1210_3225Metric | C33546018 | — |
 | C104, C131, C132, C144, C145 | 5 | 10u / 50V X7R | Capacitor_SMD:C_1206_3216Metric | C89632 | — |
 | C105 | 1 | 470n / 50V | Capacitor_SMD:C_0805_2012Metric | C376994 | — |
-| C106, C107, C121, C124, C130, C134, C137, C140, C148, C152 | 10 | 100n / 25V | Capacitor_SMD:C_0402_1005Metric | C466234 | — |
+| C106, C107, C121, C124, C130, C134, C137, C140, C148, C152, C153, C154, C155, C157, C158 | 15 | 100n / 25V | Capacitor_SMD:C_0402_1005Metric | C466234 | — |
 | C108, C109, C111, C129, C139, C143, C150 | 7 | 22u / 16V X7R | Capacitor_SMD:C_1210_3225Metric | C417134 | — |
 | C110 | 1 | 22u / 16V | Capacitor_SMD:C_1206_3216Metric | C385906 | — |
 | C113, C115, C117, C118, C119 | 5 | 100n | Capacitor_SMD:C_0402_1005Metric | C466234 | — |
@@ -45,6 +45,8 @@ Base와 Add-on의 `HexCAN_KiCad9`는 표에 적힌 원본 KiCad 풋프린트를 
 | C142 | 1 | 220n / 100V X7R | Capacitor_SMD:C_0805_2012Metric | C2167405 | — |
 | C146, C147 | 2 | 10pF C0G | Capacitor_SMD:C_0402_1005Metric | C32949 | — |
 | C151 | 1 | 1u / 16V X7R | Capacitor_SMD:C_0603_1608Metric | C5769625 | — |
+| C156, C159 | 2 | 10u / 16V | Capacitor_SMD:C_0805_2012Metric | C162430 | — |
+| C160 | 1 | 220n / 16V | Capacitor_SMD:C_0402_1005Metric | C16772 | — |
 | D101, D102 | 2 | SK3200B-LTP | Diode_SMD:D_SMB | C138792 | — |
 | D103 | 1 | SMCJ24A | Diode_SMD:D_SMC | C224045 | — |
 | D104, D105, D106, D113, D114, D116, D120 | 7 | BAV21WS-7-F | Diode_SMD:D_SOD-323 | C151350 | — |
@@ -61,18 +63,19 @@ Base와 Add-on의 `HexCAN_KiCad9`는 표에 적힌 원본 KiCad 풋프린트를 
 | Q101, Q109, Q110, Q111 | 4 | BSS84W-7-F | Package_TO_SOT_SMD:SOT-323_SC-70 | C110490 | — |
 | Q103, Q104, Q108 | 3 | MMBT5551Q | Package_TO_SOT_SMD:SOT-23 | C2942587 | — |
 | Q105, Q106 | 2 | SQSA12CENW-T1-GE3 | Package_SO:Vishay_PowerPAK_1212-8_Single | C7012549 | — |
-| R101, R107, R153, R154 | 4 | 4.7k | Resistor_SMD:R_0402_1005Metric | C174364 | — |
+| R101, R107, R153, R154, R161, R162, R163, R164 | 8 | 4.7k | Resistor_SMD:R_0402_1005Metric | C174364 | — |
 | R102 | 1 | 15.0k / 1% | Resistor_SMD:R_0402_1005Metric | C149917 | — |
 | R103, R106, R128, R134 | 4 | 100k | Resistor_SMD:R_0402_1005Metric | C60491 | — |
 | R104, R108, R119, R120 | 4 | 47k | Resistor_SMD:R_0402_1005Metric | C93943 | — |
-| R109, R112, R116, R117, R118, R127, R147, R150, R155, R156 | 10 | 10k | Resistor_SMD:R_0402_1005Metric | C60490 | — |
+| R109, R112, R116, R117, R118, R127, R147, R150, R155, R156, R157 | 11 | 10k | Resistor_SMD:R_0402_1005Metric | C60490 | — |
 | R113, R114 | 2 | 100k / 0.5% | Resistor_SMD:R_0805_2012Metric | C327042 | — |
 | R115 | 1 | 10k / 0.5% | Resistor_SMD:R_0402_1005Metric | C5889706 | — |
 | R121, R122, R151, R152 | 4 | 22R | Resistor_SMD:R_0402_1005Metric | C325383 | — |
 | R124 | 1 | 430k / 1% | Resistor_SMD:R_0402_1005Metric | C2906419 | — |
 | R125, R145 | 2 | 100k / 1% | Resistor_SMD:R_0402_1005Metric | C60491 | — |
 | R126 | 1 | 22k | Resistor_SMD:R_0402_1005Metric | C82868 | — |
-| R129 | 1 | 330R | Resistor_SMD:R_0402_1005Metric | C105875 | — |
+| R129, R159, R160 | 3 | 330R | Resistor_SMD:R_0402_1005Metric | C105875 | — |
+| R158 | 1 | 100R / 0.25W | Resistor_SMD:R_1206_3216Metric | C17901 | — |
 | R130 | 1 | 232k / 0.1% | Resistor_SMD:R_0402_1005Metric | C853144 | — |
 | R131, R140, R144 | 3 | 10.0k / 0.1% | Resistor_SMD:R_0402_1005Metric | C5889706 | — |
 | R132 | 1 | 1.00k | Resistor_SMD:R_0402_1005Metric | C176101 | — |
@@ -97,6 +100,9 @@ Base와 Add-on의 `HexCAN_KiCad9`는 표에 적힌 원본 KiCad 풋프린트를 
 | U107 | 1 | LM74800QDRRRQ1 | Gateway:TI_DRR0012E | C3215600 | Pad 13 is floating; keep isolated copper with no thermal vias. |
 | U110 | 1 | TPS389001DSER | Package_SON:WSON-6_1.5x1.5mm_P0.5mm | C1509297 | — |
 | U111 | 1 | PCA9538ABSHP | Package_DFN_QFN:HVQFN-16-1EP_3x3mm_P0.5mm_EP1.5x1.5mm | C128391 | [JLCPCB 부품](https://jlcpcb.com/partdetail/PCA9538ABSHP/C128391) |
+| U112 | 1 | TS5A23157DGSR | Package_SO:TSSOP-10_3x3mm_P0.5mm | C11133 | — |
+| U113 | 1 | ASM330LHHXTR | Package_LGA:LGA-14_3x2.5mm_P0.5mm_LayoutBorder3x4y | C5267398 | — |
+| U114 | 1 | LIS2MDLTR | Package_LGA:LGA-12_2x2mm_P0.5mm | C919695 | — |
 | Y101 | 1 | 32.768kHz / 6pF | Crystal:Crystal_SMD_2012-2Pin_2.0x1.2mm | C2450098 | — |
 
 ### PCB 패드
