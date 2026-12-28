@@ -15,7 +15,7 @@ HexCAN과 TwoCAN 게이트웨이의 KiCad 원본, 설계 문서, 펌웨어를 �
 | 제품 | KiCad 10 원본 | 회로도 PDF | 설계 자료 |
 | --- | --- | --- | --- |
 | HexCAN · RT-6080 | [Base](hardware/HexCAN/Gateway_Base/Gateway_Base.kicad_pro) · [Add-on](hardware/HexCAN/Gateway_Addon/Gateway_Addon.kicad_pro) | [Base](docs/schematics/HexCAN/Gateway_Base_Schematic.pdf) · [Add-on](docs/schematics/HexCAN/Gateway_Addon_Schematic.pdf) | [인수인계](docs/design-handoff.md) |
-| TwoCAN · AKG 41 16 50 | [단일 보드](hardware/TwoCAN/twocan.kicad_pro) | [TwoCAN Rev B](docs/schematics/TwoCAN/twocan.pdf) | [핀맵과 BOM](docs/TwoCAN/README.md) · [전원 검토](docs/TwoCAN/power.md) |
+| TwoCAN · AKG 41 16 50 | [단일 보드](hardware/TwoCAN/twocan.kicad_pro) | [TwoCAN Rev C](docs/schematics/TwoCAN/twocan.pdf) | [핀맵과 BOM](docs/TwoCAN/README.md) · [전원 검토](docs/TwoCAN/power.md) |
 
 ### TwoCAN
 

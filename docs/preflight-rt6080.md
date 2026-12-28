@@ -72,7 +72,7 @@ PR #23의 PCB와 비교했다. 부품과 기판 외곽은 유지했다.
 
 - Base 1.60은 JLC04161H-7628 기준이다. 유전체 순서는 0.2104 / 1.065 / 0.2104다. 동박 포함 1.5862이며 양면 마스크 모델까지 단순 합산하면 1.6268이다. 완성판 공칭 1.60과 구분해 레일 검사에는 최대 1.76을 적용했다. USB 외층과 L2 사이 거리를 유지했다. 90 Ω은 제조사 확인 대상이다.
 - Add-on 1.00은 0.2104 / 0.4382 / 0.2104 대칭 적층을 설계 가정으로 사용했다. 공급사 표준으로 확정되지 않았다. 견적 시 실제 적층과 1.00 완성 두께, 비아 공정 가능 여부를 확인한다.
-- KiCad 10.0.6에서 두 보드의 구리면 재충전 후 DRC 위반·미연결·회로도 불일치·ERC 오류 각 0건. 두 보드의 ERC 경고도 모두 해소했다. 4층 Gerber·드릴과 IPC-D-356의 패드·비아는 각각 1,124개 및 653개가 일치했다. 단락·단선·동박 누락·드릴 누락 0건이다.
+- KiCad 10.0.6에서 두 보드의 구리면 재충전 후 DRC 위반·미연결·회로도 불일치·ERC 오류 각 0건. 두 보드의 ERC 경고도 모두 해소했다. 4층 Gerber·드릴과 IPC-D-356의 패드·비아는 각각 1,142개 및 653개가 일치했다. 단락·단선·동박 누락·드릴 누락 0건이다.
 
 ## 2. 패드 내 비아 제조 지시
 
@@ -80,18 +80,18 @@ PR #23의 PCB와 비교했다. 부품과 기판 외곽은 유지했다.
 
 | 4층 PCB 1장 | 충전·캡 대상 | 합계 | SMD 동박과 홀 단면이 겹치는 수 |
 | --- | --- | ---: | ---: |
-| Base 1.60 | T1 Ø0.20 × 383, T2 Ø0.20 × 8, T3 Ø0.25 × 32, T4 Ø0.30 × 142 | 565 | 37 |
+| Base 1.60 | T1 Ø0.20 × 389, T2 Ø0.20 × 8, T3 Ø0.25 × 32, T4 Ø0.30 × 142 | 571 | 37 |
 | Add-on 1.00 | T1 Ø0.20 × 259, T2 Ø0.30 × 6 | 265 | 160 |
 
 - PCB 좌표 (x, y)를 CAM (x−80, 100−y)로 변환하고 드릴 반올림을 고려해 같은 직경, 거리 0.00072 이내에서 일대일 대조했다. Base T5 Ø1.00 4개와 양 보드 NPTH는 제외한다. 겹침 수는 홀 원과 SMD 랜드의 교차 기준이며 솔더마스크 개구 수와 다르다.
-- [PR #36](https://github.com/digitie/hexcan/pull/36) 이후 Base의 [비아 25개를 이동](../hardware/verification/Base-via-relief.json)해 SMD 랜드와 겹치는 홀을 62개에서 37개로 줄였다. 일반 비아는 54개에서 29개로 줄었고 U102.9의 부품 도금홀 8개는 유지했다. 새 위치에서 홀 가장자리와 가장 가까운 SMD 동박 사이의 공칭 최소 간격은 0.101이다. SPI 배선과 신호 비아 좌표, 부품 배치, 드릴 공구별 수량은 그대로다.
+- [PR #36](https://github.com/digitie/hexcan/pull/36) 이후 Base의 [비아 25개를 이동](../hardware/verification/Base-via-relief.json)해 SMD 랜드와 겹치는 홀을 62개에서 37개로 줄였다. 일반 비아는 54개에서 29개로 줄었고 U102.9의 부품 도금홀 8개는 유지했다. 새 위치에서 홀 가장자리와 가장 가까운 SMD 동박 사이의 공칭 최소 간격은 0.101이다. 이후 U115와 무선 전원 보강에 T1 비아 6개를 추가했다. 추가 비아는 SMD 랜드와 겹치지 않는다. SPI 배선과 신호 비아 좌표는 유지했다.
 - U104.15·24·26·27·28·29의 SPI 전환부와 TP103의 A SCK 귀환 비아, U104.51의 A MOSI·NSS 및 B MISO 귀환 비아는 유지했다. D101·D103 전류 경로 및 U102 방열 패드도 유지했다. 남은 겹침을 포함해 기존 전체 충전·평탄화·동도금 캡 사양을 적용한다.
 - Base U102.9의 **T2 8개는 ComponentDrill**이다. CAM X 27.35/28.65와 Y 1.30/2.60/3.90/5.20의 모든 조합을 명시한다. 이 중 페이스트와 겹치는 4개 외에도 나머지 4개 모두 처리한다. 같은 랜드 가장자리의 T4 (27.91, 1.325) 및 Add-on U201.49의 비아 8개도 포함한다.
 - 제조사 확인용 문구는 아래와 같다. 두 견적의 공정 적용, Add-on 적층, 마스크·스텐실 개구와 평탄한 납땜면을 CAM 회신으로 확인하기 전까지 발주를 보류한다.
 
 Add-on U215.9 GND 홀은 PCB (97.25, 99.80), CAM (17.25, 0.20)이다. Base C111.2의 GND 홀은 패드 내 PCB (93.08, 93.22)와 패드 밖 PCB (92.655, 95.315)다. 양쪽 모두 충전·평탄화·동도금 캡과 스텐실 정렬을 확인한다.
 
-> Epoxy fill, planarize and copper cap all listed plated holes on both boards, including all eight Base U102 pad 9 component drills. Confirm 565 holes per Base and 265 per Add-on. Exclude all NPTH and Base 1.00 mm lead holes. Preserve solder mask and paste artwork. No tenting-only or ink plugging substitution. Please confirm the drill map and flat solderable lands before production.
+> Epoxy fill, planarize and copper cap all listed plated holes on both boards, including all eight Base U102 pad 9 component drills. Confirm 571 holes per Base and 265 per Add-on. Exclude all NPTH and Base 1.00 mm lead holes. Preserve solder mask and paste artwork. No tenting-only or ink plugging substitution. Please confirm the drill map and flat solderable lands before production.
 
 ## 3. RT-6080 조립 시뮬레이션
 

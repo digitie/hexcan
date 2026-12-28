@@ -1,11 +1,11 @@
 {
   "Base": {
-    "board_sha256": "aaf61c6b08a63c00b10634eb1a3a2942628510583d9f99a0ae0aa17c7ab1e959",
-    "zip_sha256": "a0232dc4e1ecd7e228bf93f084e1a0190ee0f0a71449598730d718869666ea9f",
+    "board_sha256": "4c97878c2d352ad897e1ecc164f6be2aeab5d7d167f3905fb3dd6257c46d3c82",
+    "zip_sha256": "2d1b5574897ec58c0c38427d85738a2799054ace4c64843165a29870d8e0b067",
     "zip_files": 14,
-    "cpl_parts": 162,
+    "cpl_parts": 166,
     "boards_per_set": 1,
-    "ipc_d356_pads_and_vias": 1124,
+    "ipc_d356_pads_and_vias": 1142,
     "opens": 0,
     "shorts": 0,
     "pads_without_copper": 0,

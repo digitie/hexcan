@@ -1,4 +1,4 @@
-"""Check the Rev B interlock against a KiCad XML netlist. No third-party modules."""
+"""Check the Rev C interlock against a KiCad XML netlist. No third-party modules."""
 import subprocess
 import sys
 import tempfile
@@ -31,7 +31,17 @@ check("RUN_OK", "U402.4 U401.3 U401.11")
 check("STM_ALIVE", "U401.13 U403.1")
 check("ESP_ALIVE", "U401.5 U403.3")
 check("TX_OE", "U403.4 R406.1 U404.5 U405.5 U406.5")
-check("MCU_NRST", "U201.7 J202.5 R201.2 C201.1 R253.1 U101.4 U102.8 U402.2")
+check("MCU_NRST", "U201.7 J202.5 R201.2 C201.1 R253.1 U101.4 U102.8 U402.2 U103.1")
+check("ESP_EN", "C112.1 R110.2 TP102.1 U104.8 U105.1")
+for ref, cap in (("U103", "C109"), ("U105", "C113")):
+    if values[ref] != "TPS3808G33DBVR" or values[cap] != "100n":
+        raise ValueError(ref)
+    if not {f"{ref}.3", f"{ref}.5", f"{ref}.6", f"{cap}.1"} <= nets["3V3_SYS"]:
+        raise ValueError(f"{ref} supply, sense or manual reset")
+    if not {f"{ref}.2", f"{cap}.2"} <= nets["GND"]:
+        raise ValueError(f"{ref} ground")
+    if not any(n.startswith("unconnected-") and pins == {f"{ref}.4"} for n, pins in nets.items()):
+        raise ValueError(f"{ref} CT must be open")
 check("CT1", "C401.1 U401.14")
 check("RC1", "C401.2 R401.2 U401.15")
 check("CT2", "C402.1 U401.6")
