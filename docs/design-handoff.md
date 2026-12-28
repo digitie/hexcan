@@ -26,7 +26,7 @@ Base J105(ESP32-C6 UART0)와 각 Add-on J202(STM32 SWD·BOOT0)에 LXWCONN 2.54 m
 
 외부 CAN은 J203, BOOT0는 J201.13, 전용 IRQ는 J201.14를 사용한다. J201.15~18은 NC다. J101은 Base 하단 2×2 전원 직결용 패드로, 기본 DNP다. 기존 5~16번 홀은 삭제했다. C6의 GPIO3·GPIO14는 각각 A/B IRQ로 연결하고, U111이 슬롯별 NRST와 BOOT0를 제어한다. CPU 단독 재시작 시 초기화 이전의 송신 차단 시간은 실물 확인이 필요하다. [확장 IC 부팅 검토](slot-boot.md) · [슬롯 IRQ 구현 당시 검증](../hardware/verification/slot-irq-expander.json)
 
-현재 4층 원본에서 C6 SPI2와 각 STM32 SPI1은 슬롯별 SCK·MISO·MOSI·NSS로 연결된다. Add-on U208·U209·U210의 실제 DCK 핀표에 맞춰 2번을 GND, 3번을 MCU 송신 입력으로 재배선했다. 두 보드 모두 미연결·DRC 위반·회로도 불일치·ERC 오류와 경고 0건이고 Gerber·드릴과 IPC-D-356에서 Base 1,133개, Add-on 653개 패드·비아가 일치했다. 제작 승인은 보류한다. 24 MHz 앱 통신과 송신 인터록 고장 상태는 실측이 남았고 일부 SPI 신호에 인접 GND 기준면 공백이 있다. [체크리스트 리뷰와 수정 내역](checklist-review.md) · [슬롯 핀맵과 타이밍](slot-spi.md) · [현재 PCB 및 제조 ZIP 해시](../hardware/verification/fabrication-package.json)
+현재 4층 원본에서 C6 SPI2와 각 STM32 SPI1은 슬롯별 SCK·MISO·MOSI·NSS로 연결된다. Add-on U208·U209·U210의 실제 DCK 핀표에 맞춰 2번을 GND, 3번을 MCU 송신 입력으로 재배선했다. 두 보드 모두 미연결·DRC 위반·회로도 불일치·ERC 오류와 경고 0건이고 Gerber·드릴과 IPC-D-356에서 Base 1,124개, Add-on 653개 패드·비아가 일치했다. 제작 승인은 보류한다. 24 MHz 앱 통신과 송신 인터록 고장 상태는 실측이 남았고 Base SPI 10개 구간에서 [신호 비아 절연부 밖 인접 GND 공백](preflight-rt6080.md)은 0 mm다. 비아 절연부를 포함한 공백 합은 16.91 mm다. [체크리스트 리뷰와 수정 내역](checklist-review.md) · [슬롯 핀맵과 타이밍](slot-spi.md) · [현재 PCB 및 제조 ZIP 해시](../hardware/verification/fabrication-package.json)
 
 장당 54.20 × 23.00 mm 안에 종단 저항과 모든 배선을 수용했다. 간격 4.50 mm로 두 장을 설치했을 때 네 지지 홀의 중심이 일치하고 후면 CAN 개구 두 개와 리셋 버튼에 접근할 수 있다. [이전 50.20 mm 조립 배치도](../hardware/verification/RT6080-dual-addon.png) · [이전 공칭 조립 검사](../hardware/verification/Addon-slot-review.json)
 

@@ -1,0 +1,210 @@
+{
+  "baseline": "956063b",
+  "pcb_sha256": "061afe4e9da867ec89cd48c9663cb83504979423cff990d390fe40531e0c6159",
+  "moved_parts": {
+    "R126": {
+      "position_mm": [
+        98.29,
+        73.1
+      ],
+      "orientation_deg": 0.0,
+      "closest_opposite_projected_body_mm_ref": {
+        "A": [
+          12.3552,
+          "R249"
+        ],
+        "B": [
+          0.235,
+          "C226"
+        ]
+      }
+    },
+    "R152": {
+      "position_mm": [
+        102.77,
+        72.41
+      ],
+      "orientation_deg": 90.0,
+      "closest_opposite_projected_body_mm_ref": {
+        "A": [
+          11.7424,
+          "U208"
+        ],
+        "B": [
+          0.28,
+          "C225"
+        ]
+      }
+    }
+  },
+  "unchanged_pad_map": true,
+  "USB_RTC32_copper_tracks_unchanged": true,
+  "unbroken_prior_rail_via_groups_shrink_mm": [
+    0.15,
+    0.25,
+    0.4
+  ],
+  "own_antipad_check_radius_mm": 0.351,
+  "before": {
+    "nets": {
+      "A_SPI_MISO": {
+        "length_mm": 26.4481,
+        "vias": 4,
+        "gap_mm": 5.74683,
+        "max_gap_mm": 1.22471,
+        "gap_beyond_own_antipads_mm": 2.837651
+      },
+      "A_SPI_MOSI": {
+        "length_mm": 24.5499,
+        "vias": 3,
+        "gap_mm": 5.65572,
+        "max_gap_mm": 1.95209,
+        "gap_beyond_own_antipads_mm": 3.532829
+      },
+      "A_SPI_NSS": {
+        "length_mm": 40.392,
+        "vias": 7,
+        "gap_mm": 8.83709,
+        "max_gap_mm": 1.25164,
+        "gap_beyond_own_antipads_mm": 3.855737
+      },
+      "A_SPI_SCK": {
+        "length_mm": 26.6684,
+        "vias": 4,
+        "gap_mm": 2.76143,
+        "max_gap_mm": 0.37061,
+        "gap_beyond_own_antipads_mm": 0.0
+      },
+      "A_SPI_SCK_SRC": {
+        "length_mm": 1.9772,
+        "vias": 1,
+        "gap_mm": 0.70559,
+        "max_gap_mm": 0.35509,
+        "gap_beyond_own_antipads_mm": 0.0
+      },
+      "B_SPI_MISO": {
+        "length_mm": 18.7503,
+        "vias": 2,
+        "gap_mm": 1.13996,
+        "max_gap_mm": 0.36348,
+        "gap_beyond_own_antipads_mm": 0.083439
+      },
+      "B_SPI_MOSI": {
+        "length_mm": 12.8622,
+        "vias": 3,
+        "gap_mm": 5.95573,
+        "max_gap_mm": 2.10404,
+        "gap_beyond_own_antipads_mm": 3.851224
+      },
+      "B_SPI_NSS": {
+        "length_mm": 17.5074,
+        "vias": 2,
+        "gap_mm": 8.61034,
+        "max_gap_mm": 2.63324,
+        "gap_beyond_own_antipads_mm": 7.198302
+      },
+      "B_SPI_SCK": {
+        "length_mm": 10.9576,
+        "vias": 2,
+        "gap_mm": 1.41256,
+        "max_gap_mm": 0.35994,
+        "gap_beyond_own_antipads_mm": 0.000502
+      },
+      "B_SPI_SCK_SRC": {
+        "length_mm": 5.1397,
+        "vias": 2,
+        "gap_mm": 2.20238,
+        "max_gap_mm": 1.15088,
+        "gap_beyond_own_antipads_mm": 0.799875
+      }
+    },
+    "total_mm": {
+      "length_mm": 185.2528,
+      "gap_mm": 43.02763,
+      "gap_beyond_own_antipads_mm": 22.15956
+    },
+    "spi_vias": 30,
+    "board_vias": 566
+  },
+  "after": {
+    "nets": {
+      "A_SPI_MISO": {
+        "length_mm": 23.5232,
+        "vias": 5,
+        "gap_mm": 3.37164,
+        "max_gap_mm": 0.3701,
+        "gap_beyond_own_antipads_mm": 0.0
+      },
+      "A_SPI_MOSI": {
+        "length_mm": 22.457,
+        "vias": 2,
+        "gap_mm": 1.32256,
+        "max_gap_mm": 0.37061,
+        "gap_beyond_own_antipads_mm": 0.0
+      },
+      "A_SPI_NSS": {
+        "length_mm": 30.1799,
+        "vias": 4,
+        "gap_mm": 2.46361,
+        "max_gap_mm": 0.3701,
+        "gap_beyond_own_antipads_mm": 0.0
+      },
+      "A_SPI_SCK": {
+        "length_mm": 26.6684,
+        "vias": 4,
+        "gap_mm": 2.76143,
+        "max_gap_mm": 0.37061,
+        "gap_beyond_own_antipads_mm": 0.0
+      },
+      "A_SPI_SCK_SRC": {
+        "length_mm": 1.9772,
+        "vias": 1,
+        "gap_mm": 0.70559,
+        "max_gap_mm": 0.35509,
+        "gap_beyond_own_antipads_mm": 0.0
+      },
+      "B_SPI_MISO": {
+        "length_mm": 18.7503,
+        "vias": 2,
+        "gap_mm": 1.05652,
+        "max_gap_mm": 0.36348,
+        "gap_beyond_own_antipads_mm": 0.0
+      },
+      "B_SPI_MOSI": {
+        "length_mm": 12.929,
+        "vias": 3,
+        "gap_mm": 1.75261,
+        "max_gap_mm": 0.36136,
+        "gap_beyond_own_antipads_mm": 0.0
+      },
+      "B_SPI_NSS": {
+        "length_mm": 12.93,
+        "vias": 3,
+        "gap_mm": 1.72182,
+        "max_gap_mm": 0.35982,
+        "gap_beyond_own_antipads_mm": 0.0
+      },
+      "B_SPI_SCK": {
+        "length_mm": 12.4383,
+        "vias": 2,
+        "gap_mm": 1.41802,
+        "max_gap_mm": 0.36182,
+        "gap_beyond_own_antipads_mm": 0.0
+      },
+      "B_SPI_SCK_SRC": {
+        "length_mm": 1.9318,
+        "vias": 1,
+        "gap_mm": 0.3405,
+        "max_gap_mm": 0.3405,
+        "gap_beyond_own_antipads_mm": 0.0
+      }
+    },
+    "total_mm": {
+      "length_mm": 163.7851,
+      "gap_mm": 16.9143,
+      "gap_beyond_own_antipads_mm": 0.0
+    },
+    "spi_vias": 27,
+    "board_vias": 557
+  }
+}
