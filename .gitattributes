@@ -13,3 +13,6 @@ hardware/TwoCAN/*.kicad_pcb -text
 hardware/TwoCAN/*.kicad_sch -text
 hardware/TwoCAN/**/*.step binary
 hardware/verification/TwoCAN/** text=auto eol=lf
+
+# Match MirrorIMS CAM report across checkouts.
+hardware/MirrorIMS/*.kicad_pcb -text
