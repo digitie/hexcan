@@ -6,11 +6,11 @@ KiCad 10.0.6에서 Base·Add-on의 루트 회로도와 하위 시트를 읽어 �
 
 | 보드 | 실장 부품 | DNP | PCB 패드 | 회로도 BOM 제외 |
 | --- | ---: | ---: | ---: | ---: |
-| Base | 166 | 1 | 13 | 0 |
+| Base | 167 | 1 | 13 | 0 |
 | 이전 A/B 통합 Add-on | 206 | 12 | 4 | 6 |
-| 공통 Add-on 1장 | 105 | 0 | 3 | 3 |
+| 공통 Add-on 1장 | 106 | 0 | 3 | 3 |
 
-Base 1장과 동일한 Add-on 2장의 실장 부품은 총 376개다(166 + 105 × 2). 아래 Add-on 표는 PCB 한 장 기준이다. 한 세트 구매 수량은 두 배이며, 두 장에서 같은 참조번호를 쓴다. 두 외부 포트 모두 J203이다. [공통 Add-on 넷리스트](../hardware/verification/Addon-netlist.xml)
+Base 1장과 동일한 Add-on 2장의 실장 부품은 총 379개다(167 + 106 × 2). 아래 Add-on 표는 PCB 한 장 기준이다. 한 세트 구매 수량은 두 배이며, 두 장에서 같은 참조번호를 쓴다. 두 외부 포트 모두 J203이다. [공통 Add-on 넷리스트](../hardware/verification/Addon-netlist.xml)
 
 Base와 Add-on의 `HexCAN_KiCad9`는 표에 적힌 원본 KiCad 풋프린트를 프로젝트 상대 경로로 제공한다. [풋프린트 출처](../hardware/HexCAN/Library/HexCAN_KiCad9.md)
 
@@ -36,15 +36,15 @@ Base와 Add-on의 `HexCAN_KiCad9`는 표에 적힌 원본 KiCad 풋프린트를 
 | C114 | 1 | 1n | Capacitor_SMD:C_0603_1608Metric | C44369 | — |
 | C116, C161 | 2 | 22u / 10V | Capacitor_SMD:C_0805_2012Metric | C380336 | — |
 | C120 | 1 | 10u / 16V | Capacitor_SMD:C_0805_2012Metric | C162430 | Effective C >4.7uF at rail voltage and temperature. |
-| C122, C123 | 2 | 4.7u / 16V X7R | Capacitor_SMD:C_0805_2012Metric | C5189844 | — |
+| C122, C123, C164 | 3 | 4.7u / 16V X7R | Capacitor_SMD:C_0805_2012Metric | C5189844 | — |
 | C126 | 1 | 3.3n / 100V X7R | Capacitor_SMD:C_0805_2012Metric | C113851 | — |
 | C135 | 1 | 27n / 25V | Capacitor_SMD:C_0603_1608Metric | C519543 | — |
 | C136 | 1 | 56p / C0G | Capacitor_SMD:C_0402_1005Metric | C1572 | — |
 | C138 | 1 | 10n / 25V | Capacitor_SMD:C_0402_1005Metric | C60133 | — |
-| C141, C149 | 2 | 4.7u / 100V X7R | Capacitor_SMD:C_1210_3225Metric | C7229285 | — |
+| C141, C149 | 2 | 4.7u / 100V X7R | Capacitor_SMD:C_1210_3225Metric | C381466 | — |
 | C142 | 1 | 220n / 100V X7R | Capacitor_SMD:C_0805_2012Metric | C2167405 | — |
 | C146, C147 | 2 | 10pF C0G | Capacitor_SMD:C_0402_1005Metric | C32949 | — |
-| C151 | 1 | 1u / 16V X7R | Capacitor_SMD:C_0603_1608Metric | C5769625 | — |
+| C151 | 1 | 1u / 25V X7R | Capacitor_SMD:C_0603_1608Metric | C29936 | — |
 | C156, C159 | 2 | 10u / 16V | Capacitor_SMD:C_0805_2012Metric | C162430 | — |
 | C160 | 1 | 220n / 16V | Capacitor_SMD:C_0402_1005Metric | C16772 | — |
 | D101, D102 | 2 | SK3200B-LTP | Diode_SMD:D_SMB | C138792 | — |
@@ -87,7 +87,7 @@ Base와 Add-on의 `HexCAN_KiCad9`는 표에 적힌 원본 KiCad 풋프린트를 
 | R139, R143 | 2 | 30.9k / 0.1% | Resistor_SMD:R_0402_1005Metric | C852715 | — |
 | R141 | 1 | 0R / loop injection | Resistor_SMD:R_0402_1005Metric | C325377 | Replace with injection resistor for loop response measurement. |
 | R142 | 1 | 3.74k / 1% | Resistor_SMD:R_0402_1005Metric | C137989 | — |
-| R146 | 1 | 43.2k / 0.1% | Resistor_SMD:R_0402_1005Metric | C2088724 | — |
+| R146 | 1 | 43.2k / 0.1% | Resistor_SMD:R_0402_1005Metric | C852786 | — |
 | R148 | 1 | 1.91k / 0.1% | Resistor_SMD:R_0402_1005Metric | C852622 | — |
 | R149 | 1 | 1.80k / 0.1% | Resistor_SMD:R_0402_1005Metric | C5455510 | — |
 | SW101 | 1 | KXT 321 LHS | Button_Switch_SMD:SW_SPST_CK_KXT3 | C221821 | Top access with enclosure open |
@@ -133,7 +133,7 @@ Base와 Add-on의 `HexCAN_KiCad9`는 표에 적힌 원본 KiCad 풋프린트를 
 
 | 참조번호 | 수량 | 값·품번 | KiCad 풋프린트 | LCSC | 실장 메모 |
 | --- | ---: | --- | --- | --- | --- |
-| C201, C204, C206, C207, C208 | 5 | 100n | Capacitor_SMD:C_0201_0603Metric | C7393837 | — |
+| C201, C204, C206, C207, C208, C236 | 6 | 100n | Capacitor_SMD:C_0201_0603Metric | C7393837 | — |
 | C202, C203 | 2 | 12p / C0G | Capacitor_SMD:C_0201_0603Metric | C277478 | — |
 | C205 | 1 | 1u | Capacitor_SMD:C_0402_1005Metric | C47325373 | — |
 | C209, C210 | 2 | 4.7u / 16V X7R | Capacitor_SMD:C_0603_1608Metric | C389010 | — |
@@ -159,7 +159,7 @@ Base와 Add-on의 `HexCAN_KiCad9`는 표에 적힌 원본 KiCad 풋프린트를 
 | R215, R222 | 2 | 10k | Resistor_SMD:R_0603_1608Metric | C98220 | Both slots / fit |
 | R217, R224 | 2 | 100k | Resistor_SMD:R_0201_0603Metric | C2479072 | Both slots / fit |
 | R219, R220 | 2 | 4.7k | Resistor_SMD:R_0201_0603Metric | C138135 | Both slots / fit |
-| R246 | 1 | 32.0k / 0.1% | Resistor_SMD:R_0603_1608Metric | C861325 | — |
+| R246 | 1 | 32.0k / 0.1% | Resistor_SMD:R_0603_1608Metric | C304066 | — |
 | R247 | 1 | 10.0k / 0.1% | Resistor_SMD:R_0201_0603Metric | C7293338 | — |
 | R253 | 1 | 330R | Resistor_SMD:R_0201_0603Metric | C274872 | — |
 | R254 | 1 | 20.0k / 0.1% | Resistor_SMD:R_0402_1005Metric | C705630 | — |
@@ -168,7 +168,7 @@ Base와 Add-on의 `HexCAN_KiCad9`는 표에 적힌 원본 KiCad 풋프린트를 
 | R264, R265 | 2 | 6.8R / 1% / 0.1W | Resistor_SMD:R_0603_1608Metric | C185313 | Both slots / fit |
 | SW201 | 1 | KXT 321 LHS | Button_Switch_SMD:SW_SPST_CK_KXT3 | C221821 | Top access with enclosure open |
 | SW202 | 1 | CAS-220TB1 | Gateway:Nidec_CAS-220TB1 | C2921541 | Both slots / fit |
-| U201 | 1 | STM32G473CEU6 | Package_DFN_QFN:QFN-48-1EP_7x7mm_P0.5mm_EP5.6x5.6mm | C1342773 | — |
+| U201 | 1 | STM32G474CEU6 | Package_DFN_QFN:QFN-48-1EP_7x7mm_P0.5mm_EP5.6x5.6mm | C1235412 | — |
 | U202 | 1 | TCAN1044AVDRBRQ1 | HexCAN_KiCad9:VSON-8-1EP_3x3mm_P0.65mm_EP1.65x2.4mm | C3234119 | Both slots / fit |
 | U203 | 1 | TJA1055T/3/1J | Package_SO:SOIC-14_3.9x8.7mm_P1.27mm | C2998207 | Both slots / fit |
 | U204 | 1 | SN74LVC2G17QDCKRQ1 | Package_TO_SOT_SMD:SOT-363_SC-70-6 | C2867022 | Both slots / fit |

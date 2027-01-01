@@ -13,7 +13,7 @@ import tempfile
 import unittest
 
 
-BOARD = Path(__file__).resolve().parents[1] / "platform/stm32g473/board.c"
+BOARD = Path(__file__).resolve().parents[1] / "platform/stm32g474/board.c"
 FUNCTIONS = ("latch", "gate_matches", "phy_standby", "phy_receive", "addon_io_stop",
              "configure", "restore_monitor", "addon_io_set_modes", "addon_io_modes",
              "pending_tx", "tx_healthy", "addon_io_send", "addon_io_service")

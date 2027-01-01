@@ -26,7 +26,7 @@ class STMImages(unittest.TestCase):
         stm_ota.initialize(self.keys)
         self.body = bytearray(600)
         struct.pack_into("<II", self.body, 0, 0x20004000, stm_ota.VECTOR + 545)
-        stm_ota.DESCRIPTOR.pack_into(self.body, 512, b"HXG4APP3", 0x473, 3, 11, 0xfffffff4,
+        stm_ota.DESCRIPTOR.pack_into(self.body, 512, b"HXG4APP3", 0x474, 3, 11, 0xfffffff4,
                                      stm_ota.VECTOR, 32)
 
     def test_separate_roots_and_reproducible_public_profile(self):
@@ -62,6 +62,12 @@ class STMImages(unittest.TestCase):
                 stm_ota.check_body(data, 11)
         with self.assertRaises(ValueError):
             stm_ota.check_body(self.body, 12)
+
+    def test_reject_previous_mcu(self):
+        previous = bytearray(self.body)
+        struct.pack_into("<I", previous, 520, 0x473)
+        with self.assertRaises(ValueError):
+            stm_ota.check_body(previous, 11)
 
     def test_reject_uart_board_descriptor(self):
         previous = bytearray(self.body)
@@ -103,8 +109,8 @@ class STMImages(unittest.TestCase):
             data[location] ^= 1
             with self.subTest(location=location), self.assertRaises(CborError):
                 check(bytes(data))
-        with patch.object(stm_ota, "BOARD", "other-g473-product"), \
-             patch.object(stm_ota, "IDENTITY", (1, "other-g473-product", stm_ota.LAYOUT, 1, 1)):
+        with patch.object(stm_ota, "BOARD", "other-g474-product"), \
+             patch.object(stm_ota, "IDENTITY", (1, "other-g474-product", stm_ota.LAYOUT, 1, 1)):
             stm_ota.package(self.keys, 11, binary, self.root/"other", tool)
         with self.assertRaises(CborError):
             check((self.root/"other/addon.cvota").read_bytes())

@@ -47,7 +47,7 @@ static void setup(part_t *p)
     for (size_t i=0;i<BODY;i++) { p->raw[i]=(uint8_t)(i+1); }
     le(p->raw,0x20004000); le(p->raw+4,STM_ROM_BASE+0x221);
     memcpy(p->raw+512,"HXG4APP3",8);
-    le(p->raw+520,0x473); le(p->raw+524,3); le(p->raw+528,42); le(p->raw+532,~42U);
+    le(p->raw+520,0x474); le(p->raw+524,3); le(p->raw+528,42); le(p->raw+532,~42U);
     le(p->raw+536,STM_ROM_BASE); le(p->raw+540,32);
     le(p->options,0x14c000aa); le(p->options+8,0x7fff);
     le(p->options+24,127); le(p->options+32,127);
@@ -196,7 +196,7 @@ static bool info(void *ctx,hexcan_stm_info_t *i,uint32_t timeout)
     part_t *p=ctx;
     (void)timeout;
     if (!p->running || p->no_app) {return false;}
-    *i=(hexcan_stm_info_t){.board=0x473,.layout=3,.release=p->running};
+    *i=(hexcan_stm_info_t){.board=0x474,.layout=3,.release=p->running};
     memcpy(i->uid,p->uid,12); if (p->wrong_uid) {i->uid[1]++;}
     return true;
 }
@@ -216,7 +216,7 @@ static slot_update_phase_t run(part_t *p)
 }
 static void frames(void)
 {
-    hexcan_stm_info_t i={.board=0x473,.layout=3,.release=9}, out;
+    hexcan_stm_info_t i={.board=0x474,.layout=3,.release=9}, out;
     memset(i.uid,0x42,12);
     uint8_t data[HEXCAN_STM_INFO_PACKET];
     for (unsigned side=0;side<2;++side) {

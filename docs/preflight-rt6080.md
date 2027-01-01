@@ -76,12 +76,12 @@ PR #23의 PCB와 비교했다. 부품과 기판 외곽은 유지했다.
 
 ## 2. 패드 내 비아 제조 지시
 
-두 보드 모두 **비전도성 에폭시 충전, 평탄화, 동도금 캡**으로 지정한다. [JLCPCB 공정 안내](https://jlcpcb.com/help/article/pcb-via-covering)의 0.50 이하 조건에 들어간다. 원본 PTH 드릴 공구 기준이며 CAM에서 공구를 합치는 경우 [좌표별 대상 목록](../hardware/verification/vippo.csv)을 우선한다.
+두 보드 모두 [JLCPCB 신규 4층 주문 공지](https://jlcpcb.com/news/poxy-filled-capped-service-suspension-2026)에 따라 **Copper Paste Filled & Capped**(충전·평탄화·동도금 캡)으로 지정한다. [JLCPCB 공정 안내](https://jlcpcb.com/help/article/pcb-via-covering)의 0.50 이하 조건에 들어간다. 원본 PTH 드릴 공구 기준이며 CAM에서 공구를 합치는 경우 [좌표별 대상 목록](../hardware/verification/vippo.csv)을 우선한다.
 
 | 4층 PCB 1장 | 충전·캡 대상 | 합계 | SMD 동박과 홀 단면이 겹치는 수 |
 | --- | --- | ---: | ---: |
-| Base 1.60 | T1 Ø0.20 × 389, T2 Ø0.20 × 8, T3 Ø0.25 × 32, T4 Ø0.30 × 142 | 571 | 37 |
-| Add-on 1.00 | T1 Ø0.20 × 259, T2 Ø0.30 × 6 | 265 | 160 |
+| Base 1.60 | T1 Ø0.20 × 392, T2 Ø0.20 × 8, T3 Ø0.25 × 32, T4 Ø0.30 × 142 | 574 | 37 |
+| Add-on 1.00 | T1 Ø0.20 × 261, T2 Ø0.30 × 6 | 267 | 159 |
 
 - PCB 좌표 (x, y)를 CAM (x−80, 100−y)로 변환하고 드릴 반올림을 고려해 같은 직경, 거리 0.00072 이내에서 일대일 대조했다. Base T5 Ø1.00 4개와 양 보드 NPTH는 제외한다. 겹침 수는 홀 원과 SMD 랜드의 교차 기준이며 솔더마스크 개구 수와 다르다.
 - [PR #36](https://github.com/digitie/hexcan/pull/36) 이후 Base의 [비아 25개를 이동](../hardware/verification/Base-via-relief.json)해 SMD 랜드와 겹치는 홀을 62개에서 37개로 줄였다. 일반 비아는 54개에서 29개로 줄었고 U102.9의 부품 도금홀 8개는 유지했다. 새 위치에서 홀 가장자리와 가장 가까운 SMD 동박 사이의 공칭 최소 간격은 0.101이다. 이후 U115와 무선 전원 보강에 T1 비아 6개를 추가했다. 추가 비아는 SMD 랜드와 겹치지 않는다. SPI 배선과 신호 비아 좌표는 유지했다.
@@ -91,7 +91,7 @@ PR #23의 PCB와 비교했다. 부품과 기판 외곽은 유지했다.
 
 Add-on U215.9 GND 홀은 PCB (97.25, 99.80), CAM (17.25, 0.20)이다. Base C111.2의 GND 홀은 패드 내 PCB (93.08, 93.22)와 패드 밖 PCB (92.655, 95.315)다. 양쪽 모두 충전·평탄화·동도금 캡과 스텐실 정렬을 확인한다.
 
-> Epoxy fill, planarize and copper cap all listed plated holes on both boards, including all eight Base U102 pad 9 component drills. Confirm 571 holes per Base and 265 per Add-on. Exclude all NPTH and Base 1.00 mm lead holes. Preserve solder mask and paste artwork. No tenting-only or ink plugging substitution. Please confirm the drill map and flat solderable lands before production.
+> Use Copper Paste Filled & Capped for all listed plated holes on both boards, including all eight Base U102 pad 9 component drills. Confirm 574 holes per Base and 267 per Add-on. Exclude all NPTH and Base 1.00 mm lead holes. Preserve solder mask and paste artwork. No tenting-only or ink plugging substitution. Please confirm the drill map and flat solderable lands before production.
 
 ## 3. RT-6080 조립 시뮬레이션
 

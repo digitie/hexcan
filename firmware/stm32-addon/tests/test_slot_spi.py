@@ -126,7 +126,7 @@ int main(void) {
     puts("SPI1 NSS/DMA request/reply pipeline, short/extra/lost edges, faults and held NSS passed");
 }
 """
-source = (ROOT / "platform/stm32g473/slot_spi.c").read_text(encoding="utf-8")
+source = (ROOT / "platform/stm32g474/slot_spi.c").read_text(encoding="utf-8")
 source = "\n".join(line for line in source.splitlines() if not line.startswith("#include"))
 # These two registers use write-one-to-clear semantics, unlike plain host memory.
 source = source.replace("EXTI->PR1 = EXTI_PR1_PIF4;", "EXTI->PR1 &= ~EXTI_PR1_PIF4;")

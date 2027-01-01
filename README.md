@@ -12,16 +12,18 @@ HexCAN과 TwoCAN 게이트웨이의 KiCad 원본, 설계 문서, 펌웨어를 �
 
 ## 하드웨어
 
-[회로도와 PCB 다각도 뷰 PDF](docs/hardware-review-views.pdf) · 44쪽. HexCAN 조립과 RT-6080 케이스는 2쪽, Base는 4쪽, 공통 Add-on은 21쪽, TwoCAN은 36쪽부터 시작합니다. 각 보드의 양면 3D 뷰, 부품번호 배치도, 4개 동박층과 회로도를 목차에서 선택할 수 있습니다. 일부 부품은 3D 모델이 없어 배치도에서 위치를 확인하세요.
+**G474 시제품** · [검증 결과와 발주 전 확인 사항](docs/pilot-build.md) · [제조 파일과 양면 실장도](hardware/fabrication/)
+
+[이전 G473 회로도와 PCB 다각도 뷰 PDF](docs/hardware-review-views.pdf) · 44쪽. HexCAN 조립과 RT-6080 케이스는 2쪽, Base는 4쪽, 공통 Add-on은 21쪽, TwoCAN은 36쪽부터 시작합니다. 각 보드의 양면 3D 뷰, 부품번호 배치도, 4개 동박층과 회로도를 목차에서 선택할 수 있습니다. 일부 부품은 3D 모델이 없어 배치도에서 위치를 확인하세요.
 
 | 제품 | KiCad 10 원본 | 회로도 PDF | 설계 자료 |
 | --- | --- | --- | --- |
 | HexCAN · RT-6080 | [Base](hardware/HexCAN/Gateway_Base/Gateway_Base.kicad_pro) · [Add-on](hardware/HexCAN/Gateway_Addon/Gateway_Addon.kicad_pro) | [Base](docs/schematics/HexCAN/Gateway_Base_Schematic.pdf) · [Add-on](docs/schematics/HexCAN/Gateway_Addon_Schematic.pdf) | [인수인계](docs/design-handoff.md) |
-| TwoCAN · AKG 41 16 50 | [단일 보드](hardware/TwoCAN/twocan.kicad_pro) | [TwoCAN Rev C](docs/schematics/TwoCAN/twocan.pdf) | [핀맵과 BOM](docs/TwoCAN/README.md) · [전원 검토](docs/TwoCAN/power.md) |
+| TwoCAN · AKG 41 16 50 | [단일 보드](hardware/TwoCAN/twocan.kicad_pro) | [TwoCAN Rev D](docs/schematics/TwoCAN/twocan.pdf) | [핀맵과 BOM](docs/TwoCAN/README.md) · [전원 검토](docs/TwoCAN/power.md) |
 
 ### TwoCAN
 
-STM32G473CEU6 한 개와 ESP32-C6로 CAN FD 2채널과 LIN 1채널을 제어합니다. [하드웨어 송신 인터록](docs/TwoCAN/interlock.md)은 기본적으로 송신을 차단하며, 두 MCU의 펌웨어 구현과 [실물 검증](docs/TwoCAN/checks.md)이 남았습니다. J203의 6번은 LIN입니다. HexCAN FT 하네스와 호환되지 않습니다.
+STM32G474CEU6 한 개와 ESP32-C6로 CAN FD 2채널과 LIN 1채널을 제어합니다. [하드웨어 송신 인터록](docs/TwoCAN/interlock.md)은 기본적으로 송신을 차단하며, 두 MCU의 펌웨어 구현과 [실물 검증](docs/TwoCAN/checks.md)이 남았습니다. J203의 6번은 LIN입니다. HexCAN FT 하네스와 호환되지 않습니다.
 
 ### HexCAN
 

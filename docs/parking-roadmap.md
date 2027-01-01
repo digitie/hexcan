@@ -43,7 +43,7 @@
 
 ### 3. STM32 Stop 1 검토
 
-[보드 전원 제어](../firmware/stm32-addon/platform/stm32g473/board.c), [SPI1 DMA](../firmware/stm32-addon/platform/stm32g473/slot_spi.c), [실행 루프](../firmware/stm32-addon/app/runtime.c)가 대상이다. 현재 얕은 Sleep을 비교 기준으로 남긴다.
+[보드 전원 제어](../firmware/stm32-addon/platform/stm32g474/board.c), [SPI1 DMA](../firmware/stm32-addon/platform/stm32g474/slot_spi.c), [실행 루프](../firmware/stm32-addon/app/runtime.c)가 대상이다. 현재 얕은 Sleep을 비교 기준으로 남긴다.
 
 - PA11·PB5 RXD 하강, PB12 복귀, SPI 접근 준비 신호와 저전력 타이머가 목표 모드에서 실제로 기상 가능한지 먼저 확인한다. IWDG 최단 약 235 ms보다 기상·클럭 복구·감시 판단의 최악 합계가 충분히 짧아야 한다. 1초 호스트 감사에 의존할 수 없다. 첫 시험은 100 ms 타이머로 시작하고 최악 조건에서 측정한다.
 - NSS 하강 직후 클럭이 들어오면 SPI가 준비되기 전에 첫 바이트를 잃을 수 있다. 먼저 깨우는 절차와 준비 확인을 양쪽에서 합의한다. 기존 PC4 Low는 응답 준비 또는 기상 래치이므로 그 자체를 새 준비 응답으로 간주하지 않는다. 기존 520바이트 프레임과 구분되지 않는 더미 클럭은 금지한다.

@@ -1,6 +1,6 @@
-# HexCAN STM32G473 Add-on 벤치 펌웨어
+# HexCAN STM32G474 Add-on 벤치 펌웨어
 
-슬롯 A/B 공통 STM32G473CEU6 이미지다. 일반 빌드는 J203의 HS1·HS2·FT 세 버스를 RO로 시작한다. C6가 요청한 RW 채널만 점퍼·감독·피드백 확인을 거쳐 활성화한다. 내부 루프백 빌드에서는 같은 명령이 논리 모드와 FDCAN FIFO를 구동하며 세 PHY는 대기, TX 핀은 분리 상태를 유지한다. [회로 및 통신 계약](../../docs/stm32-can-spi.md)
+슬롯 A/B 공통 STM32G474CEU6 이미지다. 일반 빌드는 J203의 HS1·HS2·FT 세 버스를 RO로 시작한다. C6가 요청한 RW 채널만 점퍼·감독·피드백 확인을 거쳐 활성화한다. 내부 루프백 빌드에서는 같은 명령이 논리 모드와 FDCAN FIFO를 구동하며 세 PHY는 대기, TX 핀은 분리 상태를 유지한다. [회로 및 통신 계약](../../docs/stm32-can-spi.md)
 
 ## 빌드
 
@@ -25,7 +25,7 @@ ctest --test-dir "$out/native" --output-on-failure
 
 ## 슬롯 SPI 신호와 메일박스
 
-정상 앱은 SPI1 하드웨어 NSS, mode 0, MSB-first, 8비트 전이중을 사용한다. PA4=NSS, PA5=SCK, PA6=MISO, PA7=MOSI는 모두 AF5다. HS1·HS2의 STB는 각각 PA0·PA1, FT의 STB·EN·ERR_N은 PB10·PA8·PB7이다. HSE 16 MHz에서 PLL로 SYSCLK와 APB1·2를 96 MHz로 설정한다. FDCAN은 HSE 16 MHz를 직접 사용하고 TIM2는 1 µs 단위로 동작한다. STM 측 목표 SCK는 24 MHz이고 Controller의 실제 분주 속도는 20 MHz다. [STM32G473 SPI 전기 특성](https://www.st.com/resource/en/datasheet/stm32g473ce.pdf) · [RM0440 SPI와 RCC](https://www.st.com/resource/en/reference_manual/dm00355726-stm32g4-series-advanced-arm-based-32-bit-mcus-stmicroelectronics.pdf)
+정상 앱은 SPI1 하드웨어 NSS, mode 0, MSB-first, 8비트 전이중을 사용한다. PA4=NSS, PA5=SCK, PA6=MISO, PA7=MOSI는 모두 AF5다. HS1·HS2의 STB는 각각 PA0·PA1, FT의 STB·EN·ERR_N은 PB10·PA8·PB7이다. HSE 16 MHz에서 PLL로 SYSCLK와 APB1·2를 96 MHz로 설정한다. FDCAN은 HSE 16 MHz를 직접 사용하고 TIM2는 1 µs 단위로 동작한다. STM 측 목표 SCK는 24 MHz이고 Controller의 실제 분주 속도는 20 MHz다. [STM32G474 SPI 전기 특성](https://www.st.com/resource/en/datasheet/stm32g474ce.pdf) · [RM0440 SPI와 RCC](https://www.st.com/resource/en/reference_manual/dm00355726-stm32g4-series-advanced-arm-based-32-bit-mcus-stmicroelectronics.pdf)
 
 한 번의 NSS low 구간에서 양방향으로 520바이트를 교환한다. 블록에는 `HXS1`, LE16 길이와 보수, NUL 종결 CANView COBS 패킷 하나, 나머지 0 패딩이 들어간다. 길이 0은 빈 메일박스다. Controller가 N번째 전송으로 요청한 뒤 최소 1 ms 후 빈 블록을 보내 응답을 읽는다. 응답은 기존 CANView 시퀀스로 대조한다. DMA1 채널 1은 RX, 채널 2는 TX를 담당한다. EXTI4는 NSS 상승에서 DMA를 멈추고, 메인 루프가 길이·오버런·전송 오류를 확인한 뒤 패킷을 전달한다. 완전한 바이트 단위에서 길이가 다른 블록, 감지된 5 ms 이상 NSS 고정, 잘못된 헤더는 제어 임대를 해제한다. 5 ms 판정은 메인 루프가 NSS low를 처음 관측한 시점부터 계산한다. DMA 잔량은 바이트 단위이고 EXTI는 에지 개수를 저장하지 않으므로 1~7개의 여분 SCK 펄스나 인터럽트 처리보다 빠른 NSS 잡음은 파형 측정으로 판정한다. 캡처·워치독은 호스트 클록이 없어도 진행한다.
 
@@ -85,7 +85,7 @@ SPI 배선의 Controller와 Add-on에 각각 대응하는 펌웨어를 설치한
 
 ## ST ROM에 설치하는 앱
 
-HexCAN Controller에서 설치할 `addon.bin`은 STM32G473CE 일반 플래시의 `0x08000000`에서 실행한다. 릴리스 번호는 `1`부터 `2147483647`까지 지정한다. 기본값 `0`은 기존 벤치 이미지를 생성한다. 아래 예는 `STM32CubeG4` 경로를 `sdk`에 둔 상태에서 릴리스 8을 빌드한다.
+HexCAN Controller에서 설치할 `addon.bin`은 STM32G474CE 일반 플래시의 `0x08000000`에서 실행한다. 릴리스 번호는 `1`부터 `2147483647`까지 지정한다. 기본값 `0`은 기존 벤치 이미지를 생성한다. 아래 예는 `STM32CubeG4` 경로를 `sdk`에 둔 상태에서 릴리스 8을 빌드한다.
 
 ```sh
 cmake -S firmware/stm32-addon -B "$out/rom-release-8" -G Ninja \
@@ -98,7 +98,7 @@ cmake --build "$out/rom-release-8"
 | 앱 내 오프셋 | 길이 | 값 |
 | --- | --- | --- |
 | `0x200` | 8 | ASCII `HXG4APP3` |
-| `0x208`, `0x20c` | 각 4 | 보드 `0x473`, 레이아웃 `3` |
+| `0x208`, `0x20c` | 각 4 | 보드 `0x474`, 레이아웃 `3` |
 | `0x210`, `0x214` | 각 4 | 릴리스, 릴리스의 32비트 보수 |
 | `0x218`, `0x21c` | 각 4 | 벡터 주소 `0x08000000`, 식별자 길이 `32` |
 

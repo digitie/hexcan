@@ -2,7 +2,7 @@
 #include "canview_wire.h"
 #include <string.h>
 
-/* Read-only identity from a running, locally healthy G473 application. */
+/* Read-only identity from a running, locally healthy G474 application. */
 #define HEXCAN_STM_INFO_PACKET 64U
 typedef struct {
     uint8_t uid[12];

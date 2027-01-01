@@ -1,6 +1,8 @@
 # HexCAN 설계 인수인계
 
-HexCAN KiCad 프로젝트는 [hardware/HexCAN](../hardware/HexCAN/)에 있다. 별도 단일 보드인 [TwoCAN Rev C](TwoCAN/README.md)의 [전원 검토](TwoCAN/power.md)와 [잔여 시험](TwoCAN/checks.md)은 해당 제품 문서에서 관리한다.
+**2027-01-02** · [G474 변경 내역과 발주 전 확인 사항](pilot-build.md) 및 [제조 파일](../hardware/fabrication/)을 우선한다. 아래 누적 기록에는 이전 시점의 배선 및 검사 결과가 포함된다.
+
+HexCAN KiCad 프로젝트는 [hardware/HexCAN](../hardware/HexCAN/)에 있다. 별도 단일 보드인 [TwoCAN Rev D](TwoCAN/README.md)의 [전원 검토](TwoCAN/power.md)와 [잔여 시험](TwoCAN/checks.md)은 해당 제품 문서에서 관리한다.
 
 [Base 상시 전원 감시](parked-power.md#저전압과-복구) · U115가 ESP32-C6와 U111을 함께 리셋한다. 5V_CAN 차단만으로는 리셋되지 않는다. 두 슬롯의 송신 차단과 저전압 복구, 주차 중 무선 기상을 실측한다.
 
@@ -68,7 +70,7 @@ TPMS 전용 기능의 추가 구현은 별도 지시가 있을 때 재개한다.
 
 ### 보드별 실물 인수와 후속 작업
 
-STM32G473 Add-on 입고 시 [여섯 CAN 채널의 실물 인수 절차](../firmware/stm32-addon/README.md)를 따른다. 기본 점퍼 OPEN에서 무송신과 RW 거절을 확인한 후, 격리 벤치에서 슬롯별·채널별 RW와 ACK, 두 슬롯 동시 부하·손실 및 전원 복귀를 확인한다. 도너용 메시지 규칙과 차량 DBC 연동은 별도 작업이다. [CAN·SPI 설계](stm32-can-spi.md)
+STM32G474 Add-on 입고 시 [여섯 CAN 채널의 실물 인수 절차](../firmware/stm32-addon/README.md)를 따른다. 기본 점퍼 OPEN에서 무송신과 RW 거절을 확인한 후, 격리 벤치에서 슬롯별·채널별 RW와 ACK, 두 슬롯 동시 부하·손실 및 전원 복귀를 확인한다. 도너용 메시지 규칙과 차량 DBC 연동은 별도 작업이다. [CAN·SPI 설계](stm32-can-spi.md)
 
 같은 지그에서 `CAN SLOTS`의 0장·A만·B만·2장 판정과 워치독 재기동 전후의 NRST·송신 허가 래치·오류 프레임을 대조한다. 호스트 시험으로 확인한 범위와 실물 측정 항목은 [워치독과 CAN 복구](watchdog-recovery.md)에 기록했다.
 
@@ -161,7 +163,7 @@ Add-on의 아날로그 전원 공급 저항 R203과 1 µF 커패시터 C205를 �
 
 ## Add-on FT 핀 확정
 
-STM32G473CEU6의 48핀 UFQFPN에서 FT는 FDCAN3의 AF11을 사용한다.
+STM32G474CEU6의 48핀 UFQFPN에서 FT는 FDCAN3의 AF11을 사용한다.
 
 | 신호 | MCU·송신 버퍼 쪽 | 상대 핀 |
 | --- | --- | --- |
@@ -169,7 +171,7 @@ STM32G473CEU6의 48핀 UFQFPN에서 FT는 FDCAN3의 AF11을 사용한다.
 | `FT_TX_MCU` | 42번 PB4 · FDCAN3_TX | U210 2번 입력 |
 | `FT_TX_PHY` | U210 4번 출력 | U203 2번 TXD |
 
-PB10(22번)은 미사용이며 PB11(24번)은 HS2 송신 허용 래치의 상태 입력이다. DS12712 Rev 5 표 13의 PB10/PB11 FDCAN3 표기는 제조사가 확인한 문서 오류다. 디버그에는 PA13/PA14의 SWD를 사용하고 PB3/PB4는 FT 신호에 할당한다. [ST 데이터시트 표 12·13](https://www.st.com/resource/en/datasheet/stm32g473cb.pdf) · [ST 정정 답변](https://community.st.com/stm32-mcus-products-25/stm32g473-fdcan-pinout-contradiction-163472)
+PB10(22번)은 FT_STB_CTL, PB11(24번)은 HS2_TX_OE에 연결한다. PA13/PA14는 SWD에 사용하고 PB3/PB4는 FDCAN3 AF11로 FT에 할당한다. [ST STM32G474CE 데이터시트](https://www.st.com/resource/en/datasheet/stm32g474ce.pdf)
 
 새 패드는 U204·U210 쪽인 U201의 왼쪽 가장자리에 있다. 패드 중심 간 평면 거리는 RX 13.31 → 6.39 mm, TX 10.03 → 3.91 mm로 줄었다. U201은 앞면, U204·U210은 뒷면에 있어 층 전환이 필요하다. 주변 부품과 간격을 확보할 수 있는 U204·U210 이동 후보를 찾지 못해 두 IC의 기존 위치를 사용한다.
 

@@ -1,4 +1,4 @@
-# TwoCAN Rev C 설계 검증
+# TwoCAN Rev D 설계 검증
 
 이 문서는 KiCad 10.0.6으로 확인한 시제품 설계 기록이다. 물리 시료에 대한 시험 성적서나 제조 승인서는 아니다.
 
@@ -12,7 +12,7 @@
 
 ## 회로 결정
 
-- [STM32G473CE 데이터시트](https://www.st.com/resource/en/datasheet/stm32g473ce.pdf)의 UFQFPN48 핀과 다중화 표를 기준으로 FDCAN1·2와 USART2를 할당했다. GND는 노출 패드 49를 통해 연결한다. VDDA와 VREF+에는 R203을 거쳐 3.3 V를 공급한다. VDD 3곳의 100 nF 패드 중심까지 직선거리는 1.29~1.34 mm다. 전원별 필수 커패시터의 실효 용량을 확인한다.
+- [STM32G474CE 데이터시트](https://www.st.com/resource/en/datasheet/stm32g474ce.pdf)의 UFQFPN48 핀과 다중화 표를 기준으로 FDCAN1·2와 USART2를 할당했다. GND는 노출 패드 49를 통해 연결한다. VDDA와 VREF+에는 R203을 거쳐 3.3 V를 공급한다. VDD 3곳의 100 nF 패드 중심까지 직선거리는 1.29~1.34 mm다. 전원별 필수 커패시터의 실효 용량을 확인한다.
 - [TCAN1044A-Q1 계열](https://www.ti.com/lit/ds/symlink/tcan1044a-q1.pdf)의 VIO 지원 AV형을 사용한다. VCC는 5 V, VIO는 3.3 V이며 각각 100 nF를 배치했다. CAN 보호소자와 J203 대응 핀은 투영 거리 1.85~2.03 mm다. R261·R262는 기존에 종단된 차량 버스에 부하를 더하지 않도록 기본 미실장이다.
 - [TLIN2029A-Q1 회로 예](https://www.ti.com/lit/ds/symlink/tlin2029a-q1.pdf) 기준으로 LIN RXD 오픈 드레인에 외부 풀업을 두고 VSUP는 역극성 보호 뒤의 VIN_PROT에서 공급한다. [PESD1LIN](https://assets.nexperia.com/documents/data-sheet/PESD1LIN.pdf)은 1번을 GND, 2번을 LIN으로 연결했다. 지휘 노드의 명목 버스 용량은 690 pF, 응답 노드는 220 pF다. TVS·배선·하네스의 용량을 더한 파형을 확인한다. 1 kΩ에는 16 V가 모두 걸린다고 가정하면 0.256 W가 발생하므로 0.5 W 제품의 고온 경감 곡선을 확인한다.
 - [LMR36510](https://www.ti.com/lit/ds/symlink/lmr36510.pdf) 표 8-1의 400 kHz, 5 V 예를 따라 22 µH, 100 kΩ / 24.9 kΩ, 출력 22 µF 두 개를 사용한다. 인덕터는 [SRN6045TA-220M](https://www.digikey.com/en/products/detail/bourns-inc/SRN6045TA-220M/6155109)이다. [TPS62162DSGR](https://www.ti.com/lit/ds/symlink/tps62162.pdf)는 고정 3.3 V형이다. FB를 AGND에 연결하고 VOS를 출력 커패시터 쪽으로 뺐다. L102는 74438335022다. [출력 필터와 재기동 검토](power.md)를 참조한다.
@@ -25,10 +25,10 @@
 |---|---|
 | [ERC](../../hardware/verification/TwoCAN/erc.txt) | 오류 0, 경고 0 |
 | [DRC](../../hardware/verification/TwoCAN/drc.json) | 구리면 재충전 후 위반 0, 미연결 0, 회로도 불일치 0 |
-| [제조 동박과 IPC-D-356 대조](../../hardware/verification/TwoCAN/cam.txt) | 패드·비아 605개 일치, 단락·단선·동박 누락·드릴 누락 0 |
-| 기본 실장 | TP 포함 108자리, 지휘 노드 실장 100개. 좌표와 회전·면을 대조했다. |
+| [제조 동박과 IPC-D-356 대조](../../hardware/verification/TwoCAN/cam.txt) | 패드·비아 635개 일치, 단락·단선·동박 누락·드릴 누락 0 |
+| 기본 실장 | TP 포함 117자리, 지휘 노드 실장 109개. 좌표와 회전·면을 대조했다. |
 | 적층 | F.Cu 35 µm / L2 GND 15.2 µm / L3 3.3 V 및 국부 GND 15.2 µm / B.Cu 35 µm |
-| 비아 | 관통 비아 193개 중 드릴이 패드와 교차하는 비아 38개. MCU 신호 패드도 포함한다. 충전·평탄화·동도금 캡 조건을 제조사와 확인한다. |
+| 비아 | 관통 비아 205개 중 드릴이 패드와 교차하는 비아 39개. MCU 신호 패드도 포함한다. 충전·평탄화·동도금 캡 조건을 제조사와 확인한다. |
 
 [배선별 측정값과 PCB 해시](../../hardware/verification/TwoCAN/routes.json)는 넷별 동박 중심선 합, 선폭, 비아 수, 인접 GND 투영을 기록한다. 종단 저항 분기와 패드 진입부를 포함하는 넷 전체 길이이므로 H/L 주 경로의 정합이나 전파 지연과는 구분한다.
 

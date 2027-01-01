@@ -1,6 +1,6 @@
 {
   "baseline": "956063b",
-  "pcb_sha256": "4c97878c2d352ad897e1ecc164f6be2aeab5d7d167f3905fb3dd6257c46d3c82",
+  "pcb_sha256": "0d4ccf7305a4907106a24edc8ac6ead63764e6bc491feb0a58813becb25e36ab",
   "moved_parts": {
     "R126": {
       "position_mm": [
@@ -205,6 +205,6 @@
       "gap_beyond_own_antipads_mm": 0.0
     },
     "spi_vias": 27,
-    "board_vias": 563
+    "board_vias": 566
   }
 }

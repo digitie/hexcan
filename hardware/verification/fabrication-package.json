@@ -1,22 +1,25 @@
 {
   "Base": {
-    "board_sha256": "4c97878c2d352ad897e1ecc164f6be2aeab5d7d167f3905fb3dd6257c46d3c82",
-    "zip_sha256": "2d1b5574897ec58c0c38427d85738a2799054ace4c64843165a29870d8e0b067",
+    "board_sha256": "0d4ccf7305a4907106a24edc8ac6ead63764e6bc491feb0a58813becb25e36ab",
+    "zip_sha256": "de871daf20656cc1ddbd6123fd124a5a310285b71674a9cb7538b52537dd08de",
     "zip_files": 14,
-    "cpl_parts": 166,
+    "cpl_parts": 167,
     "boards_per_set": 1,
-    "ipc_d356_pads_and_vias": 1142,
+    "ipc_d356_pads_and_vias": 1147,
     "opens": 0,
     "shorts": 0,
     "pads_without_copper": 0,
     "undrilled": 0,
-    "copper_layers": 4
+    "copper_layers": 4,
+    "vias": 566,
+    "filled_holes": 574,
+    "land_bores": 37
   },
   "Addon": {
-    "board_sha256": "9af4304797a198e9a4ad82ec2335d83a3510f8e8aa1a127cc6313aa4545ed7fb",
-    "zip_sha256": "595ce290d031f333966b8bd08dbb54b3722c60d388fd520908b8f42c7c207116",
+    "board_sha256": "c8bb4522ad46e89c5d08cdf4bdfb97e2fd040862b62b626ac564c59a8987d9bc",
+    "zip_sha256": "fed4664f09b4ca4441cba626a10ad6b9ee92793a9b2999a2d31d2a289125b33c",
     "zip_files": 14,
-    "cpl_parts": 105,
+    "cpl_parts": 106,
     "boards_per_set": 2,
     "tx_buffers_per_board": [
       "U208",
@@ -28,11 +31,29 @@
       "JP202",
       "JP203"
     ],
-    "ipc_d356_pads_and_vias": 653,
+    "ipc_d356_pads_and_vias": 657,
     "opens": 0,
     "shorts": 0,
     "pads_without_copper": 0,
     "undrilled": 0,
-    "copper_layers": 4
+    "copper_layers": 4,
+    "vias": 267,
+    "filled_holes": 267,
+    "land_bores": 159
+  },
+  "TwoCAN": {
+    "opens": 0,
+    "shorts": 0,
+    "pads_without_copper": 0,
+    "undrilled": 0,
+    "copper_layers": 4,
+    "board_sha256": "7a2b4661875f3aa92d29e9f658790dc8507d57f76590dbcbd08fb7e302705b86",
+    "zip_sha256": "976ed49fb2702ab6872110f449d328138989c712f05981c38d095d1279c5ec18",
+    "zip_files": 14,
+    "cpl_parts": 109,
+    "ipc_d356_pads_and_vias": 635,
+    "vias": 205,
+    "filled_holes": 205,
+    "land_bores": 39
   }
 }
