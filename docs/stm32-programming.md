@@ -1,6 +1,6 @@
 # 공통 Add-on의 STM32 플래시와 디버그
 
-슬롯 A와 B의 U201은 모두 STM32G473CEU6(UFQFPN48)이다. 각 Add-on 앞면에서 STM32 내장 ROM의 USART3로 플래시를 쓰거나 ST-LINK의 2선 SWD로 디버그할 수 있다. 두 방법 모두 대상 슬롯의 전원과 GND가 필요하다.
+슬롯 A와 B의 U201은 모두 STM32G474CEU6(UFQFPN48)이다. 각 Add-on 앞면에서 STM32 내장 ROM의 USART3로 플래시를 쓰거나 ST-LINK의 2선 SWD로 디버그할 수 있다. 두 방법 모두 대상 슬롯의 전원과 GND가 필요하다.
 
 Controller는 슬롯별 BOOT0·NRST로 ROM에 진입시킨 뒤 SPI1으로 플래싱할 수 있도록 배선했다. C6 플래셔 구현과 실물 검증은 남아 있다. [SPI 핀맵과 속도 조건](slot-spi.md)
 
@@ -52,7 +52,7 @@ Controller에서 플래싱할 때는 J201.7~10의 SPI1을 Mode 0, 하드웨어 N
 
 ST-LINK를 **SWD 모드**로 설정하고 J202.1–5를 연결한다. BOOT0 스트랩은 제거한다. 실행 중인 앱 때문에 접속이 어려우면 낮은 SWCLK로 시작해 *Connect under reset*을 사용한다. 이때 PG10/NRST의 옵션 바이트가 외부 리셋 입력을 허용해야 하며 Base도 슬롯 리셋을 해제해야 한다. J202.6은 BOOT0이므로 프로브의 SWO는 연결하지 않는다.
 
-전체 JTAG와 SWO 트레이스는 현재 핀 배치에서 사용할 수 없다. JTDI(PA15)는 미연결이고, JTDO/TRACESWO(PB3)는 FT 수신 버퍼 U204.6 출력과 직결된다. NJTRST(PB4)는 FT 송신 버퍼 U210.3(A 입력)으로 간다. U210.2는 GND다. 펌웨어는 PB3/PB4를 FDCAN3 AF11로 사용하고 PB3의 트레이스 출력을 비활성 상태로 유지한다. [STM32G473 데이터시트 DS12712](https://www.st.com/resource/en/datasheet/stm32g473cb.pdf)
+전체 JTAG와 SWO 트레이스는 현재 핀 배치에서 사용할 수 없다. JTDI(PA15)는 미연결이고, JTDO/TRACESWO(PB3)는 FT 수신 버퍼 U204.6 출력과 직결된다. NJTRST(PB4)는 FT 송신 버퍼 U210.3(A 입력)으로 간다. U210.2는 GND다. 펌웨어는 PB3/PB4를 FDCAN3 AF11로 사용하고 PB3의 트레이스 출력을 비활성 상태로 유지한다. [STM32G474 데이터시트 DS12288](https://www.st.com/resource/en/datasheet/stm32g474ce.pdf)
 
 ## ROM 진입 시 CAN 제어와 검증 범위
 

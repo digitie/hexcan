@@ -13,7 +13,7 @@ bool stm_program_source(const hexcan_stm_install_t *img,uint32_t off,uint8_t *p,
 }
 static bool same_target(const hexcan_stm_info_t *i,const hexcan_stm_install_t *img)
 {
-    return i->board==0x473 && i->layout==3 && !memcmp(i->uid,img->uid,12);
+    return i->board==0x474 && i->layout==3 && !memcmp(i->uid,img->uid,12);
 }
 static uint32_t little32(const uint8_t *p)
 {
@@ -22,7 +22,7 @@ static uint32_t little32(const uint8_t *p)
 static uint32_t descriptor_release(const uint8_t p[32])
 {
     uint32_t release=little32(p+16);
-    return !memcmp(p,"HXG4APP3",8) && little32(p+8)==0x473 && little32(p+12)==3 &&
+    return !memcmp(p,"HXG4APP3",8) && little32(p+8)==0x474 && little32(p+12)==3 &&
            little32(p+20)==~release && little32(p+24)==STM_ROM_BASE && little32(p+28)==32 ? release : 0;
 }
 static bool rewrite(const hexcan_stm_install_t *img,const stm_program_io_t *io)

@@ -2,11 +2,11 @@
 
 > **제작 승인 보류** · [4층 SPI 배선, 비아 충전 지시 및 RT-6080 레일 가공 사양](preflight-rt6080.md)
 
-Base의 ESP32-C6 SPI2가 호스트다. 두 Add-on의 STM32G473CE는 각각 SPI1 타깃이다. 3.3 V 전이중, Mode 0, 8비트 MSB first를 공통으로 사용한다. C6는 슬롯별 네 신호를 SPI2에 연결하고 NSS를 하나씩 선택한다. 두 MISO는 PCB에서 연결되어 있지 않다.
+Base의 ESP32-C6 SPI2가 호스트다. 두 Add-on의 STM32G474CE는 각각 SPI1 타깃이다. 3.3 V 전이중, Mode 0, 8비트 MSB first를 공통으로 사용한다. C6는 슬롯별 네 신호를 SPI2에 연결하고 NSS를 하나씩 선택한다. 두 MISO는 PCB에서 연결되어 있지 않다.
 
 ## 회로와 핀
 
-| 신호 | Base 슬롯 A · J102 | Base 슬롯 B · J103 | Add-on J201 → STM32G473 |
+| 신호 | Base 슬롯 A · J102 | Base 슬롯 B · J103 | Add-on J201 → STM32G474 |
 | --- | --- | --- | --- |
 | SCK | 7번 / GPIO7, R151 22 Ω | 7번 / GPIO21, R152 22 Ω | 7번 → PA5, AF5 |
 | MISO | 8번 / GPIO6 | 8번 / GPIO20 | 8번 ← PA6, AF5 |
@@ -69,7 +69,7 @@ L2는 GND 중심, L3는 전원 및 국부 GND로 구성한다. 두 내층에도 
 
 ### NSS 타이밍과 배선 길이
 
-NSS는 한 블록 내내 Low를 유지한다. SCK와 등길이로 맞추기보다 U201의 PA4에서 첫·마지막 SCK 에지에 대한 여유와 블록 중 재전환 유무를 확인한다. [STM32G473CE 데이터시트의 SPI 타이밍](https://www.st.com/resource/en/datasheet/stm32g473ce.pdf#page=167)에 따른 슬레이브 최소 셋업은 PCLK 4주기, 홀드는 2주기다. PCLK2 96 MHz 앱 기준 각각 41.67 ns, 20.83 ns다. 24 MHz의 한 주기는 41.67 ns이므로 딱 한 주기의 셋업에는 여유가 없다. 실제 핀에서 이 최솟값보다 충분히 길게 유지한다. ROM은 클럭과 프로토콜이 달라 따로 확인한다.
+NSS는 한 블록 내내 Low를 유지한다. SCK와 등길이로 맞추기보다 U201의 PA4에서 첫·마지막 SCK 에지에 대한 여유와 블록 중 재전환 유무를 확인한다. [STM32G474CE 데이터시트의 SPI 타이밍](https://www.st.com/resource/en/datasheet/stm32g474ce.pdf)에 따른 슬레이브 최소 셋업은 PCLK 4주기, 홀드는 2주기다. PCLK2 96 MHz 앱 기준 각각 41.67 ns, 20.83 ns다. 24 MHz의 한 주기는 41.67 ns이므로 딱 한 주기의 셋업에는 여유가 없다. 실제 핀에서 이 최솟값보다 충분히 길게 유지한다. ROM은 클럭과 프로토콜이 달라 따로 확인한다.
 
 Add-on NSS의 R256 분기 1.253 mm를 뺀 J201–U201 경로는 5.342 mm다. Base까지 합산하면 A 슬롯은 NSS 35.52 mm, SCK 33.16 mm이고 B 슬롯은 NSS 18.27 mm, SCK 18.88 mm다. SCK는 직렬저항 양쪽 배선을 포함했다. 6 ps/mm를 가정하면 배선 길이 차이만으로 NSS는 SCK보다 A에서 약 0.014 ns 늦게, B에서 약 0.004 ns 먼저 도달한다. 커넥터·비아·드라이버와 부하 차이는 제외했다. 두 슬롯을 장착해 링잉이나 누화로 NSS가 수신 임계값을 재통과하지 않는지 측정한다.
 

@@ -1,6 +1,6 @@
 # TwoCAN 부품표
 
-1장 기준으로 지휘 노드는 100개, 응답 노드는 97개를 실장한다. 두 구성 모두 J202와 R261·R262는 기본 미실장이다. TP101~TP105는 포고핀 접촉용 동박 패드다. CMD 표시는 지휘 노드에만 실장한다. 수동소자의 제조사·정격·허용오차와 재고는 발주 전에 확정한다.
+1장 기준으로 지휘 노드는 109개, 응답 노드는 106개를 실장한다. 두 구성 모두 J202와 R261·R262는 기본 미실장이다. TP101~TP105는 포고핀 접촉용 동박 패드다. CMD 표시는 지휘 노드에만 실장한다. 수동소자의 제조사·정격·허용오차와 재고는 발주 전에 확정한다.
 
 | 부품 | 값 또는 품번 | 풋프린트 | 실장 | 지휘 | 응답 |
 |---|---|---|---|---:|---:|
@@ -10,10 +10,10 @@
 | C104 | 1u 16V | Capacitor_SMD:C_0603_1608Metric | FIT | 1 | 1 |
 | C105, C106 | 22u 16V | Capacitor_SMD:C_1210_3225Metric | FIT | 2 | 2 |
 | C107 | 10u 10V | Capacitor_SMD:C_0805_2012Metric | FIT | 1 | 1 |
-| C108 | 22u 10V | Capacitor_SMD:C_0805_2012Metric | FIT | 1 | 1 |
-| C109, C111, C113, C201, C204, C206, C207, C208, C403, C404, C405, C406, C407, C408, C409, C410, C411 | 100n | TwoCAN:C_0201_0603Metric | FIT | 17 | 17 |
-| C110 | C2012X5R1A226M125AB 22u 10V | Capacitor_SMD:C_0805_2012Metric | FIT | 1 | 1 |
+| C108, C110 | 22u 10V | Capacitor_SMD:C_0805_2012Metric | FIT | 2 | 2 |
+| C109, C111, C113, C201, C204, C206, C207, C208, C236, C403, C404, C405, C406, C407, C408, C409, C410, C411 | 100n | TwoCAN:C_0201_0603Metric | FIT | 18 | 18 |
 | C112 | 1n 16V | Capacitor_SMD:C_0402_1005Metric | FIT | 1 | 1 |
+| C114, C115 | 6.8n | Capacitor_SMD:C_0402_1005Metric | FIT | 2 | 2 |
 | C202, C203 | 12p / C0G | TwoCAN:C_0201_0603Metric | FIT | 2 | 2 |
 | C205 | 1u | TwoCAN:C_0402_1005Metric | FIT | 1 | 1 |
 | C209, C210 | 4.7u / 16V X7R | TwoCAN:C_0603_1608Metric | FIT | 2 | 2 |
@@ -37,6 +37,9 @@
 | R102 | 24.9k 0.1% | Resistor_SMD:R_0402_1005Metric | FIT | 1 | 1 |
 | R110, R111, R112, R113, R114, R201, R240, R241, R403, R404, R405, R406, R407, R408, R409 | 10k | TwoCAN:R_0201_0603Metric | FIT | 15 | 15 |
 | R115 | 22R | TwoCAN:R_0201_0603Metric | FIT | 1 | 1 |
+| R116, R119 | 160k 0.1% | Resistor_SMD:R_0402_1005Metric | FIT | 2 | 2 |
+| R117, R120 | 470R 0.1% | Resistor_SMD:R_0402_1005Metric | FIT | 2 | 2 |
+| R118, R121 | 47.5k 0.1% | Resistor_SMD:R_0402_1005Metric | FIT | 2 | 2 |
 | R202 | 47k | TwoCAN:R_0201_0603Metric | FIT | 1 | 1 |
 | R203 | 0R | TwoCAN:R_0201_0603Metric | FIT | 1 | 1 |
 | R211, R212, R301, R302, R303 | 10k | Resistor_SMD:R_0402_1005Metric | FIT | 5 | 5 |
@@ -52,9 +55,9 @@
 | TP105 | ESP_RX | TestPoint:TestPoint_Pad_D1.0mm | DNP | 0 | 0 |
 | U101 | LMR36510ADDAR | Package_SO:TI_SO-PowerPAD-8 | FIT | 1 | 1 |
 | U102 | TPS62162DSGR | Package_SON:Texas_DSG0008A_WSON-8-1EP_2x2mm_P0.5mm_EP0.9x1.6mm | FIT | 1 | 1 |
-| U103, U105 | TPS3808G33DBVR | Package_TO_SOT_SMD:SOT-23-6 | FIT | 2 | 2 |
+| U103, U105 | TPS3842A011DRLRQ1 | Package_TO_SOT_SMD:Texas_R-PDSO-N6_DRL-6 | FIT | 2 | 2 |
 | U104 | ESP32-C6-MINI-1U-H4 | TwoCAN:ESP32-C6-MINI-1U | FIT | 1 | 1 |
-| U201 | STM32G473CEU6 | TwoCAN:QFN-48-1EP_7x7mm_P0.5mm_EP5.6x5.6mm | FIT | 1 | 1 |
+| U201 | STM32G474CEU6 | TwoCAN:QFN-48-1EP_7x7mm_P0.5mm_EP5.6x5.6mm | FIT | 1 | 1 |
 | U202 | TCAN1044AVDRBRQ1 | TwoCAN:VSON-8-1EP_3x3mm_P0.65mm_EP1.65x2.4mm | FIT | 1 | 1 |
 | U215 | TCAN1044AVDRBRQ1 | TwoCAN:VSON-8-1EP_3x3_U215_Pin1Silk | FIT | 1 | 1 |
 | U301 | TLIN2029ADRQ1 | Package_SO:SOIC-8_3.9x4.9mm_P1.27mm | FIT | 1 | 1 |

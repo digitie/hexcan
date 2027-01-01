@@ -1,4 +1,4 @@
-/* Standalone G473 image. A release build places its identity after the vector table. */
+/* Standalone G474 image. A release build places its identity after the vector table. */
 ENTRY(Reset_Handler)
 MEMORY {
   FLASH (rx) : ORIGIN = 0x08000000, LENGTH = 128K

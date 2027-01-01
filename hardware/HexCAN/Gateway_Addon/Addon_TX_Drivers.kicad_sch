@@ -768,7 +768,7 @@
 (property "Datasheet" "~" (at 187.96 163.83 0) (effects (font (size 1.27 1.27)) (hide yes)))
 (pin "1" (uuid 5af20af3-b8b3-5872-b26b-125d3395283e))
 (pin "2" (uuid 954afc65-9f89-5107-81ec-ca71e9f9a768))
-(property "LCSC" "C861325" (at 187.96 163.83 0) (effects (font (size 1.27 1.27)) (hide yes)))
+(property "LCSC" "C304066" (at 187.96 163.83 0) (effects (font (size 1.27 1.27)) (hide yes)))
 (instances (project "Gateway_Addon" (path "/bd5a44bb-2cbf-52c8-9a3e-cb33bee23c6b/a0ab5e26-30b4-53d8-800a-5d9cd3960861" (reference "R246") (unit 1)))))
 (wire (pts (xy 187.96 160.02) (xy 187.96 156.21)) (stroke (width 0) (type default)) (uuid 6dc548a3-e369-5dbd-b47d-24c1b4017b70))
 (global_label "5V_CAN" (shape passive) (at 187.96 156.21 90) (effects (font (size 0.95 0.95)) (justify left)) (uuid a45eed2b-347c-5710-8a88-f8121c514478) (property "Intersheetrefs" "${INTERSHEET_REFS}" (at 187.96 156.21 0) (effects (font (size 0.95 0.95)) (hide yes))))

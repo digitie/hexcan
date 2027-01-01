@@ -1,6 +1,6 @@
 # Controller에서 STM32 내장 SPI ROM으로 Add-on 업데이트
 
-HexCAN Debug(XIAO ESP32-C6)가 서명된 Add-on 패키지를 ESP-NOW로 보내거나 PC가 Controller의 서비스 포트로 보낸다. Controller가 패키지를 검증·보관하고, 선택한 물리 슬롯의 BOOT0와 NRST로 STM32G473CE의 내장 ROM에 진입한다. 플래시 시작 주소 0x08000000에 동작하는 일반 앱 한 개를 설치한다. 서명 확인, 복구 파일 보관, 버전 이력은 C6가 담당한다.
+HexCAN Debug(XIAO ESP32-C6)가 서명된 Add-on 패키지를 ESP-NOW로 보내거나 PC가 Controller의 서비스 포트로 보낸다. Controller가 패키지를 검증·보관하고, 선택한 물리 슬롯의 BOOT0와 NRST로 STM32G474CE의 내장 ROM에 진입한다. 플래시 시작 주소 0x08000000에 동작하는 일반 앱 한 개를 설치한다. 서명 확인, 복구 파일 보관, 버전 이력은 C6가 담당한다.
 
 ## 부트 핀과 유지보수
 
@@ -16,7 +16,7 @@ Base의 PCA9538A P0/P1로 A/B NRST를, P2/P3으로 A/B BOOT0 요청을 제어한
 
 | 위치 | 계약 |
 | --- | --- |
-| 전송 | `HXSTM001`, 슬롯 문자, 예약 3바이트, UID 12바이트 뒤에 서명된 `CVOTA002` 파일. 역할 communicator, 단일 `comm_stm`, board `hexcan-addon-stm32g473ce`, layout `g473-512k-spi-v1`, 버전 `1.0.0+N`. 배포자가 고른 슬롯·UID는 피어 또는 물리 서비스 세션과 실제 ROM 조회로 묶는다. |
+| 전송 | `HXSTM001`, 슬롯 문자, 예약 3바이트, UID 12바이트 뒤에 서명된 `CVOTA002` 파일. 역할 communicator, 단일 `comm_stm`, board `hexcan-addon-stm32g474ce`, layout `g474-512k-spi-v1`, 버전 `1.0.0+N`. 배포자가 고른 슬롯·UID는 피어 또는 물리 서비스 세션과 실제 ROM 조회로 묶는다. |
 | STM 앱 | 0x08000000에서 실행한다. offset 0x200의 읽기 전용 `HXG4APP3`에 board, layout, 릴리스 및 보수값, 실행 주소, 식별 구조 크기가 있다. 서명 검증 시 이 값과 패키지 버전을 비교한다. |
 | C6 `stmstage` | 4 MiB Base 플래시의 0x378000~0x3F9FFF. 128 KiB 뱅크가 슬롯별 두 개씩 있고 마지막 8 KiB는 미사용이다. 뱅크별 4 KiB 메타데이터 + 4 KiB prefix + 최대 120 KiB signed native 파일을 저장한다. 정렬 패딩 0을 확인하고, 플래시 재읽기 및 두 서명 검증 뒤에 generation·UID·길이·해시·CRC 레코드를 마지막으로 쓴다. |
 | C6 기기 이력 | 내부 NVS가 STM UID별 마지막 확인 릴리스와 signed native SHA-256을 보관한다. 다른 슬롯으로 옮긴 같은 UID에도 같은 하한을 적용한다. 낮은 릴리스와 같은 번호의 다른 signed 파일은 거절한다. 독립적으로 재서명했으면 새 릴리스 번호를 쓴다. |
@@ -61,7 +61,7 @@ SPI ROM 호스트 모델에서 Get ID·UID, 옵션 바이트 검사, 페이지 �
 
 ## 실물 인수
 
-- 제작 리비전에서 A/B의 SPI Mode 0 8 MHz 부트와 20 MHz 정상 동작, 독립 BOOT0·NRST 진입/해제, 전원 OFF, 리셋 중 BOOT0 기본값, 다른 슬롯 정상 동작을 측정한다. G473 ROM은 SPI1·I²C·USB 핀도 초기화한다. PA8은 FT_EN_CTL, PC6은 송신 래치 클럭, PA12는 HS1 TX 경로와 겹치므로 ROM 진입 전부터 앱 복귀까지 실제 TX OE/Q·TXD·CANH/L·wake를 함께 기록한다. [ST AN2606 표 118](https://www.st.com/resource/en/application_note/an2606-stm32-microcontroller-system-memory-boot-mode-stmicroelectronics.pdf#page=284)
+- 제작 리비전에서 A/B의 SPI Mode 0 8 MHz 부트와 20 MHz 정상 동작, 독립 BOOT0·NRST 진입/해제, 전원 OFF, 리셋 중 BOOT0 기본값, 다른 슬롯 정상 동작을 측정한다. G474 ROM은 SPI1·I²C·USB 핀도 초기화한다. PA8은 FT_EN_CTL, PC6은 송신 래치 클럭, PA12는 HS1 TX 경로와 겹치므로 ROM 진입 전부터 앱 복귀까지 실제 TX OE/Q·TXD·CANH/L·wake를 함께 기록한다. [ST AN2606 표 118](https://www.st.com/resource/en/application_note/an2606-stm32-microcontroller-system-memory-boot-mode-stmicroelectronics.pdf#page=284)
 - A/B 각각 빈 STM, 정상 앱, 손상 앱, 잘못된 UID·키·레이아웃, 보호된 칩, SPI 단선·타임아웃, 읽기 검증 실패를 시험한다. 거절된 대상에서 페이지 소거가 없었는지 확인한다.
 - C6 수신, STM 소거·기록·재읽기, 앱 재시작과 C6 확정 저장 단계에서 독립적으로 전원을 차단한다. RESUME 및 마지막 확정본 RESTORE, 슬롯을 교환한 경우의 UID·floor, 업데이트 중 반대편 슬롯의 프레임 손실을 측정한다.
 - 격리된 CAN 벤치에서 여섯 채널의 RO 복귀와 추가 dominant·ACK·오류 프레임·불필요한 wake를 대조한다. 데이터시트와 호스트 시험만으로 실차 무송신이나 업데이트 중 무손실을 확정하지 않는다.

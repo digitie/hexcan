@@ -1,4 +1,4 @@
-# TwoCAN Rev C 송신 인터록
+# TwoCAN Rev D 송신 인터록
 
 세 트랜시버는 **공통 허가**를 사용한다. STM32가 버스 제어와 프레임 송수신을 맡고 ESP32-C6가 SPI 호스트와 송신 허가를 맡는다. 하드웨어 회로는 두 칩 밖에 있다. 펌웨어, 실물 시험 및 차량 안전 검증은 포함하지 않았다.
 
@@ -25,8 +25,8 @@ U403 [3입력 AND](https://www.ti.com/lit/ds/symlink/sn74lvc1g11.pdf)가 세 조
 
 ## 펌웨어 구현 조건
 
-1. [ESP32-C6-MINI-1U](https://www.espressif.com/sites/default/files/documentation/esp32-c6-mini-1_mini-1u_datasheet_en.pdf)의 EN은 U105에서 3.3 V 정상 복귀 뒤 대표 20 ms 지연한 후 해제된다. R110 10 kΩ과 C112 1 nF는 풀업과 입력 필터다. IO8·9는 10 kΩ 풀업이다. UART 다운로드는 IO8을 High로 두고 IO9를 Low로 만든 뒤 EN을 Low → High로 전환한다. 무선 동작 전에 외장 안테나를 연결한다.
-2. IO18 허가와 양쪽 생존 출력을 Low로 시작한다. CAN STB는 High, LIN EN은 Low로 둔다. [STM32G473CE](https://www.st.com/resource/en/datasheet/stm32g473ce.pdf) SPI1은 PA4~7 AF5 슬레이브, ESP SPI2는 GPIO 매트릭스 호스트다. PB0은 오픈드레인 IRQ_N이다. CS_N과 IRQ_N에는 풀업이 있다. 초기 시험은 1 MHz부터 시작하고 24 MHz는 검증 목표로 둔다.
+1. [ESP32-C6-MINI-1U](https://www.espressif.com/sites/default/files/documentation/esp32-c6-mini-1_mini-1u_datasheet_en.pdf)의 EN은 U105에서 3.3 V 정상 복귀 뒤 대표 19.4 ms 지연한 후 해제된다. R110 10 kΩ과 C112 1 nF는 풀업과 입력 필터다. IO8·9는 10 kΩ 풀업이다. UART 다운로드는 IO8을 High로 두고 IO9를 Low로 만든 뒤 EN을 Low → High로 전환한다. 무선 동작 전에 외장 안테나를 연결한다.
+2. IO18 허가와 양쪽 생존 출력을 Low로 시작한다. CAN STB는 High, LIN EN은 Low로 둔다. [STM32G474CE](https://www.st.com/resource/en/datasheet/stm32g474ce.pdf) SPI1은 PA4~7 AF5 슬레이브, ESP SPI2는 GPIO 매트릭스 호스트다. PB0은 오픈드레인 IRQ_N이다. CS_N과 IRQ_N에는 풀업이 있다. 초기 시험은 1 MHz부터 시작하고 24 MHz는 검증 목표로 둔다.
 3. 두 MCU가 기동 세션, 순번, CRC와 응답 유효 시간을 확인한다. 기본 시험안은 5 ms 이내마다 새 유효 교환을 확인한 경우에만 양측이 짧은 생존 펄스를 한 번씩 내는 것이다. 자동 반복 PWM·DMA와 무조건 실행되는 타이머 ISR은 사용하지 않는다.
 4. TXD를 열성으로 설정한 뒤 필터·속도·역할을 확인하고 두 타이머를 시작한다. 통신이 정상이고 송신 정책이 허용된 경우에만 IO18을 올린다. 수신 전용 CAN은 컨트롤러를 모니터 모드에 둔다. 차단된 상태에서 ACK를 기대하지 않는다.
 5. 통신 이상·세션 변경 시 허가를 즉시 내리고 펄스를 중지한다. 송신 큐 폐기 후 새 세션과 명시적 재허가를 요구한다. 한 MCU가 멈추면 다른 쪽은 상대의 이전 펄스나 허가를 유효한 재기동 승인으로 간주하지 않는다.

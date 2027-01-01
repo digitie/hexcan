@@ -448,7 +448,7 @@ bool addon_io_boot_watchdog(void)
     bool allowed = allow_boot(RCC->CSR);
     __HAL_RCC_CLEAR_RESET_FLAGS();
     if (!allowed) { return false; }
-    /* RM0440 IWDG; DS12712 table 45 gives 29.5..34 kHz over the full range.
+    /* RM0440 IWDG; DS12288 table 45 gives 29.5..34 kHz over the full range.
      * 500 ticks at LSI/16 give 235.3..271.2 ms. The reset-default maximum
      * window permits a refresh at any count. Startup does not depend on HSE. */
     IWDG->KR = 0xCCCCU;

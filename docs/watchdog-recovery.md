@@ -12,7 +12,7 @@
 
 네 C6의 기본 IWDT 설정은 300 ms다. TWDT는 시작 시 CPU0 idle과 작업자에 30초·panic 후 재부팅 정책을 적용한다. 등록한 작업자는 자기 진행만 갱신한다. 유선·무선 OTA는 수신·플래시 쓰기 진행 중 갱신하고, HTTP 수신 작업은 업로드 동안 등록한다. 정상적인 장시간 전송 전체에 30초 제한을 두지 않는다. OpenOCD 디버거는 워치독 동작을 바꿀 수 있으므로 실측 때는 분리한다. [Espressif 워치독 가이드](https://docs.espressif.com/projects/esp-idf/en/v6.1.1/esp32c6/api-reference/system/wdts.html)
 
-STM32의 IWDG는 CAN과 독립적인 LSI를 쓴다. 분주 16, 리로드 499에서 카운터는 500틱을 센다. 32 kHz 공칭에서는 250 ms, 데이터시트 표 45의 29.5–34 kHz를 대입하면 마지막 갱신부터 만료까지 약 235–271 ms다. 리셋 전파, 래치 Q 변화, 트랜시버의 실제 버스 해제 시간은 별도 측정 대상이다. [STM32G473 데이터시트](https://www.st.com/resource/en/datasheet/stm32g473cb.pdf)
+STM32의 IWDG는 CAN과 독립적인 LSI를 쓴다. 분주 16, 리로드 499에서 카운터는 500틱을 센다. 32 kHz 공칭에서는 250 ms, 데이터시트 표 45의 29.5–34 kHz를 대입하면 마지막 갱신부터 만료까지 약 235–271 ms다. 리셋 전파, 래치 Q 변화, 트랜시버의 실제 버스 해제 시간은 별도 측정 대상이다. [STM32G474 데이터시트](https://www.st.com/resource/en/datasheet/stm32g474cb.pdf)
 
 STM은 워치독 복구 표시와 그 비트 반전값만 SRAM에 보존한다. 같은 전원·외부 리셋 주기 내 두 번째 IWDG 고장이나 IWDG 재부팅 시 손상된 표식을 발견하면 FDCAN을 리셋에 잡고 TX 패드를 분리한 채 PHY를 대기 상태로 유지한다. 전원 재인가 또는 정상 외부 NRST가 새 기동을 허용한다. 격리된 STM은 SPI에 답하지 않으므로 Controller에 NO_REPLY로 보인다. Controller는 슬롯 감지만을 위해 NRST를 반복 인가하지 않는다. [슬롯 판정](stm32-can-spi.md#add-on-자동-감지)
 

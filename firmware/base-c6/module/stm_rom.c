@@ -1,8 +1,8 @@
 #include "stm_rom.h"
 #include <string.h>
 
-/* AN4286 Rev 17, G473 SPI1. Only single-page erase and bounded application
- * writes are exposed. For erase/write quiet times see DS12712, Flash memory
+/* AN4286 Rev 17, G474 SPI1. Only single-page erase and bounded application
+ * writes are exposed. For erase/write quiet times see DS12288, Flash memory
  * characteristics (2 KiB erase <=24.47 ms; 256 B program <=2.7 ms). */
 enum { SOF=0x5a, ACK=0x79, NACK=0x1f, GET=0x00, GET_ID=0x02, READ=0x11, WRITE=0x31, ERASE=0x44 };
 static bool begin(const stm_rom_link_t *io)

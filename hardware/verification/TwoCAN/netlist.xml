@@ -1,0 +1,4141 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<export version="E">
+  <design>
+    <source>F:\dev\hexcan-g474\hardware\TwoCAN\twocan.kicad_sch</source>
+    <date>2027-01-02T08:25:49</date>
+    <tool>Eeschema 10.0.6</tool>
+    <sheet number="1" name="/" tstamps="/">
+      <title_block>
+        <title>TwoCAN | Vehicle gateway</title>
+        <company/>
+        <rev>D</rev>
+        <date/>
+        <source>twocan.kicad_sch</source>
+        <comment number="1" value="Engineering prototype - review before assembly"/>
+        <comment number="2" value=""/>
+        <comment number="3" value=""/>
+        <comment number="4" value=""/>
+        <comment number="5" value=""/>
+        <comment number="6" value=""/>
+        <comment number="7" value=""/>
+        <comment number="8" value=""/>
+        <comment number="9" value=""/>
+      </title_block>
+    </sheet>
+  </design>
+  <components>
+    <comp ref="C101">
+      <value>2.2u 100V</value>
+      <footprint>Capacitor_SMD:C_1210_3225Metric</footprint>
+      <fields>
+        <field name="LCSC">C86054</field>
+        <field name="Footprint">Capacitor_SMD:C_1210_3225Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="TwoCAN" part="C" description=""/>
+      <property name="LCSC" value="C86054"/>
+      <property name="Sheetname" value="twocan"/>
+      <property name="Sheetfile" value="twocan.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>3996d4cb-9de8-5ace-bf72-40138e96e787</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="C102">
+      <value>220n 100V</value>
+      <footprint>Capacitor_SMD:C_0805_2012Metric</footprint>
+      <fields>
+        <field name="LCSC">C2167405</field>
+        <field name="Footprint">Capacitor_SMD:C_0805_2012Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="TwoCAN" part="C" description=""/>
+      <property name="LCSC" value="C2167405"/>
+      <property name="Sheetname" value="twocan"/>
+      <property name="Sheetfile" value="twocan.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>e5dad2cf-6324-5606-a65b-e9409d5c16d3</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="C103">
+      <value>100n 16V</value>
+      <footprint>Capacitor_SMD:C_0402_1005Metric</footprint>
+      <fields>
+        <field name="LCSC">C466234</field>
+        <field name="Footprint">Capacitor_SMD:C_0402_1005Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="TwoCAN" part="C" description=""/>
+      <property name="LCSC" value="C466234"/>
+      <property name="Sheetname" value="twocan"/>
+      <property name="Sheetfile" value="twocan.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>b876ee7a-3e36-5b31-a2ab-500de246b500</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="C104">
+      <value>1u 16V</value>
+      <footprint>Capacitor_SMD:C_0603_1608Metric</footprint>
+      <fields>
+        <field name="LCSC">C29936</field>
+        <field name="Footprint">Capacitor_SMD:C_0603_1608Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="TwoCAN" part="C" description=""/>
+      <property name="LCSC" value="C29936"/>
+      <property name="Sheetname" value="twocan"/>
+      <property name="Sheetfile" value="twocan.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>f3308e2e-5595-5bed-ac8d-ace1051a1e9f</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="C105">
+      <value>22u 16V</value>
+      <footprint>Capacitor_SMD:C_1210_3225Metric</footprint>
+      <fields>
+        <field name="LCSC">C417134</field>
+        <field name="Footprint">Capacitor_SMD:C_1210_3225Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="TwoCAN" part="C" description=""/>
+      <property name="LCSC" value="C417134"/>
+      <property name="Sheetname" value="twocan"/>
+      <property name="Sheetfile" value="twocan.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>67e28a2f-6014-5a55-9eb9-6beb3c9c2df7</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="C106">
+      <value>22u 16V</value>
+      <footprint>Capacitor_SMD:C_1210_3225Metric</footprint>
+      <fields>
+        <field name="LCSC">C417134</field>
+        <field name="Footprint">Capacitor_SMD:C_1210_3225Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="TwoCAN" part="C" description=""/>
+      <property name="LCSC" value="C417134"/>
+      <property name="Sheetname" value="twocan"/>
+      <property name="Sheetfile" value="twocan.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>7519f370-8e86-5e96-b74c-6577404853b6</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="C107">
+      <value>10u 10V</value>
+      <footprint>Capacitor_SMD:C_0805_2012Metric</footprint>
+      <fields>
+        <field name="LCSC">C162430</field>
+        <field name="Footprint">Capacitor_SMD:C_0805_2012Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="TwoCAN" part="C" description=""/>
+      <property name="LCSC" value="C162430"/>
+      <property name="Sheetname" value="twocan"/>
+      <property name="Sheetfile" value="twocan.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>7366bb58-d4f8-5524-b3be-67939c627e19</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="C108">
+      <value>22u 10V</value>
+      <footprint>Capacitor_SMD:C_0805_2012Metric</footprint>
+      <fields>
+        <field name="LCSC">C380336</field>
+        <field name="Footprint">Capacitor_SMD:C_0805_2012Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="TwoCAN" part="C" description=""/>
+      <property name="LCSC" value="C380336"/>
+      <property name="Sheetname" value="twocan"/>
+      <property name="Sheetfile" value="twocan.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>571df7e8-83c4-5a6d-8798-d0e6ccdfef90</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="C109">
+      <value>100n</value>
+      <footprint>TwoCAN:C_0201_0603Metric</footprint>
+      <fields>
+        <field name="LCSC">C7393837</field>
+        <field name="Footprint">TwoCAN:C_0201_0603Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="TwoCAN" part="C" description=""/>
+      <property name="LCSC" value="C7393837"/>
+      <property name="Sheetname" value="twocan"/>
+      <property name="Sheetfile" value="twocan.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>0ea7cc7b-1544-535a-b42d-3210f44d85ee</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="C110">
+      <value>22u 10V</value>
+      <footprint>Capacitor_SMD:C_0805_2012Metric</footprint>
+      <fields>
+        <field name="LCSC">C380336</field>
+        <field name="Footprint">Capacitor_SMD:C_0805_2012Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="TwoCAN" part="C" description=""/>
+      <property name="LCSC" value="C380336"/>
+      <property name="Sheetname" value="twocan"/>
+      <property name="Sheetfile" value="twocan.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>95ba0f37-0b33-5972-ae37-2eb597be5a83</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="C111">
+      <value>100n</value>
+      <footprint>TwoCAN:C_0201_0603Metric</footprint>
+      <fields>
+        <field name="LCSC">C7393837</field>
+        <field name="Footprint">TwoCAN:C_0201_0603Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="TwoCAN" part="C" description=""/>
+      <property name="LCSC" value="C7393837"/>
+      <property name="Sheetname" value="twocan"/>
+      <property name="Sheetfile" value="twocan.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>dcbb1b0f-723f-5f47-8463-71f0ae843eac</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="C112">
+      <value>1n 16V</value>
+      <footprint>Capacitor_SMD:C_0402_1005Metric</footprint>
+      <fields>
+        <field name="LCSC">C106205</field>
+        <field name="Footprint">Capacitor_SMD:C_0402_1005Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="TwoCAN" part="C" description=""/>
+      <property name="LCSC" value="C106205"/>
+      <property name="Sheetname" value="twocan"/>
+      <property name="Sheetfile" value="twocan.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>651cad87-04c4-504e-af9f-168af9b28eb7</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="C113">
+      <value>100n</value>
+      <footprint>TwoCAN:C_0201_0603Metric</footprint>
+      <fields>
+        <field name="LCSC">C7393837</field>
+        <field name="Footprint">TwoCAN:C_0201_0603Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="TwoCAN" part="C" description=""/>
+      <property name="LCSC" value="C7393837"/>
+      <property name="Sheetname" value="twocan"/>
+      <property name="Sheetfile" value="twocan.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>b20ab8b5-828e-5553-9a1e-63da5538a4a9</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="C114">
+      <value>6.8n</value>
+      <footprint>Capacitor_SMD:C_0402_1005Metric</footprint>
+      <fields>
+        <field name="LCSC">C93654</field>
+        <field name="Footprint">Capacitor_SMD:C_0402_1005Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="TwoCAN" part="C" description=""/>
+      <property name="LCSC" value="C93654"/>
+      <property name="Sheetname" value="twocan"/>
+      <property name="Sheetfile" value="twocan.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>72f6239c-8d1a-5e48-819b-f9e4fa0dcc48</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="C115">
+      <value>6.8n</value>
+      <footprint>Capacitor_SMD:C_0402_1005Metric</footprint>
+      <fields>
+        <field name="LCSC">C93654</field>
+        <field name="Footprint">Capacitor_SMD:C_0402_1005Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="TwoCAN" part="C" description=""/>
+      <property name="LCSC" value="C93654"/>
+      <property name="Sheetname" value="twocan"/>
+      <property name="Sheetfile" value="twocan.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>1fc2c68f-c1d2-5810-8dbb-f612e11f15d6</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="C201">
+      <value>100n</value>
+      <footprint>TwoCAN:C_0201_0603Metric</footprint>
+      <fields>
+        <field name="LCSC">C7393837</field>
+        <field name="Footprint">TwoCAN:C_0201_0603Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="TwoCAN" part="C" description=""/>
+      <property name="LCSC" value="C7393837"/>
+      <property name="Sheetname" value="twocan"/>
+      <property name="Sheetfile" value="twocan.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>7c2620bf-1c85-5583-b0cb-c00986c9afb4</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="C202">
+      <value>12p / C0G</value>
+      <footprint>TwoCAN:C_0201_0603Metric</footprint>
+      <fields>
+        <field name="LCSC">C277478</field>
+        <field name="Footprint">TwoCAN:C_0201_0603Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="TwoCAN" part="C" description=""/>
+      <property name="LCSC" value="C277478"/>
+      <property name="Sheetname" value="twocan"/>
+      <property name="Sheetfile" value="twocan.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>e1b9bf5b-7ddb-59c3-9f06-30f52636e455</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="C203">
+      <value>12p / C0G</value>
+      <footprint>TwoCAN:C_0201_0603Metric</footprint>
+      <fields>
+        <field name="LCSC">C277478</field>
+        <field name="Footprint">TwoCAN:C_0201_0603Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="TwoCAN" part="C" description=""/>
+      <property name="LCSC" value="C277478"/>
+      <property name="Sheetname" value="twocan"/>
+      <property name="Sheetfile" value="twocan.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>f16cc505-cf3a-53e9-b68d-cccf16514903</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="C204">
+      <value>100n</value>
+      <footprint>TwoCAN:C_0201_0603Metric</footprint>
+      <fields>
+        <field name="LCSC">C7393837</field>
+        <field name="Footprint">TwoCAN:C_0201_0603Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="TwoCAN" part="C" description=""/>
+      <property name="LCSC" value="C7393837"/>
+      <property name="Sheetname" value="twocan"/>
+      <property name="Sheetfile" value="twocan.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>1705840b-6dd5-582f-b715-9135fb7e9461</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="C205">
+      <value>1u</value>
+      <footprint>TwoCAN:C_0402_1005Metric</footprint>
+      <fields>
+        <field name="LCSC">C47325373</field>
+        <field name="Footprint">TwoCAN:C_0402_1005Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="TwoCAN" part="C" description=""/>
+      <property name="LCSC" value="C47325373"/>
+      <property name="Sheetname" value="twocan"/>
+      <property name="Sheetfile" value="twocan.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>5160539f-244e-5181-a580-1c9fb2ad9357</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="C206">
+      <value>100n</value>
+      <footprint>TwoCAN:C_0201_0603Metric</footprint>
+      <fields>
+        <field name="LCSC">C7393837</field>
+        <field name="Footprint">TwoCAN:C_0201_0603Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="TwoCAN" part="C" description=""/>
+      <property name="LCSC" value="C7393837"/>
+      <property name="Sheetname" value="twocan"/>
+      <property name="Sheetfile" value="twocan.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>2e38b1e5-a00d-5238-9639-3e15c140ec69</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="C207">
+      <value>100n</value>
+      <footprint>TwoCAN:C_0201_0603Metric</footprint>
+      <fields>
+        <field name="LCSC">C7393837</field>
+        <field name="Footprint">TwoCAN:C_0201_0603Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="TwoCAN" part="C" description=""/>
+      <property name="LCSC" value="C7393837"/>
+      <property name="Sheetname" value="twocan"/>
+      <property name="Sheetfile" value="twocan.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>09f95e95-d4a0-5286-9649-9b7e65bd8f6f</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="C208">
+      <value>100n</value>
+      <footprint>TwoCAN:C_0201_0603Metric</footprint>
+      <fields>
+        <field name="LCSC">C7393837</field>
+        <field name="Footprint">TwoCAN:C_0201_0603Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="TwoCAN" part="C" description=""/>
+      <property name="LCSC" value="C7393837"/>
+      <property name="Sheetname" value="twocan"/>
+      <property name="Sheetfile" value="twocan.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>57596f92-b9e0-5fa6-89f0-2e5ae07c534e</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="C209">
+      <value>4.7u / 16V X7R</value>
+      <footprint>TwoCAN:C_0603_1608Metric</footprint>
+      <fields>
+        <field name="LCSC">C389010</field>
+        <field name="Footprint">TwoCAN:C_0603_1608Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="TwoCAN" part="C" description=""/>
+      <property name="LCSC" value="C389010"/>
+      <property name="Sheetname" value="twocan"/>
+      <property name="Sheetfile" value="twocan.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>aa0c75f7-1b57-5e9e-9ae5-4247204ac949</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="C210">
+      <value>4.7u / 16V X7R</value>
+      <footprint>TwoCAN:C_0603_1608Metric</footprint>
+      <fields>
+        <field name="LCSC">C389010</field>
+        <field name="Footprint">TwoCAN:C_0603_1608Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="TwoCAN" part="C" description=""/>
+      <property name="LCSC" value="C389010"/>
+      <property name="Sheetname" value="twocan"/>
+      <property name="Sheetfile" value="twocan.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>879e2dcd-0c7b-5c0a-b2df-d60f3669dd4f</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="C211">
+      <value>100n X7R</value>
+      <footprint>TwoCAN:C_0201_0603Metric</footprint>
+      <fields>
+        <field name="LCSC">C7393837</field>
+        <field name="Footprint">TwoCAN:C_0201_0603Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="TwoCAN" part="C" description=""/>
+      <property name="LCSC" value="C7393837"/>
+      <property name="Sheetname" value="twocan"/>
+      <property name="Sheetfile" value="twocan.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>d2bcf6a9-2d65-5d63-b395-f3ea373dfbd9</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="C212">
+      <value>100n X7R</value>
+      <footprint>TwoCAN:C_0201_0603Metric</footprint>
+      <fields>
+        <field name="LCSC">C7393837</field>
+        <field name="Footprint">TwoCAN:C_0201_0603Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="TwoCAN" part="C" description=""/>
+      <property name="LCSC" value="C7393837"/>
+      <property name="Sheetname" value="twocan"/>
+      <property name="Sheetfile" value="twocan.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>272fedeb-34f4-5fc4-bf3d-b7f0537fc194</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="C232">
+      <value>100n X7R</value>
+      <footprint>TwoCAN:C_0201_0603Metric</footprint>
+      <fields>
+        <field name="LCSC">C7393837</field>
+        <field name="Footprint">TwoCAN:C_0201_0603Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="TwoCAN" part="C" description=""/>
+      <property name="LCSC" value="C7393837"/>
+      <property name="Sheetname" value="twocan"/>
+      <property name="Sheetfile" value="twocan.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>eae21322-d8d3-5173-9934-eeee4ec46446</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="C233">
+      <value>100n X7R</value>
+      <footprint>TwoCAN:C_0201_0603Metric</footprint>
+      <fields>
+        <field name="LCSC">C7393837</field>
+        <field name="Footprint">TwoCAN:C_0201_0603Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="TwoCAN" part="C" description=""/>
+      <property name="LCSC" value="C7393837"/>
+      <property name="Sheetname" value="twocan"/>
+      <property name="Sheetfile" value="twocan.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>9a4bca85-33ef-56c8-b6c5-27a09b6d1bd7</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="C234">
+      <value>10pF C0G</value>
+      <footprint>TwoCAN:C_0201_0603Metric</footprint>
+      <fields>
+        <field name="LCSC">C85870</field>
+        <field name="Footprint">TwoCAN:C_0201_0603Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="TwoCAN" part="C" description=""/>
+      <property name="LCSC" value="C85870"/>
+      <property name="Sheetname" value="twocan"/>
+      <property name="Sheetfile" value="twocan.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>d7090435-65ab-5db6-afc9-b670d372d873</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="C235">
+      <value>10pF C0G</value>
+      <footprint>TwoCAN:C_0201_0603Metric</footprint>
+      <fields>
+        <field name="LCSC">C85870</field>
+        <field name="Footprint">TwoCAN:C_0201_0603Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="TwoCAN" part="C" description=""/>
+      <property name="LCSC" value="C85870"/>
+      <property name="Sheetname" value="twocan"/>
+      <property name="Sheetfile" value="twocan.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>4e3893b4-6423-5723-b636-76f8344632a5</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="C236">
+      <value>100n</value>
+      <footprint>TwoCAN:C_0201_0603Metric</footprint>
+      <fields>
+        <field name="LCSC">C7393837</field>
+        <field name="Footprint">TwoCAN:C_0201_0603Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="TwoCAN" part="C" description=""/>
+      <property name="LCSC" value="C7393837"/>
+      <property name="Sheetname" value="twocan"/>
+      <property name="Sheetfile" value="twocan.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>8fca24c6-c252-5c53-bc37-2c42edc17201</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="C301">
+      <value>100n 100V</value>
+      <footprint>Capacitor_SMD:C_0603_1608Metric</footprint>
+      <fields>
+        <field name="LCSC">C161117</field>
+        <field name="Footprint">Capacitor_SMD:C_0603_1608Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="TwoCAN" part="C" description=""/>
+      <property name="LCSC" value="C161117"/>
+      <property name="Sheetname" value="twocan"/>
+      <property name="Sheetfile" value="twocan.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>8eb4f802-a9ef-5f35-8f42-c87f71c805ae</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="C302">
+      <value>220p 100V C0G</value>
+      <footprint>Capacitor_SMD:C_0603_1608Metric</footprint>
+      <fields>
+        <field name="LCSC">C388907</field>
+        <field name="Footprint">Capacitor_SMD:C_0603_1608Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="TwoCAN" part="C" description=""/>
+      <property name="LCSC" value="C388907"/>
+      <property name="Sheetname" value="twocan"/>
+      <property name="Sheetfile" value="twocan.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>a2e379aa-cb53-548a-90d7-f72157307f55</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="C303">
+      <value>470p 100V C0G</value>
+      <footprint>Capacitor_SMD:C_0603_1608Metric</footprint>
+      <fields>
+        <field name="LCSC">C326973</field>
+        <field name="Footprint">Capacitor_SMD:C_0603_1608Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="TwoCAN" part="C" description=""/>
+      <property name="LCSC" value="C326973"/>
+      <property name="Sheetname" value="twocan"/>
+      <property name="Sheetfile" value="twocan.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>80811138-0ae8-535f-89f4-3043eb9034ac</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="C401">
+      <value>470n X7R</value>
+      <footprint>Capacitor_SMD:C_0402_1005Metric</footprint>
+      <fields>
+        <field name="LCSC">C88946</field>
+        <field name="Footprint">Capacitor_SMD:C_0402_1005Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="TwoCAN" part="C" description=""/>
+      <property name="LCSC" value="C88946"/>
+      <property name="Sheetname" value="twocan"/>
+      <property name="Sheetfile" value="twocan.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>d0677c10-08c5-5713-aa3c-ed3e0836592c</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="C402">
+      <value>470n X7R</value>
+      <footprint>Capacitor_SMD:C_0402_1005Metric</footprint>
+      <fields>
+        <field name="LCSC">C88946</field>
+        <field name="Footprint">Capacitor_SMD:C_0402_1005Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="TwoCAN" part="C" description=""/>
+      <property name="LCSC" value="C88946"/>
+      <property name="Sheetname" value="twocan"/>
+      <property name="Sheetfile" value="twocan.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>a7535fe2-327c-55c4-b072-e8fcbcd1c2d2</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="C403">
+      <value>100n</value>
+      <footprint>TwoCAN:C_0201_0603Metric</footprint>
+      <fields>
+        <field name="LCSC">C7393837</field>
+        <field name="Footprint">TwoCAN:C_0201_0603Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="TwoCAN" part="C" description=""/>
+      <property name="LCSC" value="C7393837"/>
+      <property name="Sheetname" value="twocan"/>
+      <property name="Sheetfile" value="twocan.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>990d1690-b97e-5244-a086-83a34c4f82a2</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="C404">
+      <value>100n</value>
+      <footprint>TwoCAN:C_0201_0603Metric</footprint>
+      <fields>
+        <field name="LCSC">C7393837</field>
+        <field name="Footprint">TwoCAN:C_0201_0603Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="TwoCAN" part="C" description=""/>
+      <property name="LCSC" value="C7393837"/>
+      <property name="Sheetname" value="twocan"/>
+      <property name="Sheetfile" value="twocan.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>13b7a9e8-6a3f-5f61-86d6-d8a62e43518e</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="C405">
+      <value>100n</value>
+      <footprint>TwoCAN:C_0201_0603Metric</footprint>
+      <fields>
+        <field name="LCSC">C7393837</field>
+        <field name="Footprint">TwoCAN:C_0201_0603Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="TwoCAN" part="C" description=""/>
+      <property name="LCSC" value="C7393837"/>
+      <property name="Sheetname" value="twocan"/>
+      <property name="Sheetfile" value="twocan.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>54d7ed3e-b409-583f-89a1-2e02048cb471</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="C406">
+      <value>100n</value>
+      <footprint>TwoCAN:C_0201_0603Metric</footprint>
+      <fields>
+        <field name="LCSC">C7393837</field>
+        <field name="Footprint">TwoCAN:C_0201_0603Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="TwoCAN" part="C" description=""/>
+      <property name="LCSC" value="C7393837"/>
+      <property name="Sheetname" value="twocan"/>
+      <property name="Sheetfile" value="twocan.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>cdca625d-41e5-5ace-9c3b-eb573887b89e</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="C407">
+      <value>100n</value>
+      <footprint>TwoCAN:C_0201_0603Metric</footprint>
+      <fields>
+        <field name="LCSC">C7393837</field>
+        <field name="Footprint">TwoCAN:C_0201_0603Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="TwoCAN" part="C" description=""/>
+      <property name="LCSC" value="C7393837"/>
+      <property name="Sheetname" value="twocan"/>
+      <property name="Sheetfile" value="twocan.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>7efc31bd-6210-5709-a713-4ba9a9e0118c</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="C408">
+      <value>100n</value>
+      <footprint>TwoCAN:C_0201_0603Metric</footprint>
+      <fields>
+        <field name="LCSC">C7393837</field>
+        <field name="Footprint">TwoCAN:C_0201_0603Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="TwoCAN" part="C" description=""/>
+      <property name="LCSC" value="C7393837"/>
+      <property name="Sheetname" value="twocan"/>
+      <property name="Sheetfile" value="twocan.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>1d516a0b-ecd7-59df-8d1f-38d70652eb2e</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="C409">
+      <value>100n</value>
+      <footprint>TwoCAN:C_0201_0603Metric</footprint>
+      <fields>
+        <field name="LCSC">C7393837</field>
+        <field name="Footprint">TwoCAN:C_0201_0603Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="TwoCAN" part="C" description=""/>
+      <property name="LCSC" value="C7393837"/>
+      <property name="Sheetname" value="twocan"/>
+      <property name="Sheetfile" value="twocan.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>88b0d838-de41-560d-976c-6a65a0049c8a</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="C410">
+      <value>100n</value>
+      <footprint>TwoCAN:C_0201_0603Metric</footprint>
+      <fields>
+        <field name="LCSC">C7393837</field>
+        <field name="Footprint">TwoCAN:C_0201_0603Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="TwoCAN" part="C" description=""/>
+      <property name="LCSC" value="C7393837"/>
+      <property name="Sheetname" value="twocan"/>
+      <property name="Sheetfile" value="twocan.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>c011ac9d-b7c1-5a1b-8d15-e5a11b9e2cb5</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="C411">
+      <value>100n</value>
+      <footprint>TwoCAN:C_0201_0603Metric</footprint>
+      <fields>
+        <field name="LCSC">C7393837</field>
+        <field name="Footprint">TwoCAN:C_0201_0603Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="TwoCAN" part="C" description=""/>
+      <property name="LCSC" value="C7393837"/>
+      <property name="Sheetname" value="twocan"/>
+      <property name="Sheetfile" value="twocan.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>f61ab266-a8e2-50dd-906a-0736bb2dd5f8</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="D101">
+      <value>SK3200B-LTP</value>
+      <footprint>Diode_SMD:D_SMB</footprint>
+      <fields>
+        <field name="LCSC">C138792</field>
+        <field name="Footprint">Diode_SMD:D_SMB</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="TwoCAN" part="D" description=""/>
+      <property name="LCSC" value="C138792"/>
+      <property name="Sheetname" value="twocan"/>
+      <property name="Sheetfile" value="twocan.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>0a12322a-b7c8-5f21-b5f2-270330a8940a</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="D103">
+      <value>SMCJ24A</value>
+      <footprint>Diode_SMD:D_SMC</footprint>
+      <fields>
+        <field name="LCSC">C224045</field>
+        <field name="Footprint">Diode_SMD:D_SMC</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="TwoCAN" part="TVS" description=""/>
+      <property name="LCSC" value="C224045"/>
+      <property name="Sheetname" value="twocan"/>
+      <property name="Sheetfile" value="twocan.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>dfcaedee-dd2a-5774-a702-8da4ae803c0e</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="D201">
+      <value>ESD2CAN24DCKRQ1</value>
+      <footprint>TwoCAN:SOT-323_SC-70</footprint>
+      <fields>
+        <field name="LCSC">C7469913</field>
+        <field name="Footprint">TwoCAN:SOT-323_SC-70</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="TwoCAN" part="ESD" description=""/>
+      <property name="LCSC" value="C7469913"/>
+      <property name="Sheetname" value="twocan"/>
+      <property name="Sheetfile" value="twocan.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>443c5d1c-3bef-53bd-b82d-bf05352d300b</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+            <pin num="3"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="D202">
+      <value>ESD2CAN24DCKRQ1</value>
+      <footprint>TwoCAN:SOT-323_SC-70</footprint>
+      <fields>
+        <field name="LCSC">C7469913</field>
+        <field name="Footprint">TwoCAN:SOT-323_SC-70</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="TwoCAN" part="ESD" description=""/>
+      <property name="LCSC" value="C7469913"/>
+      <property name="Sheetname" value="twocan"/>
+      <property name="Sheetfile" value="twocan.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>e480dc2d-3ea9-5207-8c6d-c56466312237</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+            <pin num="3"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="D301">
+      <value>PESD1LIN</value>
+      <footprint>Diode_SMD:D_SOD-323</footprint>
+      <fields>
+        <field name="LCSC">C58901</field>
+        <field name="Footprint">Diode_SMD:D_SOD-323</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="TwoCAN" part="LIN_TVS" description=""/>
+      <property name="LCSC" value="C58901"/>
+      <property name="Sheetname" value="twocan"/>
+      <property name="Sheetfile" value="twocan.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>b093605e-32af-5132-a9ec-abd88079993e</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="D302">
+      <value>BAV21WS-7-F</value>
+      <footprint>Diode_SMD:D_SOD-323</footprint>
+      <fields>
+        <field name="LCSC">C151350</field>
+        <field name="Footprint">Diode_SMD:D_SOD-323</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="TwoCAN" part="D" description=""/>
+      <property name="LCSC" value="C151350"/>
+      <property name="Sheetname" value="twocan"/>
+      <property name="Sheetfile" value="twocan.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>2056ac2e-b79c-59e2-9363-0548141dde32</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="J101">
+      <value>S2B-PH-SM4-TB</value>
+      <footprint>Connector_JST:JST_PH_S2B-PH-SM4-TB_1x02-1MP_P2.00mm_Horizontal</footprint>
+      <fields>
+        <field name="LCSC">C295747</field>
+        <field name="Footprint">Connector_JST:JST_PH_S2B-PH-SM4-TB_1x02-1MP_P2.00mm_Horizontal</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="TwoCAN" part="S2B-PH-SM4-TB" description=""/>
+      <property name="LCSC" value="C295747"/>
+      <property name="Sheetname" value="twocan"/>
+      <property name="Sheetfile" value="twocan.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>c4223ee1-a40d-50b9-aa93-e213f588f64f</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="J202">
+      <value>SWD 2x3 2.54mm</value>
+      <footprint>TwoCAN:LXWCONN_254PZ-2x3P-SMT-H2.5-PA6.0</footprint>
+      <fields>
+        <field name="Footprint">TwoCAN:LXWCONN_254PZ-2x3P-SMT-H2.5-PA6.0</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="TwoCAN" part="SWD_2x3_2_54mm" description=""/>
+      <property name="Sheetname" value="twocan"/>
+      <property name="Sheetfile" value="twocan.kicad_sch"/>
+      <property name="dnp"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>7b7cd3c2-2226-5341-b8fd-dbd30e8d68d7</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+            <pin num="3"/>
+            <pin num="4"/>
+            <pin num="5"/>
+            <pin num="6"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="J203">
+      <value>SM07B-SRSS-TB(LF)(SN)</value>
+      <footprint>TwoCAN:JST_SH_SM07B-SRSS-TB_1x07-1MP_P1.00mm_Horizontal</footprint>
+      <fields>
+        <field name="LCSC">C160406</field>
+        <field name="Footprint">TwoCAN:JST_SH_SM07B-SRSS-TB_1x07-1MP_P1.00mm_Horizontal</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="TwoCAN" part="SM07B-SRSS-TB_LF__SN_" description=""/>
+      <property name="LCSC" value="C160406"/>
+      <property name="Sheetname" value="twocan"/>
+      <property name="Sheetfile" value="twocan.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>17297a38-0e76-5b84-9db2-ad63e0b4d0e7</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+            <pin num="3"/>
+            <pin num="4"/>
+            <pin num="5"/>
+            <pin num="6"/>
+            <pin num="7"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="L101">
+      <value>22uH SRN6045TA-220M</value>
+      <footprint>Inductor_SMD:L_Bourns_SRN6045TA</footprint>
+      <fields>
+        <field name="LCSC">C2044314</field>
+        <field name="Footprint">Inductor_SMD:L_Bourns_SRN6045TA</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="TwoCAN" part="L" description=""/>
+      <property name="LCSC" value="C2044314"/>
+      <property name="Sheetname" value="twocan"/>
+      <property name="Sheetfile" value="twocan.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>2e95b877-0978-5e64-9600-7dbd96958db9</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="L102">
+      <value>74438335022 2.2uH</value>
+      <footprint>Inductor_SMD:L_Wuerth_MAPI-3015</footprint>
+      <fields>
+        <field name="Footprint">Inductor_SMD:L_Wuerth_MAPI-3015</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="TwoCAN" part="L" description=""/>
+      <property name="Sheetname" value="twocan"/>
+      <property name="Sheetfile" value="twocan.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>f2f0e87b-df37-5306-a603-84aa396d9311</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="R101">
+      <value>100k 0.1%</value>
+      <footprint>Resistor_SMD:R_0402_1005Metric</footprint>
+      <fields>
+        <field name="LCSC">C852472</field>
+        <field name="Footprint">Resistor_SMD:R_0402_1005Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="TwoCAN" part="R" description=""/>
+      <property name="LCSC" value="C852472"/>
+      <property name="Sheetname" value="twocan"/>
+      <property name="Sheetfile" value="twocan.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>aebf25a1-6462-5746-8fea-0521eb8d26b3</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="R102">
+      <value>24.9k 0.1%</value>
+      <footprint>Resistor_SMD:R_0402_1005Metric</footprint>
+      <fields>
+        <field name="LCSC">C852664</field>
+        <field name="Footprint">Resistor_SMD:R_0402_1005Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="TwoCAN" part="R" description=""/>
+      <property name="LCSC" value="C852664"/>
+      <property name="Sheetname" value="twocan"/>
+      <property name="Sheetfile" value="twocan.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>5316b843-ea44-5a00-bd6b-3603f5c6adcb</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="R110">
+      <value>10k</value>
+      <footprint>TwoCAN:R_0201_0603Metric</footprint>
+      <fields>
+        <field name="LCSC">C143978</field>
+        <field name="Footprint">TwoCAN:R_0201_0603Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="TwoCAN" part="R" description=""/>
+      <property name="LCSC" value="C143978"/>
+      <property name="Sheetname" value="twocan"/>
+      <property name="Sheetfile" value="twocan.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>8232f5ca-5484-588b-afbd-989e7281f169</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="R111">
+      <value>10k</value>
+      <footprint>TwoCAN:R_0201_0603Metric</footprint>
+      <fields>
+        <field name="LCSC">C143978</field>
+        <field name="Footprint">TwoCAN:R_0201_0603Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="TwoCAN" part="R" description=""/>
+      <property name="LCSC" value="C143978"/>
+      <property name="Sheetname" value="twocan"/>
+      <property name="Sheetfile" value="twocan.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>bde12329-a780-5901-a8b8-26c92b727e56</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="R112">
+      <value>10k</value>
+      <footprint>TwoCAN:R_0201_0603Metric</footprint>
+      <fields>
+        <field name="LCSC">C143978</field>
+        <field name="Footprint">TwoCAN:R_0201_0603Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="TwoCAN" part="R" description=""/>
+      <property name="LCSC" value="C143978"/>
+      <property name="Sheetname" value="twocan"/>
+      <property name="Sheetfile" value="twocan.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>b8ca31c0-1162-5fb8-9d77-42d9bba51543</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="R113">
+      <value>10k</value>
+      <footprint>TwoCAN:R_0201_0603Metric</footprint>
+      <fields>
+        <field name="LCSC">C143978</field>
+        <field name="Footprint">TwoCAN:R_0201_0603Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="TwoCAN" part="R" description=""/>
+      <property name="LCSC" value="C143978"/>
+      <property name="Sheetname" value="twocan"/>
+      <property name="Sheetfile" value="twocan.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>499a882c-7ef7-533a-9cfb-31f4dd627f0a</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="R114">
+      <value>10k</value>
+      <footprint>TwoCAN:R_0201_0603Metric</footprint>
+      <fields>
+        <field name="LCSC">C143978</field>
+        <field name="Footprint">TwoCAN:R_0201_0603Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="TwoCAN" part="R" description=""/>
+      <property name="LCSC" value="C143978"/>
+      <property name="Sheetname" value="twocan"/>
+      <property name="Sheetfile" value="twocan.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>77b50866-9e46-541b-a704-7bd8ccd83718</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="R115">
+      <value>22R</value>
+      <footprint>TwoCAN:R_0201_0603Metric</footprint>
+      <fields>
+        <field name="LCSC">C155743</field>
+        <field name="Footprint">TwoCAN:R_0201_0603Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="TwoCAN" part="R" description=""/>
+      <property name="LCSC" value="C155743"/>
+      <property name="Sheetname" value="twocan"/>
+      <property name="Sheetfile" value="twocan.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>a76ac6df-bc3c-503a-9444-a4525b2ec4f3</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="R116">
+      <value>160k 0.1%</value>
+      <footprint>Resistor_SMD:R_0402_1005Metric</footprint>
+      <fields>
+        <field name="LCSC">C852549</field>
+        <field name="Footprint">Resistor_SMD:R_0402_1005Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="TwoCAN" part="R" description=""/>
+      <property name="LCSC" value="C852549"/>
+      <property name="Sheetname" value="twocan"/>
+      <property name="Sheetfile" value="twocan.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>53de5c23-248a-521e-a6c5-ab3a6ad573e0</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="R117">
+      <value>470R 0.1%</value>
+      <footprint>Resistor_SMD:R_0402_1005Metric</footprint>
+      <fields>
+        <field name="LCSC">C852799</field>
+        <field name="Footprint">Resistor_SMD:R_0402_1005Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="TwoCAN" part="R" description=""/>
+      <property name="LCSC" value="C852799"/>
+      <property name="Sheetname" value="twocan"/>
+      <property name="Sheetfile" value="twocan.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>eb38a33c-797d-516e-b5de-a03d3dda1098</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="R118">
+      <value>47.5k 0.1%</value>
+      <footprint>Resistor_SMD:R_0402_1005Metric</footprint>
+      <fields>
+        <field name="LCSC">C852801</field>
+        <field name="Footprint">Resistor_SMD:R_0402_1005Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="TwoCAN" part="R" description=""/>
+      <property name="LCSC" value="C852801"/>
+      <property name="Sheetname" value="twocan"/>
+      <property name="Sheetfile" value="twocan.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>7e81f905-8bef-5373-9444-ecb6b9ea5a63</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="R119">
+      <value>160k 0.1%</value>
+      <footprint>Resistor_SMD:R_0402_1005Metric</footprint>
+      <fields>
+        <field name="LCSC">C852549</field>
+        <field name="Footprint">Resistor_SMD:R_0402_1005Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="TwoCAN" part="R" description=""/>
+      <property name="LCSC" value="C852549"/>
+      <property name="Sheetname" value="twocan"/>
+      <property name="Sheetfile" value="twocan.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>f6398dd5-1f4c-5a82-8de2-f8860505fa7c</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="R120">
+      <value>470R 0.1%</value>
+      <footprint>Resistor_SMD:R_0402_1005Metric</footprint>
+      <fields>
+        <field name="LCSC">C852799</field>
+        <field name="Footprint">Resistor_SMD:R_0402_1005Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="TwoCAN" part="R" description=""/>
+      <property name="LCSC" value="C852799"/>
+      <property name="Sheetname" value="twocan"/>
+      <property name="Sheetfile" value="twocan.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>d97fc531-8b20-5a1c-8693-05fffa52149d</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="R121">
+      <value>47.5k 0.1%</value>
+      <footprint>Resistor_SMD:R_0402_1005Metric</footprint>
+      <fields>
+        <field name="LCSC">C852801</field>
+        <field name="Footprint">Resistor_SMD:R_0402_1005Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="TwoCAN" part="R" description=""/>
+      <property name="LCSC" value="C852801"/>
+      <property name="Sheetname" value="twocan"/>
+      <property name="Sheetfile" value="twocan.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>b8999045-0b62-5a9b-9db0-9964520cd525</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="R201">
+      <value>10k</value>
+      <footprint>TwoCAN:R_0201_0603Metric</footprint>
+      <fields>
+        <field name="LCSC">C143978</field>
+        <field name="Footprint">TwoCAN:R_0201_0603Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="TwoCAN" part="R" description=""/>
+      <property name="LCSC" value="C143978"/>
+      <property name="Sheetname" value="twocan"/>
+      <property name="Sheetfile" value="twocan.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>8611cf9e-071d-5654-83ba-de5d075a751e</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="R202">
+      <value>47k</value>
+      <footprint>TwoCAN:R_0201_0603Metric</footprint>
+      <fields>
+        <field name="LCSC">C138139</field>
+        <field name="Footprint">TwoCAN:R_0201_0603Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="TwoCAN" part="R" description=""/>
+      <property name="LCSC" value="C138139"/>
+      <property name="Sheetname" value="twocan"/>
+      <property name="Sheetfile" value="twocan.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>5a87de2f-f9dc-5ec2-9621-0a59417b1acb</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="R203">
+      <value>0R</value>
+      <footprint>TwoCAN:R_0201_0603Metric</footprint>
+      <fields>
+        <field name="LCSC">C106228</field>
+        <field name="Footprint">TwoCAN:R_0201_0603Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="TwoCAN" part="R" description=""/>
+      <property name="LCSC" value="C106228"/>
+      <property name="Sheetname" value="twocan"/>
+      <property name="Sheetfile" value="twocan.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>42bbc50c-a6dd-5660-9292-34a0784ef6d7</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="R211">
+      <value>10k</value>
+      <footprint>Resistor_SMD:R_0402_1005Metric</footprint>
+      <fields>
+        <field name="LCSC">C60490</field>
+        <field name="Footprint">Resistor_SMD:R_0402_1005Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="TwoCAN" part="R" description=""/>
+      <property name="LCSC" value="C60490"/>
+      <property name="Sheetname" value="twocan"/>
+      <property name="Sheetfile" value="twocan.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>fb959290-fdac-5a99-8114-fa63cfc39f1c</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="R212">
+      <value>10k</value>
+      <footprint>Resistor_SMD:R_0402_1005Metric</footprint>
+      <fields>
+        <field name="LCSC">C60490</field>
+        <field name="Footprint">Resistor_SMD:R_0402_1005Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="TwoCAN" part="R" description=""/>
+      <property name="LCSC" value="C60490"/>
+      <property name="Sheetname" value="twocan"/>
+      <property name="Sheetfile" value="twocan.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>1a912be2-5175-513c-a49c-cd0802926c72</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="R240">
+      <value>10k</value>
+      <footprint>TwoCAN:R_0201_0603Metric</footprint>
+      <fields>
+        <field name="LCSC">C143978</field>
+        <field name="Footprint">TwoCAN:R_0201_0603Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="TwoCAN" part="R" description=""/>
+      <property name="LCSC" value="C143978"/>
+      <property name="Sheetname" value="twocan"/>
+      <property name="Sheetfile" value="twocan.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>1bdbfcfa-fe0a-5398-b9b6-e79e64556658</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="R241">
+      <value>10k</value>
+      <footprint>TwoCAN:R_0201_0603Metric</footprint>
+      <fields>
+        <field name="LCSC">C143978</field>
+        <field name="Footprint">TwoCAN:R_0201_0603Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="TwoCAN" part="R" description=""/>
+      <property name="LCSC" value="C143978"/>
+      <property name="Sheetname" value="twocan"/>
+      <property name="Sheetfile" value="twocan.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>3a421fdc-66e1-57e5-a9cc-425bb366c140</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="R253">
+      <value>330R</value>
+      <footprint>TwoCAN:R_0201_0603Metric</footprint>
+      <fields>
+        <field name="LCSC">C274872</field>
+        <field name="Footprint">TwoCAN:R_0201_0603Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="TwoCAN" part="R" description=""/>
+      <property name="LCSC" value="C274872"/>
+      <property name="Sheetname" value="twocan"/>
+      <property name="Sheetfile" value="twocan.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>6a17eae6-7820-59de-865b-3206e79f4a35</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="R261">
+      <value>120R 1% 2W</value>
+      <footprint>Resistor_SMD:R_2512_6332Metric</footprint>
+      <fields>
+        <field name="Footprint">Resistor_SMD:R_2512_6332Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="TwoCAN" part="R" description=""/>
+      <property name="Sheetname" value="twocan"/>
+      <property name="Sheetfile" value="twocan.kicad_sch"/>
+      <property name="dnp"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>5cbd4c1c-da45-500b-9e32-da648d3d2e1a</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="R262">
+      <value>120R 1% 2W</value>
+      <footprint>Resistor_SMD:R_2512_6332Metric</footprint>
+      <fields>
+        <field name="Footprint">Resistor_SMD:R_2512_6332Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="TwoCAN" part="R" description=""/>
+      <property name="Sheetname" value="twocan"/>
+      <property name="Sheetfile" value="twocan.kicad_sch"/>
+      <property name="dnp"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>774973a5-6a51-54ec-8822-8c25c4985203</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="R301">
+      <value>10k</value>
+      <footprint>Resistor_SMD:R_0402_1005Metric</footprint>
+      <fields>
+        <field name="LCSC">C60490</field>
+        <field name="Footprint">Resistor_SMD:R_0402_1005Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="TwoCAN" part="R" description=""/>
+      <property name="LCSC" value="C60490"/>
+      <property name="Sheetname" value="twocan"/>
+      <property name="Sheetfile" value="twocan.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>fe129f71-cac4-5b89-992a-9591f643ab6b</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="R302">
+      <value>10k</value>
+      <footprint>Resistor_SMD:R_0402_1005Metric</footprint>
+      <fields>
+        <field name="LCSC">C60490</field>
+        <field name="Footprint">Resistor_SMD:R_0402_1005Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="TwoCAN" part="R" description=""/>
+      <property name="LCSC" value="C60490"/>
+      <property name="Sheetname" value="twocan"/>
+      <property name="Sheetfile" value="twocan.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>cf3cd42d-72dd-5f4a-a95e-6680f06ba04d</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="R303">
+      <value>10k</value>
+      <footprint>Resistor_SMD:R_0402_1005Metric</footprint>
+      <fields>
+        <field name="LCSC">C60490</field>
+        <field name="Footprint">Resistor_SMD:R_0402_1005Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="TwoCAN" part="R" description=""/>
+      <property name="LCSC" value="C60490"/>
+      <property name="Sheetname" value="twocan"/>
+      <property name="Sheetfile" value="twocan.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>a4f5d50b-9445-56f2-8569-9719806e917b</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="R304">
+      <value>1k 1% 0.5W</value>
+      <footprint>Resistor_SMD:R_1206_3216Metric</footprint>
+      <fields>
+        <field name="LCSC">C2074262</field>
+        <field name="Footprint">Resistor_SMD:R_1206_3216Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="TwoCAN" part="R" description=""/>
+      <property name="LCSC" value="C2074262"/>
+      <property name="Sheetname" value="twocan"/>
+      <property name="Sheetfile" value="twocan.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>b53ce9bd-edee-5edc-8be7-22c33bc50848</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="R401">
+      <value>220k 1%</value>
+      <footprint>Resistor_SMD:R_0402_1005Metric</footprint>
+      <fields>
+        <field name="LCSC">C138030</field>
+        <field name="Footprint">Resistor_SMD:R_0402_1005Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="TwoCAN" part="R" description=""/>
+      <property name="LCSC" value="C138030"/>
+      <property name="Sheetname" value="twocan"/>
+      <property name="Sheetfile" value="twocan.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>8b9c2480-ad78-52f6-ace6-fb7fa96f80fd</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="R402">
+      <value>220k 1%</value>
+      <footprint>Resistor_SMD:R_0402_1005Metric</footprint>
+      <fields>
+        <field name="LCSC">C138030</field>
+        <field name="Footprint">Resistor_SMD:R_0402_1005Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="TwoCAN" part="R" description=""/>
+      <property name="LCSC" value="C138030"/>
+      <property name="Sheetname" value="twocan"/>
+      <property name="Sheetfile" value="twocan.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>5444594f-141d-5d5c-b9f5-4a028ca1b8a5</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="R403">
+      <value>10k</value>
+      <footprint>TwoCAN:R_0201_0603Metric</footprint>
+      <fields>
+        <field name="LCSC">C143978</field>
+        <field name="Footprint">TwoCAN:R_0201_0603Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="TwoCAN" part="R" description=""/>
+      <property name="LCSC" value="C143978"/>
+      <property name="Sheetname" value="twocan"/>
+      <property name="Sheetfile" value="twocan.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>dfb09908-40b5-5bd3-ba95-850d7c11a121</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="R404">
+      <value>10k</value>
+      <footprint>TwoCAN:R_0201_0603Metric</footprint>
+      <fields>
+        <field name="LCSC">C143978</field>
+        <field name="Footprint">TwoCAN:R_0201_0603Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="TwoCAN" part="R" description=""/>
+      <property name="LCSC" value="C143978"/>
+      <property name="Sheetname" value="twocan"/>
+      <property name="Sheetfile" value="twocan.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>233084f1-0550-5442-8ca2-0bf44c1f90d2</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="R405">
+      <value>10k</value>
+      <footprint>TwoCAN:R_0201_0603Metric</footprint>
+      <fields>
+        <field name="LCSC">C143978</field>
+        <field name="Footprint">TwoCAN:R_0201_0603Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="TwoCAN" part="R" description=""/>
+      <property name="LCSC" value="C143978"/>
+      <property name="Sheetname" value="twocan"/>
+      <property name="Sheetfile" value="twocan.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>3e3a7dff-408f-5d43-aad5-6234575fb89d</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="R406">
+      <value>10k</value>
+      <footprint>TwoCAN:R_0201_0603Metric</footprint>
+      <fields>
+        <field name="LCSC">C143978</field>
+        <field name="Footprint">TwoCAN:R_0201_0603Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="TwoCAN" part="R" description=""/>
+      <property name="LCSC" value="C143978"/>
+      <property name="Sheetname" value="twocan"/>
+      <property name="Sheetfile" value="twocan.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>fb62ea5a-80be-543d-8013-97fc3b9fbd3c</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="R407">
+      <value>10k</value>
+      <footprint>TwoCAN:R_0201_0603Metric</footprint>
+      <fields>
+        <field name="LCSC">C143978</field>
+        <field name="Footprint">TwoCAN:R_0201_0603Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="TwoCAN" part="R" description=""/>
+      <property name="LCSC" value="C143978"/>
+      <property name="Sheetname" value="twocan"/>
+      <property name="Sheetfile" value="twocan.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>db3611a2-8a5b-5536-86f9-37eca2ef7c2b</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="R408">
+      <value>10k</value>
+      <footprint>TwoCAN:R_0201_0603Metric</footprint>
+      <fields>
+        <field name="LCSC">C143978</field>
+        <field name="Footprint">TwoCAN:R_0201_0603Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="TwoCAN" part="R" description=""/>
+      <property name="LCSC" value="C143978"/>
+      <property name="Sheetname" value="twocan"/>
+      <property name="Sheetfile" value="twocan.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>ada70bb9-fd3c-579b-b7e6-80a9f8e3a5e5</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="R409">
+      <value>10k</value>
+      <footprint>TwoCAN:R_0201_0603Metric</footprint>
+      <fields>
+        <field name="LCSC">C143978</field>
+        <field name="Footprint">TwoCAN:R_0201_0603Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="TwoCAN" part="R" description=""/>
+      <property name="LCSC" value="C143978"/>
+      <property name="Sheetname" value="twocan"/>
+      <property name="Sheetfile" value="twocan.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>17ac280c-41ef-57f4-81c1-5bf2fd41db9f</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="SW201">
+      <value>KXT 321 LHS</value>
+      <footprint>Button_Switch_SMD:SW_SPST_CK_KXT3</footprint>
+      <fields>
+        <field name="LCSC">C221821</field>
+        <field name="Footprint">Button_Switch_SMD:SW_SPST_CK_KXT3</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="TwoCAN" part="S" description=""/>
+      <property name="LCSC" value="C221821"/>
+      <property name="Sheetname" value="twocan"/>
+      <property name="Sheetfile" value="twocan.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>2a0fd5e0-6053-5415-8e52-5a6156d6bff7</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="TP101">
+      <value>GND</value>
+      <footprint>TestPoint:TestPoint_Pad_D1.0mm</footprint>
+      <fields>
+        <field name="Footprint">TestPoint:TestPoint_Pad_D1.0mm</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="TwoCAN" part="TP" description=""/>
+      <property name="Sheetname" value="twocan"/>
+      <property name="Sheetfile" value="twocan.kicad_sch"/>
+      <property name="dnp"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>42500f85-44d6-5a97-a8a5-fad722867329</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="TP102">
+      <value>ESP_EN</value>
+      <footprint>TestPoint:TestPoint_Pad_D1.0mm</footprint>
+      <fields>
+        <field name="Footprint">TestPoint:TestPoint_Pad_D1.0mm</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="TwoCAN" part="TP" description=""/>
+      <property name="Sheetname" value="twocan"/>
+      <property name="Sheetfile" value="twocan.kicad_sch"/>
+      <property name="dnp"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>6ba40f4d-68c8-589a-a9fb-1866ccfdc687</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="TP103">
+      <value>ESP_BOOT_N</value>
+      <footprint>TestPoint:TestPoint_Pad_D1.0mm</footprint>
+      <fields>
+        <field name="Footprint">TestPoint:TestPoint_Pad_D1.0mm</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="TwoCAN" part="TP" description=""/>
+      <property name="Sheetname" value="twocan"/>
+      <property name="Sheetfile" value="twocan.kicad_sch"/>
+      <property name="dnp"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>2ca4d08c-4a1b-5745-b2e0-45f531ada387</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="TP104">
+      <value>ESP_TX</value>
+      <footprint>TestPoint:TestPoint_Pad_D1.0mm</footprint>
+      <fields>
+        <field name="Footprint">TestPoint:TestPoint_Pad_D1.0mm</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="TwoCAN" part="TP" description=""/>
+      <property name="Sheetname" value="twocan"/>
+      <property name="Sheetfile" value="twocan.kicad_sch"/>
+      <property name="dnp"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>c46eb85d-bcbc-50af-9ea7-7d9c3244d8bd</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="TP105">
+      <value>ESP_RX</value>
+      <footprint>TestPoint:TestPoint_Pad_D1.0mm</footprint>
+      <fields>
+        <field name="Footprint">TestPoint:TestPoint_Pad_D1.0mm</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="TwoCAN" part="TP" description=""/>
+      <property name="Sheetname" value="twocan"/>
+      <property name="Sheetfile" value="twocan.kicad_sch"/>
+      <property name="dnp"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>215a4ded-bafc-519e-be4a-d8aa9f5feb27</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="U101">
+      <value>LMR36510ADDAR</value>
+      <footprint>Package_SO:TI_SO-PowerPAD-8</footprint>
+      <fields>
+        <field name="LCSC">C1858393</field>
+        <field name="Footprint">Package_SO:TI_SO-PowerPAD-8</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="TwoCAN" part="LMR36510ADDAR" description=""/>
+      <property name="LCSC" value="C1858393"/>
+      <property name="Sheetname" value="twocan"/>
+      <property name="Sheetfile" value="twocan.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>6c33b8cf-68ef-5449-8c2b-1a26f081b8fa</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+            <pin num="3"/>
+            <pin num="4"/>
+            <pin num="5"/>
+            <pin num="6"/>
+            <pin num="7"/>
+            <pin num="8"/>
+            <pin num="9"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="U102">
+      <value>TPS62162DSGR</value>
+      <footprint>Package_SON:Texas_DSG0008A_WSON-8-1EP_2x2mm_P0.5mm_EP0.9x1.6mm</footprint>
+      <fields>
+        <field name="LCSC">C40256</field>
+        <field name="Footprint">Package_SON:Texas_DSG0008A_WSON-8-1EP_2x2mm_P0.5mm_EP0.9x1.6mm</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="TwoCAN" part="TPS62162DSGR" description=""/>
+      <property name="LCSC" value="C40256"/>
+      <property name="Sheetname" value="twocan"/>
+      <property name="Sheetfile" value="twocan.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>afba2cf7-8aed-56da-b08b-e255c4e9dd68</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+            <pin num="3"/>
+            <pin num="4"/>
+            <pin num="5"/>
+            <pin num="6"/>
+            <pin num="7"/>
+            <pin num="8"/>
+            <pin num="9"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="U103">
+      <value>TPS3842A011DRLRQ1</value>
+      <footprint>Package_TO_SOT_SMD:Texas_R-PDSO-N6_DRL-6</footprint>
+      <fields>
+        <field name="LCSC">C43131314</field>
+        <field name="Footprint">Package_TO_SOT_SMD:Texas_R-PDSO-N6_DRL-6</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="TwoCAN" part="TPS3842A011DRLRQ1" description=""/>
+      <property name="LCSC" value="C43131314"/>
+      <property name="Sheetname" value="twocan"/>
+      <property name="Sheetfile" value="twocan.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>03ac50c6-eb34-564b-bce0-e785133029d6</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+            <pin num="3"/>
+            <pin num="4"/>
+            <pin num="5"/>
+            <pin num="6"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="U104">
+      <value>ESP32-C6-MINI-1U-H4</value>
+      <footprint>TwoCAN:ESP32-C6-MINI-1U</footprint>
+      <fields>
+        <field name="LCSC">C20627095</field>
+        <field name="Footprint">TwoCAN:ESP32-C6-MINI-1U</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="TwoCAN" part="ESP32-C6-MINI-1U-H4" description=""/>
+      <property name="LCSC" value="C20627095"/>
+      <property name="Sheetname" value="twocan"/>
+      <property name="Sheetfile" value="twocan.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>69246bee-c12d-544d-8101-7a6176b06a74</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+            <pin num="3"/>
+            <pin num="4"/>
+            <pin num="5"/>
+            <pin num="6"/>
+            <pin num="7"/>
+            <pin num="8"/>
+            <pin num="9"/>
+            <pin num="10"/>
+            <pin num="11"/>
+            <pin num="12"/>
+            <pin num="13"/>
+            <pin num="14"/>
+            <pin num="15"/>
+            <pin num="16"/>
+            <pin num="17"/>
+            <pin num="18"/>
+            <pin num="19"/>
+            <pin num="20"/>
+            <pin num="21"/>
+            <pin num="22"/>
+            <pin num="23"/>
+            <pin num="24"/>
+            <pin num="25"/>
+            <pin num="26"/>
+            <pin num="27"/>
+            <pin num="28"/>
+            <pin num="29"/>
+            <pin num="30"/>
+            <pin num="31"/>
+            <pin num="32"/>
+            <pin num="33"/>
+            <pin num="34"/>
+            <pin num="35"/>
+            <pin num="36"/>
+            <pin num="37"/>
+            <pin num="38"/>
+            <pin num="39"/>
+            <pin num="40"/>
+            <pin num="41"/>
+            <pin num="42"/>
+            <pin num="43"/>
+            <pin num="44"/>
+            <pin num="45"/>
+            <pin num="46"/>
+            <pin num="47"/>
+            <pin num="48"/>
+            <pin num="49"/>
+            <pin num="50"/>
+            <pin num="51"/>
+            <pin num="52"/>
+            <pin num="53"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="U105">
+      <value>TPS3842A011DRLRQ1</value>
+      <footprint>Package_TO_SOT_SMD:Texas_R-PDSO-N6_DRL-6</footprint>
+      <fields>
+        <field name="LCSC">C43131314</field>
+        <field name="Footprint">Package_TO_SOT_SMD:Texas_R-PDSO-N6_DRL-6</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="TwoCAN" part="TPS3842A011DRLRQ1" description=""/>
+      <property name="LCSC" value="C43131314"/>
+      <property name="Sheetname" value="twocan"/>
+      <property name="Sheetfile" value="twocan.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>7d71d62e-8079-5ba0-a391-168c04837e06</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+            <pin num="3"/>
+            <pin num="4"/>
+            <pin num="5"/>
+            <pin num="6"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="U201">
+      <value>STM32G474CEU6</value>
+      <footprint>TwoCAN:QFN-48-1EP_7x7mm_P0.5mm_EP5.6x5.6mm</footprint>
+      <fields>
+        <field name="LCSC">C1235412</field>
+        <field name="Footprint">TwoCAN:QFN-48-1EP_7x7mm_P0.5mm_EP5.6x5.6mm</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="TwoCAN" part="STM32G474CEU6" description=""/>
+      <property name="LCSC" value="C1235412"/>
+      <property name="Sheetname" value="twocan"/>
+      <property name="Sheetfile" value="twocan.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>6b798cb6-976b-5d3b-8cc5-009a6f78e775</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+            <pin num="3"/>
+            <pin num="4"/>
+            <pin num="5"/>
+            <pin num="6"/>
+            <pin num="7"/>
+            <pin num="8"/>
+            <pin num="9"/>
+            <pin num="10"/>
+            <pin num="11"/>
+            <pin num="12"/>
+            <pin num="13"/>
+            <pin num="14"/>
+            <pin num="15"/>
+            <pin num="16"/>
+            <pin num="17"/>
+            <pin num="18"/>
+            <pin num="19"/>
+            <pin num="20"/>
+            <pin num="21"/>
+            <pin num="22"/>
+            <pin num="23"/>
+            <pin num="24"/>
+            <pin num="25"/>
+            <pin num="26"/>
+            <pin num="27"/>
+            <pin num="28"/>
+            <pin num="29"/>
+            <pin num="30"/>
+            <pin num="31"/>
+            <pin num="32"/>
+            <pin num="33"/>
+            <pin num="34"/>
+            <pin num="35"/>
+            <pin num="36"/>
+            <pin num="37"/>
+            <pin num="38"/>
+            <pin num="39"/>
+            <pin num="40"/>
+            <pin num="41"/>
+            <pin num="42"/>
+            <pin num="43"/>
+            <pin num="44"/>
+            <pin num="45"/>
+            <pin num="46"/>
+            <pin num="47"/>
+            <pin num="48"/>
+            <pin num="49"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="U202">
+      <value>TCAN1044AVDRBRQ1</value>
+      <footprint>TwoCAN:VSON-8-1EP_3x3mm_P0.65mm_EP1.65x2.4mm</footprint>
+      <fields>
+        <field name="LCSC">C3234119</field>
+        <field name="Footprint">TwoCAN:VSON-8-1EP_3x3mm_P0.65mm_EP1.65x2.4mm</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="TwoCAN" part="TCAN1044AVDRBRQ1" description=""/>
+      <property name="LCSC" value="C3234119"/>
+      <property name="Sheetname" value="twocan"/>
+      <property name="Sheetfile" value="twocan.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>883a19ab-40d9-512a-bf0f-9f773c5d5332</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+            <pin num="3"/>
+            <pin num="4"/>
+            <pin num="5"/>
+            <pin num="6"/>
+            <pin num="7"/>
+            <pin num="8"/>
+            <pin num="9"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="U215">
+      <value>TCAN1044AVDRBRQ1</value>
+      <footprint>TwoCAN:VSON-8-1EP_3x3_U215_Pin1Silk</footprint>
+      <fields>
+        <field name="LCSC">C3234119</field>
+        <field name="Footprint">TwoCAN:VSON-8-1EP_3x3_U215_Pin1Silk</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="TwoCAN" part="TCAN1044AVDRBRQ1" description=""/>
+      <property name="LCSC" value="C3234119"/>
+      <property name="Sheetname" value="twocan"/>
+      <property name="Sheetfile" value="twocan.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>f3857810-2d02-5a98-8b16-d1233f2cc5d8</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+            <pin num="3"/>
+            <pin num="4"/>
+            <pin num="5"/>
+            <pin num="6"/>
+            <pin num="7"/>
+            <pin num="8"/>
+            <pin num="9"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="U301">
+      <value>TLIN2029ADRQ1</value>
+      <footprint>Package_SO:SOIC-8_3.9x4.9mm_P1.27mm</footprint>
+      <fields>
+        <field name="LCSC">C3235078</field>
+        <field name="Footprint">Package_SO:SOIC-8_3.9x4.9mm_P1.27mm</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="TwoCAN" part="TLIN2029ADRQ1" description=""/>
+      <property name="LCSC" value="C3235078"/>
+      <property name="Sheetname" value="twocan"/>
+      <property name="Sheetfile" value="twocan.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>165a5673-066f-5390-bbe3-f6e1705da900</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+            <pin num="3"/>
+            <pin num="4"/>
+            <pin num="5"/>
+            <pin num="6"/>
+            <pin num="7"/>
+            <pin num="8"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="U401">
+      <value>74HC123PW</value>
+      <footprint>Package_SO:TSSOP-16_4.4x5mm_P0.65mm</footprint>
+      <fields>
+        <field name="LCSC">C426698</field>
+        <field name="Footprint">Package_SO:TSSOP-16_4.4x5mm_P0.65mm</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="TwoCAN" part="74HC123PW" description=""/>
+      <property name="LCSC" value="C426698"/>
+      <property name="Sheetname" value="twocan"/>
+      <property name="Sheetfile" value="twocan.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>303279c1-8c45-5a4c-b17f-805c5cea8e57</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+            <pin num="3"/>
+            <pin num="4"/>
+            <pin num="5"/>
+            <pin num="6"/>
+            <pin num="7"/>
+            <pin num="8"/>
+            <pin num="9"/>
+            <pin num="10"/>
+            <pin num="11"/>
+            <pin num="12"/>
+            <pin num="13"/>
+            <pin num="14"/>
+            <pin num="15"/>
+            <pin num="16"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="U402">
+      <value>SN74LVC1G17DCKR</value>
+      <footprint>Package_TO_SOT_SMD:SOT-353_SC-70-5</footprint>
+      <fields>
+        <field name="LCSC">C10425</field>
+        <field name="Footprint">Package_TO_SOT_SMD:SOT-353_SC-70-5</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="TwoCAN" part="SN74LVC1G17DCKR" description=""/>
+      <property name="LCSC" value="C10425"/>
+      <property name="Sheetname" value="twocan"/>
+      <property name="Sheetfile" value="twocan.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>86b77fbd-033c-554b-a642-00ed632fc04c</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+            <pin num="3"/>
+            <pin num="4"/>
+            <pin num="5"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="U403">
+      <value>SN74LVC1G11DCKR</value>
+      <footprint>TwoCAN:SOT-363_SC-70-6</footprint>
+      <fields>
+        <field name="LCSC">C529281</field>
+        <field name="Footprint">TwoCAN:SOT-363_SC-70-6</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="TwoCAN" part="SN74LVC1G11DCKR" description=""/>
+      <property name="LCSC" value="C529281"/>
+      <property name="Sheetname" value="twocan"/>
+      <property name="Sheetfile" value="twocan.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>9951b11c-f8ae-5d94-923e-86fc3f2209b0</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+            <pin num="3"/>
+            <pin num="4"/>
+            <pin num="5"/>
+            <pin num="6"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="U404">
+      <value>TXU0101DCKR</value>
+      <footprint>TwoCAN:SOT-363_SC-70-6</footprint>
+      <fields>
+        <field name="LCSC">C5217868</field>
+        <field name="Footprint">TwoCAN:SOT-363_SC-70-6</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="TwoCAN" part="TXU0101DCKR" description=""/>
+      <property name="LCSC" value="C5217868"/>
+      <property name="Sheetname" value="twocan"/>
+      <property name="Sheetfile" value="twocan.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>f3f09b12-70ca-5562-b537-7e03ca9b4c13</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+            <pin num="3"/>
+            <pin num="4"/>
+            <pin num="5"/>
+            <pin num="6"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="U405">
+      <value>TXU0101DCKR</value>
+      <footprint>TwoCAN:SOT-363_SC-70-6</footprint>
+      <fields>
+        <field name="LCSC">C5217868</field>
+        <field name="Footprint">TwoCAN:SOT-363_SC-70-6</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="TwoCAN" part="TXU0101DCKR" description=""/>
+      <property name="LCSC" value="C5217868"/>
+      <property name="Sheetname" value="twocan"/>
+      <property name="Sheetfile" value="twocan.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>125c1663-9837-5423-b68b-36f2a0944d0d</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+            <pin num="3"/>
+            <pin num="4"/>
+            <pin num="5"/>
+            <pin num="6"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="U406">
+      <value>TXU0101DCKR</value>
+      <footprint>TwoCAN:SOT-363_SC-70-6</footprint>
+      <fields>
+        <field name="LCSC">C5217868</field>
+        <field name="Footprint">TwoCAN:SOT-363_SC-70-6</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="TwoCAN" part="TXU0101DCKR" description=""/>
+      <property name="LCSC" value="C5217868"/>
+      <property name="Sheetname" value="twocan"/>
+      <property name="Sheetfile" value="twocan.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>f15ac7b6-7314-5677-ab60-4f59806ed1fe</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+            <pin num="3"/>
+            <pin num="4"/>
+            <pin num="5"/>
+            <pin num="6"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="Y201">
+      <value>16MHz / 8pF</value>
+      <footprint>Crystal:Crystal_SMD_2016-4Pin_2.0x1.6mm</footprint>
+      <fields>
+        <field name="LCSC">C2965577</field>
+        <field name="Footprint">Crystal:Crystal_SMD_2016-4Pin_2.0x1.6mm</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="TwoCAN" part="XTAL4" description=""/>
+      <property name="LCSC" value="C2965577"/>
+      <property name="Sheetname" value="twocan"/>
+      <property name="Sheetfile" value="twocan.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>090d612d-6a94-53a2-aef2-2ed9afbd5854</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+            <pin num="3"/>
+            <pin num="4"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="Y202">
+      <value>32.768kHz / 6pF</value>
+      <footprint>Crystal:Crystal_SMD_2012-2Pin_2.0x1.2mm</footprint>
+      <fields>
+        <field name="LCSC">C2450098</field>
+        <field name="Footprint">Crystal:Crystal_SMD_2012-2Pin_2.0x1.2mm</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="TwoCAN" part="XTAL2" description=""/>
+      <property name="LCSC" value="C2450098"/>
+      <property name="Sheetname" value="twocan"/>
+      <property name="Sheetfile" value="twocan.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>e037177c-88c2-507c-bc21-1683bab035df</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+  </components>
+  <libparts>
+    <libpart lib="TwoCAN" part="74HC123PW">
+      <fields>
+        <field name="Reference">U</field>
+        <field name="Value">74HC123PW</field>
+        <field name="Footprint"/>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <pins>
+        <pin num="1" name="1A" type="input"/>
+        <pin num="2" name="1B" type="input"/>
+        <pin num="3" name="/1RD" type="input"/>
+        <pin num="4" name="1Q_N" type="output"/>
+        <pin num="5" name="2Q" type="output"/>
+        <pin num="6" name="2C" type="passive"/>
+        <pin num="7" name="2RC" type="passive"/>
+        <pin num="8" name="GND" type="power_in"/>
+        <pin num="9" name="2A" type="input"/>
+        <pin num="10" name="2B" type="input"/>
+        <pin num="11" name="/2RD" type="input"/>
+        <pin num="12" name="2Q_N" type="output"/>
+        <pin num="13" name="1Q" type="output"/>
+        <pin num="14" name="1C" type="passive"/>
+        <pin num="15" name="1RC" type="passive"/>
+        <pin num="16" name="VCC" type="power_in"/>
+      </pins>
+    </libpart>
+    <libpart lib="TwoCAN" part="C">
+      <fields>
+        <field name="Reference">C</field>
+        <field name="Value">C</field>
+        <field name="Footprint"/>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <pins>
+        <pin num="1" name="1" type="passive"/>
+        <pin num="2" name="2" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="TwoCAN" part="D">
+      <fields>
+        <field name="Reference">D</field>
+        <field name="Value">D</field>
+        <field name="Footprint"/>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <pins>
+        <pin num="1" name="K" type="passive"/>
+        <pin num="2" name="A" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="TwoCAN" part="ESD">
+      <fields>
+        <field name="Reference">D</field>
+        <field name="Value">ESD</field>
+        <field name="Footprint"/>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <pins>
+        <pin num="1" name="IO1" type="passive"/>
+        <pin num="2" name="IO2" type="passive"/>
+        <pin num="3" name="GND" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="TwoCAN" part="ESP32-C6-MINI-1U-H4">
+      <fields>
+        <field name="Reference">U</field>
+        <field name="Value">ESP32-C6-MINI-1U-H4</field>
+        <field name="Footprint"/>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <pins>
+        <pin num="1" name="GND" type="power_in"/>
+        <pin num="2" name="GND" type="power_in"/>
+        <pin num="3" name="3V3" type="power_in"/>
+        <pin num="4" name="NC" type="no_connect"/>
+        <pin num="5" name="IO2" type="bidirectional"/>
+        <pin num="6" name="IO3" type="bidirectional"/>
+        <pin num="7" name="NC" type="no_connect"/>
+        <pin num="8" name="EN" type="input"/>
+        <pin num="9" name="IO4" type="bidirectional"/>
+        <pin num="10" name="IO5" type="bidirectional"/>
+        <pin num="11" name="GND" type="power_in"/>
+        <pin num="12" name="IO0" type="bidirectional"/>
+        <pin num="13" name="IO1" type="bidirectional"/>
+        <pin num="14" name="GND" type="power_in"/>
+        <pin num="15" name="IO6" type="bidirectional"/>
+        <pin num="16" name="IO7" type="bidirectional"/>
+        <pin num="17" name="IO12" type="bidirectional"/>
+        <pin num="18" name="IO13" type="bidirectional"/>
+        <pin num="19" name="IO14" type="bidirectional"/>
+        <pin num="20" name="IO15" type="bidirectional"/>
+        <pin num="21" name="NC" type="no_connect"/>
+        <pin num="22" name="IO8" type="bidirectional"/>
+        <pin num="23" name="IO9" type="bidirectional"/>
+        <pin num="24" name="IO18" type="bidirectional"/>
+        <pin num="25" name="IO19" type="bidirectional"/>
+        <pin num="26" name="IO20" type="bidirectional"/>
+        <pin num="27" name="IO21" type="bidirectional"/>
+        <pin num="28" name="IO22" type="bidirectional"/>
+        <pin num="29" name="IO23" type="bidirectional"/>
+        <pin num="30" name="RXD0" type="bidirectional"/>
+        <pin num="31" name="TXD0" type="bidirectional"/>
+        <pin num="32" name="NC" type="no_connect"/>
+        <pin num="33" name="NC" type="no_connect"/>
+        <pin num="34" name="NC" type="no_connect"/>
+        <pin num="35" name="NC" type="no_connect"/>
+        <pin num="36" name="GND" type="power_in"/>
+        <pin num="37" name="GND" type="power_in"/>
+        <pin num="38" name="GND" type="power_in"/>
+        <pin num="39" name="GND" type="power_in"/>
+        <pin num="40" name="GND" type="power_in"/>
+        <pin num="41" name="GND" type="power_in"/>
+        <pin num="42" name="GND" type="power_in"/>
+        <pin num="43" name="GND" type="power_in"/>
+        <pin num="44" name="GND" type="power_in"/>
+        <pin num="45" name="GND" type="power_in"/>
+        <pin num="46" name="GND" type="power_in"/>
+        <pin num="47" name="GND" type="power_in"/>
+        <pin num="48" name="GND" type="power_in"/>
+        <pin num="49" name="GND" type="power_in"/>
+        <pin num="50" name="GND" type="power_in"/>
+        <pin num="51" name="GND" type="power_in"/>
+        <pin num="52" name="GND" type="power_in"/>
+        <pin num="53" name="GND" type="power_in"/>
+      </pins>
+    </libpart>
+    <libpart lib="TwoCAN" part="L">
+      <fields>
+        <field name="Reference">L</field>
+        <field name="Value">L</field>
+        <field name="Footprint"/>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <pins>
+        <pin num="1" name="1" type="passive"/>
+        <pin num="2" name="2" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="TwoCAN" part="LIN_TVS">
+      <fields>
+        <field name="Reference">D</field>
+        <field name="Value">LIN_TVS</field>
+        <field name="Footprint"/>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <pins>
+        <pin num="1" name="K15" type="passive"/>
+        <pin num="2" name="K24" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="TwoCAN" part="LMR36510ADDAR">
+      <fields>
+        <field name="Reference">U</field>
+        <field name="Value">LMR36510ADDAR</field>
+        <field name="Footprint"/>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <pins>
+        <pin num="1" name="PGND" type="power_in"/>
+        <pin num="2" name="VIN" type="power_in"/>
+        <pin num="3" name="EN" type="input"/>
+        <pin num="4" name="PG" type="open_collector"/>
+        <pin num="5" name="FB" type="input"/>
+        <pin num="6" name="VCC" type="power_out"/>
+        <pin num="7" name="BOOT" type="input"/>
+        <pin num="8" name="SW" type="output"/>
+        <pin num="9" name="EP" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="TwoCAN" part="R">
+      <fields>
+        <field name="Reference">R</field>
+        <field name="Value">R</field>
+        <field name="Footprint"/>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <pins>
+        <pin num="1" name="1" type="passive"/>
+        <pin num="2" name="2" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="TwoCAN" part="S">
+      <fields>
+        <field name="Reference">SW</field>
+        <field name="Value">S</field>
+        <field name="Footprint"/>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <pins>
+        <pin num="1" name="1" type="passive"/>
+        <pin num="2" name="2" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="TwoCAN" part="S2B-PH-SM4-TB">
+      <fields>
+        <field name="Reference">J</field>
+        <field name="Value">S2B-PH-SM4-TB</field>
+        <field name="Footprint"/>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <pins>
+        <pin num="1" name="BAT" type="power_out"/>
+        <pin num="2" name="GND" type="power_out"/>
+      </pins>
+    </libpart>
+    <libpart lib="TwoCAN" part="SM07B-SRSS-TB_LF__SN_">
+      <fields>
+        <field name="Reference">J</field>
+        <field name="Value">SM07B-SRSS-TB_LF__SN_</field>
+        <field name="Footprint"/>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <pins>
+        <pin num="1" name="GND" type="passive"/>
+        <pin num="2" name="CAN1H" type="passive"/>
+        <pin num="3" name="CAN1L" type="passive"/>
+        <pin num="4" name="CAN2H" type="passive"/>
+        <pin num="5" name="CAN2L" type="passive"/>
+        <pin num="6" name="LIN" type="passive"/>
+        <pin num="7" name="GND" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="TwoCAN" part="SN74LVC1G11DCKR">
+      <fields>
+        <field name="Reference">U</field>
+        <field name="Value">SN74LVC1G11DCKR</field>
+        <field name="Footprint"/>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <pins>
+        <pin num="1" name="A" type="input"/>
+        <pin num="2" name="GND" type="power_in"/>
+        <pin num="3" name="B" type="input"/>
+        <pin num="4" name="Y" type="output"/>
+        <pin num="5" name="VCC" type="power_in"/>
+        <pin num="6" name="C" type="input"/>
+      </pins>
+    </libpart>
+    <libpart lib="TwoCAN" part="SN74LVC1G17DCKR">
+      <fields>
+        <field name="Reference">U</field>
+        <field name="Value">SN74LVC1G17DCKR</field>
+        <field name="Footprint"/>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <pins>
+        <pin num="1" name="NC" type="no_connect"/>
+        <pin num="2" name="A" type="input"/>
+        <pin num="3" name="GND" type="power_in"/>
+        <pin num="4" name="Y" type="output"/>
+        <pin num="5" name="VCC" type="power_in"/>
+      </pins>
+    </libpart>
+    <libpart lib="TwoCAN" part="STM32G474CEU6">
+      <fields>
+        <field name="Reference">U</field>
+        <field name="Value">STM32G474CEU6</field>
+        <field name="Footprint"/>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <pins>
+        <pin num="1" name="VBAT" type="power_in"/>
+        <pin num="2" name="PC13" type="bidirectional"/>
+        <pin num="3" name="PC14" type="bidirectional"/>
+        <pin num="4" name="PC15" type="bidirectional"/>
+        <pin num="5" name="PF0" type="bidirectional"/>
+        <pin num="6" name="PF1" type="bidirectional"/>
+        <pin num="7" name="PG10/NRST" type="bidirectional"/>
+        <pin num="8" name="PA0" type="bidirectional"/>
+        <pin num="9" name="PA1" type="bidirectional"/>
+        <pin num="10" name="PA2" type="bidirectional"/>
+        <pin num="11" name="PA3" type="bidirectional"/>
+        <pin num="12" name="PA4" type="bidirectional"/>
+        <pin num="13" name="PA5" type="bidirectional"/>
+        <pin num="14" name="PA6" type="bidirectional"/>
+        <pin num="15" name="PA7" type="bidirectional"/>
+        <pin num="16" name="PC4" type="bidirectional"/>
+        <pin num="17" name="PB0" type="bidirectional"/>
+        <pin num="18" name="PB1" type="bidirectional"/>
+        <pin num="19" name="PB2" type="bidirectional"/>
+        <pin num="20" name="VREF+" type="power_in"/>
+        <pin num="21" name="VDDA" type="power_in"/>
+        <pin num="22" name="PB10" type="bidirectional"/>
+        <pin num="23" name="VDD" type="power_in"/>
+        <pin num="24" name="PB11" type="bidirectional"/>
+        <pin num="25" name="PB12" type="bidirectional"/>
+        <pin num="26" name="PB13" type="bidirectional"/>
+        <pin num="27" name="PB14" type="bidirectional"/>
+        <pin num="28" name="PB15" type="bidirectional"/>
+        <pin num="29" name="PC6" type="bidirectional"/>
+        <pin num="30" name="PA8" type="bidirectional"/>
+        <pin num="31" name="PA9" type="bidirectional"/>
+        <pin num="32" name="PA10" type="bidirectional"/>
+        <pin num="33" name="PA11" type="bidirectional"/>
+        <pin num="34" name="PA12" type="bidirectional"/>
+        <pin num="35" name="VDD" type="power_in"/>
+        <pin num="36" name="PA13" type="bidirectional"/>
+        <pin num="37" name="PA14" type="bidirectional"/>
+        <pin num="38" name="PA15" type="bidirectional"/>
+        <pin num="39" name="PC10" type="bidirectional"/>
+        <pin num="40" name="PC11" type="bidirectional"/>
+        <pin num="41" name="PB3" type="bidirectional"/>
+        <pin num="42" name="PB4" type="bidirectional"/>
+        <pin num="43" name="PB5" type="bidirectional"/>
+        <pin num="44" name="PB6" type="bidirectional"/>
+        <pin num="45" name="PB7" type="bidirectional"/>
+        <pin num="46" name="PB8/BOOT0" type="bidirectional"/>
+        <pin num="47" name="PB9" type="bidirectional"/>
+        <pin num="48" name="VDD" type="power_in"/>
+        <pin num="49" name="VSS/EP" type="power_in"/>
+      </pins>
+    </libpart>
+    <libpart lib="TwoCAN" part="SWD_2x3_2_54mm">
+      <fields>
+        <field name="Reference">J</field>
+        <field name="Value">SWD_2x3_2_54mm</field>
+        <field name="Footprint"/>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <pins>
+        <pin num="1" name="GND" type="passive"/>
+        <pin num="2" name="VTREF" type="passive"/>
+        <pin num="3" name="SWDIO" type="passive"/>
+        <pin num="4" name="SWCLK" type="passive"/>
+        <pin num="5" name="NRST" type="passive"/>
+        <pin num="6" name="BOOT0" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="TwoCAN" part="TCAN1044AVDRBRQ1">
+      <fields>
+        <field name="Reference">U</field>
+        <field name="Value">TCAN1044AVDRBRQ1</field>
+        <field name="Footprint"/>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <pins>
+        <pin num="1" name="TXD" type="input"/>
+        <pin num="2" name="GND" type="power_in"/>
+        <pin num="3" name="VCC" type="power_in"/>
+        <pin num="4" name="RXD" type="output"/>
+        <pin num="5" name="VIO" type="power_in"/>
+        <pin num="6" name="CANL" type="bidirectional"/>
+        <pin num="7" name="CANH" type="bidirectional"/>
+        <pin num="8" name="STB" type="input"/>
+        <pin num="9" name="EP" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="TwoCAN" part="TLIN2029ADRQ1">
+      <fields>
+        <field name="Reference">U</field>
+        <field name="Value">TLIN2029ADRQ1</field>
+        <field name="Footprint"/>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <pins>
+        <pin num="1" name="RXD" type="open_collector"/>
+        <pin num="2" name="EN" type="input"/>
+        <pin num="3" name="NC" type="no_connect"/>
+        <pin num="4" name="TXD" type="input"/>
+        <pin num="5" name="GND" type="power_in"/>
+        <pin num="6" name="LIN" type="bidirectional"/>
+        <pin num="7" name="VSUP" type="power_in"/>
+        <pin num="8" name="NC" type="no_connect"/>
+      </pins>
+    </libpart>
+    <libpart lib="TwoCAN" part="TP">
+      <fields>
+        <field name="Reference">TP</field>
+        <field name="Value">TP</field>
+        <field name="Footprint"/>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <pins>
+        <pin num="1" name="1" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="TwoCAN" part="TPS3842A011DRLRQ1">
+      <fields>
+        <field name="Reference">U</field>
+        <field name="Value">TPS3842A011DRLRQ1</field>
+        <field name="Footprint"/>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <pins>
+        <pin num="1" name="VDD" type="power_in"/>
+        <pin num="2" name="SENSE" type="input"/>
+        <pin num="3" name="RESET_N" type="open_collector"/>
+        <pin num="4" name="CTS" type="passive"/>
+        <pin num="5" name="GND" type="power_in"/>
+        <pin num="6" name="CTR" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="TwoCAN" part="TPS62162DSGR">
+      <fields>
+        <field name="Reference">U</field>
+        <field name="Value">TPS62162DSGR</field>
+        <field name="Footprint"/>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <pins>
+        <pin num="1" name="PGND" type="power_in"/>
+        <pin num="2" name="VIN" type="power_in"/>
+        <pin num="3" name="EN" type="input"/>
+        <pin num="4" name="AGND" type="power_in"/>
+        <pin num="5" name="FB" type="input"/>
+        <pin num="6" name="VOS" type="input"/>
+        <pin num="7" name="SW" type="output"/>
+        <pin num="8" name="PG" type="open_collector"/>
+        <pin num="9" name="EP" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="TwoCAN" part="TVS">
+      <fields>
+        <field name="Reference">D</field>
+        <field name="Value">TVS</field>
+        <field name="Footprint"/>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <pins>
+        <pin num="1" name="K" type="passive"/>
+        <pin num="2" name="A" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="TwoCAN" part="TXU0101DCKR">
+      <fields>
+        <field name="Reference">U</field>
+        <field name="Value">TXU0101DCKR</field>
+        <field name="Footprint"/>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <pins>
+        <pin num="1" name="VCCA" type="power_in"/>
+        <pin num="2" name="GND" type="power_in"/>
+        <pin num="3" name="A" type="input"/>
+        <pin num="4" name="BY" type="tri_state"/>
+        <pin num="5" name="OE" type="input"/>
+        <pin num="6" name="VCCB" type="power_in"/>
+      </pins>
+    </libpart>
+    <libpart lib="TwoCAN" part="XTAL2">
+      <fields>
+        <field name="Reference">Y</field>
+        <field name="Value">XTAL2</field>
+        <field name="Footprint"/>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <pins>
+        <pin num="1" name="X1" type="passive"/>
+        <pin num="2" name="X2" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="TwoCAN" part="XTAL4">
+      <fields>
+        <field name="Reference">Y</field>
+        <field name="Value">XTAL4</field>
+        <field name="Footprint"/>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <pins>
+        <pin num="1" name="X1" type="passive"/>
+        <pin num="2" name="GND" type="passive"/>
+        <pin num="3" name="X2" type="passive"/>
+        <pin num="4" name="GND" type="passive"/>
+      </pins>
+    </libpart>
+  </libparts>
+  <libraries>
+    <library logical="TwoCAN">
+      <uri>${KIPRJMOD}/TwoCAN.kicad_sym</uri>
+    </library>
+  </libraries>
+  <nets>
+    <net code="1" name="/3V3_SYS" class="Default">
+      <node ref="C108" pin="1" pinfunction="1_1" pintype="passive"/>
+      <node ref="C109" pin="1" pinfunction="1_1" pintype="passive"/>
+      <node ref="C110" pin="1" pinfunction="1_1" pintype="passive"/>
+      <node ref="C111" pin="1" pinfunction="1_1" pintype="passive"/>
+      <node ref="C113" pin="1" pinfunction="1_1" pintype="passive"/>
+      <node ref="C206" pin="1" pinfunction="1_1" pintype="passive"/>
+      <node ref="C207" pin="1" pinfunction="1_1" pintype="passive"/>
+      <node ref="C208" pin="1" pinfunction="1_1" pintype="passive"/>
+      <node ref="C209" pin="1" pinfunction="1_1" pintype="passive"/>
+      <node ref="C212" pin="1" pinfunction="1_1" pintype="passive"/>
+      <node ref="C233" pin="1" pinfunction="1_1" pintype="passive"/>
+      <node ref="C236" pin="1" pinfunction="1_1" pintype="passive"/>
+      <node ref="C403" pin="1" pinfunction="1_1" pintype="passive"/>
+      <node ref="C404" pin="1" pinfunction="1_1" pintype="passive"/>
+      <node ref="C405" pin="1" pinfunction="1_1" pintype="passive"/>
+      <node ref="C406" pin="1" pinfunction="1_1" pintype="passive"/>
+      <node ref="C407" pin="1" pinfunction="1_1" pintype="passive"/>
+      <node ref="C408" pin="1" pinfunction="1_1" pintype="passive"/>
+      <node ref="C409" pin="1" pinfunction="1_1" pintype="passive"/>
+      <node ref="C410" pin="1" pinfunction="1_1" pintype="passive"/>
+      <node ref="C411" pin="1" pinfunction="1_1" pintype="passive"/>
+      <node ref="J202" pin="2" pinfunction="VTREF_2" pintype="passive"/>
+      <node ref="L102" pin="2" pinfunction="2_2" pintype="passive"/>
+      <node ref="R110" pin="1" pinfunction="1_1" pintype="passive"/>
+      <node ref="R111" pin="1" pinfunction="1_1" pintype="passive"/>
+      <node ref="R112" pin="1" pinfunction="1_1" pintype="passive"/>
+      <node ref="R113" pin="1" pinfunction="1_1" pintype="passive"/>
+      <node ref="R114" pin="1" pinfunction="1_1" pintype="passive"/>
+      <node ref="R116" pin="1" pinfunction="1_1" pintype="passive"/>
+      <node ref="R119" pin="1" pinfunction="1_1" pintype="passive"/>
+      <node ref="R201" pin="1" pinfunction="1_1" pintype="passive"/>
+      <node ref="R203" pin="1" pinfunction="1_1" pintype="passive"/>
+      <node ref="R211" pin="1" pinfunction="1_1" pintype="passive"/>
+      <node ref="R212" pin="1" pinfunction="1_1" pintype="passive"/>
+      <node ref="R240" pin="1" pinfunction="1_1" pintype="passive"/>
+      <node ref="R241" pin="1" pinfunction="1_1" pintype="passive"/>
+      <node ref="R301" pin="1" pinfunction="1_1" pintype="passive"/>
+      <node ref="R303" pin="1" pinfunction="1_1" pintype="passive"/>
+      <node ref="R401" pin="1" pinfunction="1_1" pintype="passive"/>
+      <node ref="R402" pin="1" pinfunction="1_1" pintype="passive"/>
+      <node ref="R407" pin="1" pinfunction="1_1" pintype="passive"/>
+      <node ref="R408" pin="1" pinfunction="1_1" pintype="passive"/>
+      <node ref="R409" pin="1" pinfunction="1_1" pintype="passive"/>
+      <node ref="U102" pin="6" pinfunction="VOS_6" pintype="input"/>
+      <node ref="U103" pin="1" pinfunction="VDD_1" pintype="power_in"/>
+      <node ref="U104" pin="3" pinfunction="3V3_3" pintype="power_in"/>
+      <node ref="U105" pin="1" pinfunction="VDD_1" pintype="power_in"/>
+      <node ref="U201" pin="1" pinfunction="VBAT_1" pintype="power_in"/>
+      <node ref="U201" pin="23" pinfunction="VDD_23" pintype="power_in"/>
+      <node ref="U201" pin="35" pinfunction="VDD_35" pintype="power_in"/>
+      <node ref="U201" pin="48" pinfunction="VDD_48" pintype="power_in"/>
+      <node ref="U202" pin="5" pinfunction="VIO_5" pintype="power_in"/>
+      <node ref="U215" pin="5" pinfunction="VIO_5" pintype="power_in"/>
+      <node ref="U401" pin="16" pinfunction="VCC_16" pintype="power_in"/>
+      <node ref="U402" pin="5" pinfunction="VCC_5" pintype="power_in"/>
+      <node ref="U403" pin="5" pinfunction="VCC_5" pintype="power_in"/>
+      <node ref="U404" pin="1" pinfunction="VCCA_1" pintype="power_in"/>
+      <node ref="U404" pin="6" pinfunction="VCCB_6" pintype="power_in"/>
+      <node ref="U405" pin="1" pinfunction="VCCA_1" pintype="power_in"/>
+      <node ref="U405" pin="6" pinfunction="VCCB_6" pintype="power_in"/>
+      <node ref="U406" pin="1" pinfunction="VCCA_1" pintype="power_in"/>
+      <node ref="U406" pin="6" pinfunction="VCCB_6" pintype="power_in"/>
+    </net>
+    <net code="2" name="/5V_CAN" class="Default">
+      <node ref="C105" pin="1" pinfunction="1_1" pintype="passive"/>
+      <node ref="C106" pin="1" pinfunction="1_1" pintype="passive"/>
+      <node ref="C107" pin="1" pinfunction="1_1" pintype="passive"/>
+      <node ref="C210" pin="1" pinfunction="1_1" pintype="passive"/>
+      <node ref="C211" pin="1" pinfunction="1_1" pintype="passive"/>
+      <node ref="C232" pin="1" pinfunction="1_1" pintype="passive"/>
+      <node ref="L101" pin="2" pinfunction="2_2" pintype="passive"/>
+      <node ref="R101" pin="1" pinfunction="1_1" pintype="passive"/>
+      <node ref="U102" pin="2" pinfunction="VIN_2" pintype="power_in"/>
+      <node ref="U102" pin="3" pinfunction="EN_3" pintype="input"/>
+      <node ref="U202" pin="3" pinfunction="VCC_3" pintype="power_in"/>
+      <node ref="U215" pin="3" pinfunction="VCC_3" pintype="power_in"/>
+    </net>
+    <net code="3" name="/BOOST" class="Default">
+      <node ref="C103" pin="1" pinfunction="1_1" pintype="passive"/>
+      <node ref="U101" pin="7" pinfunction="BOOT_7" pintype="input"/>
+    </net>
+    <net code="4" name="/BOOT0" class="Default">
+      <node ref="J202" pin="6" pinfunction="BOOT0_6" pintype="passive"/>
+      <node ref="R202" pin="1" pinfunction="1_1" pintype="passive"/>
+      <node ref="U201" pin="46" pinfunction="PB8/BOOT0_46" pintype="bidirectional"/>
+    </net>
+    <net code="5" name="/BPLUS_IN" class="Main power">
+      <node ref="D101" pin="2" pinfunction="A_2" pintype="passive"/>
+      <node ref="J101" pin="1" pinfunction="BAT_1" pintype="power_out"/>
+    </net>
+    <net code="6" name="/BUCK_SW" class="Switch">
+      <node ref="C103" pin="2" pinfunction="2_2" pintype="passive"/>
+      <node ref="L101" pin="1" pinfunction="1_1" pintype="passive"/>
+      <node ref="U101" pin="8" pinfunction="SW_8" pintype="output"/>
+    </net>
+    <net code="7" name="/CT1" class="Default">
+      <node ref="C401" pin="1" pinfunction="1_1" pintype="passive"/>
+      <node ref="U401" pin="14" pinfunction="1C_14" pintype="passive"/>
+    </net>
+    <net code="8" name="/CT2" class="Default">
+      <node ref="C402" pin="1" pinfunction="1_1" pintype="passive"/>
+      <node ref="U401" pin="6" pinfunction="2C_6" pintype="passive"/>
+    </net>
+    <net code="9" name="/DIV1" class="Default">
+      <node ref="R116" pin="2" pinfunction="2_2" pintype="passive"/>
+      <node ref="R117" pin="1" pinfunction="1_1" pintype="passive"/>
+    </net>
+    <net code="10" name="/DIV2" class="Default">
+      <node ref="R119" pin="2" pinfunction="2_2" pintype="passive"/>
+      <node ref="R120" pin="1" pinfunction="1_1" pintype="passive"/>
+    </net>
+    <net code="11" name="/DLY1" class="Default">
+      <node ref="C114" pin="1" pinfunction="1_1" pintype="passive"/>
+      <node ref="U103" pin="6" pinfunction="CTR_6" pintype="passive"/>
+    </net>
+    <net code="12" name="/DLY2" class="Default">
+      <node ref="C115" pin="1" pinfunction="1_1" pintype="passive"/>
+      <node ref="U105" pin="6" pinfunction="CTR_6" pintype="passive"/>
+    </net>
+    <net code="13" name="/ESP_ALIVE" class="Default">
+      <node ref="U401" pin="5" pinfunction="2Q_5" pintype="output"/>
+      <node ref="U403" pin="3" pinfunction="B_3" pintype="input"/>
+    </net>
+    <net code="14" name="/ESP_BOOT_N" class="Default">
+      <node ref="R112" pin="2" pinfunction="2_2" pintype="passive"/>
+      <node ref="TP103" pin="1" pinfunction="1_1" pintype="passive"/>
+      <node ref="U104" pin="23" pinfunction="IO9_23" pintype="bidirectional"/>
+    </net>
+    <net code="15" name="/ESP_EN" class="Default">
+      <node ref="C112" pin="1" pinfunction="1_1" pintype="passive"/>
+      <node ref="R110" pin="2" pinfunction="2_2" pintype="passive"/>
+      <node ref="TP102" pin="1" pinfunction="1_1" pintype="passive"/>
+      <node ref="U104" pin="8" pinfunction="EN_8" pintype="input"/>
+      <node ref="U105" pin="3" pinfunction="RESET_N_3" pintype="open_collector"/>
+    </net>
+    <net code="16" name="/ESP_GRANT" class="Default">
+      <node ref="R405" pin="1" pinfunction="1_1" pintype="passive"/>
+      <node ref="U104" pin="24" pinfunction="IO18_24" pintype="bidirectional"/>
+      <node ref="U403" pin="6" pinfunction="C_6" pintype="input"/>
+    </net>
+    <net code="17" name="/ESP_HB" class="Default">
+      <node ref="R404" pin="1" pinfunction="1_1" pintype="passive"/>
+      <node ref="U104" pin="19" pinfunction="IO14_19" pintype="bidirectional"/>
+      <node ref="U401" pin="10" pinfunction="2B_10" pintype="input"/>
+    </net>
+    <net code="18" name="/ESP_IO8" class="Default">
+      <node ref="R111" pin="2" pinfunction="2_2" pintype="passive"/>
+      <node ref="U104" pin="22" pinfunction="IO8_22" pintype="bidirectional"/>
+    </net>
+    <net code="19" name="/ESP_RX" class="Default">
+      <node ref="TP105" pin="1" pinfunction="1_1" pintype="passive"/>
+      <node ref="U104" pin="30" pinfunction="RXD0_30" pintype="bidirectional"/>
+    </net>
+    <net code="20" name="/ESP_TX" class="Default">
+      <node ref="TP104" pin="1" pinfunction="1_1" pintype="passive"/>
+      <node ref="U104" pin="31" pinfunction="TXD0_31" pintype="bidirectional"/>
+    </net>
+    <net code="21" name="/FB" class="Default">
+      <node ref="R101" pin="2" pinfunction="2_2" pintype="passive"/>
+      <node ref="R102" pin="1" pinfunction="1_1" pintype="passive"/>
+      <node ref="U101" pin="5" pinfunction="FB_5" pintype="input"/>
+    </net>
+    <net code="22" name="/GND" class="Default">
+      <node ref="C101" pin="2" pinfunction="2_2" pintype="passive"/>
+      <node ref="C102" pin="2" pinfunction="2_2" pintype="passive"/>
+      <node ref="C104" pin="2" pinfunction="2_2" pintype="passive"/>
+      <node ref="C105" pin="2" pinfunction="2_2" pintype="passive"/>
+      <node ref="C106" pin="2" pinfunction="2_2" pintype="passive"/>
+      <node ref="C107" pin="2" pinfunction="2_2" pintype="passive"/>
+      <node ref="C108" pin="2" pinfunction="2_2" pintype="passive"/>
+      <node ref="C109" pin="2" pinfunction="2_2" pintype="passive"/>
+      <node ref="C110" pin="2" pinfunction="2_2" pintype="passive"/>
+      <node ref="C111" pin="2" pinfunction="2_2" pintype="passive"/>
+      <node ref="C112" pin="2" pinfunction="2_2" pintype="passive"/>
+      <node ref="C113" pin="2" pinfunction="2_2" pintype="passive"/>
+      <node ref="C114" pin="2" pinfunction="2_2" pintype="passive"/>
+      <node ref="C115" pin="2" pinfunction="2_2" pintype="passive"/>
+      <node ref="C201" pin="2" pinfunction="2_2" pintype="passive"/>
+      <node ref="C202" pin="2" pinfunction="2_2" pintype="passive"/>
+      <node ref="C203" pin="2" pinfunction="2_2" pintype="passive"/>
+      <node ref="C204" pin="2" pinfunction="2_2" pintype="passive"/>
+      <node ref="C205" pin="2" pinfunction="2_2" pintype="passive"/>
+      <node ref="C206" pin="2" pinfunction="2_2" pintype="passive"/>
+      <node ref="C207" pin="2" pinfunction="2_2" pintype="passive"/>
+      <node ref="C208" pin="2" pinfunction="2_2" pintype="passive"/>
+      <node ref="C209" pin="2" pinfunction="2_2" pintype="passive"/>
+      <node ref="C210" pin="2" pinfunction="2_2" pintype="passive"/>
+      <node ref="C211" pin="2" pinfunction="2_2" pintype="passive"/>
+      <node ref="C212" pin="2" pinfunction="2_2" pintype="passive"/>
+      <node ref="C232" pin="2" pinfunction="2_2" pintype="passive"/>
+      <node ref="C233" pin="2" pinfunction="2_2" pintype="passive"/>
+      <node ref="C234" pin="2" pinfunction="2_2" pintype="passive"/>
+      <node ref="C235" pin="2" pinfunction="2_2" pintype="passive"/>
+      <node ref="C236" pin="2" pinfunction="2_2" pintype="passive"/>
+      <node ref="C301" pin="2" pinfunction="2_2" pintype="passive"/>
+      <node ref="C302" pin="2" pinfunction="2_2" pintype="passive"/>
+      <node ref="C303" pin="2" pinfunction="2_2" pintype="passive"/>
+      <node ref="C403" pin="2" pinfunction="2_2" pintype="passive"/>
+      <node ref="C404" pin="2" pinfunction="2_2" pintype="passive"/>
+      <node ref="C405" pin="2" pinfunction="2_2" pintype="passive"/>
+      <node ref="C406" pin="2" pinfunction="2_2" pintype="passive"/>
+      <node ref="C407" pin="2" pinfunction="2_2" pintype="passive"/>
+      <node ref="C408" pin="2" pinfunction="2_2" pintype="passive"/>
+      <node ref="C409" pin="2" pinfunction="2_2" pintype="passive"/>
+      <node ref="C410" pin="2" pinfunction="2_2" pintype="passive"/>
+      <node ref="C411" pin="2" pinfunction="2_2" pintype="passive"/>
+      <node ref="D103" pin="2" pinfunction="A_2" pintype="passive"/>
+      <node ref="D201" pin="3" pinfunction="GND_3" pintype="passive"/>
+      <node ref="D202" pin="3" pinfunction="GND_3" pintype="passive"/>
+      <node ref="D301" pin="1" pinfunction="K15_1" pintype="passive"/>
+      <node ref="J101" pin="2" pinfunction="GND_2" pintype="power_out"/>
+      <node ref="J202" pin="1" pinfunction="GND_1" pintype="passive"/>
+      <node ref="J203" pin="1" pinfunction="GND_1" pintype="passive"/>
+      <node ref="J203" pin="7" pinfunction="GND_7" pintype="passive"/>
+      <node ref="R102" pin="2" pinfunction="2_2" pintype="passive"/>
+      <node ref="R118" pin="2" pinfunction="2_2" pintype="passive"/>
+      <node ref="R121" pin="2" pinfunction="2_2" pintype="passive"/>
+      <node ref="R202" pin="2" pinfunction="2_2" pintype="passive"/>
+      <node ref="R302" pin="2" pinfunction="2_2" pintype="passive"/>
+      <node ref="R403" pin="2" pinfunction="2_2" pintype="passive"/>
+      <node ref="R404" pin="2" pinfunction="2_2" pintype="passive"/>
+      <node ref="R405" pin="2" pinfunction="2_2" pintype="passive"/>
+      <node ref="R406" pin="2" pinfunction="2_2" pintype="passive"/>
+      <node ref="SW201" pin="2" pinfunction="2_2" pintype="passive"/>
+      <node ref="TP101" pin="1" pinfunction="1_1" pintype="passive"/>
+      <node ref="U101" pin="1" pinfunction="PGND_1" pintype="power_in"/>
+      <node ref="U101" pin="9" pinfunction="EP_9" pintype="passive"/>
+      <node ref="U102" pin="1" pinfunction="PGND_1" pintype="power_in"/>
+      <node ref="U102" pin="4" pinfunction="AGND_4" pintype="power_in"/>
+      <node ref="U102" pin="5" pinfunction="FB_5" pintype="input"/>
+      <node ref="U102" pin="9" pinfunction="EP_9" pintype="passive"/>
+      <node ref="U103" pin="5" pinfunction="GND_5" pintype="power_in"/>
+      <node ref="U104" pin="1" pinfunction="GND_1" pintype="power_in"/>
+      <node ref="U104" pin="11" pinfunction="GND_11" pintype="power_in"/>
+      <node ref="U104" pin="14" pinfunction="GND_14" pintype="power_in"/>
+      <node ref="U104" pin="2" pinfunction="GND_2" pintype="power_in"/>
+      <node ref="U104" pin="36" pinfunction="GND_36" pintype="power_in"/>
+      <node ref="U104" pin="37" pinfunction="GND_37" pintype="power_in"/>
+      <node ref="U104" pin="38" pinfunction="GND_38" pintype="power_in"/>
+      <node ref="U104" pin="39" pinfunction="GND_39" pintype="power_in"/>
+      <node ref="U104" pin="40" pinfunction="GND_40" pintype="power_in"/>
+      <node ref="U104" pin="41" pinfunction="GND_41" pintype="power_in"/>
+      <node ref="U104" pin="42" pinfunction="GND_42" pintype="power_in"/>
+      <node ref="U104" pin="43" pinfunction="GND_43" pintype="power_in"/>
+      <node ref="U104" pin="44" pinfunction="GND_44" pintype="power_in"/>
+      <node ref="U104" pin="45" pinfunction="GND_45" pintype="power_in"/>
+      <node ref="U104" pin="46" pinfunction="GND_46" pintype="power_in"/>
+      <node ref="U104" pin="47" pinfunction="GND_47" pintype="power_in"/>
+      <node ref="U104" pin="48" pinfunction="GND_48" pintype="power_in"/>
+      <node ref="U104" pin="49" pinfunction="GND_49" pintype="power_in"/>
+      <node ref="U104" pin="50" pinfunction="GND_50" pintype="power_in"/>
+      <node ref="U104" pin="51" pinfunction="GND_51" pintype="power_in"/>
+      <node ref="U104" pin="52" pinfunction="GND_52" pintype="power_in"/>
+      <node ref="U104" pin="53" pinfunction="GND_53" pintype="power_in"/>
+      <node ref="U105" pin="5" pinfunction="GND_5" pintype="power_in"/>
+      <node ref="U201" pin="49" pinfunction="VSS/EP_49" pintype="power_in"/>
+      <node ref="U202" pin="2" pinfunction="GND_2" pintype="power_in"/>
+      <node ref="U202" pin="9" pinfunction="EP_9" pintype="passive"/>
+      <node ref="U215" pin="2" pinfunction="GND_2" pintype="power_in"/>
+      <node ref="U215" pin="9" pinfunction="EP_9" pintype="passive"/>
+      <node ref="U301" pin="5" pinfunction="GND_5" pintype="power_in"/>
+      <node ref="U401" pin="1" pinfunction="1A_1" pintype="input"/>
+      <node ref="U401" pin="8" pinfunction="GND_8" pintype="power_in"/>
+      <node ref="U401" pin="9" pinfunction="2A_9" pintype="input"/>
+      <node ref="U402" pin="3" pinfunction="GND_3" pintype="power_in"/>
+      <node ref="U403" pin="2" pinfunction="GND_2" pintype="power_in"/>
+      <node ref="U404" pin="2" pinfunction="GND_2" pintype="power_in"/>
+      <node ref="U405" pin="2" pinfunction="GND_2" pintype="power_in"/>
+      <node ref="U406" pin="2" pinfunction="GND_2" pintype="power_in"/>
+      <node ref="Y201" pin="2" pinfunction="GND_2" pintype="passive"/>
+      <node ref="Y201" pin="4" pinfunction="GND_4" pintype="passive"/>
+    </net>
+    <net code="23" name="/HS1_H" class="CAN">
+      <node ref="D201" pin="1" pinfunction="IO1_1" pintype="passive"/>
+      <node ref="J203" pin="2" pinfunction="CAN1H_2" pintype="passive"/>
+      <node ref="R261" pin="1" pinfunction="1_1" pintype="passive"/>
+      <node ref="U202" pin="7" pinfunction="CANH_7" pintype="bidirectional"/>
+    </net>
+    <net code="24" name="/HS1_L" class="CAN">
+      <node ref="D201" pin="2" pinfunction="IO2_2" pintype="passive"/>
+      <node ref="J203" pin="3" pinfunction="CAN1L_3" pintype="passive"/>
+      <node ref="R261" pin="2" pinfunction="2_2" pintype="passive"/>
+      <node ref="U202" pin="6" pinfunction="CANL_6" pintype="bidirectional"/>
+    </net>
+    <net code="25" name="/HS1_RXD" class="Default">
+      <node ref="U201" pin="33" pinfunction="PA11_33" pintype="bidirectional"/>
+      <node ref="U202" pin="4" pinfunction="RXD_4" pintype="output"/>
+    </net>
+    <net code="26" name="/HS1_STB" class="Default">
+      <node ref="R211" pin="2" pinfunction="2_2" pintype="passive"/>
+      <node ref="U201" pin="30" pinfunction="PA8_30" pintype="bidirectional"/>
+      <node ref="U202" pin="8" pinfunction="STB_8" pintype="input"/>
+    </net>
+    <net code="27" name="/HS1_TXD" class="Default">
+      <node ref="R240" pin="2" pinfunction="2_2" pintype="passive"/>
+      <node ref="U202" pin="1" pinfunction="TXD_1" pintype="input"/>
+      <node ref="U404" pin="4" pinfunction="BY_4" pintype="tri_state"/>
+    </net>
+    <net code="28" name="/HS1_TX_MCU" class="Default">
+      <node ref="R407" pin="2" pinfunction="2_2" pintype="passive"/>
+      <node ref="U201" pin="34" pinfunction="PA12_34" pintype="bidirectional"/>
+      <node ref="U404" pin="3" pinfunction="A_3" pintype="input"/>
+    </net>
+    <net code="29" name="/HS2_H" class="CAN">
+      <node ref="D202" pin="1" pinfunction="IO1_1" pintype="passive"/>
+      <node ref="J203" pin="4" pinfunction="CAN2H_4" pintype="passive"/>
+      <node ref="R262" pin="1" pinfunction="1_1" pintype="passive"/>
+      <node ref="U215" pin="7" pinfunction="CANH_7" pintype="bidirectional"/>
+    </net>
+    <net code="30" name="/HS2_L" class="CAN">
+      <node ref="D202" pin="2" pinfunction="IO2_2" pintype="passive"/>
+      <node ref="J203" pin="5" pinfunction="CAN2L_5" pintype="passive"/>
+      <node ref="R262" pin="2" pinfunction="2_2" pintype="passive"/>
+      <node ref="U215" pin="6" pinfunction="CANL_6" pintype="bidirectional"/>
+    </net>
+    <net code="31" name="/HS2_RXD" class="Default">
+      <node ref="U201" pin="43" pinfunction="PB5_43" pintype="bidirectional"/>
+      <node ref="U215" pin="4" pinfunction="RXD_4" pintype="output"/>
+    </net>
+    <net code="32" name="/HS2_STB" class="Default">
+      <node ref="R212" pin="2" pinfunction="2_2" pintype="passive"/>
+      <node ref="U201" pin="27" pinfunction="PB14_27" pintype="bidirectional"/>
+      <node ref="U215" pin="8" pinfunction="STB_8" pintype="input"/>
+    </net>
+    <net code="33" name="/HS2_TXD" class="Default">
+      <node ref="R241" pin="2" pinfunction="2_2" pintype="passive"/>
+      <node ref="U215" pin="1" pinfunction="TXD_1" pintype="input"/>
+      <node ref="U405" pin="4" pinfunction="BY_4" pintype="tri_state"/>
+    </net>
+    <net code="34" name="/HS2_TX_MCU" class="Default">
+      <node ref="R408" pin="2" pinfunction="2_2" pintype="passive"/>
+      <node ref="U201" pin="44" pinfunction="PB6_44" pintype="bidirectional"/>
+      <node ref="U405" pin="3" pinfunction="A_3" pintype="input"/>
+    </net>
+    <net code="35" name="/HSE_IN" class="Default">
+      <node ref="C202" pin="1" pinfunction="1_1" pintype="passive"/>
+      <node ref="U201" pin="5" pinfunction="PF0_5" pintype="bidirectional"/>
+      <node ref="Y201" pin="1" pinfunction="X1_1" pintype="passive"/>
+    </net>
+    <net code="36" name="/HSE_OUT" class="Default">
+      <node ref="C203" pin="1" pinfunction="1_1" pintype="passive"/>
+      <node ref="U201" pin="6" pinfunction="PF1_6" pintype="bidirectional"/>
+      <node ref="Y201" pin="3" pinfunction="X2_3" pintype="passive"/>
+    </net>
+    <net code="37" name="/IRQ_N" class="Default">
+      <node ref="R114" pin="2" pinfunction="2_2" pintype="passive"/>
+      <node ref="U104" pin="25" pinfunction="IO19_25" pintype="bidirectional"/>
+      <node ref="U201" pin="17" pinfunction="PB0_17" pintype="bidirectional"/>
+    </net>
+    <net code="38" name="/LIN" class="CAN">
+      <node ref="C302" pin="1" pinfunction="1_1" pintype="passive"/>
+      <node ref="C303" pin="1" pinfunction="1_1" pintype="passive"/>
+      <node ref="D301" pin="2" pinfunction="K24_2" pintype="passive"/>
+      <node ref="J203" pin="6" pinfunction="LIN_6" pintype="passive"/>
+      <node ref="R304" pin="2" pinfunction="2_2" pintype="passive"/>
+      <node ref="U301" pin="6" pinfunction="LIN_6" pintype="bidirectional"/>
+    </net>
+    <net code="39" name="/LIN_BIAS" class="Main power">
+      <node ref="D302" pin="1" pinfunction="K_1" pintype="passive"/>
+      <node ref="R304" pin="1" pinfunction="1_1" pintype="passive"/>
+    </net>
+    <net code="40" name="/LIN_EN" class="Default">
+      <node ref="R302" pin="1" pinfunction="1_1" pintype="passive"/>
+      <node ref="U201" pin="16" pinfunction="PC4_16" pintype="bidirectional"/>
+      <node ref="U301" pin="2" pinfunction="EN_2" pintype="input"/>
+    </net>
+    <net code="41" name="/LIN_RX" class="Default">
+      <node ref="R301" pin="2" pinfunction="2_2" pintype="passive"/>
+      <node ref="U201" pin="11" pinfunction="PA3_11" pintype="bidirectional"/>
+      <node ref="U301" pin="1" pinfunction="RXD_1" pintype="open_collector"/>
+    </net>
+    <net code="42" name="/LIN_TX" class="Default">
+      <node ref="R409" pin="2" pinfunction="2_2" pintype="passive"/>
+      <node ref="U201" pin="10" pinfunction="PA2_10" pintype="bidirectional"/>
+      <node ref="U406" pin="3" pinfunction="A_3" pintype="input"/>
+    </net>
+    <net code="43" name="/LIN_TXD" class="Default">
+      <node ref="R303" pin="2" pinfunction="2_2" pintype="passive"/>
+      <node ref="U301" pin="4" pinfunction="TXD_4" pintype="input"/>
+      <node ref="U406" pin="4" pinfunction="BY_4" pintype="tri_state"/>
+    </net>
+    <net code="44" name="/LSE_IN" class="Default">
+      <node ref="C234" pin="1" pinfunction="1_1" pintype="passive"/>
+      <node ref="U201" pin="3" pinfunction="PC14_3" pintype="bidirectional"/>
+      <node ref="Y202" pin="1" pinfunction="X1_1" pintype="passive"/>
+    </net>
+    <net code="45" name="/LSE_OUT" class="Default">
+      <node ref="C235" pin="1" pinfunction="1_1" pintype="passive"/>
+      <node ref="U201" pin="4" pinfunction="PC15_4" pintype="bidirectional"/>
+      <node ref="Y202" pin="2" pinfunction="X2_2" pintype="passive"/>
+    </net>
+    <net code="46" name="/MCU_NRST" class="Default">
+      <node ref="C201" pin="1" pinfunction="1_1" pintype="passive"/>
+      <node ref="J202" pin="5" pinfunction="NRST_5" pintype="passive"/>
+      <node ref="R201" pin="2" pinfunction="2_2" pintype="passive"/>
+      <node ref="R253" pin="1" pinfunction="1_1" pintype="passive"/>
+      <node ref="U101" pin="4" pinfunction="PG_4" pintype="open_collector"/>
+      <node ref="U102" pin="8" pinfunction="PG_8" pintype="open_collector"/>
+      <node ref="U103" pin="3" pinfunction="RESET_N_3" pintype="open_collector"/>
+      <node ref="U201" pin="7" pinfunction="PG10/NRST_7" pintype="bidirectional"/>
+      <node ref="U402" pin="2" pinfunction="A_2" pintype="input"/>
+    </net>
+    <net code="47" name="/RC1" class="Default">
+      <node ref="C401" pin="2" pinfunction="2_2" pintype="passive"/>
+      <node ref="R401" pin="2" pinfunction="2_2" pintype="passive"/>
+      <node ref="U401" pin="15" pinfunction="1RC_15" pintype="passive"/>
+    </net>
+    <net code="48" name="/RC2" class="Default">
+      <node ref="C402" pin="2" pinfunction="2_2" pintype="passive"/>
+      <node ref="R402" pin="2" pinfunction="2_2" pintype="passive"/>
+      <node ref="U401" pin="7" pinfunction="2RC_7" pintype="passive"/>
+    </net>
+    <net code="49" name="/RUN_OK" class="Default">
+      <node ref="U401" pin="11" pinfunction="/2RD_11" pintype="input"/>
+      <node ref="U401" pin="3" pinfunction="/1RD_3" pintype="input"/>
+      <node ref="U402" pin="4" pinfunction="Y_4" pintype="output"/>
+    </net>
+    <net code="50" name="/SCK_SRC" class="Default">
+      <node ref="R115" pin="1" pinfunction="1_1" pintype="passive"/>
+      <node ref="U104" pin="27" pinfunction="IO21_27" pintype="bidirectional"/>
+    </net>
+    <net code="51" name="/SPI_CS_N" class="Default">
+      <node ref="R113" pin="2" pinfunction="2_2" pintype="passive"/>
+      <node ref="U104" pin="26" pinfunction="IO20_26" pintype="bidirectional"/>
+      <node ref="U201" pin="12" pinfunction="PA4_12" pintype="bidirectional"/>
+    </net>
+    <net code="52" name="/SPI_MISO" class="Default">
+      <node ref="U104" pin="28" pinfunction="IO22_28" pintype="bidirectional"/>
+      <node ref="U201" pin="14" pinfunction="PA6_14" pintype="bidirectional"/>
+    </net>
+    <net code="53" name="/SPI_MOSI" class="Default">
+      <node ref="U104" pin="29" pinfunction="IO23_29" pintype="bidirectional"/>
+      <node ref="U201" pin="15" pinfunction="PA7_15" pintype="bidirectional"/>
+    </net>
+    <net code="54" name="/SPI_SCK" class="Default">
+      <node ref="R115" pin="2" pinfunction="2_2" pintype="passive"/>
+      <node ref="U201" pin="13" pinfunction="PA5_13" pintype="bidirectional"/>
+    </net>
+    <net code="55" name="/STM_ALIVE" class="Default">
+      <node ref="U401" pin="13" pinfunction="1Q_13" pintype="output"/>
+      <node ref="U403" pin="1" pinfunction="A_1" pintype="input"/>
+    </net>
+    <net code="56" name="/STM_HB" class="Default">
+      <node ref="R403" pin="1" pinfunction="1_1" pintype="passive"/>
+      <node ref="U201" pin="18" pinfunction="PB1_18" pintype="bidirectional"/>
+      <node ref="U401" pin="2" pinfunction="1B_2" pintype="input"/>
+    </net>
+    <net code="57" name="/SW201_CONTACT" class="Default">
+      <node ref="R253" pin="2" pinfunction="2_2" pintype="passive"/>
+      <node ref="SW201" pin="1" pinfunction="1_1" pintype="passive"/>
+    </net>
+    <net code="58" name="/SWCLK" class="Default">
+      <node ref="J202" pin="4" pinfunction="SWCLK_4" pintype="passive"/>
+      <node ref="U201" pin="37" pinfunction="PA14_37" pintype="bidirectional"/>
+    </net>
+    <net code="59" name="/SWDIO" class="Default">
+      <node ref="J202" pin="3" pinfunction="SWDIO_3" pintype="passive"/>
+      <node ref="U201" pin="36" pinfunction="PA13_36" pintype="bidirectional"/>
+    </net>
+    <net code="60" name="/SW_3V3" class="Default">
+      <node ref="L102" pin="1" pinfunction="1_1" pintype="passive"/>
+      <node ref="U102" pin="7" pinfunction="SW_7" pintype="output"/>
+    </net>
+    <net code="61" name="/TX_OE" class="Default">
+      <node ref="R406" pin="1" pinfunction="1_1" pintype="passive"/>
+      <node ref="U403" pin="4" pinfunction="Y_4" pintype="output"/>
+      <node ref="U404" pin="5" pinfunction="OE_5" pintype="input"/>
+      <node ref="U405" pin="5" pinfunction="OE_5" pintype="input"/>
+      <node ref="U406" pin="5" pinfunction="OE_5" pintype="input"/>
+    </net>
+    <net code="62" name="/UV1" class="Default">
+      <node ref="R117" pin="2" pinfunction="2_2" pintype="passive"/>
+      <node ref="R118" pin="1" pinfunction="1_1" pintype="passive"/>
+      <node ref="U103" pin="2" pinfunction="SENSE_2" pintype="input"/>
+    </net>
+    <net code="63" name="/UV2" class="Default">
+      <node ref="R120" pin="2" pinfunction="2_2" pintype="passive"/>
+      <node ref="R121" pin="1" pinfunction="1_1" pintype="passive"/>
+      <node ref="U105" pin="2" pinfunction="SENSE_2" pintype="input"/>
+    </net>
+    <net code="64" name="/VCC_INT" class="Default">
+      <node ref="C104" pin="1" pinfunction="1_1" pintype="passive"/>
+      <node ref="U101" pin="6" pinfunction="VCC_6" pintype="power_out"/>
+    </net>
+    <net code="65" name="/VDDA_REF" class="Default">
+      <node ref="C204" pin="1" pinfunction="1_1" pintype="passive"/>
+      <node ref="C205" pin="1" pinfunction="1_1" pintype="passive"/>
+      <node ref="R203" pin="2" pinfunction="2_2" pintype="passive"/>
+      <node ref="U201" pin="20" pinfunction="VREF+_20" pintype="power_in"/>
+      <node ref="U201" pin="21" pinfunction="VDDA_21" pintype="power_in"/>
+    </net>
+    <net code="66" name="/VIN_PROT" class="Main power">
+      <node ref="C101" pin="1" pinfunction="1_1" pintype="passive"/>
+      <node ref="C102" pin="1" pinfunction="1_1" pintype="passive"/>
+      <node ref="C301" pin="1" pinfunction="1_1" pintype="passive"/>
+      <node ref="D101" pin="1" pinfunction="K_1" pintype="passive"/>
+      <node ref="D103" pin="1" pinfunction="K_1" pintype="passive"/>
+      <node ref="D302" pin="2" pinfunction="A_2" pintype="passive"/>
+      <node ref="U101" pin="2" pinfunction="VIN_2" pintype="power_in"/>
+      <node ref="U101" pin="3" pinfunction="EN_3" pintype="input"/>
+      <node ref="U301" pin="7" pinfunction="VSUP_7" pintype="power_in"/>
+    </net>
+    <net code="67" name="unconnected-(U103-CTS-Pad4)" class="Default">
+      <node ref="U103" pin="4" pinfunction="CTS_4" pintype="passive+no_connect"/>
+    </net>
+    <net code="68" name="unconnected-(U104-IO0-Pad12)" class="Default">
+      <node ref="U104" pin="12" pinfunction="IO0_12" pintype="bidirectional+no_connect"/>
+    </net>
+    <net code="69" name="unconnected-(U104-IO1-Pad13)" class="Default">
+      <node ref="U104" pin="13" pinfunction="IO1_13" pintype="bidirectional+no_connect"/>
+    </net>
+    <net code="70" name="unconnected-(U104-IO2-Pad5)" class="Default">
+      <node ref="U104" pin="5" pinfunction="IO2_5" pintype="bidirectional+no_connect"/>
+    </net>
+    <net code="71" name="unconnected-(U104-IO3-Pad6)" class="Default">
+      <node ref="U104" pin="6" pinfunction="IO3_6" pintype="bidirectional+no_connect"/>
+    </net>
+    <net code="72" name="unconnected-(U104-IO4-Pad9)" class="Default">
+      <node ref="U104" pin="9" pinfunction="IO4_9" pintype="bidirectional+no_connect"/>
+    </net>
+    <net code="73" name="unconnected-(U104-IO5-Pad10)" class="Default">
+      <node ref="U104" pin="10" pinfunction="IO5_10" pintype="bidirectional+no_connect"/>
+    </net>
+    <net code="74" name="unconnected-(U104-IO6-Pad15)" class="Default">
+      <node ref="U104" pin="15" pinfunction="IO6_15" pintype="bidirectional+no_connect"/>
+    </net>
+    <net code="75" name="unconnected-(U104-IO7-Pad16)" class="Default">
+      <node ref="U104" pin="16" pinfunction="IO7_16" pintype="bidirectional+no_connect"/>
+    </net>
+    <net code="76" name="unconnected-(U104-IO12-Pad17)" class="Default">
+      <node ref="U104" pin="17" pinfunction="IO12_17" pintype="bidirectional+no_connect"/>
+    </net>
+    <net code="77" name="unconnected-(U104-IO13-Pad18)" class="Default">
+      <node ref="U104" pin="18" pinfunction="IO13_18" pintype="bidirectional+no_connect"/>
+    </net>
+    <net code="78" name="unconnected-(U104-IO15-Pad20)" class="Default">
+      <node ref="U104" pin="20" pinfunction="IO15_20" pintype="bidirectional+no_connect"/>
+    </net>
+    <net code="79" name="unconnected-(U104-NC-Pad4)" class="Default">
+      <node ref="U104" pin="4" pinfunction="NC_4" pintype="no_connect"/>
+    </net>
+    <net code="80" name="unconnected-(U104-NC-Pad7)" class="Default">
+      <node ref="U104" pin="7" pinfunction="NC_7" pintype="no_connect"/>
+    </net>
+    <net code="81" name="unconnected-(U104-NC-Pad21)" class="Default">
+      <node ref="U104" pin="21" pinfunction="NC_21" pintype="no_connect"/>
+    </net>
+    <net code="82" name="unconnected-(U104-NC-Pad32)" class="Default">
+      <node ref="U104" pin="32" pinfunction="NC_32" pintype="no_connect"/>
+    </net>
+    <net code="83" name="unconnected-(U104-NC-Pad33)" class="Default">
+      <node ref="U104" pin="33" pinfunction="NC_33" pintype="no_connect"/>
+    </net>
+    <net code="84" name="unconnected-(U104-NC-Pad34)" class="Default">
+      <node ref="U104" pin="34" pinfunction="NC_34" pintype="no_connect"/>
+    </net>
+    <net code="85" name="unconnected-(U104-NC-Pad35)" class="Default">
+      <node ref="U104" pin="35" pinfunction="NC_35" pintype="no_connect"/>
+    </net>
+    <net code="86" name="unconnected-(U105-CTS-Pad4)" class="Default">
+      <node ref="U105" pin="4" pinfunction="CTS_4" pintype="passive+no_connect"/>
+    </net>
+    <net code="87" name="unconnected-(U201-PA0-Pad8)" class="Default">
+      <node ref="U201" pin="8" pinfunction="PA0_8" pintype="bidirectional+no_connect"/>
+    </net>
+    <net code="88" name="unconnected-(U201-PA1-Pad9)" class="Default">
+      <node ref="U201" pin="9" pinfunction="PA1_9" pintype="bidirectional+no_connect"/>
+    </net>
+    <net code="89" name="unconnected-(U201-PA9-Pad31)" class="Default">
+      <node ref="U201" pin="31" pinfunction="PA9_31" pintype="bidirectional+no_connect"/>
+    </net>
+    <net code="90" name="unconnected-(U201-PA10-Pad32)" class="Default">
+      <node ref="U201" pin="32" pinfunction="PA10_32" pintype="bidirectional+no_connect"/>
+    </net>
+    <net code="91" name="unconnected-(U201-PA15-Pad38)" class="Default">
+      <node ref="U201" pin="38" pinfunction="PA15_38" pintype="bidirectional+no_connect"/>
+    </net>
+    <net code="92" name="unconnected-(U201-PB2-Pad19)" class="Default">
+      <node ref="U201" pin="19" pinfunction="PB2_19" pintype="bidirectional+no_connect"/>
+    </net>
+    <net code="93" name="unconnected-(U201-PB3-Pad41)" class="Default">
+      <node ref="U201" pin="41" pinfunction="PB3_41" pintype="bidirectional+no_connect"/>
+    </net>
+    <net code="94" name="unconnected-(U201-PB4-Pad42)" class="Default">
+      <node ref="U201" pin="42" pinfunction="PB4_42" pintype="bidirectional+no_connect"/>
+    </net>
+    <net code="95" name="unconnected-(U201-PB7-Pad45)" class="Default">
+      <node ref="U201" pin="45" pinfunction="PB7_45" pintype="bidirectional+no_connect"/>
+    </net>
+    <net code="96" name="unconnected-(U201-PB9-Pad47)" class="Default">
+      <node ref="U201" pin="47" pinfunction="PB9_47" pintype="bidirectional+no_connect"/>
+    </net>
+    <net code="97" name="unconnected-(U201-PB10-Pad22)" class="Default">
+      <node ref="U201" pin="22" pinfunction="PB10_22" pintype="bidirectional+no_connect"/>
+    </net>
+    <net code="98" name="unconnected-(U201-PB11-Pad24)" class="Default">
+      <node ref="U201" pin="24" pinfunction="PB11_24" pintype="bidirectional+no_connect"/>
+    </net>
+    <net code="99" name="unconnected-(U201-PB12-Pad25)" class="Default">
+      <node ref="U201" pin="25" pinfunction="PB12_25" pintype="bidirectional+no_connect"/>
+    </net>
+    <net code="100" name="unconnected-(U201-PB13-Pad26)" class="Default">
+      <node ref="U201" pin="26" pinfunction="PB13_26" pintype="bidirectional+no_connect"/>
+    </net>
+    <net code="101" name="unconnected-(U201-PB15-Pad28)" class="Default">
+      <node ref="U201" pin="28" pinfunction="PB15_28" pintype="bidirectional+no_connect"/>
+    </net>
+    <net code="102" name="unconnected-(U201-PC6-Pad29)" class="Default">
+      <node ref="U201" pin="29" pinfunction="PC6_29" pintype="bidirectional+no_connect"/>
+    </net>
+    <net code="103" name="unconnected-(U201-PC10-Pad39)" class="Default">
+      <node ref="U201" pin="39" pinfunction="PC10_39" pintype="bidirectional+no_connect"/>
+    </net>
+    <net code="104" name="unconnected-(U201-PC11-Pad40)" class="Default">
+      <node ref="U201" pin="40" pinfunction="PC11_40" pintype="bidirectional+no_connect"/>
+    </net>
+    <net code="105" name="unconnected-(U201-PC13-Pad2)" class="Default">
+      <node ref="U201" pin="2" pinfunction="PC13_2" pintype="bidirectional+no_connect"/>
+    </net>
+    <net code="106" name="unconnected-(U301-NC-Pad3)" class="Default">
+      <node ref="U301" pin="3" pinfunction="NC_3" pintype="no_connect"/>
+    </net>
+    <net code="107" name="unconnected-(U301-NC-Pad8)" class="Default">
+      <node ref="U301" pin="8" pinfunction="NC_8" pintype="no_connect"/>
+    </net>
+    <net code="108" name="unconnected-(U401-1Q_N-Pad4)" class="Default">
+      <node ref="U401" pin="4" pinfunction="1Q_N_4" pintype="output+no_connect"/>
+    </net>
+    <net code="109" name="unconnected-(U401-2Q_N-Pad12)" class="Default">
+      <node ref="U401" pin="12" pinfunction="2Q_N_12" pintype="output+no_connect"/>
+    </net>
+    <net code="110" name="unconnected-(U402-NC-Pad1)" class="Default">
+      <node ref="U402" pin="1" pinfunction="NC_1" pintype="no_connect"/>
+    </net>
+  </nets>
+</export>

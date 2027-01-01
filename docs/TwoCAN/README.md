@@ -1,6 +1,6 @@
-# TwoCAN Rev C
+# TwoCAN Rev D
 
-12 V 차량용 **CAN FD 2채널 + LIN 1채널** 단일 보드. STM32G473CEU6 한 개가 세 버스를 제어한다. [HexCAN의 76db8ca](https://github.com/digitie/hexcan/tree/76db8ca)에서 STM32, CAN 트랜시버와 보호소자, 클럭, SWD 핀 구성을 가져왔다. ESP32-C6가 무선 통신과 송신 허가를 담당한다. 별도 로직이 두 MCU의 생존 신호와 허가 신호를 확인해 세 TXD 경로를 함께 개폐한다.
+12 V 차량용 **CAN FD 2채널 + LIN 1채널** 단일 보드. STM32G474CEU6 한 개가 세 버스를 제어한다. [HexCAN의 76db8ca](https://github.com/digitie/hexcan/tree/76db8ca)에서 STM32, CAN 트랜시버와 보호소자, 클럭, SWD 핀 구성을 가져왔다. ESP32-C6가 무선 통신과 송신 허가를 담당한다. 별도 로직이 두 MCU의 생존 신호와 허가 신호를 확인해 세 TXD 경로를 함께 개폐한다.
 
 [KiCad 10 프로젝트](../../hardware/TwoCAN/twocan.kicad_pro) · [회로도 PDF](../schematics/TwoCAN/twocan.pdf) · [PCB](../../hardware/TwoCAN/twocan.kicad_pcb) · [BOM](BOM.md) · [전원 성능과 안정성](power.md) · [검증과 잔여 시험](checks.md)
 
@@ -18,7 +18,7 @@
 
 **기본 상태는 송신 차단이다.** Rev A의 LIN EN은 PA4에서 PC4로 이동했다. 두 MCU 모두 [기동 순서와 송신 허가 규약](interlock.md)을 구현해야 한다.
 
-Rev C는 U103과 U105가 각각 STM32·송신 타이머와 ESP32-C6의 3.3 V 저전압을 감시한다. C110은 22 µF로 증설했다. 두 MCU의 디버그 리셋은 서로 독립적이다.
+Rev D는 TPS3842A011DRLRQ1 두 개(U103과 U105)가 각각 STM32·송신 타이머와 ESP32-C6의 3.3 V 저전압을 감시한다. C110은 22 µF로 증설했다. 두 MCU의 디버그 리셋은 서로 독립적이다.
 
 ## 커넥터
 
@@ -67,8 +67,8 @@ J101은 JST PH S2B-PH-SM4-TB, J203은 JST SH SM07B-SRSS-TB(LF)(SN)이다. ST-Lin
 
 | 역할 | D302 | R304 | C303 | C302 | 실장 수 |
 |---|---|---|---|---|---:|
-| LIN 지휘 노드 | BAV21WS-7-F | 1 kΩ / 0.5 W | 470 pF | 220 pF | 100 |
-| LIN 응답 노드 | 미실장 | 미실장 | 미실장 | 220 pF | 97 |
+| LIN 지휘 노드 | BAV21WS-7-F | 1 kΩ / 0.5 W | 470 pF | 220 pF | 109 |
+| LIN 응답 노드 | 미실장 | 미실장 | 미실장 | 220 pF | 106 |
 
 지휘 노드는 VIN_PROT → D302 → R304 → LIN 경로로 바이어스를 공급한다. 다른 지휘 노드가 있는 차량 LIN에 연결하려면 D302·R304·C303을 빼고 펌웨어도 응답 모드로 설정한다. CAN 종단은 버스 물리 끝단에서 필요할 때만 R261(CAN1) 또는 R262(CAN2)를 실장한다.
 

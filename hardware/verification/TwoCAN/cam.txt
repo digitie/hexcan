@@ -1,2 +1,2 @@
-pads and vias in the netlist 605, on copper 605; plated hits touching < 2 layers 0
+pads and vias in the netlist 635, on copper 635; plated hits touching < 2 layers 0
 SUMMARY shorts 0, opens 0, pads without copper 0, undrilled 0

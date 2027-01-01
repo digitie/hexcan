@@ -1,8 +1,8 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <export version="E">
   <design>
-    <source>F:\dev\hexcan-todo-dec22\hardware\Gateway_Addon\Gateway_Addon.kicad_sch</source>
-    <date>2026-12-28T21:28:15</date>
+    <source>F:\dev\hexcan-g474\hardware\HexCAN\Gateway_Addon\Gateway_Addon.kicad_sch</source>
+    <date>2027-01-02T08:19:37</date>
     <tool>Eeschema 10.0.6</tool>
     <sheet number="1" name="/" tstamps="/">
       <title_block>
@@ -444,6 +444,32 @@
         </unit>
       </units>
     </comp>
+    <comp ref="C236">
+      <value>100n</value>
+      <footprint>HexCAN_KiCad9:C_0201_0603Metric</footprint>
+      <fields>
+        <field name="LCSC">C7393837</field>
+        <field name="Footprint">HexCAN_KiCad9:C_0201_0603Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Device" part="C" description="Unpolarized capacitor"/>
+      <property name="LCSC" value="C7393837"/>
+      <property name="Sheetname" value="Gateway_Addon"/>
+      <property name="Sheetfile" value="Gateway_Addon.kicad_sch"/>
+      <property name="ki_keywords" value="cap capacitor"/>
+      <property name="ki_fp_filters" value="C_*"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>90656cb9-090b-53b9-8e1b-f0c59ace33df</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
     <comp ref="J201">
       <value>DF40C-20DP-0.4V(51)</value>
       <footprint>Gateway:DF40C-20DP-0.4V</footprint>
@@ -784,20 +810,20 @@
       </units>
     </comp>
     <comp ref="U201">
-      <value>STM32G473CEU6</value>
+      <value>STM32G474CEU6</value>
       <footprint>HexCAN_KiCad9:QFN-48-1EP_7x7mm_P0.5mm_EP5.6x5.6mm</footprint>
-      <datasheet>https://www.st.com/resource/en/datasheet/stm32g473cb.pdf</datasheet>
+      <datasheet>https://www.st.com/resource/en/datasheet/stm32g474ce.pdf</datasheet>
       <fields>
-        <field name="LCSC">C1342773</field>
+        <field name="LCSC">C1235412</field>
         <field name="Footprint">HexCAN_KiCad9:QFN-48-1EP_7x7mm_P0.5mm_EP5.6x5.6mm</field>
-        <field name="Datasheet">https://www.st.com/resource/en/datasheet/stm32g473cb.pdf</field>
+        <field name="Datasheet">https://www.st.com/resource/en/datasheet/stm32g474ce.pdf</field>
         <field name="Description"/>
       </fields>
-      <libsource lib="MCU_ST_STM32G4" part="STM32G473CEUx" description="STMicroelectronics Arm Cortex-M4 MCU, 512KB flash, 128KB RAM, 170 MHz, 1.71-3.6V, 42 GPIO, UFQFPN48"/>
-      <property name="LCSC" value="C1342773"/>
+      <libsource lib="MCU_ST_STM32G4" part="STM32G474CEUx" description="STMicroelectronics Arm Cortex-M4 MCU, 512KB flash, 128KB RAM, 170 MHz, 1.71-3.6V, 42 GPIO, UFQFPN48"/>
+      <property name="LCSC" value="C1235412"/>
       <property name="Sheetname" value="Gateway_Addon"/>
       <property name="Sheetfile" value="Gateway_Addon.kicad_sch"/>
-      <property name="ki_keywords" value="Arm Cortex-M4 STM32G4 STM32G4x3"/>
+      <property name="ki_keywords" value="Arm Cortex-M4 STM32G4 STM32G4x4"/>
       <property name="ki_fp_filters" value="QFN*1EP*7x7mm*P0.5mm*"/>
       <sheetpath names="/" tstamps="/"/>
       <tstamps>9d5eaed9-eac7-5a5e-b1de-4e74e4f1e46e</tstamps>
@@ -2693,13 +2719,13 @@
       <value>32.0k / 0.1%</value>
       <footprint>HexCAN_KiCad9:R_0603_1608Metric</footprint>
       <fields>
-        <field name="LCSC">C861325</field>
+        <field name="LCSC">C304066</field>
         <field name="Footprint">HexCAN_KiCad9:R_0603_1608Metric</field>
         <field name="Datasheet"/>
         <field name="Description"/>
       </fields>
       <libsource lib="Device" part="R" description="Resistor"/>
-      <property name="LCSC" value="C861325"/>
+      <property name="LCSC" value="C304066"/>
       <property name="Sheetname" value="Add-on / TX gates and voltage supervisors"/>
       <property name="Sheetfile" value="Addon_TX_Drivers.kicad_sch"/>
       <property name="ki_keywords" value="R res resistor"/>
@@ -3696,17 +3722,17 @@
         <pin num="4" name="4" type="passive"/>
       </pins>
     </libpart>
-    <libpart lib="MCU_ST_STM32G4" part="STM32G473CEUx">
+    <libpart lib="MCU_ST_STM32G4" part="STM32G474CEUx">
       <description>STMicroelectronics Arm Cortex-M4 MCU, 512KB flash, 128KB RAM, 170 MHz, 1.71-3.6V, 42 GPIO, UFQFPN48</description>
-      <docs>https://www.st.com/resource/en/datasheet/stm32g473ce.pdf</docs>
+      <docs>https://www.st.com/resource/en/datasheet/stm32g474ce.pdf</docs>
       <footprints>
         <fp>QFN*1EP*7x7mm*P0.5mm*</fp>
       </footprints>
       <fields>
         <field name="Reference">U</field>
-        <field name="Value">STM32G473CEUx</field>
+        <field name="Value">STM32G474CEUx</field>
         <field name="Footprint">Package_DFN_QFN:QFN-48-1EP_7x7mm_P0.5mm_EP5.6x5.6mm</field>
-        <field name="Datasheet">https://www.st.com/resource/en/datasheet/stm32g473ce.pdf</field>
+        <field name="Datasheet">https://www.st.com/resource/en/datasheet/stm32g474ce.pdf</field>
         <field name="Description">STMicroelectronics Arm Cortex-M4 MCU, 512KB flash, 128KB RAM, 170 MHz, 1.71-3.6V, 42 GPIO, UFQFPN48</field>
       </fields>
       <pins>
@@ -4035,6 +4061,7 @@
       <node ref="C230" pin="1" pintype="passive"/>
       <node ref="C231" pin="1" pintype="passive"/>
       <node ref="C233" pin="1" pintype="passive"/>
+      <node ref="C236" pin="1" pintype="passive"/>
       <node ref="J201" pin="3" pinfunction="Pin_3_3" pintype="passive"/>
       <node ref="J201" pin="4" pinfunction="Pin_4_4" pintype="passive"/>
       <node ref="J202" pin="2" pinfunction="Pin_2_2" pintype="passive"/>
@@ -4186,6 +4213,7 @@
       <node ref="C233" pin="2" pintype="passive"/>
       <node ref="C234" pin="2" pintype="passive"/>
       <node ref="C235" pin="2" pintype="passive"/>
+      <node ref="C236" pin="2" pintype="passive"/>
       <node ref="D201" pin="3" pinfunction="A_3" pintype="passive"/>
       <node ref="D202" pin="3" pinfunction="A_3" pintype="passive"/>
       <node ref="D203" pin="3" pinfunction="A_3" pintype="passive"/>

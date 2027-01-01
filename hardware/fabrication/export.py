@@ -28,19 +28,21 @@ def assembly(out, parts, positions):
     for pos in positions:
         ref = pos["Ref"]
         value, footprint, code = parts[ref]
-        if not re.fullmatch(r"C[0-9]+", code):
+        external = ref == "L102" and not code and value == "74438335022 2.2uH"
+        if not external and not re.fullmatch(r"C[0-9]+", code):
             raise ValueError(f"{ref}: invalid LCSC code {code}")
         grouped.setdefault((value, footprint, code), []).append(ref)
         placements.append((ref, pos["PosX"], pos["PosY"], pos["Side"].capitalize(),
                            f"{float(pos['Rot']) % 360:.6f}"))
-    write_csv(out / "BOM.csv", ["Comment", "Designator", "Footprint", "LCSC Part #"],
-              [(v, ",".join(refs), fp, code) for (v, fp, code), refs in grouped.items()])
+    write_csv(out / "BOM.csv", ["Comment", "Designator", "Footprint", "LCSC Part #", "Quantity"],
+              [(v, ",".join(refs), fp, code, len(refs)) for (v, fp, code), refs in grouped.items()])
     write_csv(out / "CPL.csv", ["Designator", "Mid X", "Mid Y", "Layer", "Rotation"], placements)
 
 
 def export(tag, cli, tmp, out):
-    name = "Gateway_" + tag
-    project = Path(__file__).resolve().parents[1] / "HexCAN" / name
+    root = Path(__file__).resolve().parents[1]
+    name = "twocan" if tag == "TwoCAN" else "Gateway_" + tag
+    project = root / "TwoCAN" if tag == "TwoCAN" else root / "HexCAN" / name
     board_file = project / (name + ".kicad_pcb")
     sch = board_file.with_suffix(".kicad_sch")
     board = pcbnew.LoadBoard(str(board_file))
@@ -65,6 +67,8 @@ def export(tag, cli, tmp, out):
     parts = {}
     for comp in ET.parse(tmp / "net.xml").findall("./components/comp"):
         ref = comp.get("ref")
+        if comp.find("property[@name='dnp']") is not None:
+            continue
         # These are artwork (test lands, pigtails and normally open solder jumpers).
         if ref.startswith("TP") or (tag == "Base" and ref in {"J101", "J104"}) or (
             tag == "Addon" and ref in {"JP201", "JP202", "JP203"}
@@ -86,6 +90,14 @@ def export(tag, cli, tmp, out):
         if pad:
             px, py = xy(pad.GetPosition())
             pin_rows.append((pos["Ref"], side, f"{px:.6f}", f"{py:.6f}"))
+    if tag in ("Addon", "TwoCAN"):
+        if parts["U201"][0::2] != ("STM32G474CEU6", "C1235412"):
+            raise ValueError("U201 must be the 512 KiB UFQFPN G474")
+    if tag == "TwoCAN":
+        if not {"D302", "R304", "C303"} <= parts.keys():
+            raise ValueError("TwoCAN release requires the LIN commander parts")
+        if not parts["L102"][2]:
+            print("TwoCAN L102 needs global sourcing for Würth 74438335022 before assembly")
     if tag == "Addon":
         buffers = {"U208", "U209", "U210"}
         if not all(parts.get(ref, ("", "", ""))[2] == "C5217868" for ref in buffers):
@@ -108,7 +120,7 @@ def export(tag, cli, tmp, out):
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("board", choices=["Base", "Addon"])
+    parser.add_argument("board", choices=["Base", "Addon", "TwoCAN"])
     parser.add_argument("--cli", default=shutil.which("kicad-cli") or "kicad-cli")
     args = parser.parse_args()
     with tempfile.TemporaryDirectory() as stage:

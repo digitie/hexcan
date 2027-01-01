@@ -1,8 +1,8 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <export version="E">
   <design>
-    <source>hardware/HexCAN/Gateway_Base/Gateway_Base.kicad_sch</source>
-    <date>2026-12-29T07:08:51</date>
+    <source>F:\dev\hexcan-g474\hardware\HexCAN\Gateway_Base\Gateway_Base.kicad_sch</source>
+    <date>2027-01-02T08:19:59</date>
     <tool>Eeschema 10.0.6</tool>
     <sheet number="1" name="/" tstamps="/">
       <title_block>
@@ -10,7 +10,7 @@
         <company>CAN / ESP-NOW Gateway</company>
         <rev>Z</rev>
         <date>2026-11-26</date>
-        <source>hardware/HexCAN/Gateway_Base/Gateway_Base.kicad_sch</source>
+        <source>Gateway_Base.kicad_sch</source>
         <comment number="1" value="Engineering prototype"/>
         <comment number="2" value=""/>
         <comment number="3" value=""/>
@@ -28,7 +28,7 @@
         <company>CAN / ESP-NOW Gateway</company>
         <rev>Z</rev>
         <date>2026-11-26</date>
-        <source>hardware/HexCAN/Gateway_Base/Gateway_Base.kicad_sch</source>
+        <source>Base_Power.kicad_sch</source>
         <comment number="1" value="Engineering prototype"/>
         <comment number="2" value=""/>
         <comment number="3" value=""/>
@@ -46,7 +46,7 @@
         <company>CAN / ESP-NOW Gateway</company>
         <rev>Z</rev>
         <date>2026-11-26</date>
-        <source>hardware/HexCAN/Gateway_Base/Gateway_Base.kicad_sch</source>
+        <source>Base_RF.kicad_sch</source>
         <comment number="1" value="Engineering prototype"/>
         <comment number="2" value=""/>
         <comment number="3" value=""/>
@@ -64,7 +64,7 @@
         <company>CAN / ESP-NOW Gateway</company>
         <rev>Z</rev>
         <date>2026-11-26</date>
-        <source>hardware/HexCAN/Gateway_Base/Gateway_Base.kicad_sch</source>
+        <source>Base_Harness.kicad_sch</source>
         <comment number="1" value="Engineering prototype"/>
         <comment number="2" value=""/>
         <comment number="3" value=""/>
@@ -82,7 +82,7 @@
         <company>CAN / ESP-NOW Gateway</company>
         <rev>Z</rev>
         <date>2026-11-26</date>
-        <source>hardware/HexCAN/Gateway_Base/Gateway_Base.kicad_sch</source>
+        <source>Base_Wake_Bias.kicad_sch</source>
         <comment number="1" value="Engineering prototype"/>
         <comment number="2" value=""/>
         <comment number="3" value=""/>
@@ -100,7 +100,7 @@
         <company>CAN / ESP-NOW Gateway</company>
         <rev>Z</rev>
         <date>2026-11-26</date>
-        <source>hardware/HexCAN/Gateway_Base/Gateway_Base.kicad_sch</source>
+        <source>Base_Power_Harness.kicad_sch</source>
         <comment number="1" value="Engineering prototype"/>
         <comment number="2" value=""/>
         <comment number="3" value=""/>
@@ -118,7 +118,7 @@
         <company>CAN / ESP-NOW Gateway</company>
         <rev>Z</rev>
         <date>2026-11-26</date>
-        <source>hardware/HexCAN/Gateway_Base/Gateway_Base.kicad_sch</source>
+        <source>Base_Regulators.kicad_sch</source>
         <comment number="1" value="Engineering prototype"/>
         <comment number="2" value=""/>
         <comment number="3" value=""/>
@@ -136,7 +136,7 @@
         <company>CAN / ESP-NOW Gateway</company>
         <rev>Z</rev>
         <date>2026-11-26</date>
-        <source>hardware/HexCAN/Gateway_Base/Gateway_Base.kicad_sch</source>
+        <source>Base_LogicRail.kicad_sch</source>
         <comment number="1" value="Engineering prototype"/>
         <comment number="2" value=""/>
         <comment number="3" value=""/>
@@ -154,7 +154,7 @@
         <company>HexCAN</company>
         <rev/>
         <date/>
-        <source>hardware/HexCAN/Gateway_Base/Gateway_Base.kicad_sch</source>
+        <source>Base_Sensors.kicad_sch</source>
         <comment number="1" value=""/>
         <comment number="2" value=""/>
         <comment number="3" value=""/>
@@ -2554,6 +2554,32 @@
         </unit>
       </units>
     </comp>
+    <comp ref="C164">
+      <value>4.7u / 16V X7R</value>
+      <footprint>HexCAN_KiCad9:C_0805_2012Metric</footprint>
+      <fields>
+        <field name="LCSC">C5189844</field>
+        <field name="Footprint">HexCAN_KiCad9:C_0805_2012Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Device" part="C" description="Unpolarized capacitor"/>
+      <property name="LCSC" value="C5189844"/>
+      <property name="Sheetname" value="FT keep-alive supply and switched ADC"/>
+      <property name="Sheetfile" value="Base_Wake_Bias.kicad_sch"/>
+      <property name="ki_keywords" value="cap capacitor"/>
+      <property name="ki_fp_filters" value="C_*"/>
+      <sheetpath names="/FT keep-alive supply and switched ADC/" tstamps="/b22e59a4-958f-5443-b07b-ca6a6b6e80ed/"/>
+      <tstamps>95d35d7b-69eb-52b8-b54b-27a64dec108b</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
     <comp ref="D113">
       <value>BAV21WS-7-F</value>
       <footprint>Diode_SMD:D_SOD-323</footprint>
@@ -4058,13 +4084,13 @@
       <value>4.7u / 100V X7R</value>
       <footprint>HexCAN_KiCad9:C_1210_3225Metric</footprint>
       <fields>
-        <field name="LCSC">C7229285</field>
+        <field name="LCSC">C381466</field>
         <field name="Footprint">HexCAN_KiCad9:C_1210_3225Metric</field>
         <field name="Datasheet"/>
         <field name="Description"/>
       </fields>
       <libsource lib="Device" part="C" description="Unpolarized capacitor"/>
-      <property name="LCSC" value="C7229285"/>
+      <property name="LCSC" value="C381466"/>
       <property name="Sheetname" value="Always-on 3.36 V and 5 V monitor"/>
       <property name="Sheetfile" value="Base_LogicRail.kicad_sch"/>
       <property name="ki_keywords" value="cap capacitor"/>
@@ -4110,13 +4136,13 @@
       <value>4.7u / 100V X7R</value>
       <footprint>HexCAN_KiCad9:C_1210_3225Metric</footprint>
       <fields>
-        <field name="LCSC">C7229285</field>
+        <field name="LCSC">C381466</field>
         <field name="Footprint">HexCAN_KiCad9:C_1210_3225Metric</field>
         <field name="Datasheet"/>
         <field name="Description"/>
       </fields>
       <libsource lib="Device" part="C" description="Unpolarized capacitor"/>
-      <property name="LCSC" value="C7229285"/>
+      <property name="LCSC" value="C381466"/>
       <property name="Sheetname" value="Always-on 3.36 V and 5 V monitor"/>
       <property name="Sheetfile" value="Base_LogicRail.kicad_sch"/>
       <property name="ki_keywords" value="cap capacitor"/>
@@ -4159,16 +4185,16 @@
       </units>
     </comp>
     <comp ref="C151">
-      <value>1u / 16V X7R</value>
+      <value>1u / 25V X7R</value>
       <footprint>HexCAN_KiCad9:C_0603_1608Metric</footprint>
       <fields>
-        <field name="LCSC">C5769625</field>
+        <field name="LCSC">C29936</field>
         <field name="Footprint">HexCAN_KiCad9:C_0603_1608Metric</field>
         <field name="Datasheet"/>
         <field name="Description"/>
       </fields>
       <libsource lib="Device" part="C" description="Unpolarized capacitor"/>
-      <property name="LCSC" value="C5769625"/>
+      <property name="LCSC" value="C29936"/>
       <property name="Sheetname" value="Always-on 3.36 V and 5 V monitor"/>
       <property name="Sheetfile" value="Base_LogicRail.kicad_sch"/>
       <property name="ki_keywords" value="cap capacitor"/>
@@ -4345,13 +4371,13 @@
       <value>43.2k / 0.1%</value>
       <footprint>HexCAN_KiCad9:R_0402_1005Metric</footprint>
       <fields>
-        <field name="LCSC">C2088724</field>
+        <field name="LCSC">C852786</field>
         <field name="Footprint">HexCAN_KiCad9:R_0402_1005Metric</field>
         <field name="Datasheet"/>
         <field name="Description"/>
       </fields>
       <libsource lib="Device" part="R" description="Resistor"/>
-      <property name="LCSC" value="C2088724"/>
+      <property name="LCSC" value="C852786"/>
       <property name="Sheetname" value="Always-on 3.36 V and 5 V monitor"/>
       <property name="Sheetfile" value="Base_LogicRail.kicad_sch"/>
       <property name="ki_keywords" value="R res resistor"/>
@@ -6092,6 +6118,7 @@
       <node ref="C121" pin="1" pintype="passive"/>
       <node ref="C122" pin="1" pintype="passive"/>
       <node ref="C137" pin="1" pintype="passive"/>
+      <node ref="C164" pin="1" pintype="passive"/>
       <node ref="J102" pin="1" pinfunction="Pin_1_1" pintype="passive"/>
       <node ref="J102" pin="2" pinfunction="Pin_2_2" pintype="passive"/>
       <node ref="J103" pin="1" pinfunction="Pin_1_1" pintype="passive"/>
@@ -6280,6 +6307,7 @@
       <node ref="C161" pin="2" pintype="passive"/>
       <node ref="C162" pin="2" pintype="passive"/>
       <node ref="C163" pin="2" pintype="passive"/>
+      <node ref="C164" pin="2" pintype="passive"/>
       <node ref="D103" pin="2" pinfunction="A_2" pintype="passive"/>
       <node ref="D117" pin="2" pinfunction="A_2" pintype="passive"/>
       <node ref="J101" pin="2" pinfunction="Pin_2_2" pintype="passive"/>
