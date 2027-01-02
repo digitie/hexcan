@@ -2,7 +2,7 @@
 
 12 V 차량용 **CAN FD 2채널 + LIN 1채널** 단일 보드. STM32G474CEU6 한 개가 세 버스를 제어한다. [HexCAN의 76db8ca](https://github.com/digitie/hexcan/tree/76db8ca)에서 STM32, CAN 트랜시버와 보호소자, 클럭, SWD 핀 구성을 가져왔다. ESP32-C6가 무선 통신과 송신 허가를 담당한다. 별도 로직이 두 MCU의 생존 신호와 허가 신호를 확인해 세 TXD 경로를 함께 개폐한다.
 
-[KiCad 10 프로젝트](../../hardware/TwoCAN/twocan.kicad_pro) · [회로도 PDF](../schematics/TwoCAN/twocan.pdf) · [PCB](../../hardware/TwoCAN/twocan.kicad_pcb) · [BOM](BOM.md) · [전원 성능과 안정성](power.md) · [검증과 잔여 시험](checks.md)
+[KiCad 10 프로젝트](../../hardware/TwoCAN/twocan.kicad_pro) · [회로도 PDF](../schematics/TwoCAN/twocan.pdf) · [PCB](../../hardware/TwoCAN/twocan.kicad_pcb) · [BOM](BOM.md) · [전원 성능과 안정성](power.md) · [검증과 잔여 시험](checks.md) · [방열 경로 확대도](thermal-vias.png)
 
 | 항목 | 설계 |
 |---|---|

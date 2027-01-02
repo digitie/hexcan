@@ -338,8 +338,8 @@
   },
   {
    "ref": "C201",
-   "x": 21.82,
-   "y": 13.85,
+   "x": 21.58,
+   "y": 13.79,
    "w": 1.4,
    "h": 0.7,
    "rot": 90,
@@ -811,22 +811,22 @@
   },
   {
    "ref": "R111",
-   "x": 18.65,
+   "x": 17.68,
    "y": 17.34,
    "w": 1.4,
    "h": 0.7,
-   "rot": 90,
+   "rot": 270,
    "side": "bottom",
    "allow_overhang": false,
    "class": "passive"
   },
   {
    "ref": "R112",
-   "x": 19.5,
-   "y": 17.34,
+   "x": 18.83,
+   "y": 17.44,
    "w": 1.4,
    "h": 0.7,
-   "rot": 90,
+   "rot": 270,
    "side": "bottom",
    "allow_overhang": false,
    "class": "passive"
@@ -848,7 +848,7 @@
    "y": 17.34,
    "w": 1.4,
    "h": 0.7,
-   "rot": 90,
+   "rot": 270,
    "side": "bottom",
    "allow_overhang": false,
    "class": "passive"
@@ -1229,11 +1229,11 @@
   },
   {
    "ref": "C236",
-   "x": 22.8,
-   "y": 18.65,
+   "x": 22.46,
+   "y": 18.75,
    "w": 1.49,
    "h": 0.79,
-   "rot": 180,
+   "rot": 0,
    "side": "bottom",
    "allow_overhang": false,
    "class": "passive"
