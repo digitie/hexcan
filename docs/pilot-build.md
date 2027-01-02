@@ -19,7 +19,7 @@
 
 ## JLCPCB 조립과 비용
 
-아래 비용은 TwoCAN 패드 내 비아 제거 전의 추정이다. TwoCAN은 [새 제조 파일](../hardware/fabrication/TwoCAN/)로 양면 텐팅 조건을 다시 견적받는다. 공정 변경에 따른 절감액은 반영하지 않았다.
+[TwoCAN 2장 최신 재산정](TwoCAN/cost.md)은 부품·조립비 284.26–305.27 USD다. 아래 비교표는 패드 내 비아 제거 전의 추정이다. TwoCAN은 [새 제조 파일](../hardware/fabrication/TwoCAN/)로 양면 텐팅 조건을 다시 견적받는다. 공정 변경에 따른 절감액은 반영하지 않았다.
 
 [Economic PCBA](https://jlcpcb.com/capabilities/pcb-assembly-capabilities)는 지정 사양의 단면 실장 소량 서비스다. [가격표](https://jlcpcb.com/help/article/pcb-assembly-price)에서 준비비 $8.18, 스텐실 $1.53, 확장 부품 피더당 $3.07이다. 지금의 세 기판은 양면 실장이므로 Standard를 적용한다. 최소 2개 제약으로 Base 한 장이 남는다. 소형 기판은 70 × 70 mm 이상 패널, 작업 레일과 기준 마크를 업체와 확인한다.
 
