@@ -1,0 +1,7 @@
+(footprint "SWD5_P1.27" (version 20240108) (generator "pcbnew") (layer "F.Cu") (attr smd exclude_from_pos_files exclude_from_bom)
+(property "Reference" "J" (at 0 -1.5 0)(layer "F.SilkS")(effects(font(size .8 .8)(thickness .12))))(property "Value" "SWD5_P1.27" (at 0 1.5 0)(layer "F.Fab")(hide yes)(effects(font(size .8 .8)(thickness .12))))(fp_rect(start -3.22 -0.72)(end 3.22 0.72)(stroke(width .05)(type solid))(fill none)(layer "F.CrtYd"))(fp_circle(center -2.54 -1.02)(end -2.3850000000000002 -1.02)(stroke(width .16)(type solid))(fill solid)(layer "F.SilkS"))(pad "1" smd rect(at -2.54 0)(size 0.92 1.0)(layers "F.Cu" "F.Mask"))
+(pad "2" smd roundrect(at -1.27 0)(size 0.92 1.0)(layers "F.Cu" "F.Mask")(roundrect_rratio .3))
+(pad "3" smd roundrect(at 0.0 0)(size 0.92 1.0)(layers "F.Cu" "F.Mask")(roundrect_rratio .3))
+(pad "4" smd roundrect(at 1.27 0)(size 0.92 1.0)(layers "F.Cu" "F.Mask")(roundrect_rratio .3))
+(pad "5" smd roundrect(at 2.54 0)(size 0.92 1.0)(layers "F.Cu" "F.Mask")(roundrect_rratio .3))
+)

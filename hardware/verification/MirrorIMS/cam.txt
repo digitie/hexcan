@@ -1,0 +1,5 @@
+KiCad CLI 10.0.6, Gerbers + PTH/NPTH drills vs IPC-D-356
+MirrorIMS.kicad_pcb SHA256 90DFC6A683C8A94FBD47AAF05EF9B54D3C69CF50CE0FB3640B80EC8219AA47DD
+gerber_check.py netcheck, default raster resolution 50 px/mm
+pads and vias in the netlist 540, on copper 540; plated hits touching < 2 layers 0
+SUMMARY shorts 0, opens 0, pads without copper 0, undrilled 0

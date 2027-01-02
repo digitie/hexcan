@@ -1,0 +1,2 @@
+(version 1)
+(rule "Profile" (constraint edge_clearance (min 0.50mm)))

@@ -12,6 +12,8 @@ HexCAN과 TwoCAN 게이트웨이의 KiCad 원본, 설계 문서, 펌웨어를 �
 
 ## 하드웨어
 
+[MirrorIMS 사이드미러 제어기](docs/MirrorIMS/README.md) · [KiCad 원본](hardware/MirrorIMS/) · [회로도 PDF](docs/MirrorIMS/MirrorIMS.pdf). 3선식 미러 한쪽을 제어하는 별도 벤치용 LIN 응답 노드입니다. 게이트웨이 발주 자료와 분리해 관리합니다.
+
 **G474 시제품** · [검증 결과와 발주 전 확인 사항](docs/pilot-build.md) · [제조 파일과 양면 실장도](hardware/fabrication/)
 
 [이전 G473 회로도와 PCB 다각도 뷰 PDF](docs/hardware-review-views.pdf) · 44쪽. HexCAN 조립과 RT-6080 케이스는 2쪽, Base는 4쪽, 공통 Add-on은 21쪽, TwoCAN은 36쪽부터 시작합니다. 각 보드의 양면 3D 뷰, 부품번호 배치도, 4개 동박층과 회로도를 목차에서 선택할 수 있습니다. 일부 부품은 3D 모델이 없어 배치도에서 위치를 확인하세요.
