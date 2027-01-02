@@ -1,5 +1,6 @@
 """Audit critical MirrorIMS connections from a fresh KiCad XML netlist."""
 from pathlib import Path
+import csv
 import subprocess
 import sys
 import tempfile
@@ -23,6 +24,8 @@ expected = {
     "LIN": "J101.3 D301.2 C301.1 U301.6",
     "LIN_TX": "U301.4 R302.2 U201.19",
     "LIN_RX": "U301.1 R301.2 U201.21",
+    "ID_L_N": "U201.22 R205.1",
+    "ID_R_N": "U201.23 R206.1",
     "LIN_EN": "U301.2 R303.1 U201.17",
     "NRST": "U504.1 U102.4 U202.1 U201.6 J201.5 U501.3 C203.1 R201.2",
     "SWCLK": "U201.25 J201.4 R202.1",
@@ -68,6 +71,22 @@ for name, pins in expected.items():
     differences = set(pins.split()) ^ nets.get(name, set())
     if differences:
         errors.append(f"{name} mismatch {sorted(differences)}")
+components = {part.get("ref"): part for part in tree.findall("./components/comp")}
+for ref in ("R205", "R206"):
+    part = components[ref]
+    if (ref + ".2" not in nets["GND"] or part.findtext("value") != "1k"
+            or part.findtext("footprint") != "Resistor_SMD:R_0402_1005Metric"
+            or (part.find("./property[@name='dnp']") is not None) != (ref == "R206")):
+        errors.append(f"{ref} ground, value, package or default stuffing mismatch")
+common = {ref for ref in components if not ref.startswith(("J", "#"))} - {"R205", "R206"}
+for side, selected in (("LH", "R205"), ("RH", "R206")):
+    with (board / f"{side}-assembly.csv").open(encoding="utf-8-sig") as src:
+        items = list(csv.DictReader(src))
+    if len(items) != len(common) + 1 or {r["Ref"] for r in items} != common | {selected}:
+        errors.append(f"{side} assembly selection mismatch")
+    for row in items:
+        if row["Val"] != components[row["Ref"]].findtext("value"):
+            errors.append(f"{side} {row['Ref']} value mismatch")
 if errors:
     sys.exit("\n".join(errors))
 print(f"PASS {len(expected)} complete nets and {sum(len(nets[n]) for n in expected)} pin assignments")

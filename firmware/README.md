@@ -1,5 +1,7 @@
 # HexCAN 펌웨어
 
+[MirrorIMS 좌우 판별 모듈과 호스트 시험](mirror-ims/README.md)
+
 [주차 대기 후속 구현 순서와 인수 시험](../docs/parking-roadmap.md)
 
 [STM32G474 Add-on 빌드·설치](stm32-addon/README.md)와 [CAN·슬롯 SPI 설계](../docs/stm32-can-spi.md)는 Controller에 연결하는 6채널 RO/RW와 내부 루프백 타깃을 설명한다.
